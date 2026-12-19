@@ -2024,9 +2024,9 @@ try {
              * configurar antes de frenar: «Intercept the localizer with flaps
              * 5 at flaps 5 speed. When the glide slope is alive, lower the
              * landing gear, extend flaps to 15. At glide slope capture, select
-             * flaps 30, set VREF 30 + 5 knots» (*737 NG FCTM*, p. 5.32, «ILS -
-             * One Engine Inoperative»), y la final del banco empieza en la
-             * senda. Así que si la de la toma queda por debajo del punto verde
+             * flaps 30, set VREF 30 + 5 knots» (*737 NG FCTM*, p. 5.32, «One
+             * Engine Inoperative - Fail Operational Airplanes»), y la final del
+             * banco empieza en la senda. Así que si la de la toma queda por debajo del punto verde
              * de los flaps que lleva, los siguientes, y en el reactor, con los
              * segundos, el tren, que es lo que pide el juego (`trenQuePide`).
              * Los de siempre, a cuatro mil y a mil ochocientos metros, siguen
@@ -2035,9 +2035,9 @@ try {
              *
              * **Con los de aterrizar también con un motor**, y no con los
              * quince que el mismo manual da en el circuito visual («Flaps 15
-             * (landing flaps for 1 engine)», p. 5.77): el juego pide los de
-             * aterrizar y la puerta de los quinientos pies mide la velocidad
-             * contra su Vref. Volado así en la sesión de simulador, con la Vref
+             * (landing flaps for 1 engine)», p. 5.77) y en el ILS volado a
+             * mano: el juego pide los de aterrizar y la puerta de los
+             * quinientos pies mide la velocidad contra su Vref. Volado así en la sesión de simulador, con la Vref
              * de los quince y el viento, el primer oficial dijo «go around» a
              * 152 m y a 153 nudos.
              */

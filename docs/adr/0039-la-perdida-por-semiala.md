@@ -221,6 +221,18 @@ caer el ala: en tres finales (semillas 8, 12 y 13) no llega a la pista. El
 umbral no se ha tocado, y el arreglo no es del modelo sino de ese piloto, que
 no debería sostener la senda tirando por debajo de la pérdida.
 
+**Arreglado en el piloto (H305, enmienda del [ADR 0025](0025-el-remolque.md),
+la de los pilotos de los bancos).** Contadas paso a paso, no eran seis: las
+dieciséis finales llevaban la bandera de pérdida puesta, de 0,8 a 35,6
+segundos con el código de antes. Volaba la final con los primeros flaps a la
+velocidad de los de aterrizar, y en el JAZ 90 la pérdida con los primeros es su
+Vref. Ahora configura antes de frenar, como el ILS con un motor del manual de
+su clase —tren y flaps 15 al entrar en la final, en la senda, y en seguida los
+de aterrizar—, y nunca va por debajo del punto verde de los flaps que lleva:
+ninguna final en pérdida, el ángulo no pasa de 11,3° y toca a 0,8 m del eje de
+media y 2,5 el peor. La prueba mira ahora también la bandera de pérdida, con el
+umbral del eje de siempre.
+
 ## Lo que no
 
 - **El alerón no entra en el ángulo de cada semiala.** Un alerón bajado sube el
