@@ -333,6 +333,172 @@ la vista; si es así, con la puerta puesta los satélites esperarían allí sin
 sonar y la rampa tocaría en su lugar. Con las voces de la H197, la rampa sola
 deja la bajada en 100 s y 188 s. No se ha vuelto a volar.
 
+## Enmienda H302 (19-12-2026): la ladera del sol y la de la sombra
+
+### El caso
+
+El #87 pide, entre lo que solo se ve desde arriba, **a qué lado mira la
+ladera**: la umbría y la solana tienen vegetación distinta, y la frontera se
+ve desde el aire como una raya. La raya del alisio (el lado verde y el lado
+seco, en la tanda 141) ya enseñaba una raya en la cresta, pero su porqué es el
+viento, no el sol; y en Canarias las dos se confunden, porque la cara norte de
+una montaña es a la vez la que da la espalda al sol y la que recibe el alisio.
+La raya del alisio no dejó enmienda en ningún ADR: va aquí, que es el de lo que
+se ve por la ventanilla, y esta es la primera que la nombra.
+
+### Lo real
+
+| Qué | De dónde | Lo que dice |
+| --- | --- | --- |
+| Hacia dónde está el sol a mediodía | La altura del sol a mediodía es 90° − \|latitud − declinación\|, y la declinación va de −23,44° a +23,44° a lo largo del año | Fuera de los trópicos el sol de mediodía queda siempre del lado del ecuador. En la rampa de Guadarrama (40,6° N), al sur, entre 26° en invierno y 73° en verano; en Tenerife (28,3° N), al sur, entre 38° y 85°; en Asunción (25,3° S), al norte, entre 41° en junio y 88° en diciembre. Ninguno de los sitios del juego está entre los trópicos, así que en todos la solana es la que mira al ecuador |
+| Cuánto cambia la ladera con su orientación | P. G. Holland y D. G. Steyn, «Vegetational responses to latitudinal variations in slope angle and aspect», *Journal of Biogeography* 2 (3), 1975, pág. 179 (doi 10.2307/3037989; resumen consultado en el catálogo de FRAMES, frames.gov/catalog/67580) | Con un modelo de la radiación de onda corta que recibe al año una ladera según su pendiente y su orientación, predicen que el efecto de la orientación es **mayor hacia los 45° de latitud y menor en el ecuador y en los polos** |
+| Lo que hay en cada sitio | Lo medido (abajo) | La umbría sale claramente más verde en la rampa de Guadarrama; en las islas, fuera del alisio, apenas; en Paraguay no hay crestas que medir |
+
+Lo de Holland y Steyn cuadra con lo medido: Madrid está a 40° y la diferencia
+se ve; Canarias está a 28°, más cerca del ecuador, y lo que cambia una ladera
+de verde a seca allí es el agua que trae el alisio, no el sol.
+
+### Lo medido
+
+`scripts/umbria-y-solana.mjs` cruza cada zona con rectas de sur a norte —la
+dirección del sol de mediodía—, una cada kilómetro (cada quinientos metros en
+los mapas cercanos). En cada recta busca las **crestas locales**: un alto que
+domina kilómetro y medio a cada lado y que tiene una ladera de bajada de 120 m
+o más a cada lado. De cada ladera cuenta solo lo que **mira de verdad** al
+norte o al sur (a menos de 60° de su orientación, del mismo relieve) y está
+**a la misma altura** que la otra (entre el fondo más alto de los dos y la
+cresta, sin el 15 % de cada extremo), para que no se cuele la vegetación que
+cambia con la cota. El verde, con el índice de exceso de verde de la ortofoto,
+como la raya del alisio y con su mismo umbral: 0,035.
+
+- **Qué lado es la solana** sale de la latitud de cada zona, no de una regla.
+- **El alisio, aparte.** En Canarias cada cresta se clasifica con los cuatro
+  alisios que usa la raya del alisio (del norte al nordeste): es **la cresta
+  del alisio** si con alguno de ellos es la principal de la isla; **a
+  sotavento** si con todos queda detrás de la principal; **a barlovento** si
+  con todos queda delante; y **en medio** si no. Solo las de sotavento cuentan
+  como umbría y solana: en las demás el sol y el alisio se suman y una foto no
+  los separa.
+- **La prueba de control.** Si las laderas cambiaran de verde por azar, tantas
+  crestas saldrían con la solana más verde como con la umbría. Por región —las
+  islas, Madrid, Paraguay: un mismo sol y un mismo clima—, una prueba de signos
+  con p < 0,05 repartido entre las tres (0,0167, la corrección de Bonferroni).
+  Una región que no la pasa no pone ningún tramo, aunque alguna cresta salga.
+- **Dos escalas.** La isla entera en el mapa lejano (unos 300 m por muestra,
+  la foto del encuadre horizonte, como la raya del alisio) y lo que rodea a
+  cada campo en el mapa cercano (unos 40 m, la foto del encuadre lejos, a
+  8,4 m).
+- **Y ladera a ladera**, sin buscar crestas: todo lo que mira al norte contra
+  todo lo que mira al sur, con pendiente de ladera (15 %) y por bandas de cien
+  metros. Dice si la umbría es más verde en general; las crestas dicen
+  dónde se ve como una raya.
+
+| Región | Crestas fuera del alisio | Umbría más verde | Solana más verde | Contraste medio | p | |
+| --- | --- | --- | --- | --- | --- | --- |
+| Madrid (mapa lejano de Cuatro Vientos) | 41 | 20 | 2 | 0,026 | 0,0001 | **raya: 20 tramos** |
+| Canarias (siete islas, dos escalas) | 35 | 5 | 0 | 0,014 | 0,031 | no pasa |
+| Paraguay (cordillera de los Altos e Ybytyruzú) | 4 | 2 | 2 | 0,042 | 0,69 | no pasa |
+
+**Madrid.** Los veinte tramos están en la rampa de Guadarrama y las sierras
+del oeste: alrededor de Abantos y Las Machotas, en la sierra de Hoyo de
+Manzanares y hacia Robledo de Chavela, entre 780 y 1760 m. Ladera a ladera, la
+umbría sale 0,023 más verde. En la foto del horizonte con las veinte crestas
+encima, en la mayoría la umbría cae en el pinar oscuro y la solana en el monte
+bajo, más claro.
+
+**Canarias.** Con el alisio dentro, la cara norte sí sale más verde, y mucho:
+en El Hierro, 11 de 12 crestas de la del alisio con 0,139 de contraste medio;
+en Gran Canaria, 12 de 26; en Tenerife, 9 de 36. Pero eso es la raya del
+alisio, que ya se cuenta. Fuera de él, a sotavento, quedan 35 crestas con cinco
+a favor de la umbría y ninguna en contra (p = 0,031), que no pasa la prueba con
+tres regiones. Y mirando las cinco en la ortofoto a 8 m, ninguna es limpia:
+las dos de Tenerife están al pie del verde de Teno, donde la nube del alisio
+se derrama por encima de la cresta; las dos del suroeste de Gran Canaria son
+paredes de barranco que el mapa lejano, a 371 m, no llega a separar; y la de
+Fuerteventura es color de suelo —rojo contra beige—, no planta. Ladera a
+ladera, a sotavento, la diferencia se queda entre −0,011 y 0,037 en el mapa
+lejano y entre −0,006 y 0,005 en los cercanos. **No se pone.**
+
+**Paraguay.** En el parche del lago Ypacaraí, a 30 m, la cordillera de los
+Altos da una sola cresta con laderas al norte y al sur, y con la solana más
+verde: la cordillera corre del noroeste al sureste y sus laderas miran al
+nordeste y al suroeste, no al sol. Ladera a ladera la umbría sale 0,035 más
+verde, pero sin una cresta donde se vea como raya. El Ybytyruzú solo está en
+el mapa lejano de Yvytu Rape, a 781 m por muestra: tres crestas, dos con la
+umbría más verde y una al revés. Y la foto que lo cubre, el horizonte de Yvytu
+Rape, está guardada a dos tercios del tamaño que dice su ficha, a 208 m por
+píxel: el script lee el tamaño de verdad de cada foto por eso. Con esos datos
+no se puede medir. **No se pone.**
+
+### Lo puesto
+
+- `data/hitos/umbria-y-solana.json`: lo medido de cada zona y de cada región,
+  y los tramos de Madrid, con la cresta, un punto a media ladera de la umbría
+  y otro de la solana.
+- `src/world/umbria-y-solana.ts`: los pasa al marco del escenario y deja la
+  umbría en el sitio de la ladera verde. Cuándo se ve y cuándo se dice es la
+  cuenta de la raya del alisio —la cresta delante o debajo, los ojos por
+  encima de ella, la cresta y las dos laderas a la vista sin relieve, capa,
+  nube ni bruma en medio, una vez por vuelo y fuera de las fases de trabajo—,
+  con **un alcance de 12 km en vez de 20**: son laderas de una loma, no de una
+  isla. `seVenLasDosCaras` acepta el alcance; el de la raya del alisio no
+  cambia.
+- En el juego (`senalarLaUmbria`), detrás de la raya del alisio y con su
+  propio hueco y su propia cuenta de veces explicada (`explicacionDeLaUmbria`).
+- La tarjeta `umbria-izquierda` / `umbria-derecha`: la loma de canto, el sol
+  arriba con los rayos en la ladera seca y tres pinos en la de la sombra. La
+  de la sombra va del lado en que se ve y, de frente, a la izquierda, como la
+  del alisio. Sin una palabra; desde Tukã, «Sol y sombra»; desde Taguato, «El
+  lado del sol y el lado de la sombra».
+- La voz de la instructora en los tres peldaños de abajo: el porqué las dos
+  primeras veces del perfil, el recuerdo corto hasta la quinta y luego solo la
+  tarjeta. Sin «umbría» ni «solana», que en Paraguay no se dicen, y sin decir
+  hacia dónde está el sol: «el lado que mira al sol» vale en Madrid y en
+  Asunción. Las dos frases van al final de la lista de grabar, sin renumerar,
+  y esperan su toma.
+
+### Las pruebas
+
+`src/world/umbria-y-solana.test.ts`: solo Madrid pasa la prueba y las demás
+regiones no ponen tramos; cada tramo con la umbría claramente más verde; el
+lado del sol, al sur en las islas y en Madrid y al norte en Paraguay, y en
+cada tramo la umbría del lado del polo; desde Cuatro Vientos la cresta es lo
+alto entre las dos laderas en el relieve del juego; desde las islas y desde
+Asunción no hay nada; con una loma de mentira, se ve a 8 km y no a 15 (la del
+alisio sí llegaría), ni desde debajo de la cresta; la tarjeta, de cada lado;
+con las crestas de verdad de Madrid, a seis kilómetros por el lado de la
+sombra se ven más de la mitad; cada raya con su reloj; y las frases y los
+rótulos en los dos idiomas. Contra lo de antes: con la prueba de control sin
+repartir entre regiones, Canarias pondría cinco tramos y fallan dos; con la
+solana fija al sur, como si la regla fuera de las islas, falla la de la
+latitud; y sin apuntar las dos frases como pendientes de toma, falla
+`por-grabar.test.ts`.
+
+### En el banco
+
+`scripts/ver-umbria.mjs` (`OGA_PUERTO=5694 OGA_GPU=1`), con la Intel de verdad
+(ANGLE, Mesa Iris Xe): el JAZ 20 en Taguato, desde Cuatro Vientos, a seis
+kilómetros de la cresta por el lado de la sombra, 1300 m por encima de ella y
+con el morro hacia ella, a las once de la mañana y con CAVOK.
+
+| Cresta | Qué salió | La tarjeta | Tocándola |
+| --- | --- | --- | --- |
+| Junto a Abantos (40,617° N, 4,198° O, 1577 m; contraste 0,116) | Señalada, una vez, en vuelo | `umbria-izquierda`, de frente como en un libro, con su frase de Taguato | La cabeza se gira hacia la cresta |
+| Sierra de Hoyo de Manzanares (40,650° N, 3,950° O, 1311 m; contraste 0,064) | Igual | Igual | Igual |
+
+Las dos salieron **sin voz**: las frases están por grabar y, sin toma, no se
+le pasan a la voz del navegador. En las capturas se ve el pinar oscuro en las
+laderas de este lado y un pardo más claro detrás de las crestas; no es una
+raya nítida, porque a esa distancia el juego pinta la foto del horizonte, a
+58 m por píxel. Y en la de Abantos, a la derecha, se ve dónde acaba el mundo
+de Cuatro Vientos: su mapa lejano llega a 42 km del campo y la cresta está a
+siete kilómetros del borde.
+
+Al cuadro no le añade nada: ni una pieza en la escena, solo una mirada por
+segundo y solo cerca de Madrid. Medida fuera del navegador con las veinte
+crestas y el relieve de verdad, cuesta 16 µs con una cresta a la vista y 2 µs
+sin ninguna cerca.
+
 ## Referencias
 
 - ADR 0007 — volar a otro aeropuerto: de dónde salen los vuelos largos.

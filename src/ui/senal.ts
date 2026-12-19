@@ -1503,6 +1503,30 @@ const ladoVerde = (lado: "izquierda" | "derecha"): string =>
   icono(lado === "izquierda" ? LADERAS : `<g transform="translate(24 0) scale(-1 1)">${LADERAS}</g>`);
 
 /**
+ * **La ladera del sol y la de la sombra** (#87): la loma de canto, el sol
+ * arriba de un lado y sus rayos dando en esa ladera, que es la seca; la otra,
+ * de espaldas, con sus pinos. Sin una palabra: quien tiene cuatro años ve un
+ * sol que le da a un lado y árboles en el otro, y con eso ya mira la ladera
+ * como hay que mirarla. Lo que cambia respecto a la del alisio es el porqué
+ * dibujado —el sol en vez de la nube y el viento— y por eso es otra tarjeta y
+ * no la misma. El lado de cada ladera, como allí: la de la sombra del lado en
+ * que se ve, y mirando la cresta de frente, a la izquierda. Ver
+ * `world/umbria-y-solana.ts`.
+ */
+const SOL_Y_SOMBRA = `
+  <path class="senal__monte-verde" d="M1.6 21.4 L11 9 L11 21.4 Z" />
+  <path class="senal__monte-seco" d="M11 9 L21.4 21.4 L11 21.4 Z" />
+  <path d="M4.3 19.6 l1.3 -3.1 l1.3 3.1 Z M6.9 17.4 l1.3 -3.1 l1.3 3.1 Z M8.6 20.4 l1.1 -2.6 l1.1 2.6 Z" />
+  <circle cx="19" cy="4.6" r="2.6" />
+  <path d="M19 0.6 v1 M23 4.6 h-1 M21.8 1.8 l-0.7 0.7 M16.2 1.8 l0.7 0.7 M21.8 7.4 l-0.7 -0.7
+           M16.4 9.4 l-1.6 2.4 M18.4 10.2 l-0.9 2.7 M20.4 9.8 l-0.2 2.8" fill="none" stroke="currentColor"
+        stroke-width="1" stroke-linecap="round" />
+  <path d="M0.6 23.2 h10 M12 23.2 h11.4" fill="none" stroke="currentColor" stroke-width="1.1"
+        stroke-linecap="round" opacity="0.55" />`;
+const solYSombra = (lado: "izquierda" | "derecha"): string =>
+  icono(lado === "izquierda" ? SOL_Y_SOMBRA : `<g transform="translate(24 0) scale(-1 1)">${SOL_Y_SOMBRA}</g>`);
+
+/**
  * El aviso de tráfico del TCAS: **tu avión, y dónde está el otro**.
  *
  * Tu avión en el centro, con el morro arriba, y el otro como lo pinta la
@@ -2845,6 +2869,9 @@ export const DIBUJOS = {
   // La raya del alisio, con la ladera verde del lado en que se ve. Ver `LADERAS`.
   "lado-verde-izquierda": ladoVerde("izquierda"),
   "lado-verde-derecha": ladoVerde("derecha"),
+  // La umbría y la solana, con la ladera de la sombra del lado en que se ve. Ver `SOL_Y_SOMBRA`.
+  "umbria-izquierda": solYSombra("izquierda"),
+  "umbria-derecha": solYSombra("derecha"),
   // Las luces de otro avión, de noche. Ver `NOCHE`.
   "luces-de-frente": icono(`${NOCHE}
     <g class="senal__silueta">

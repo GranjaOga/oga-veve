@@ -316,6 +316,11 @@ export function abrirLaVentanaDePruebas(juego: Game): void {
      */
     raya: () => juego.rayaParaBanco,
     /**
+     * **La umbría y la solana** (#87): lo mismo para la ladera del sol y la de
+     * la sombra. Ver `world/umbria-y-solana.ts`.
+     */
+    umbria: () => juego.umbriaParaBanco,
+    /**
      * **La ilustración de la historia**: con un sitio la pone, con `null` la quita y
      * sin nada dice cuál hay y dónde quedó —placa o esquina, y su caja en
      * píxeles de pantalla—. Los bancos la ponen a mano para medirla sin

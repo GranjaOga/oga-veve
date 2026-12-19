@@ -27546,5 +27546,35 @@
     "texto": "Este es el N1: lo rápido que gira el generador de gas, la parte de la turbina que traga el aire, lo aprieta y lo quema. En marcha y sin pedirle nada anda por el setenta por ciento; cuanta más fuerza le pide el rotor, más sube, hasta su raya roja. Las vueltas del rotor no cambian: lo que cambia es cuánto trabaja el motor.",
     "para": "lo que explica tocar el N1 en el cuadro de relojes del UH-1H",
     "dicho": "Este es el en uan: lo rápido que gira el generador de gas, la parte de la turbina que traga el aire, lo aprieta y lo quema. En marcha y sin pedirle nada anda por el setenta por ciento; cuanta más fuerza le pide el rotor, más sube, hasta su raya roja. Las vueltas del rotor no cambian: lo que cambia es cuánto trabaja el motor."
+  },
+  {
+    "id": "vuelo.umbria.porque",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "Mirá esas lomas: de un lado tienen bosque y del otro, casi nada. El lado que mira al sol se calienta y se seca; el que le da la espalda queda más a la sombra, guarda el agua y ahí crece el bosque.",
+    "para": "con las dos laderas de una loma a la vista, las dos primeras veces: por qué la que mira al sol está seca y la de la sombra tiene bosque",
+    "dicho": "Mirá esas lomas: de un lado tienen bosque y del otro, casi nada. El lado que mira al sol se calienta y se seca; el que le da la espalda queda más a la sombra, guarda el agua y ahí crece el bosque.",
+    "ajustes": {
+      "stability": 0.85,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": false,
+      "speed": 0.95
+    }
+  },
+  {
+    "id": "vuelo.umbria.otraVez",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "Ahí está otra vez: el lado de la sombra, verde, y el del sol, seco. ¿Te acordás? El sol seca la ladera que lo mira.",
+    "para": "con las dos laderas a la vista, de la tercera a la quinta vez: el recuerdo corto de lo que ya se explicó",
+    "dicho": "Ahí está otra vez: el lado de la sombra, verde, y el del sol, seco. ¿Te acordás? El sol seca la ladera que lo mira.",
+    "ajustes": {
+      "stability": 0.85,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": false,
+      "speed": 0.95
+    }
   }
 ]

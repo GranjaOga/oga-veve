@@ -1,0 +1,1247 @@
+{
+ "fuente": "Relieve: Copernicus DEM GLO-30 (mapa lejano de cada escenario y parche del lago Ypacaraí). Verde: ortofoto PNOA del IGN en Canarias y Sentinel-2 cloudless de EOX en Paraguay. Medido con scripts/umbria-y-solana.mjs.",
+ "licencia": "Copernicus DEM: licencia de uso libre de Copernicus · PNOA: CC BY 4.0 scne.es · Sentinel-2 cloudless: CC BY-NC-SA 4.0 EOX IT Services",
+ "pPorRegion": 0.0167,
+ "regiones": {
+  "canarias": {
+   "crestas": 35,
+   "umbriaMasVerde": 5,
+   "solanaMasVerde": 0,
+   "contrasteMedio": 0.014,
+   "p": 0.0313,
+   "pasa": false
+  },
+  "madrid": {
+   "crestas": 41,
+   "umbriaMasVerde": 20,
+   "solanaMasVerde": 2,
+   "contrasteMedio": 0.026,
+   "p": 0.0001,
+   "pasa": true
+  },
+  "paraguay": {
+   "crestas": 4,
+   "umbriaMasVerde": 2,
+   "solanaMasVerde": 2,
+   "contrasteMedio": 0.042,
+   "p": 0.6875,
+   "pasa": false
+  }
+ },
+ "zonas": [
+  {
+   "zona": "tenerife",
+   "region": "canarias",
+   "escala": "isla",
+   "relieve": "tenerife-norte-lejos",
+   "metrosPorMuestra": 316,
+   "ortofoto": "tenerife-norte-horizonte",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "cresta-del-alisio": {
+     "umbria": 697,
+     "solana": 542,
+     "diferencia": 0.028
+    },
+    "sotavento": {
+     "umbria": 70,
+     "solana": 810,
+     "diferencia": 0.037
+    },
+    "barlovento": {
+     "umbria": 258,
+     "solana": 11,
+     "diferencia": -0.024
+    },
+    "en-medio": {
+     "umbria": 49,
+     "solana": 450,
+     "diferencia": 0.035
+    }
+   },
+   "resumen": {
+    "sotavento": {
+     "crestas": 4,
+     "umbriaMasVerde": 2,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.025,
+     "p": 0.25
+    },
+    "barlovento": {
+     "crestas": 2,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.009,
+     "p": null
+    },
+    "en-medio": {
+     "crestas": 4,
+     "umbriaMasVerde": 2,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.024,
+     "p": 0.25
+    },
+    "cresta-del-alisio": {
+     "crestas": 36,
+     "umbriaMasVerde": 9,
+     "solanaMasVerde": 2,
+     "contrasteMedio": 0.017,
+     "p": 0.0327
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "tenerife",
+   "region": "canarias",
+   "escala": "tenerife-norte",
+   "relieve": "tenerife-norte (cercano)",
+   "metrosPorMuestra": 43,
+   "ortofoto": "tenerife-norte-lejos",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "cresta-del-alisio": {
+     "umbria": 1079,
+     "solana": 945,
+     "diferencia": 0.007
+    },
+    "barlovento": {
+     "umbria": 2550,
+     "solana": 520,
+     "diferencia": 0.001
+    },
+    "en-medio": {
+     "umbria": 402,
+     "solana": 1961,
+     "diferencia": 0.004
+    }
+   },
+   "resumen": {
+    "barlovento": {
+     "crestas": 3,
+     "umbriaMasVerde": 1,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.017,
+     "p": 0.5
+    },
+    "en-medio": {
+     "crestas": 4,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 1,
+     "contrasteMedio": 0.002,
+     "p": 1
+    },
+    "cresta-del-alisio": {
+     "crestas": 10,
+     "umbriaMasVerde": 2,
+     "solanaMasVerde": 2,
+     "contrasteMedio": -0.007,
+     "p": 0.6875
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "tenerife",
+   "region": "canarias",
+   "escala": "tenerife-sur",
+   "relieve": "tenerife-sur (cercano)",
+   "metrosPorMuestra": 40,
+   "ortofoto": "tenerife-sur-lejos",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "sotavento": {
+     "umbria": 192,
+     "solana": 1421,
+     "diferencia": 0.005
+    },
+    "cresta-del-alisio": {
+     "umbria": 23,
+     "solana": 29,
+     "diferencia": -0.022
+    },
+    "en-medio": {
+     "umbria": 6,
+     "solana": 39,
+     "diferencia": 0.011
+    }
+   },
+   "resumen": {},
+   "tramos": []
+  },
+  {
+   "zona": "gran-canaria",
+   "region": "canarias",
+   "escala": "isla",
+   "relieve": "gran-canaria-lejos",
+   "metrosPorMuestra": 371,
+   "ortofoto": "gran-canaria-horizonte",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "cresta-del-alisio": {
+     "umbria": 459,
+     "solana": 359,
+     "diferencia": 0.029
+    },
+    "sotavento": {
+     "umbria": 142,
+     "solana": 731,
+     "diferencia": 0.006
+    },
+    "en-medio": {
+     "umbria": 219,
+     "solana": 273,
+     "diferencia": 0.011
+    },
+    "barlovento": {
+     "umbria": 551,
+     "solana": 106,
+     "diferencia": 0.035
+    }
+   },
+   "resumen": {
+    "sotavento": {
+     "crestas": 13,
+     "umbriaMasVerde": 2,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.016,
+     "p": 0.25
+    },
+    "barlovento": {
+     "crestas": 11,
+     "umbriaMasVerde": 2,
+     "solanaMasVerde": 1,
+     "contrasteMedio": 0.002,
+     "p": 0.5
+    },
+    "en-medio": {
+     "crestas": 4,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.006,
+     "p": null
+    },
+    "cresta-del-alisio": {
+     "crestas": 26,
+     "umbriaMasVerde": 12,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.032,
+     "p": 0.0002
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "gran-canaria",
+   "region": "canarias",
+   "escala": "gran-canaria",
+   "relieve": "gran-canaria (cercano)",
+   "metrosPorMuestra": 48,
+   "ortofoto": "gran-canaria-lejos",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "en-medio": {
+     "umbria": 383,
+     "solana": 881,
+     "diferencia": 0.003
+    },
+    "cresta-del-alisio": {
+     "umbria": 660,
+     "solana": 691,
+     "diferencia": 0.003
+    },
+    "barlovento": {
+     "umbria": 934,
+     "solana": 702,
+     "diferencia": 0.01
+    }
+   },
+   "resumen": {
+    "barlovento": {
+     "crestas": 2,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.027,
+     "p": null
+    },
+    "en-medio": {
+     "crestas": 3,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.012,
+     "p": null
+    },
+    "cresta-del-alisio": {
+     "crestas": 4,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.002,
+     "p": null
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "la-palma",
+   "region": "canarias",
+   "escala": "isla",
+   "relieve": "la-palma-lejos",
+   "metrosPorMuestra": 297,
+   "ortofoto": "la-palma-horizonte",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "sotavento": {
+     "umbria": 80,
+     "solana": 417,
+     "diferencia": 0.021
+    },
+    "cresta-del-alisio": {
+     "umbria": 446,
+     "solana": 223,
+     "diferencia": 0.049
+    },
+    "en-medio": {
+     "umbria": 92,
+     "solana": 122,
+     "diferencia": 0.04
+    },
+    "barlovento": {
+     "umbria": 51,
+     "solana": 3,
+     "diferencia": -0.01
+    }
+   },
+   "resumen": {
+    "sotavento": {
+     "crestas": 4,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.003,
+     "p": null
+    },
+    "barlovento": {
+     "crestas": 1,
+     "umbriaMasVerde": 1,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.099,
+     "p": 0.5
+    },
+    "en-medio": {
+     "crestas": 1,
+     "umbriaMasVerde": 1,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.135,
+     "p": 0.5
+    },
+    "cresta-del-alisio": {
+     "crestas": 10,
+     "umbriaMasVerde": 5,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.04,
+     "p": 0.0313
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "la-palma",
+   "region": "canarias",
+   "escala": "la-palma",
+   "relieve": "la-palma (cercano)",
+   "metrosPorMuestra": 40,
+   "ortofoto": "la-palma-lejos",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "cresta-del-alisio": {
+     "umbria": 586,
+     "solana": 651,
+     "diferencia": 0.024
+    },
+    "en-medio": {
+     "umbria": 859,
+     "solana": 649,
+     "diferencia": 0.021
+    }
+   },
+   "resumen": {
+    "en-medio": {
+     "crestas": 4,
+     "umbriaMasVerde": 2,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.033,
+     "p": 0.25
+    },
+    "cresta-del-alisio": {
+     "crestas": 3,
+     "umbriaMasVerde": 1,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.012,
+     "p": 0.5
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "la-gomera",
+   "region": "canarias",
+   "escala": "isla",
+   "relieve": "la-gomera-lejos",
+   "metrosPorMuestra": 300,
+   "ortofoto": "la-gomera-horizonte",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "sotavento": {
+     "umbria": 26,
+     "solana": 416,
+     "diferencia": 0.009
+    },
+    "cresta-del-alisio": {
+     "umbria": 353,
+     "solana": 253,
+     "diferencia": 0.02
+    },
+    "en-medio": {
+     "umbria": 8,
+     "solana": 5,
+     "diferencia": 0.084
+    },
+    "barlovento": {
+     "umbria": 339,
+     "solana": 84,
+     "diferencia": 0.009
+    }
+   },
+   "resumen": {
+    "sotavento": {
+     "crestas": 2,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.028,
+     "p": null
+    },
+    "barlovento": {
+     "crestas": 2,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": -0.001,
+     "p": null
+    },
+    "cresta-del-alisio": {
+     "crestas": 15,
+     "umbriaMasVerde": 5,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.029,
+     "p": 0.0313
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "la-gomera",
+   "region": "canarias",
+   "escala": "la-gomera",
+   "relieve": "la-gomera (cercano)",
+   "metrosPorMuestra": 40,
+   "ortofoto": "la-gomera-lejos",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "sotavento": {
+     "umbria": 487,
+     "solana": 3282,
+     "diferencia": 0.002
+    },
+    "cresta-del-alisio": {
+     "umbria": 271,
+     "solana": 684,
+     "diferencia": 0
+    }
+   },
+   "resumen": {
+    "sotavento": {
+     "crestas": 8,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.006,
+     "p": null
+    },
+    "cresta-del-alisio": {
+     "crestas": 5,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": -0.001,
+     "p": null
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "el-hierro",
+   "region": "canarias",
+   "escala": "isla",
+   "relieve": "el-hierro-lejos",
+   "metrosPorMuestra": 325,
+   "ortofoto": "el-hierro-horizonte",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "cresta-del-alisio": {
+     "umbria": 285,
+     "solana": 158,
+     "diferencia": 0.127
+    }
+   },
+   "resumen": {
+    "cresta-del-alisio": {
+     "crestas": 12,
+     "umbriaMasVerde": 11,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.139,
+     "p": 0.0005
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "el-hierro",
+   "region": "canarias",
+   "escala": "el-hierro",
+   "relieve": "el-hierro (cercano)",
+   "metrosPorMuestra": 40,
+   "ortofoto": "el-hierro-lejos",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "cresta-del-alisio": {
+     "umbria": 464,
+     "solana": 315,
+     "diferencia": 0.014
+    },
+    "barlovento": {
+     "umbria": 617,
+     "solana": 38,
+     "diferencia": 0.018
+    },
+    "en-medio": {
+     "umbria": 55,
+     "solana": 257,
+     "diferencia": 0.001
+    }
+   },
+   "resumen": {
+    "en-medio": {
+     "crestas": 1,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": -0.007,
+     "p": null
+    },
+    "cresta-del-alisio": {
+     "crestas": 3,
+     "umbriaMasVerde": 1,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.03,
+     "p": 0.5
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "lanzarote",
+   "region": "canarias",
+   "escala": "isla",
+   "relieve": "lanzarote-lejos",
+   "metrosPorMuestra": 320,
+   "ortofoto": "lanzarote-horizonte",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "cresta-del-alisio": {
+     "umbria": 151,
+     "solana": 180,
+     "diferencia": 0.019
+    },
+    "en-medio": {
+     "umbria": 45,
+     "solana": 35,
+     "diferencia": 0.019
+    }
+   },
+   "resumen": {
+    "en-medio": {
+     "crestas": 1,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.028,
+     "p": null
+    },
+    "cresta-del-alisio": {
+     "crestas": 14,
+     "umbriaMasVerde": 6,
+     "solanaMasVerde": 1,
+     "contrasteMedio": 0.022,
+     "p": 0.0625
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "lanzarote",
+   "region": "canarias",
+   "escala": "lanzarote",
+   "relieve": "lanzarote (cercano)",
+   "metrosPorMuestra": 40,
+   "ortofoto": "lanzarote-lejos",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "sotavento": {
+     "umbria": 74,
+     "solana": 254,
+     "diferencia": -0.006
+    },
+    "cresta-del-alisio": {
+     "umbria": 183,
+     "solana": 234,
+     "diferencia": 0
+    },
+    "en-medio": {
+     "umbria": 13,
+     "solana": 14,
+     "diferencia": -0.004
+    }
+   },
+   "resumen": {
+    "sotavento": {
+     "crestas": 1,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": -0.009,
+     "p": null
+    },
+    "cresta-del-alisio": {
+     "crestas": 5,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": -0.003,
+     "p": null
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "fuerteventura",
+   "region": "canarias",
+   "escala": "isla",
+   "relieve": "fuerteventura-lejos",
+   "metrosPorMuestra": 313,
+   "ortofoto": "fuerteventura-horizonte",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "cresta-del-alisio": {
+     "umbria": 518,
+     "solana": 462,
+     "diferencia": 0.002
+    },
+    "sotavento": {
+     "umbria": 92,
+     "solana": 243,
+     "diferencia": -0.011
+    },
+    "en-medio": {
+     "umbria": 363,
+     "solana": 329,
+     "diferencia": 0.003
+    },
+    "barlovento": {
+     "umbria": 21,
+     "solana": 13,
+     "diferencia": -0.003
+    }
+   },
+   "resumen": {
+    "sotavento": {
+     "crestas": 3,
+     "umbriaMasVerde": 1,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.025,
+     "p": 0.5
+    },
+    "barlovento": {
+     "crestas": 1,
+     "umbriaMasVerde": 1,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.036,
+     "p": 0.5
+    },
+    "en-medio": {
+     "crestas": 12,
+     "umbriaMasVerde": 2,
+     "solanaMasVerde": 1,
+     "contrasteMedio": 0.007,
+     "p": 0.5
+    },
+    "cresta-del-alisio": {
+     "crestas": 38,
+     "umbriaMasVerde": 4,
+     "solanaMasVerde": 4,
+     "contrasteMedio": -0.004,
+     "p": 0.6367
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "fuerteventura",
+   "region": "canarias",
+   "escala": "fuerteventura",
+   "relieve": "fuerteventura (cercano)",
+   "metrosPorMuestra": 40,
+   "ortofoto": "fuerteventura-lejos",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "cresta-del-alisio": {
+     "umbria": 506,
+     "solana": 565,
+     "diferencia": -0.001
+    },
+    "en-medio": {
+     "umbria": 729,
+     "solana": 875,
+     "diferencia": 0
+    }
+   },
+   "resumen": {
+    "en-medio": {
+     "crestas": 8,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0.002,
+     "p": null
+    },
+    "cresta-del-alisio": {
+     "crestas": 6,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 0,
+     "contrasteMedio": 0,
+     "p": null
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "madrid",
+   "region": "madrid",
+   "escala": "cuatro-vientos",
+   "relieve": "cuatro-vientos-lejos",
+   "metrosPorMuestra": 219,
+   "ortofoto": "cuatro-vientos-horizonte",
+   "solanaMiraAl": "sur",
+   "laderas": {
+    "sin-alisio": {
+     "umbria": 1774,
+     "solana": 2386,
+     "diferencia": 0.023
+    }
+   },
+   "resumen": {
+    "sin-alisio": {
+     "crestas": 41,
+     "umbriaMasVerde": 20,
+     "solanaMasVerde": 2,
+     "contrasteMedio": 0.026,
+     "p": 0.0001
+    }
+   },
+   "tramos": [
+    {
+     "cresta": [
+      40.6894,
+      -4.16287,
+      1757
+     ],
+     "umbria": [
+      40.7012,
+      -4.16287,
+      1455
+     ],
+     "solana": [
+      40.67759,
+      -4.16287,
+      1510
+     ],
+     "indice": [
+      0.156,
+      0.107
+     ],
+     "contraste": 0.049
+    },
+    {
+     "cresta": [
+      40.61661,
+      -4.15107,
+      1737
+     ],
+     "umbria": [
+      40.62153,
+      -4.15107,
+      1596
+     ],
+     "solana": [
+      40.61169,
+      -4.15107,
+      1590
+     ],
+     "indice": [
+      0.154,
+      0.086
+     ],
+     "contraste": 0.068
+    },
+    {
+     "cresta": [
+      40.6894,
+      -4.22189,
+      1716
+     ],
+     "umbria": [
+      40.69432,
+      -4.22189,
+      1596
+     ],
+     "solana": [
+      40.67366,
+      -4.22189,
+      1590
+     ],
+     "indice": [
+      0.187,
+      0.132
+     ],
+     "contraste": 0.055
+    },
+    {
+     "cresta": [
+      40.74251,
+      -4.11566,
+      1700
+     ],
+     "umbria": [
+      40.74547,
+      -4.11566,
+      1602
+     ],
+     "solana": [
+      40.73858,
+      -4.11566,
+      1637
+     ],
+     "indice": [
+      0.179,
+      0.082
+     ],
+     "contraste": 0.097
+    },
+    {
+     "cresta": [
+      40.62251,
+      -4.17468,
+      1692
+     ],
+     "umbria": [
+      40.63038,
+      -4.17468,
+      1626
+     ],
+     "solana": [
+      40.61563,
+      -4.17468,
+      1614
+     ],
+     "indice": [
+      0.167,
+      0.101
+     ],
+     "contraste": 0.066
+    },
+    {
+     "cresta": [
+      40.59103,
+      -4.18648,
+      1645
+     ],
+     "umbria": [
+      40.59694,
+      -4.18648,
+      1552
+     ],
+     "solana": [
+      40.58513,
+      -4.18648,
+      1545
+     ],
+     "indice": [
+      0.091,
+      0.047
+     ],
+     "contraste": 0.044
+    },
+    {
+     "cresta": [
+      40.72678,
+      -4.12746,
+      1623
+     ],
+     "umbria": [
+      40.73956,
+      -4.12746,
+      1481
+     ],
+     "solana": [
+      40.72087,
+      -4.12746,
+      1455
+     ],
+     "indice": [
+      0.157,
+      0.098
+     ],
+     "contraste": 0.059
+    },
+    {
+     "cresta": [
+      40.61661,
+      -4.19828,
+      1577
+     ],
+     "umbria": [
+      40.62251,
+      -4.19828,
+      1456
+     ],
+     "solana": [
+      40.61169,
+      -4.19828,
+      1483
+     ],
+     "indice": [
+      0.166,
+      0.05
+     ],
+     "contraste": 0.116
+    },
+    {
+     "cresta": [
+      40.55759,
+      -4.21009,
+      1542
+     ],
+     "umbria": [
+      40.56153,
+      -4.21009,
+      1424
+     ],
+     "solana": [
+      40.55267,
+      -4.21009,
+      1414
+     ],
+     "indice": [
+      0.129,
+      0.054
+     ],
+     "contraste": 0.075
+    },
+    {
+     "cresta": [
+      40.5871,
+      -4.21009,
+      1513
+     ],
+     "umbria": [
+      40.59202,
+      -4.21009,
+      1447
+     ],
+     "solana": [
+      40.58218,
+      -4.21009,
+      1425
+     ],
+     "indice": [
+      0.093,
+      0.048
+     ],
+     "contraste": 0.045
+    },
+    {
+     "cresta": [
+      40.73465,
+      -4.16287,
+      1451
+     ],
+     "umbria": [
+      40.74448,
+      -4.16287,
+      1353
+     ],
+     "solana": [
+      40.72481,
+      -4.16287,
+      1379
+     ],
+     "indice": [
+      0.156,
+      0.114
+     ],
+     "contraste": 0.041
+    },
+    {
+     "cresta": [
+      40.62841,
+      -4.12746,
+      1331
+     ],
+     "umbria": [
+      40.63628,
+      -4.12746,
+      1202
+     ],
+     "solana": [
+      40.62546,
+      -4.12746,
+      1246
+     ],
+     "indice": [
+      0.152,
+      0.092
+     ],
+     "contraste": 0.06
+    },
+    {
+     "cresta": [
+      40.65005,
+      -3.9504,
+      1311
+     ],
+     "umbria": [
+      40.67169,
+      -3.9504,
+      1104
+     ],
+     "solana": [
+      40.63923,
+      -3.9504,
+      1125
+     ],
+     "indice": [
+      0.131,
+      0.067
+     ],
+     "contraste": 0.064
+    },
+    {
+     "cresta": [
+      40.65202,
+      -4.12746,
+      1267
+     ],
+     "umbria": [
+      40.66087,
+      -4.12746,
+      1169
+     ],
+     "solana": [
+      40.64907,
+      -4.12746,
+      1168
+     ],
+     "indice": [
+      0.127,
+      0.079
+     ],
+     "contraste": 0.049
+    },
+    {
+     "cresta": [
+      40.65202,
+      -3.87957,
+      1183
+     ],
+     "umbria": [
+      40.66382,
+      -3.87957,
+      1021
+     ],
+     "solana": [
+      40.63825,
+      -3.87957,
+      999
+     ],
+     "indice": [
+      0.126,
+      0.079
+     ],
+     "contraste": 0.047
+    },
+    {
+     "cresta": [
+      40.73661,
+      -3.89138,
+      1176
+     ],
+     "umbria": [
+      40.73956,
+      -3.89138,
+      1087
+     ],
+     "solana": [
+      40.73366,
+      -3.89138,
+      1105
+     ],
+     "indice": [
+      0.15,
+      0.069
+     ],
+     "contraste": 0.081
+    },
+    {
+     "cresta": [
+      40.4907,
+      -4.22189,
+      1174
+     ],
+     "umbria": [
+      40.50841,
+      -4.22189,
+      1022
+     ],
+     "solana": [
+      40.4848,
+      -4.22189,
+      1058
+     ],
+     "indice": [
+      0.141,
+      0.094
+     ],
+     "contraste": 0.047
+    },
+    {
+     "cresta": [
+      40.44742,
+      -4.25731,
+      1152
+     ],
+     "umbria": [
+      40.45529,
+      -4.25731,
+      986
+     ],
+     "solana": [
+      40.43759,
+      -4.25731,
+      989
+     ],
+     "indice": [
+      0.14,
+      0.096
+     ],
+     "contraste": 0.043
+    },
+    {
+     "cresta": [
+      40.55169,
+      -3.9504,
+      804
+     ],
+     "umbria": [
+      40.55661,
+      -3.9504,
+      731
+     ],
+     "solana": [
+      40.54972,
+      -3.9504,
+      750
+     ],
+     "indice": [
+      0.098,
+      0.063
+     ],
+     "contraste": 0.035
+    },
+    {
+     "cresta": [
+      40.45726,
+      -3.3956,
+      778
+     ],
+     "umbria": [
+      40.4612,
+      -3.3956,
+      679
+     ],
+     "solana": [
+      40.44841,
+      -3.3956,
+      686
+     ],
+     "indice": [
+      0.156,
+      0.056
+     ],
+     "contraste": 0.1
+    }
+   ]
+  },
+  {
+   "zona": "cordillera-de-los-altos",
+   "region": "paraguay",
+   "escala": "parche",
+   "relieve": "parche ypacarai",
+   "metrosPorMuestra": 30,
+   "ortofoto": "pettirossi-medio",
+   "solanaMiraAl": "norte",
+   "laderas": {
+    "sin-alisio": {
+     "umbria": 526,
+     "solana": 365,
+     "diferencia": 0.035
+    }
+   },
+   "resumen": {
+    "sin-alisio": {
+     "crestas": 1,
+     "umbriaMasVerde": 0,
+     "solanaMasVerde": 1,
+     "contrasteMedio": -0.043,
+     "p": 1
+    }
+   },
+   "tramos": []
+  },
+  {
+   "zona": "ybytyruzu",
+   "region": "paraguay",
+   "escala": "yvytu-rape",
+   "relieve": "yvytu-rape-lejos",
+   "metrosPorMuestra": 781,
+   "ortofoto": "yvytu-rape-horizonte",
+   "solanaMiraAl": "norte",
+   "laderas": {
+    "sin-alisio": {
+     "umbria": 14,
+     "solana": 10,
+     "diferencia": -0.059
+    }
+   },
+   "resumen": {
+    "sin-alisio": {
+     "crestas": 3,
+     "umbriaMasVerde": 2,
+     "solanaMasVerde": 1,
+     "contrasteMedio": 0.07,
+     "p": 0.5
+    }
+   },
+   "tramos": []
+  }
+ ]
+}
