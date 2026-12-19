@@ -18033,8 +18033,8 @@ oksigenia-access-panel::part(trigger):focus-visible {
    * **Y el aviso, arriba, en el sitio de la tarjeta de la orden** (H301).
    * Apoyado en el cuadro iba hasta la columna de mandos, que de pie baja
    * hasta el cuadro: en 600 le quedaban 420 píxeles y el más largo iba en dos
-   * líneas. Debajo de la barra, de la columna de la pausa al borde, tiene la
-   * pantalla entera: es el sitio de la tarjeta de la orden, que ya espera
+   * líneas. Debajo de la barra, de la columna de la pausa al borde, tiene
+   * casi la pantalla entera: es el sitio de la tarjeta de la orden, que ya espera
    * mientras dura el aviso —las dos dicen qué hacer, y el aviso lo está
    * diciendo ahora— sin dejar su hueco. Lo que va debajo se aparta una fila
    * (`--fila-del-aviso`): la columna de mandos siempre, que lo que se toca
@@ -18044,7 +18044,10 @@ oksigenia-access-panel::part(trigger):focus-visible {
   .hud:not(.hud--cabina) .hud__abajo > .aviso-hud {
     top: calc(var(--alto-de-la-barra, 58px) + 16px + 8px);
     bottom: auto;
-    left: max(16px, var(--vistas-derecha, 0px) + 8px);
+    /* La columna de la pausa, que es lo que baja hasta aquí; no
+       `--vistas-derecha`, que antes de arrancar cuenta la vuelta y el tiempo,
+       y ésos cuelgan más arriba, al lado de la barra (H298). */
+    left: calc(max(16px, env(safe-area-inset-left)) + var(--tacto) + 10px);
     right: 16px;
   }
 
@@ -18394,6 +18397,24 @@ oksigenia-access-panel::part(trigger):focus-visible {
       var(--franja) + var(--torre-alto, 0px) + var(--rincon-alto, 0px) + 8px +
         var(--subtitulo-alto, 0px) + 18px
     );
+  }
+
+  /*
+   * **Y el rincón, en fila**: la tarjeta de la orden y el cronómetro de la
+   * estima, uno al lado del otro si caben, y si no, uno debajo del otro como
+   * siempre (H301). De pie lo que falta es alto: en cabina, con la radio en
+   * la barra, el cronómetro debajo de la tarjeta bajaba hasta el volumen y el
+   * subtítulo, que empieza debajo del rincón, se quedaba esperando. Y de
+   * fuera la columna de mandos empieza donde acaba el rincón.
+   */
+  .hud .rincon {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .hud:not(.hud--cabina) .rincon {
+    justify-content: flex-end;
   }
 
   /*
