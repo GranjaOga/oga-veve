@@ -488,10 +488,25 @@ export function cajaQueSeVe(el: Element, svgs?: Map<Element, DOMRect>): Caja | n
 
 /** Si se ve, sin contar la opacidad: el aviso que sale aún está en cero. */
 function seVe(el: Element): boolean {
+  if (!estaPuesta(el)) return false;
+  const r = el.getBoundingClientRect();
+  return !(r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight);
+}
+
+/**
+ * **Si está puesta, caiga dentro o fuera de la pantalla**: maquetada, con
+ * tamaño y sin esconder. Es lo que cuenta para saber qué se lee y hay que
+ * colocar (ADR 0030, enmienda H308). Lo que la hoja deja fuera de la pantalla
+ * está encendido igual y no se lee, que es justo lo que el reparto arregla;
+ * contado con `seVe`, se quedaba fuera sin que nadie lo moviera. Así se
+ * perdía la lámpara de pie en 500 × 800 con el aviso: la hoja la pone debajo
+ * del rincón, que durante el aviso guarda el sitio de la orden más larga, y
+ * caía seis píxeles por debajo del borde.
+ */
+function estaPuesta(el: Element): boolean {
   if (el.closest("[hidden]")) return false;
   const r = el.getBoundingClientRect();
   if (r.width <= 2 || r.height <= 2) return false;
-  if (r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return false;
   const cs = getComputedStyle(el);
   return cs.display !== "none" && cs.visibility !== "hidden";
 }
@@ -557,7 +572,12 @@ export function repartirLoQueSeLee(
       delete el.dataset.reparto;
     }
   }
-  const vivas = piezas.filter(({ d, el }) => seVe(el) && (d.encendida?.(el) ?? true));
+  /*
+   * Encendidas aunque la hoja las deje fuera de la pantalla: fuera no se
+   * leen, y `colocar` ya trata la pantalla como un sitio donde no caben
+   * (`limites`). Lo que no se mueve y queda fuera, espera (H308).
+   */
+  const vivas = piezas.filter(({ d, el }) => estaPuesta(el) && (d.encendida?.(el) ?? true));
   cederAlto(raiz, vivas, escala);
   const leidas = vivas.map(({ el }) => el);
   /*
