@@ -3828,3 +3828,174 @@ y las demás que leen la hoja, `DESIGN.md`, los ADR o `carteles`
   98, que sin `zoom` se queda con lo de antes.
 - **El ajuste de tamaño de los botones** (`--escala-hud`), que se multiplica
   con la escala nueva igual que con las de alto.
+
+
+## Enmienda H310 (19-12-2026): lo que sale después de la foto de la historia no se queda debajo de ella
+
+Dos rondas seguidas, la de la t142 y la de la t144, dieron el mismo fallo en
+el mismo sitio, a 1024 × 600 con el dedo en Taguató:
+
+> la foto de la historia no pisa nada — esquina 110,224 → 302,356 · pisa
+> senal, senal-dibujo, senal-texto, la tarjeta «Joystick connected: you can
+> fly with it.», opacidad 1
+
+La foto de la esquina (`ui/ventana-de-historia.ts`) se coloca midiendo lo que
+hay en ese momento —el cuadro, el volumen, la columna de mandos, los
+pulgares, la tarjeta— y no vuelve a mirar. Lo que sale después le cae
+encima. Hasta ahora eso se daba por bueno: la foto va por debajo de todo el
+HUD (`z-index: -1`) y deja pasar el dedo, así que lo nuevo sale por encima y
+se toca. Y así sale en la foto de antes: la tarjeta del mando, entera y
+encima, y debajo media foto del río cortada por ella, dos cosas en el mismo
+sitio y la foto partida.
+
+### Por qué pasaba
+
+Desde el asiento, en esa pantalla, la tarjeta de la orden no va en el rincón
+de la derecha: va **arriba a la izquierda** (DESIGN.md §5), de (50, 167) a
+(308, 287) con la del mando, y la foto se coloca justo debajo, al lado del
+cuadro, de (110, 224) a (302, 356). Se tocan si la tarjeta está cuando sale la
+foto, y no si no está: la foto la esquiva. Y la tarjeta va y viene. La de la
+baliza, que espera a que la enciendas, vuelve sola cuando no hay otra; medido
+hoy con la comprobación nueva, quitada la tarjeta, la foto se colocó en
+su sitio y la baliza volvió a salir encima después. La del mando sale cuando se
+conecta uno, cinco segundos. Lo que pisaba la foto en las rondas era lo que
+salió después, y por eso el fallo dependía del orden de los pasos: la
+comprobación de siempre, que pone la foto con la tarjeta ya puesta, pasó en
+las tres tiradas de hoy sobre el código de antes y falló en las dos rondas.
+
+La raíz no era la tarjeta del mando ni ese orden: la foto se colocaba una vez,
+con lo que había, y no volvía a mirar. Lo mismo le pasaría con la lámpara de
+la torre, el aviso o el subtítulo, si salieran encima.
+
+### Lo decidido: se aparta, no se recoloca
+
+El criterio es el de `DESIGN.md`: lo que se lee manda —el aviso, la lámpara,
+la tarjeta de la orden, el subtítulo, por ese orden— y la foto acompaña. Era
+elegir entre llevarla a otro sitio libre o quitarla de en medio mientras
+tanto, y se quita:
+
+- **Lo que acaba de salir es lo que hay que leer.** Una foto que cruza al otro
+  lado del cuadro en ese mismo momento es otra cosa que se mueve en la
+  pantalla y se lleva la mirada; una que se quita la deja donde tiene que ir.
+  Es la calma de la escalera: un suceso, una cosa que cambia.
+- **El sitio de la foto es uno**: «en la esquina de abajo, al lado del
+  cuadro» (punto 252). El otro hueco que queda libre cuando sale una tarjeta
+  suele estar más arriba o al otro lado del avión, que no es donde se pidió.
+- **Es lo que ya hace lo que se lee cuando no cabe**: espera escondido y
+  vuelve, uno a la vez y por orden (H28f). La foto es lo último de ese orden.
+
+Así que, mientras está en la esquina:
+
+- **se aparta** en cuanto algo la pisa, **en el acto y sin fundido**: lo que
+  acaba de salir sale de golpe y se lee ya, y con el fundido de siempre se
+  quedaba más de medio segundo encima de una foto que se iba. Lo vio la
+  comprobación nueva con la tarjeta de la orden más larga: a los 900 ms de
+  salir, la foto seguía en su sitio a medio fundir (opacidad 0,09). Es lo que
+  hace la lámina cuando su
+  camino pisa lo que no se tapa (H31a): se apaga de golpe;
+- **y vuelve a su sitio** cuando ese sitio queda libre con el hueco de
+  siempre alrededor, el mismo que pide al colocarse, si la historia sigue
+  sonando, y con su fundido. Se aparta con solo pisarla y vuelve con el hueco
+  entero a propósito: algo que se queda a seis píxeles no la echa, y lo que la
+  echó tiene que irse del todo para que vuelva, sin parpadear en el borde. Si
+  la historia acaba antes, ya no vuelve; la historia se oye igual.
+
+La placa de las avionetas y la lámina grande del pasaje no cambian: la placa
+va dentro del cuadro, que nada pisa, y la lámina ya se vigila a sí misma
+(`vigilar`, H31a).
+
+### Lo hecho
+
+Todo en `ui/ventana-de-historia.ts`; la hoja no se toca.
+
+- **`queHaceLaFoto`**, puro y con su prueba: con el sitio de la foto, si está
+  apartada y lo que hay ahora, dice si se queda, se aparta, vuelve o espera.
+  También se aparta si cambia la pantalla y su sitio queda fuera.
+- **`vigilarLaEsquina`**: mientras está en la esquina, puesta o apartada, se
+  mira otra vez en el fotograma siguiente a cada cambio de lo que puede caerle
+  encima, y nada más. Lo que se lee (`LO_QUE_SE_LEE` de `reparto.ts`, que no
+  se toca): encenderse, apagarse, cambiar de texto o moverlo el reparto; lo que
+  el HUD esconde o enseña y las clases de su raíz y del cuadro; lo que acaba de
+  entrar con su fundido; y el tamaño de la pantalla. Lo que se escribe igual
+  que estaba no cuenta, ni un texto reescrito igual (la firma de lo que se lee,
+  como la del reparto): el juego reescribe cosas en cada fotograma y medir
+  obliga a maquetar. Lo de dentro del cuadro —agujas, luces— no puede caerle
+  encima y no se mira.
+- **Al colocarla, lo que se lee cuenta aunque aún sea transparente**
+  (`loQueSeLeeEncendido`): lo que entra con un fundido —el aviso aparece en
+  160 ms— es transparente un momento, y una foto colocada en ese momento no lo
+  veía. El aviso, que está siempre en la página, cuenta solo encendido; lo que
+  espera, no.
+- **Se aparta en el acto**: sin fundido, escondida en el mismo fotograma; vuelve
+  con el de siempre.
+- **`estado`** dice además a qué sitio vuelve la apartada y cuántas veces se
+  ha mirado alrededor (`vistazos`), para los bancos.
+
+### `npm run carteles`
+
+**Una comprobación nueva**, «lo que sale después de la foto de la historia no
+queda debajo de ella», detrás de la de siempre, que no se toca. Pone la foto
+con la tarjeta de la orden escondida y con la prioridad más alta —sin eso, la
+baliza volvía a salir cuando quería y la comprobación miraba una cosa distinta
+en cada tirada— y después saca, de una en una, la tarjeta del mando con su
+frase, la de la orden más larga (las dos por `Senal.mostrar`) y el subtítulo
+más largo (`Hud.flash`). Con lo nuevo encendido, la foto no puede estar
+encima: o no le cae encima, o se ha apartado. Y dice en cada pantalla cuál de
+las dos ha pasado, si la foto vuelve al irse lo nuevo y, si no sale, qué hay.
+Un «no pisa» donde no cae nada encima no prueba nada.
+
+A 1024 × 600 con el dedo en Taguató (`OGA_SOLO=pantallas`), desde el asiento:
+
+| | Antes (9808f891) | Después (e40e50e3) |
+|---|---|---|
+| La tarjeta del mando | (50, 167)–(308, 287), en el sitio de la foto y la foto puesta | le cae encima, se aparta y al irse vuelve |
+| La de la orden más larga | (189, 278)–(308, 386), en el sitio de la foto y la foto puesta | le cae encima y se aparta; al irse no vuelve, porque la radio, que creció con su frase, ocupa ya su sitio |
+| El subtítulo | (no se escribe: con fallos, solo salen los fallos) | no le cae encima |
+| Esa pantalla entera | 40 de 41 | 41 de 41 |
+
+Con el fundido de siempre al apartarse (8d480aa7), a los 900 ms de salir la
+de la orden más larga la foto seguía en su sitio con opacidad 0,09: de ahí el
+apartado en el acto. Las fotos, de antes y de después, con la tarjeta del mando
+saliendo después de la foto y al irse: antes, la tarjeta encima y la foto
+partida debajo; después, la tarjeta sola y, al irse, la foto entera en su
+sitio.
+
+`carteles` entero sobre una copia fija de e40e50e3, en el puerto 5693 y con la
+GPU, de 23:05 a 23:26: **1.640 de 1.640**. La foto sale en la esquina en
+cuatro pantallas (Taguató en 1280 × 800 con ratón y con el dedo y en
+1024 × 600 con el dedo, y Guyrami en 1024 × 600 con el dedo), y solo en la de
+la ronda le cae algo encima; en las otras tres no le cae nada, y la
+comprobación lo dice. Donde sale en la placa o no cabe, sale igual que antes:
+en Taguató 900 × 600 tampoco salía. El último commit, con esta enmienda, solo
+cambia comentarios.
+
+### Las pruebas
+
+`ventana-de-historia.test.ts` lleva seis más (H310): colocada con la palanca
+de pulgar debajo y el cuadro a la derecha, sale justo en el sitio de la ronda,
+(110, 224)–(302, 356), y una tarjeta que sale después la pisa y la aparta;
+puesta y sin nada encima, se queda; apartada, espera mientras la tarjeta siga
+y vuelve cuando se va; algo a seis píxeles no la echa, pero para volver pide
+el hueco entero; y si la pantalla cambia y su sitio se queda fuera, se aparta
+y no vuelve ahí. Con el código de antes (9808f891) fallan las seis. Con las
+que leen este módulo, la hoja o `carteles` (`ventana-de-historia`, `rotulos`,
+`rotulos-del-plano`, `navegador-viejo`, `sin-puntos-medios`,
+`medir-antes-de-escribir`, `reparto`): 151 de 151. `npx tsc --noEmit`
+limpio.
+
+### Lo que no se ha comprobado
+
+- **La lámpara de la torre y el aviso que salen después, en el navegador.** En
+  el puesto el juego los apaga en cada fotograma, y encendidos a mano no se
+  quedan lo bastante para mirar el fundido de la foto. Los cubre la prueba
+  pura, y el vigilante es el mismo para todo lo que se lee.
+- **En vuelo y con una historia de verdad**: la foto se pone con la sonda,
+  en el puesto, como en la comprobación de siempre.
+- **Lo que cuesta en la tablet de gama media.** En el portátil, con la foto
+  puesta y nada más, se mira alrededor de una a cuatro veces en tres segundos y
+  medio (`vistazos`); con la CPU frenada no se ha medido.
+- **Firefox 98**, que tiene todo lo que usa (`MutationObserver`, los fundidos
+  de la hoja), pero no se ha abierto.
+- **Una foto apartada cuando cambia la pantalla**: no vuelve a otro sitio, se
+  queda fuera hasta que acaba la historia. Girar la tablet a mitad de una
+  historia es raro, y una foto que salta de sitio es lo que se quería evitar.

@@ -30,6 +30,7 @@ import {
   dondeCabeLaVentana,
   encuadre,
   laminaLibre,
+  queHaceLaFoto,
   type Caja,
   type Plazos,
 } from "./ventana-de-historia";
@@ -433,5 +434,57 @@ describe("caminoLibre", () => {
 
   it("de lado, por debajo de ella, no", () => {
     expect(caminoLibre(pantalla, { cajas: [tarjeta] }, abajo, caja(40, 420, 282, 192))).toBe(true);
+  });
+});
+
+/*
+ * **Lo que sale después de la foto no se queda debajo de ella** (H310). En la
+ * ronda de la t142 y en la de la t144, a 1024 × 600 con el dedo en Taguató, la
+ * foto quedó en (110, 224)–(302, 356) y la tarjeta del mando recién conectado
+ * salió encima: la foto se coloca esquivando lo que hay en ese momento, y la
+ * tarjeta llegó después. La tarjeta es lo que se tiene que leer y la foto
+ * acompaña: se aparta, y vuelve a su sitio cuando la tarjeta se va.
+ */
+describe("lo que sale después de la foto no se queda debajo (H310)", () => {
+  const pantalla = { ancho: 1024, alto: 600 };
+  const foto: Caja = { left: 110, top: 224, right: 302, bottom: 356 };
+  // Una tarjeta que sale encima de la foto, del tamaño de la del mando con su frase.
+  const tarjeta = caja(60, 200, 330, 110);
+
+  it("colocada sin la tarjeta, la tarjeta que sale después la pisa", () => {
+    // Con la palanca de pulgar debajo y el cuadro a la derecha, sale en el sitio de la ronda.
+    const cuadro = caja(314, 360, 396, 232);
+    const palanca = caja(12, 368, 290, 220);
+    const d = dondeCabeLaVentana(pantalla, cuadro, [palanca])!;
+    expect(d).toEqual(foto);
+    expect(seTocan(d, tarjeta)).toBe(true);
+    expect(queHaceLaFoto(pantalla, d, false, [cuadro, palanca, tarjeta])).toBe("se aparta");
+  });
+
+  it("puesta, si nada la pisa, se queda", () => {
+    expect(queHaceLaFoto(pantalla, foto, false, [])).toBe("se queda");
+  });
+
+  it("puesta, la tarjeta que le sale encima la aparta", () => {
+    expect(queHaceLaFoto(pantalla, foto, false, [tarjeta])).toBe("se aparta");
+  });
+
+  it("apartada, espera mientras la tarjeta siga ahí, y vuelve cuando se va", () => {
+    expect(queHaceLaFoto(pantalla, foto, true, [tarjeta])).toBe("espera");
+    expect(queHaceLaFoto(pantalla, foto, true, [])).toBe("vuelve");
+  });
+
+  it("algo a seis píxeles no la echa, pero para volver pide el hueco entero", () => {
+    const cerca = caja(foto.right + 6, foto.top, 100, 60);
+    expect(queHaceLaFoto(pantalla, foto, false, [cerca])).toBe("se queda");
+    expect(queHaceLaFoto(pantalla, foto, true, [cerca])).toBe("espera");
+    const lejos = caja(foto.right + VENTANA.hueco, foto.top, 100, 60);
+    expect(queHaceLaFoto(pantalla, foto, true, [lejos])).toBe("vuelve");
+  });
+
+  it("si la pantalla cambia y su sitio se queda fuera, se aparta y no vuelve ahí", () => {
+    const estrecha = { ancho: 280, alto: 600 };
+    expect(queHaceLaFoto(estrecha, foto, false, [])).toBe("se aparta");
+    expect(queHaceLaFoto(estrecha, foto, true, [])).toBe("espera");
   });
 });
