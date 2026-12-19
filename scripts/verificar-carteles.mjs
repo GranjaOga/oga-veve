@@ -1848,6 +1848,7 @@ async function mirarLoQueSeLee(page, donde) {
     const aqui = `${donde} ${{ chase: "de fuera", cockpit: "en cabina", grande: "con la pantalla en grande" }[vista]}`;
     const malos = [];
     const perdidos = [];
+    const hundidos = [];
     for (const estado of [
       "los tres",
       "el aviso y el subtítulo",
@@ -1868,6 +1869,7 @@ async function mirarLoQueSeLee(page, donde) {
       const m = await page.evaluate(medirLoQueSeLee, [estado, LA_ORDEN_MAS_LARGA, vista]);
       malos.push(...m.malos.map((x) => `${estado}: ${x}`));
       perdidos.push(...m.perdidos.map((x) => `${estado}: ${x}`));
+      hundidos.push(...m.hundidos.map((x) => `${estado}: ${x}`));
     }
     comprobar(
       `${aqui}: con lo más largo que llevan, nada de lo que se lee pisa lo que se toca ni se pisan entre sí`,
@@ -1880,6 +1882,21 @@ async function mirarLoQueSeLee(page, donde) {
       perdidos.length === 0,
       perdidos.join(" · ") || "se ven",
       "esperar es para cuando no cabe todo, no para no tener que colocar nada",
+    );
+    /*
+     * **Y la columna de mandos, con todo eso encendido, ni detrás del cuadro
+     * ni fuera de la pantalla** (H309). La columna se miraba contra el cuadro
+     * en el puesto, sin nada que leer (`abajo`, más arriba), y de pie cuelga
+     * de lo que tiene encima: con el cronómetro de la estima debajo de la
+     * tarjeta de la orden y la radio en la barra, en 500 × 800 el freno caía
+     * debajo del asa y en 600 × 900 el gas y el freno detrás de las esferas.
+     * Pasaba en cada tanda sin que nada lo viera.
+     */
+    comprobar(
+      `${aqui}: con lo más largo que llevan, la columna de mandos no baja detrás del cuadro ni se sale de la pantalla`,
+      hundidos.length === 0,
+      hundidos.join(" · ") || "a la vista en las cuatro maneras",
+      "lo que se toca para volar no se va detrás del cuadro porque se encienda algo que se lee",
     );
     if (vista === "grande")
       await page.evaluate(async (estaba) => {
@@ -1929,7 +1946,7 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
    */
   const crono = document.querySelector('[data-hud="cronometro"]');
   if (!hud || !aviso || !torre || !hint)
-    return { malos: ["no se encontraron las piezas"], perdidos: [] };
+    return { malos: ["no se encontraron las piezas"], perdidos: [], hundidos: [] };
   const sinLetras = hud.classList.contains("hud--sin-letras");
   const fila = torre.querySelector('[data-hud="torre-fila"]');
   const avion = torre.querySelector(".torre__quien svg");
@@ -2085,10 +2102,33 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
   if (!sinLetras && estado === "el subtítulo solo" && radio && !seVe(radio))
     perdidos.push("la radio espera");
   /*
+   * **Y la columna de mandos, a la vista** (H309): cada pieza, contra el
+   * cuadro que se ve —el dibujo o las losas, y su asa, que va por delante y
+   * se lleva el toque— y contra los bordes de la pantalla. Con lo encendido
+   * aquí, que es lo que la empuja: la radio alarga la barra y el cronómetro,
+   * el rincón.
+   */
+  const cuadro = ['[data-hud="tablero"]', '[data-hud="cuadro-tel"]', '[data-hud="cuadro-tirador"]']
+    .map((s) => document.querySelector(s))
+    .filter((el) => seVe(el));
+  const hundidos = [...document.querySelectorAll(".hud__derecha > *")]
+    .filter((el) => !el.closest("[hidden]") && getComputedStyle(el).visibility !== "hidden")
+    .map((el) => ({ el, c: el.getBoundingClientRect() }))
+    .filter(({ c }) => c.width > 2 && c.height > 2)
+    .flatMap(({ el, c }) => {
+      const tras = cuadro.filter((q) => pisa(c, q.getBoundingClientRect())).map(nombre);
+      const fuera = c.top < -1 || c.left < -1 || c.bottom > innerHeight + 1 || c.right > innerWidth + 1;
+      const donde = `${Math.round(c.top)}–${Math.round(c.bottom)}`;
+      return [
+        ...(tras.length ? [`${nombre(el)} (${donde}) detrás de ${tras.join(" y ")}`] : []),
+        ...(fuera ? [`${nombre(el)} (${donde}) fuera de la pantalla`] : []),
+      ];
+    });
+  /*
    * Con `dejarPuesto`, sin quitar, para sacar la foto de cómo quedó; la
    * medida siguiente vuelve a ponerlo y lo deja como estaba antes de la foto.
    */
-  if (dejarPuesto) return { malos, perdidos };
+  if (dejarPuesto) return { malos, perdidos, hundidos };
   // Y todo como estaba, para la vista siguiente.
   hud.classList.remove("hud--avisando");
   aviso.classList.remove("aviso-hud--visible");
@@ -2100,7 +2140,7 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
   if (senal) senal.hidden = antes.senal;
   if (radio && antes.radio) [radio.hidden, radio.innerHTML] = antes.radio;
   if (crono && antes.crono !== null) crono.hidden = antes.crono;
-  return { malos, perdidos };
+  return { malos, perdidos, hundidos };
 }
 
 async function medirAvisoYLampara() {
