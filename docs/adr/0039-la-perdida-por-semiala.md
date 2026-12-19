@@ -319,6 +319,47 @@ como los de cabeceo, y la cifra se reescribe cuando cambia el grado, cuatro
 veces por segundo como mucho. Una prueba vuela doscientas imágenes cambiando de
 estado y comprueba que ninguna malla se rehace ni se vuelve a subir.
 
+Lo que queda en cada imagen es la lectura y la decisión, medidas en node (dos
+millones de imágenes, JAZ 20): **65 ns por imagen lejos de la pérdida** —la
+lectura, la comprobación de la planta y el grupo escondido— y 400 ns con las
+semialas pintadas y el arco cambiando. Al lado de los 16,7 ms de una imagen, nada.
+En el navegador, a reloj normal, las capturas de abajo van a 16,7 ms por imagen
+de mediana tanto nivelado como en el segundo y medio con una semiala pasada: no
+se sale de los sesenta (la sincronía vertical está puesta en ese banco, así que
+no dice más que eso).
+
+### Volado en el navegador
+
+Con la Intel (`ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL
+4.6)` en todas las capturas), en Tenerife Norte, el resbale de este ADR con el
+banco de la pérdida por semiala, que ahora se pone las gafas y mira desde
+detrás (`OGA_CAPTURAS`, `OGA_PANTALLA`), en el portátil (1280 × 800) y en el
+teléfono apaisado con el dedo (915 × 412):
+
+| | JAZ 20, Taguató | JAZ 20, Taguató Ruvichá | JAZ 90, Taguató |
+|---|---|---|---|
+| Primera semiala en pérdida | la izquierda, a 8,02 s | la izquierda, a 8,10 s | la izquierda, a 5,81 s |
+| Cerca (las dos rojas) | 15,0° y 14,0° | 14,6° y 12,7° | 14,5° y 13,8° |
+| Al pasar la primera | izquierda rayada, derecha roja; 16,8° y 15,7° | izquierda rayada, derecha roja; 16,7° y 14,4° | las dos rayadas en la misma captura |
+| Medio segundo después | las dos rayadas, la flecha curva baja a la izquierda | izquierda rayada, derecha roja, la flecha curva baja a la izquierda | las dos rayadas, la flecha curva baja a la izquierda |
+
+Lo que se ve, mirado como quien no sabe de aviones: en cuanto una semiala se
+raya, es la de ese lado la que está mal, y medio segundo después la flecha curva
+señala hacia ella mientras el avión se tumba hacia ese lado. En Ruvichá, donde el
+derrape es mayor, la derecha sigue roja sin rayar y la diferencia se ve entera.
+En el instante en que se raya la primera, el par es todavía de pocos grados de
+arco y la flecha no sale: crece en las décimas siguientes.
+
+**En Tukã no se raya ninguna**: con la red de ese peldaño la pérdida de la física
+va más allá de lo que alcanza este piloto, y las dos semialas se quedan rojas,
+como la cuña. Es lo que hace el avión en ese peldaño, no algo del dibujo.
+
+**El cartel de la pérdida tapa el avión** en el teléfono y, en el JAZ 90, también
+en el portátil: «Stall! Lower the nose» va en el centro de la pantalla, encima
+del avión que se ve desde detrás, y se come media ala. La flecha curva y las
+cifras quedan por encima y siguen diciendo cuál cae. El cartel es del HUD y esta
+enmienda no lo mueve.
+
 ### Lo que no
 
 - **El par de guiñada** de la pérdida por semiala (`Semialas.guinada`) no se
