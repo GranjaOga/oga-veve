@@ -271,6 +271,28 @@ export interface Colocable {
   /** Si, cuando hacia donde crece no cabe, se busca también al otro lado:
       lo que no puede esperar (la lámpara). Ver `colocar`. */
   readonly alOtroLado?: boolean;
+  /** Hasta dónde llegan sus bordes **en las filas del otro lado**, si no es
+      su hueco: el subtítulo de pie, que la hoja acota en la columna de
+      mandos y al otro lado no la tiene al lado (H311). Ver
+      `huecoAlOtroLado`. */
+  readonly huecoAlOtroLado?: readonly [number, number];
+}
+
+/**
+ * **El hueco del subtítulo al otro lado** (ADR 0030, enmienda H307, la línea
+ * de H311): por la derecha, hasta el borde de la pantalla con el margen que
+ * la hoja le deja por la izquierda, y nunca menos que su hueco. De pie con
+ * ratón la hoja lo acaba donde empieza la columna de mandos, que es lo que
+ * tiene al lado en su fila, debajo del rincón; y cuando no cabe y sube a la
+ * fila de debajo de la barra, la columna ya no está ahí, pero el borde sí. En
+ * 600 × 900, con el cartel del cinturón contado, le quedaban 233 píxeles entre
+ * el cartel y ese borde, cinco líneas que no cabían encima del cronómetro, y
+ * esperaba con 115 libres más a la derecha, hasta la tarjeta de la orden. Lo
+ * que hay en esa fila ya lo mide el reparto: el borde de la hoja no hace
+ * falta.
+ */
+export function huecoAlOtroLado(hueco: readonly [number, number], limites: Caja): [number, number] {
+  return [hueco[0], Math.max(hueco[1], limites.der - (hueco[0] - limites.izq))];
 }
 
 /** Una prueba: los dos bordes y la fila (el borde de arriba o el de abajo). */
@@ -337,16 +359,19 @@ export function colocar(
         )
         .sort((a, b) => (arriba ? b - a : a - b))
     : [];
-  const filas: number[] = [];
-  for (const f of [filaNatural, ...orden(p.sitios), ...orden(haciaDondeCrece), ...alOtroLado])
-    if (!filas.some((g) => Math.abs(g - f) <= 1)) filas.push(f);
-  for (const fila of filas) {
+  const filas: Array<{ fila: number; hueco: readonly [number, number] }> = [];
+  const conHueco = (fs: readonly number[], hueco: readonly [number, number]): void => {
+    for (const f of fs) if (!filas.some((g) => Math.abs(g.fila - f) <= 1)) filas.push({ fila: f, hueco });
+  };
+  conHueco([filaNatural, ...orden(p.sitios), ...orden(haciaDondeCrece)], p.hueco);
+  conHueco(alOtroLado, p.huecoAlOtroLado ?? p.hueco);
+  for (const { fila, hueco } of filas) {
     let alto = p.natural.aba - p.natural.arr;
     // La altura depende del ancho y el ancho de lo que hay en la banda: dos
     // vueltas bastan, porque estrechar solo hace crecer.
     for (let vuelta = 0; vuelta < 3; vuelta++) {
       const [arr, aba] = arriba ? [fila, fila + alto] : [fila - alto, fila];
-      const tramos = tramosLibres(p.hueco[0], p.hueco[1], arr, aba, ocupado).filter(
+      const tramos = tramosLibres(hueco[0], hueco[1], arr, aba, ocupado).filter(
         ([i, d]) => d - i >= minimo,
       );
       const tramo =
@@ -695,7 +720,15 @@ export function repartirLoQueSeLee(
     const sitio = d.traslada
       ? null
       : colocar(
-          { natural, hueco, ancla, sitios, mueve: d.mueve, alOtroLado: d.pideSitio || d.alOtroLado },
+          {
+            natural,
+            hueco,
+            ancla,
+            sitios,
+            mueve: d.mueve,
+            alOtroLado: d.pideSitio || d.alOtroLado,
+            huecoAlOtroLado: d.alOtroLado ? huecoAlOtroLado(hueco, limites) : undefined,
+          },
           ocupado,
           limites,
           probar,
@@ -750,7 +783,15 @@ export function repartirLoQueSeLee(
       el.classList.add(d.recoge);
       const recogida = cajaDe(el.getBoundingClientRect());
       const sitioRecogida = colocar(
-        { natural: recogida, hueco, ancla, sitios, mueve: d.mueve, alOtroLado: d.pideSitio || d.alOtroLado },
+        {
+          natural: recogida,
+          hueco,
+          ancla,
+          sitios,
+          mueve: d.mueve,
+          alOtroLado: d.pideSitio || d.alOtroLado,
+          huecoAlOtroLado: d.alOtroLado ? huecoAlOtroLado(hueco, limites) : undefined,
+        },
         ocupado,
         limites,
         probar,

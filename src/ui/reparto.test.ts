@@ -5,6 +5,7 @@ import {
   colocar,
   correrEnSuFila,
   hastaDondeEnSuSitio,
+  huecoAlOtroLado,
   LO_QUE_NO_SE_TAPA,
   pisa,
   RESPIRO,
@@ -273,5 +274,54 @@ describe("lo que no se tapa", () => {
       const etiqueta = new RegExp(`<div [^>]*data-hud="${que}"[^>]*>`).exec(HUD)?.[0] ?? "";
       expect(etiqueta, que).toContain(marca);
     }
+  });
+});
+
+/*
+ * **El subtítulo de pie, al otro lado y con el cartel del cinturón contado**
+ * (H311): 600 × 900 con ratón y el reactor, el subtítulo solo con la orden más
+ * larga, el cronómetro y la radio, medido en el navegador. Su sitio pisa el
+ * volumen; debajo está el cuadro, y al otro lado, debajo de la barra, entre el
+ * cartel y el borde que la hoja le pone en la columna de mandos, le quedan 233
+ * píxeles: cinco líneas, que llegan al cronómetro.
+ */
+describe("el subtítulo de pie, al otro lado", () => {
+  const pie = caja(0, 0, 600, 900);
+  const ocupado = [
+    caja(195, 149, 571, 195), // la fila de botones de la barra
+    caja(15, 125, 61, 171), // la pausa
+    caja(15, 180, 56, 222), // el cartel del cinturón
+    caja(416, 195, 585, 292), // la tarjeta de la orden, recogida
+    caja(65, 301, 311, 433), // el cronómetro, corrido en su fila
+    caja(317, 369, 585, 481), // la columna de mandos
+    caja(16, 521, 187, 569), // el volumen
+    caja(6, 596, 594, 623), // el asa del cuadro
+    caja(16, 616, 584, 864), // las piezas del cuadro que se explican
+  ];
+  const natural = caja(15, 447, 295, 533);
+  const hueco: [number, number] = [15, 295];
+  const sub = frase(280 * 86);
+
+  it("con el hueco de la hoja no cabe en ninguna fila: espera", () => {
+    expect(colocar({ natural, hueco, ancla: "arriba", sitios: [], mueve: true, alOtroLado: true }, ocupado, pie, sub)).toBeNull();
+  });
+
+  it("con el hueco al otro lado va debajo de la barra, entre el cartel y la tarjeta, sin pisar a ninguno", () => {
+    const sitio = colocar(
+      { natural, hueco, ancla: "arriba", sitios: [], mueve: true, alOtroLado: true, huecoAlOtroLado: huecoAlOtroLado(hueco, pie) },
+      ocupado,
+      pie,
+      sub,
+    );
+    expect(sitio).not.toBeNull();
+    expect(sitio!.arr).toBe(195 + RESPIRO);
+    expect(ocupado.some((o) => pisa(sitio!, o))).toBe(false);
+    expect(sitio!.izq).toBeGreaterThanOrEqual(56 + RESPIRO);
+    expect(sitio!.der).toBeLessThanOrEqual(416 - RESPIRO);
+  });
+
+  it("al otro lado llega al borde con el margen de la izquierda, y nunca menos que su hueco", () => {
+    expect(huecoAlOtroLado(hueco, pie)).toEqual([15, 585]);
+    expect(huecoAlOtroLado([300, 590], pie)).toEqual([300, 590]);
   });
 });

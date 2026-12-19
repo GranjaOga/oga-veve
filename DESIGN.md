@@ -465,7 +465,9 @@ mismo. Lo miran `npm run acceso` y `npm run carteles` (`OGA_SOLO=ejes`) con mand
   cuando cambia algo de lo que se lee o de lo que se toca, no en cada fotograma, y lo que mira en cada uno no obliga a
   maquetar (ni `innerWidth`). **Un solape nuevo se arregla ahí, no con otra variable**:
   una variable de la hoja dice dónde prefiere ir una pieza, nunca de qué se aparta. Y lo que se añada que se toque y no
-  sea un botón lleva `data-tocable`, y entra solo en la cuenta. **Desde el asiento, lo que el avión enseña cuenta como
+  sea un botón lleva `data-tocable`, y entra solo en la cuenta. **Un cartel tampoco se tapa** (H311): el del cinturón no
+  se toca, pero se lee y no se mueve ni espera, así que lleva `data-no-se-tapa` y cuenta como lo que se toca
+  (`LO_QUE_NO_SE_TAPA`); sin eso, de pie en 600 × 900 el subtítulo se le ponía encima de media. **Desde el asiento, lo que el avión enseña cuenta como
   lo que se toca** (H31a): la brújula del parabrisas cuelga en lo más alto, que es donde va lo que se lee del HUD, y el
   juego dice dos veces por segundo dónde cae su caja en la pantalla, vista con la cámara de ahora y con la cabeza
   girada si lo está (`Game.dondeCaeLaBrujula`, `Hud.ponerLaBrujula`). Y **la tarjeta de la orden, antes de recogerse a
@@ -603,9 +605,9 @@ nada.
 - **El tacto mide 48 px** (`--tacto`, por la escala del ajuste de tamaño). **Con el dedo, nada que se toque por debajo
   de 44 × 44 px de pantalla**: en pantallas bajas el HUD se dibuja reducido, y ahí el tacto se divide por la escala
   (`--yema: calc(44px / var(--escala))`), porque el dedo no encoge con la pantalla. Lo mide `npm run carteles`
-  (`scripts/verificar-carteles.mjs`) en doce pantallas —565 × 641, 900 × 600, 400 × 780, 1280 × 800 (con y sin
-  dedo), 1024 × 600, 915 × 412, 800 × 360, 780 × 360, 864 × 330 y las ventanas de pie de 600 × 900 y 500 × 800 con
-  ratón, las únicas sin dedo por debajo de 850 de ancho (H298, H307)— y dos juegos: un reactor en Tenerife Norte en
+  (`scripts/verificar-carteles.mjs`) en trece pantallas —565 × 641, 900 × 600, 400 × 780, 1280 × 800 (con y sin
+  dedo), 1024 × 600, 915 × 412, 800 × 360, 780 × 360, 864 × 330 y las ventanas de pie de 680 × 960, 600 × 900 y
+  500 × 800 con ratón, las únicas sin dedo por debajo de 850 de ancho (H298, H307, H311)— y dos juegos: un reactor en Tenerife Norte en
   Taguato, que lleva la columna de mandos más larga, y la avioneta en Pettirossi en Guyrami, que lleva el rincón más
   alto. El peor caso real es el teléfono pequeño que llega a Paraguay: 780 × 360 con la pantalla completa, 330 de alto
   con la barra del navegador.
