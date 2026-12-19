@@ -2529,8 +2529,10 @@ export class Terrain {
           // La cota, la de la malla: la pista la ha allanado.
           piezas.altura = height;
           pintarDesierto(
+            desiertoPreparado,
             piezas,
             x,
+            z,
             this.slopeAt(row, col),
             variation,
             this.sunlightAt(row, col, sun),

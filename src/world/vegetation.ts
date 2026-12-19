@@ -424,19 +424,20 @@ export function createVegetation(
     const lado = scenario.isla ? ladoDelViento(scenario.isla, x, z) : 0;
     if (scenario.isla && lado < -0.1 && random() > 0.12) continue;
     /*
-     * **En el desierto, solo donde hay agua debajo**: en las orillas del uadi
-     * y en el borde de la hoya, en fila. Una mancha de monte sobre las dunas
-     * pintaría lluvia en un sitio donde no llueve.
+     * **En el desierto, solo donde hay agua debajo**: en el cauce del uadi y
+     * sus orillas, que es donde crecen en el del Tsauchab, y en el borde de la
+     * hoya. Una mancha de monte sobre las dunas pintaría lluvia en un sitio
+     * donde no llueve.
      */
     let orilla = 0;
     if (desierto) {
       piezasDelDesierto(desierto, x, z, piezas);
       const bordeDeLaHoya = piezas.vlei > 0.05 && piezas.vlei < 0.7 ? 0.7 : 0;
-      orilla = Math.max(piezas.uadi > 0.15 && piezas.uadi < 0.9 ? 1 : 0, bordeDeLaHoya);
+      orilla = Math.max(piezas.uadi > 0.1 ? 1 : 0, bordeDeLaHoya);
       if (orilla === 0) continue;
     }
     const monte = desierto
-      ? 0.45 * orilla
+      ? 0.55 * orilla
       : scenario.isla && lado > 0.15 && height > 90 && height < 1000
         ? Math.pow(density, 1.5) * 3
         : Math.pow(density, 4) * 5.5;

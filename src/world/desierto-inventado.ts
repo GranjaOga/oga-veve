@@ -87,7 +87,7 @@ export interface DesiertoInventado {
 }
 
 /** Lo que se calcula una vez por desierto y no en cada nudo. */
-interface Preparado {
+export interface Preparado {
   readonly desierto: DesiertoInventado;
   readonly ruido: ValueNoise2D;
   /** Hacia dónde va el viento de las dunas, vector unitario, y su través. */
@@ -395,8 +395,10 @@ function distanciaAlUadi(p: Preparado, x: number, z: number): { d: number; s: nu
  * final a dos kilómetros.
  */
 export function pintarDesierto(
+  p: Preparado,
   piezas: Piezas,
   x: number,
+  z: number,
   pendiente: number,
   variacion: number,
   sol: number,
@@ -406,6 +408,15 @@ export function pintarDesierto(
 ): void {
   // El reg, más claro o más oscuro según la mancha: la grava no es pareja.
   out.copy(REG_OSCURO).lerp(REG_CLARO, clamp01(variacion * 1.4 - 0.2));
+  // Y sobre la grava, las lenguas de arena que el viento arrastra por el reg:
+  // largas a lo largo de él y estrechas de través, claras sobre lo oscuro. Son
+  // las «sand streaks» que se ven desde el aire en cualquier reg, y vuelven a
+  // decir de dónde sopla. Con el reg liso, en final no había nada que mirar
+  // más que la pista.
+  const a = x * p.va[0] + z * p.va[1];
+  const c = x * p.traves[0] + z * p.traves[1];
+  const lengua = suave(0.52, 0.72, p.ruido.fbm(a / 1700 + 5.5, c / 120 - 3.3, 3));
+  if (lengua > 0) out.lerp(ARENA_COSTA, lengua * 0.55 * (1 - piezas.meseta));
 
   // La arena, que enrojece hacia el este, con su seno más gris.
   if (piezas.erg > 0) {
