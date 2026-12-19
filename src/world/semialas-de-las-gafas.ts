@@ -269,6 +269,8 @@ class UnaSemiala {
     this.marca.renderOrder = 16;
     this.franjas.renderOrder = 17;
     this.cifra = new CifraDeLaSemiala();
+    // Con nombre, que el banco de rendimiento dice de quién es cada material por el de su malla o su padre.
+    this.grupo.name = `gafas-semiala-${lado > 0 ? "derecha" : "izquierda"}`;
     for (const m of [this.marca, this.franjas, this.cifra.sprite]) {
       m.frustumCulled = false;
       this.grupo.add(m);
@@ -433,6 +435,8 @@ export class SemialasDeLasGafas {
     this.derecha = new UnaSemiala(1, this.materialDeLasFranjas);
     this.arco = new UnArco(COLORES.sustentacion, this.tuboGeo, this.tuboBordeGeo, this.puntaGeo, this.borde);
     this.alabeo.add(this.arco.grupo);
+    this.alabeo.name = "gafas-semialas-alabeo";
+    this.arco.grupo.name = "gafas-semialas-arco";
     this.grupo.add(this.izquierda.grupo, this.derecha.grupo, this.alabeo);
     this.grupo.visible = false;
     this.grupo.name = "gafas-semialas";
