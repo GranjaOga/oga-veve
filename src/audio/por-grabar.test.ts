@@ -44,7 +44,11 @@ function pedidasConPuerta(): string[] {
  * torre —ver `ESPERAN_SU_TOMA` en `audio/torre.ts`—; en cuanto tienen receta
  * salen de aquí, y la prueba lo recuerda.
  */
-const ESPERAN_SU_TOMA: ReadonlySet<string> = new Set<string>([]);
+const ESPERAN_SU_TOMA: ReadonlySet<string> = new Set<string>([
+  // La ladera del sol y la de la sombra (#87): ver `senalarLaUmbria` en `game.ts`.
+  "vuelo.umbria.porque",
+  "vuelo.umbria.otraVez",
+]);
 
 describe("lo que se pide con su grabación, en la lista de grabar", () => {
   const recetas = leer<Record<string, string[]>>("crudo/instructor/recetas.json");
