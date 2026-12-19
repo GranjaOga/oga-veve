@@ -18062,9 +18062,10 @@ oksigenia-access-panel::part(trigger):focus-visible {
    * del ancho—, así que a su lado no queda hueco: la cápsula se quedaba en su
    * ancho mínimo, se ponía de pie y caía encima de la cinta de velocidad de
    * la pantalla de vuelo. Va apoyada en el cuadro, a la misma distancia de
-   * su asa que el aviso tenía, y el tutor, que se apoya en el cuadro, sube
-   * una fila (`--fila-del-volumen`): el volumen se toca, y lo que se lee no
-   * se le pone encima. Con el cuadro bajado vuelve abajo, como en cabina.
+   * su asa que el aviso tenía, y el tutor, que se apoyaba en el cuadro a su
+   * lado, sube una fila (`--fila-del-volumen`): el volumen se toca, y lo que
+   * se lee no se le pone encima. Con el cuadro bajado vuelve abajo, como en
+   * cabina.
    */
   .hud:not(.hud--cabina):not(.hud--cuadro-bajado) {
     --fila-del-volumen: calc(var(--tacto) + 8px);
@@ -18078,10 +18079,21 @@ oksigenia-access-panel::part(trigger):focus-visible {
     );
   }
 
+  /*
+   * El tutor, encima de esa fila y no a su lado, y sin pasar de la columna
+   * de mandos: de pie va en filas y llega a media pantalla (ver «La columna
+   * de mandos, en filas»), y el tutor, que no se mueve, esperaba debajo de
+   * ella. Con su ancho y arrimado a su sitio de siempre, a la izquierda.
+   */
   .hud:not(.hud--cabina) .tutor {
-    bottom: calc(
-      max(8%, 80px) + max(var(--panel-alto, 0px), var(--pulgares, 0px)) +
-        var(--fila-del-volumen, 0px)
+    right: max(16px, 100% - var(--columna-izquierda, 100%) + 8px);
+    width: fit-content;
+    bottom: max(
+      calc(
+        var(--panel-alto, 0px) + var(--tirador-asoma, 34px) + 6px +
+          var(--fila-del-volumen, 0px)
+      ),
+      calc(var(--pulgares, 0px) * 2.1)
     );
   }
 }

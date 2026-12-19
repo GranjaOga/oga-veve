@@ -30,7 +30,7 @@ const AVISO = ".hud__abajo > .aviso-hud";
 export const LECTORES = {
   "--alto-de-la-barra": [".rincon", ".tutor", ".torre", SUBTITULO, AVISO, ".mapa"],
   "--columna-ancho": [".rincon", ".cuadro"],
-  "--columna-izquierda": [".torre", SUBTITULO, AVISO],
+  "--columna-izquierda": [".torre", SUBTITULO, AVISO, ".tutor"],
   "--columna-abajo": [".rincon", ".tutor", ".torre", SUBTITULO, AVISO],
   "--vistas-derecha": [".torre", SUBTITULO, AVISO],
   "--vistas-bajan": [".torre", SUBTITULO],
