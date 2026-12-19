@@ -319,6 +319,31 @@ como los de cabeceo, y la cifra se reescribe cuando cambia el grado, cuatro
 veces por segundo como mucho. Una prueba vuela doscientas imágenes cambiando de
 estado y comprueba que ninguna malla se rehace ni se vuelve a subir.
 
+Con el banco de rendimiento de las gafas (`OGA_GPU=1 OGA_FISICA=1
+OGA_SITIOS=aire,crucero node scripts/verificar-rendimiento.mjs tenerife-norte`,
+Taguató, la Intel), la mediana por imagen a ×4, la tablet de gama media, con el
+p95 entre paréntesis; «antes» es fc6917c2 en una copia fija, dos vueltas de cada:
+
+| ×4 | antes | antes, otra vez | después | después, otra vez |
+|---|---|---|---|---|
+| en el aire | 12,8 ms (17,9) | 13,2 ms (29,9) | 12,6 ms (15,9) | 13,2 ms (32,6) |
+| en crucero | 12,1 ms (16,0) | 12,7 ms (21,1) | 12,3 ms (16,2) | 12,4 ms (18,5) |
+
+Los mismos dibujos antes y después (153 en el aire, 149 en crucero) y los
+mismos triángulos. Lo que cambia es menos que lo que cambian dos vueltas del
+mismo código.
+
+**Y un `✗` que salió y se arregló.** Esas dos vueltas del después daban, en el
+aire a ×1, «2 materiales que se recompilan» (1,2 y 1,4 cambios de versión por
+imagen), que el antes no daba. Ese sitio coloca el avión a 36 nudos, cerca de la
+pérdida, y mientras se mide a ×1 las semialas salen pintadas. Eran la marca y
+las franjas: three pinta lo
+transparente de dos caras en dos pasadas, la de atrás y la de delante, y le pone
+`needsUpdate` al material en cada una (`renderObject` en `WebGLRenderer`). Ahora
+van de una pasada (`forceSinglePass`), que una placa plana no necesita ordenar
+sus dos caras, y una prueba mira que ningún material del dibujo vuelva a ser
+transparente de dos caras sin forzarlo.
+
 Lo que queda en cada imagen es la lectura y la decisión, medidas en node (dos
 millones de imágenes, JAZ 20): **65 ns por imagen lejos de la pérdida** —la
 lectura, la comprobación de la planta y el grupo escondido— y 400 ns con las
