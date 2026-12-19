@@ -3272,9 +3272,12 @@ function generarDesierto(scenario: Scenario, desierto: DesiertoInventado): Float
 
 /**
  * **Las piezas de cada nudo del desierto, guardadas al sacar la cota** para
- * pintarlo sin volver a hacer la cuenta: es la misma, y hacerla dos veces eran
- * doscientos milisegundos más de arranque. Van con el mapa de alturas al que
- * pertenecen, que es el que lleva el terreno.
+ * pintarlo sin volver a hacer la cuenta: es la misma, y cada pasada son de
+ * ciento noventa a doscientos sesenta milisegundos medidos sin navegador. En
+ * el banco de rendimiento el arranque no se movió de 3,4 s, así que lo que el
+ * desierto tarda de más que la isla (2,1 s) está en otra parte y no se ha
+ * buscado. Van con el mapa de alturas al que pertenecen, que es el que lleva
+ * el terreno.
  */
 const PIEZAS_DEL_DESIERTO = new WeakMap<Float32Array, Float32Array>();
 const PIEZAS_POR_NUDO = 6;
