@@ -908,8 +908,17 @@ body {
    * Debajo del rincón, con la tarjeta en su dibujo (`--rincon-alto-mandos`):
    * con su frase más larga la columna bajaba hasta detrás del cuadro, y lo que
    * se toca no se mueve por lo que se lee. Ver `escribirRincon`.
+   *
+   * **Y nunca más abajo de `--columna-tope`**, que es hasta donde puede bajar
+   * acabando encima del cuadro y dentro de la pantalla (H309): lo de encima
+   * crece con lo que se lee —la radio, el cronómetro de la estima— y la
+   * columna bajaba con ello detrás del cuadro o fuera. Lo que ya no cabe
+   * encima lo aparta el reparto. Ver `topeDeLaColumna`.
    */
-  margin-top: calc(var(--rincon-alto-mandos, var(--rincon-alto, 0px)) + 12px);
+  margin-top: min(
+    var(--columna-tope, 100000px),
+    calc(var(--rincon-alto-mandos, var(--rincon-alto, 0px)) + 12px)
+  );
   display: grid;
   gap: 10px;
   justify-items: end;
@@ -18515,14 +18524,17 @@ oksigenia-access-panel::part(trigger):focus-visible {
 
   /* Y de fuera, debajo de la fila del aviso aunque no haya tarjeta de la
      orden: el aviso va arriba (ver más arriba) y lo que se toca no se mueve
-     cuando sale. */
+     cuando sale. Y como siempre, no más abajo de `--columna-tope` (H309). */
   .hud:not(.hud--cabina) .hud__derecha {
-    margin-top: calc(
-      max(
-          var(--rincon-alto-mandos, var(--rincon-alto, 0px)),
-          8px + var(--fila-del-aviso)
-        ) +
-        12px
+    margin-top: min(
+      var(--columna-tope, 100000px),
+      calc(
+        max(
+            var(--rincon-alto-mandos, var(--rincon-alto, 0px)),
+            8px + var(--fila-del-aviso)
+          ) +
+          12px
+      )
     );
   }
 
