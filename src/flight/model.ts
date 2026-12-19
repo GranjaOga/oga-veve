@@ -448,8 +448,9 @@ export interface Fuerzas {
    * **Las dos semialas**, cada una con su ángulo de ataque, su `C_L` y si ha
    * pasado su pérdida, y lo que esa pérdida suma de alabeo y de guiñada. Al
    * alabear la que baja ve más ángulo, y al derrapar la de barlovento; pasada
-   * la pérdida de una, cae ella. Lo leerán las gafas para pintar cada semiala
-   * con su color. Ver `flight/semialas.ts` y el ADR 0039.
+   * la pérdida de una, cae ella. Lo leen las gafas, que pintan cada semiala
+   * con su color (`world/semialas-de-las-gafas.ts`). Ver `flight/semialas.ts`
+   * y el ADR 0039.
    */
   semialas: Semialas;
 }

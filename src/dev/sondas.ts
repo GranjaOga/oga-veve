@@ -1672,7 +1672,7 @@ export function abrirLaVentanaDePruebas(juego: Game): void {
     /** **Las gafas de física**, puestas o quitadas, como su botón: dice si las hay. Ver `ponerGafasDeFisica`. */
     gafasDeFisica: (puestas: boolean) => juego.ponerGafasDeFisica(puestas),
     /**
-     * **Las dos semialas del último paso**, como las leerán las gafas: el ángulo y el
+     * **Las dos semialas del último paso**, como las leen las gafas: el ángulo y el
      * `C_L` de cada una, si ha pasado su pérdida y lo que suma esa pérdida. Copia, que
      * el modelo reescribe el suyo en cada paso. Ver `flight/semialas.ts`.
      */
