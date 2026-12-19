@@ -614,10 +614,10 @@ nada.
   va abajo en el centro.
 - **Los cortes son de alto**, que es lo que falta en un teléfono tumbado: a 640, 560, 460 y 400 px el HUD entero se
   dibuja a 0,86, 0,78, 0,70 y 0,60. Un solo reparto a escala y no un segundo diseño. Los mandos de pulgar no escalan.
-  **Y uno de ancho, de pie y con ratón**: por debajo de 600 de ancho, a 0,8 (ADR 0030, H307), y de 600 a 699, a 0,9
+  **Y uno de ancho, de pie y con ratón**: por debajo de 600 de ancho, a 0,8 (ADR 0030, H307), y de 600 a 699, a 0,92
   (H309). De pie lo que falta es ancho, y una ventana de 500 × 800 es así para el HUD una de 625 × 1.000. Con la radio
-  partiendo la barra y el aviso debajo, en 600 × 900 la columna de mandos ya no cabía encima del cuadro: a 0,9 es una
-  de 667 × 1.000. Sin dedo no hay yema que guardar.
+  partiendo la barra y el aviso debajo, en 600 × 900 la columna de mandos ya no cabía encima del cuadro: a 0,92 es una
+  de 652 × 978. Sin dedo no hay yema que guardar.
 - **El teléfono apaisado** es `(pointer: coarse) and (orientation: landscape) and (max-height: 500px)`
   (`src/ui/telefono.ts`): el cuadro pasa a cuatro losas y los botones de la barra de arriba se recogen en un menú que
   se abre con un botón y sale en rejilla encima del vuelo, con botones más grandes.
