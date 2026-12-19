@@ -119,6 +119,7 @@ rojo sería dibujar algo que el avión del juego no hace.
    ficha (la de los colores de la cuña), el brazo, si la pérdida por semiala
    está sumando (`cuenta`) y los pares que suma, en N·m. El banco lo lee con
    `__oga.semialas()`. Las gafas no lo dibujan todavía: es la segunda parte.
+   (Ya lo dibujan: ver la enmienda H306, al final.)
 
 ## Lo que cambia y lo que no, medido
 
@@ -257,3 +258,74 @@ umbral del eje de siempre.
 - **Las gafas dibujando las dos semialas**, las voces y el helicóptero: fuera
   de esta parte. El modelo sencillo de Guyrami no tiene fuerzas, así que no
   tiene semialas.
+
+## Enmienda (19-12-2026, H306): las gafas dibujan las dos semialas (#40)
+
+La segunda parte de este encargo: las gafas de física leen `Fuerzas.semialas`
+y pintan cada semiala con lo suyo, sin contar nada que no haya contado el
+modelo en ese paso (`lecturaDeLasSemialas` en `flight/gafas-de-fisica.ts`, el
+dibujo en `world/semialas-de-las-gafas.ts`).
+
+### Lo que se dibuja
+
+- **Cada semiala, pintada encima del ala con los colores de la cuña sobre su
+  propio ángulo** (`estadoDeLaSemiala`): ámbar con menos margen que el de una
+  final (1,3 veces la pérdida de la ficha), roja desde 1,1. Los umbrales son
+  los de la cuña (`umbralesDeLaCuna`, la pérdida de la ficha con esos flaps y
+  sin la red del peldaño), para que una semiala roja y la cuña roja digan lo
+  mismo. **Verde no se pinta**: lejos de la pérdida no hay marca en ninguna
+  ala y el dibujo es el de antes.
+- **La que ha pasado su pérdida, rayada**: roja con franjas oscuras de la raíz a
+  la punta. Las dos semialas de un resbale llegan rojas a la pérdida —la de
+  barlovento solo va un grado por delante—, y lo que las distingue es cuál se ha
+  roto. La bandera es la del modelo (`enPerdida`), con la pérdida de la física
+  de ese paso, que es la que hace caer el ala; en los peldaños con red, la
+  semiala está roja un rato antes de rayarse, igual que la cuña.
+- **El par de alabeo que suma esa pérdida** (`Semialas.alabeo`), como una
+  flecha curva alrededor del fuselaje en el plano de las alas: sale de arriba
+  y baja hacia el ala que cae, y se ve de frente desde la cámara de detrás.
+  Celeste, como la sustentación, que es la que falta de un lado. **Una vuelta
+  entera es el par de una semiala que dejara de sostener del todo**: la mitad
+  del peso en el brazo donde el modelo pone lo que pierde (`brazo·b/2`), así
+  que el arco dice qué parte de una semiala se ha perdido de más en la otra.
+  Medido sin navegador en el resbale de las pruebas, en el segundo y medio
+  después de la primera semiala, llega a 90–125° en los de ala recta y a
+  140–165° en los de flecha. Por debajo de dos grados no se dibuja, como los
+  arcos de cabeceo.
+- **Desde el peldaño de las cifras**, el ángulo de cada semiala en grados,
+  encima de ella, en su color: quien ya lee números ve cuál va más cerca. En
+  los de abajo, solo el dibujo y el color.
+
+Va **en todos los peldaños con gafas** (de Tukã arriba; Guyrami no tiene
+fuerzas): es dibujo, color y movimiento —la marca que aparece, cambia de color
+y se raya, y la flecha que crece hacia el ala que cae mientras el avión se
+tumba—, y se entiende sin leer. Ninguna frase hablada nueva.
+
+**Con las dos semialas igual, las dos igual.** En una pérdida simétrica las dos
+marcas cambian juntas y no hay flecha curva, porque el par es de redondeo.
+
+**La marca sigue la planta del ala de cada modelo**: se mide una vez, de la
+chapa `ala` del modelo pasada a los ejes del avión —la raíz junto al fuselaje y
+la punta, con su borde de ataque y su borde de salida—, así que en los de
+flecha la marca va hacia atrás con el ala. Mientras llega el modelo, con las
+cajas, un rectángulo de la envergadura y la cuerda media.
+
+### Lo que cuesta
+
+Lejos de la pérdida el grupo entero está escondido: cero dibujos. Las mallas se
+hacen una vez por modelo (dos triángulos por semiala, doce las franjas); el
+color cambia solo cuando cambia el estado, el arco se corta con `drawRange`
+como los de cabeceo, y la cifra se reescribe cuando cambia el grado, cuatro
+veces por segundo como mucho. Una prueba vuela doscientas imágenes cambiando de
+estado y comprueba que ninguna malla se rehace ni se vuelve a subir.
+
+### Lo que no
+
+- **El par de guiñada** de la pérdida por semiala (`Semialas.guinada`) no se
+  dibuja: el de alabeo es el que tumba el avión, y dos flechas curvas en una
+  pérdida ya no se leen.
+- **La pérdida avanzando por el ala**: el modelo pierde cada semiala entera
+  (arriba, «Lo que no»), y la marca la pinta entera; no se dibuja la mancha que
+  crece desde la raíz o desde la punta, porque sería dibujar algo que el modelo
+  no cuenta.
+
