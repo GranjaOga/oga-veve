@@ -2046,6 +2046,7 @@ import {
 import type { Hito, Mirada } from "./world/hitos";
 import { destacadosDesde } from "./world/lo-destacado";
 import { LaRayaDelAlisio, queSeDiceDeLaRaya, rayaDesde, seVenLasDosCaras } from "./world/lado-verde-y-seco";
+import { ALCANCE_DE_LA_UMBRIA, umbriaDesde } from "./world/umbria-y-solana";
 import { laHistoria, loQueSeDice, type LoQueSeDice } from "./audio/ventanilla";
 import { precargarLaIlustracion } from "./ui/ilustraciones-de-las-historias";
 import { alSonarLaHistoria, type Caja, type LoQueNoSeTapa } from "./ui/ventana-de-historia";
@@ -7899,6 +7900,26 @@ export class Game {
   /** La isla de la última raya señalada, para el banco. */
   private islaDeLaRaya: string | null = null;
 
+  /**
+   * **Y la de la umbría y la solana**: la ladera del sol y la de la sombra de
+   * una loma, cuando se ven las dos (#87). Con el mismo reloj que la del
+   * alisio —una vez por vuelo— y su propia cuenta de veces explicada. Ver
+   * `world/umbria-y-solana.ts`.
+   */
+  private readonly umbriaYSolana = new LaRayaDelAlisio();
+
+  /** Para el banco: si hay umbría cerca, si ya se señaló y dónde. */
+  get umbriaParaBanco(): { hay: boolean; dicha: boolean; zona: string | null; vez: number } {
+    return {
+      hay: this.umbriaYSolana.hayRaya,
+      dicha: this.umbriaYSolana.yaDicha,
+      zona: this.zonaDeLaUmbria,
+      vez: this.explicacionDeLaUmbria.veces,
+    };
+  }
+  /** La zona de la última umbría señalada, para el banco. */
+  private zonaDeLaUmbria: string | null = null;
+
   /** Los hitos de este vuelo, para dárselos al plano cuando exista. */
   private hitosDelVuelo: readonly Hito[] = [];
 
@@ -9127,6 +9148,7 @@ export class Game {
     this.ventanilla.ponerSuelo((x, z) => this.terrain.cotaConocida(x, z));
     this.ventanilla.ponerHitos(hitosDelVuelo);
     this.rayaDelAlisio.ponerTramos(this.scenario.aerodrome ? rayaDesde(this.scenario.aerodrome.origin) : []);
+    this.umbriaYSolana.ponerTramos(this.scenario.aerodrome ? umbriaDesde(this.scenario.aerodrome.origin) : []);
     // Y se guardan para el plano, que todavía no existe en este punto del
     // constructor: se le dan unas líneas más abajo, al montar el HUD.
     this.hitosDelVuelo = hitosDelVuelo;
@@ -17312,6 +17334,7 @@ export class Game {
     this.explicacionDelAdelanto.releer();
     this.explicacionDelTractor.releer();
     this.explicacionDeLaRaya.releer();
+    this.explicacionDeLaUmbria.releer();
     this.yaLoSeDelTractor = null;
     this.explicacionDeVolverACasa.releer();
     this.perdido.olvidar();
@@ -17347,6 +17370,7 @@ export class Game {
     this.huecos.reiniciar();
     this.ventanilla.reiniciar();
     this.rayaDelAlisio.reiniciar();
+    this.umbriaYSolana.reiniciar();
     this.cabinaDePasaje.reiniciar(this.aircraft.ventanillas ?? "persiana");
     this.lucesDeNocheContadas = null;
     // Y lo que se estaba mirando, con ella: vuelo nuevo, cabeza al frente.
@@ -23201,6 +23225,7 @@ export class Game {
       this.hitosDelVuelo = destacadosDesde(aero.origin);
       this.ventanilla.ponerHitos(this.hitosDelVuelo);
       this.rayaDelAlisio.ponerTramos(rayaDesde(aero.origin));
+      this.umbriaYSolana.ponerTramos(umbriaDesde(aero.origin));
       this.sitios = new SitiosConModelo({
         casa: aero.origin,
         vecinos: [],
@@ -35601,6 +35626,8 @@ export class Game {
     if (this.loSenalado && enFaseDeTrabajo(momento)) this.olvidarLoSenalado();
     // La raya del alisio va antes que el paisaje: sale una vez por vuelo y solo mientras se ve.
     if (this.senalarLaRaya(dt, momento)) return;
+    // Y la de la umbría y la solana, igual; con su hueco detrás de la otra, si salen las dos.
+    if (this.senalarLaUmbria(dt, momento)) return;
     const mirada = this.ventanilla.paso(dt, momento, () => this.loQueSeMueve());
     if (!mirada) return;
     this.huecos.usar();
@@ -35775,6 +35802,71 @@ export class Game {
     });
     this.dejarloALaVista();
     this.apuntarCanto(`lado verde: ${raya.tramo.isla} → ${dicha ? que : que ? "sin voz" : "tarjeta"}`);
+    return true;
+  }
+
+  /**
+   * **La ladera del sol y la de la sombra** (#87): la instructora señala la
+   * raya de la umbría y la solana cuando se ven las dos laderas de una loma, y
+   * explica por qué.
+   *
+   * Las reglas son las de la raya del alisio (`senalarLaRaya`): desde la
+   * cabina o desde la cámara que sigue al avión, fuera de las fases de
+   * trabajo, con hueco —y la raya del alisio, si salió, ya gastó el suyo— y
+   * con la cresta y un punto de cada ladera a la vista; solo que más cerca,
+   * que estas laderas son de una loma y no de una isla
+   * (`ALCANCE_DE_LA_UMBRIA`). Una vez por vuelo. La tarjeta, en los cuatro
+   * peldaños; la voz, en los tres de abajo, el porqué las dos primeras veces
+   * del perfil y el recuerdo corto hasta la quinta.
+   */
+  private senalarLaUmbria(dt: number, momento: MomentoDeMirar): boolean {
+    const desdeAqui = this.cameraMode === "cockpit" || Game.SIGUEN_AL_AVION.has(this.vistaQueHay());
+    const puede = desdeAqui && !enFaseDeTrabajo(momento) && !momento.alguienHabla;
+    const ojo = this.camera.position;
+    const vista = this.umbriaYSolana.paso(dt, puede, (tramos) =>
+      seVenLasDosCaras(
+        tramos,
+        { x: ojo.x, y: ojo.y, z: ojo.z, rumbo: momento.rumbo },
+        (x, z) => this.terrain.cotaConocida(x, z),
+        this.capaDeNubes,
+        (p) => claridad(ojo, p, this.mundoQueSeMira) >= SE_DISTINGUE,
+        ALCANCE_DE_LA_UMBRIA,
+      ),
+    );
+    if (!vista) return false;
+    this.huecos.usar();
+    this.zonaDeLaUmbria = vista.tramo.isla;
+    const que = laInstructoraLoExplica(this.tier.avisos)
+      ? queSeDiceDeLaRaya(this.explicacionDeLaUmbria.veces + 1)
+      : null;
+    // Con la clave escrita entera en cada llamada: así las ve la lista de grabar (`por-grabar.test.ts`).
+    const dicha =
+      que === "porque"
+        ? this.decirLoGrabado("vuelo.umbria.porque", "baja")
+        : que === "recuerdo"
+          ? this.decirLoGrabado("vuelo.umbria.otraVez", "baja")
+          : false;
+    if (dicha) this.explicacionDeLaUmbria.alAbrir();
+    const { cresta } = vista.tramo;
+    // La ladera de la sombra, que es la verde, del lado en que se ve: ver `ladoDeLaCara`.
+    const dibujo = comoDibujo(`umbria-${vista.verdeA}`);
+    this.loSenalado = {
+      mirada: {
+        hito: { nombre: t("hud.umbria"), clase: "montana", x: cresta.x, z: cresta.z, ele: cresta.ele },
+        lado: vista.lado,
+        distancia: vista.distancia,
+        desdeElMorro: vista.desdeElMorro,
+        punto: { x: cresta.x, y: cresta.ele, z: cresta.z },
+      },
+      dibujo,
+    };
+    this.hud.senal.mostrar(dibujo, this.rotulo("hud.umbria", "palabra.umbria"), null, {
+      segundos: 14,
+      prioridad: 0,
+      accion: () => this.mirarHaciaLoSenalado(),
+    });
+    this.dejarloALaVista();
+    this.apuntarCanto(`umbría: ${vista.tramo.isla} → ${dicha ? que : que ? "sin voz" : "tarjeta"}`);
     return true;
   }
 
@@ -49530,6 +49622,11 @@ export class Game {
   private readonly explicacionDeLaRaya = new ExplicacionAlAbrir({
     leer: () => leerProgreso("explicacionDeLaRaya"),
     escribir: (v) => ponerProgreso("explicacionDeLaRaya", v),
+  });
+  /** Y la de la umbría y la solana, aparte: es otro porqué. Ver `senalarLaUmbria`. */
+  private readonly explicacionDeLaUmbria = new ExplicacionAlAbrir({
+    leer: () => leerProgreso("explicacionDeLaUmbria"),
+    escribir: (v) => ponerProgreso("explicacionDeLaUmbria", v),
   });
 
   /** Para el banco: lo guardado de las tres explicaciones. */

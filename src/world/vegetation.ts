@@ -40,6 +40,7 @@ import {
 import { enEjesDePista } from "./rumbo";
 import { ValueNoise2D, mulberry32 } from "./noise";
 import { ladoDelViento } from "./isla-inventada";
+import { cauceYHoya, prepararDesierto } from "./desierto-inventado";
 import type { Scenario } from "./scenarios";
 import type { Aerodrome, Punto } from "./aerodrome";
 import { techoSobreLaPista } from "./superficie-de-aproximacion";
@@ -202,6 +203,26 @@ const QUEBRACHO: Species = {
   scale: [0.75, 1.3],
 };
 
+/**
+ * Acacia de camello (*Vachellia erioloba*): copa de sombrilla, ancha y plana,
+ * y poca hoja.
+ *
+ * Es el árbol del desierto del Namib, y crece donde hay agua debajo aunque
+ * arriba no se vea: en fila a lo largo de los cauces secos y alrededor de las
+ * hoyas. Los muertos de Deadvlei son de esta especie. Desde el aire, una
+ * hilera de puntos oscuros siguiendo el uadi, que es justo lo que dice que
+ * por ahí corre el agua cuando corre.
+ */
+const ACACIA_DE_CAMELLO: Species = {
+  name: "acacia-de-camello",
+  trunk: { colour: 0x5e4a3a, height: 3.6, radiusTop: 0.35, radiusBottom: 0.7 },
+  crown: { colour: 0x5f6c44, radius: 5.4, height: 0.38, detail: 0, lift: 4 },
+  weight: 1,
+  bandFrom: 0,
+  bandTo: 1,
+  scale: [0.7, 1.4],
+};
+
 /** Lo que crece en cada sitio. Ver el bloque de arriba. */
 const FLORA: Record<string, readonly Species[]> = {
   "tenerife-norte": [LAURISILVA, PINO_CANARIO, PALMERA_CANARIA],
@@ -213,6 +234,8 @@ const FLORA: Record<string, readonly Species[]> = {
    * medio del mar sería tan falso como en Tenerife.
    */
   "isla-yvyty": [LAURISILVA, PINO_CANARIO, PALMERA_CANARIA],
+  // Y el desierto, la acacia de los cauces secos, y solo ahí. Ver `createVegetation`.
+  "desierto-yvykuity": [ACACIA_DE_CAMELLO],
 };
 
 /**
@@ -335,6 +358,10 @@ export function createVegetation(
   const recinto = scenario.aerodrome
     ? recintoDelAerodromo(scenario.aerodrome)
     : null;
+  const desierto = scenario.desierto
+    ? prepararDesierto(scenario.desierto, scenario.seed)
+    : null;
+  const piezas = { uadi: 0, vlei: 0 };
 
   for (let i = 0; i < CANDIDATES; i++) {
     const x = (random() - 0.5) * scenario.size * 0.98;
@@ -396,8 +423,22 @@ export function createVegetation(
      */
     const lado = scenario.isla ? ladoDelViento(scenario.isla, x, z) : 0;
     if (scenario.isla && lado < -0.1 && random() > 0.12) continue;
-    const monte =
-      scenario.isla && lado > 0.15 && height > 90 && height < 1000
+    /*
+     * **En el desierto, solo donde hay agua debajo**: en el cauce del uadi y
+     * sus orillas, que es donde crecen en el del Tsauchab, y en el borde de la
+     * hoya. Una mancha de monte sobre las dunas pintaría lluvia en un sitio
+     * donde no llueve.
+     */
+    let orilla = 0;
+    if (desierto) {
+      cauceYHoya(desierto, x, z, piezas);
+      const bordeDeLaHoya = piezas.vlei > 0.05 && piezas.vlei < 0.7 ? 0.7 : 0;
+      orilla = Math.max(piezas.uadi > 0.1 ? 1 : 0, bordeDeLaHoya);
+      if (orilla === 0) continue;
+    }
+    const monte = desierto
+      ? 0.55 * orilla
+      : scenario.isla && lado > 0.15 && height > 90 && height < 1000
         ? Math.pow(density, 1.5) * 3
         : Math.pow(density, 4) * 5.5;
     if (random() > monte) continue;

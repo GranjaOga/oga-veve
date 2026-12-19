@@ -11,6 +11,7 @@ import { MK_VI, type TerrInhibit } from "./inhibir-terreno";
 import { MODO_3_DEL_MK_V, MODO_3_DEL_MK_VI, type ModosDelAvisador } from "./modos-3-y-5";
 import { MODO_4_DEL_MK_V, type Modo4 } from "./modo-4";
 import { exponenteDelEmpuje, type RespuestaDelMotor } from "./respuesta-del-motor";
+import type { DondeEmpiezaLaPerdida } from "./semialas";
 
 /**
  * Fichas técnicas de las aeronaves.
@@ -983,6 +984,14 @@ export interface AircraftConfig {
   wingSpan: number;
   /** Cuerda media aerodinámica, m. */
   chord: number;
+  /**
+   * **Dónde empieza la pérdida a lo largo del ala**: en la raíz, en un ala
+   * recta con torsión, o en la punta, en una en flecha. Decide el brazo de lo
+   * que pierde la semiala que entra antes en pérdida, y con él cuánto cae el
+   * ala: poco desde la raíz, mucho desde la punta. Sin decirlo, en la raíz.
+   * Ver `flight/semialas.ts` y el ADR 0039.
+   */
+  dondeEmpiezaLaPerdida?: DondeEmpiezaLaPerdida;
   /**
    * Momentos de inercia en ejes cuerpo, kg·m², **con la masa de la ficha**: su
    * carga (`masaSinCombustible`) y su combustible (`mass` menos esa). Con otra
@@ -2032,6 +2041,8 @@ export const PYKASU: AircraftConfig = {
   wingArea: 16.2,
   wingSpan: 11.0,
   chord: 1.5,
+  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0039.
+  dondeEmpiezaLaPerdida: "raiz",
   inertia: { xx: 1290, yy: 1830, zz: 2900 },
   /*
    * Empuje estático, N.
@@ -2257,6 +2268,8 @@ export const MAINUMBY: AircraftConfig = {
   wingArea: 24.0,
   wingSpan: 12.5,
   chord: 1.7,
+  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0039.
+  dondeEmpiezaLaPerdida: "raiz",
   inertia: { xx: 1600, yy: 2400, zz: 3600 },
   /*
    * **El radial de 450 hp con su hélice de velocidad constante**, la del Ag Cat
@@ -2507,6 +2520,8 @@ export const PANAMBI: AircraftConfig = {
   wingArea: 19.0,
   wingSpan: 11.9,
   chord: 1.6,
+  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0039.
+  dondeEmpiezaLaPerdida: "raiz",
   /*
    * Las inercias, escaladas del JAZ 20 por masa y por tamaño: crecen con el
    * peso y con el cuadrado de la distancia a la que está repartido, y en un
@@ -2919,6 +2934,8 @@ export const JAZ_50: AircraftConfig = {
   wingArea: 39.02,
   wingSpan: 19.81,
   chord: 1.98,
+  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0039.
+  dondeEmpiezaLaPerdida: "raiz",
   /*
    * **Las del Twin Otter de la NASA**, medidas: 26.660, 34.650 y 51.650 kg·m² a
    * 4.970 kg (TM-105977, tabla 1, con la APU que se le añadió). La ficha pesa
@@ -3497,6 +3514,8 @@ export const ARASUNU: AircraftConfig = {
   wingArea: 28.8,
   wingSpan: 17.66,
   chord: 1.63,
+  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0039.
+  dondeEmpiezaLaPerdida: "raiz",
   // Escaladas por masa y envergadura con la proporción que comparten el Navion
   // y los tres de la flota: `Ixx ≈ 0,012·m·b²`; las otras dos, en la misma
   // proporción que tenían con ella.
@@ -3984,6 +4003,8 @@ export const ARAI: AircraftConfig = {
   wingArea: 72.0,
   wingSpan: 26.0,
   chord: 3.0,
+  // Ala en flecha: la pérdida empieza en las puntas. Ver el ADR 0039.
+  dondeEmpiezaLaPerdida: "punta",
   /*
    * **Cortas, y se quedan así de momento.** Puestas a mano al nacer el avión,
    * sin cita: un radio de cabeceo de 3,2 m en un avión de 29,9, el 60 % del de
@@ -4585,6 +4606,8 @@ export const YVAGA: AircraftConfig = {
   wingArea: 511,
   wingSpan: 59.64,
   chord: 8.32,
+  // Ala en flecha: la pérdida empieza en las puntas. Ver el ADR 0039.
+  dondeEmpiezaLaPerdida: "punta",
   inertia: { xx: 18570000, yy: 41350000, zz: 58440000 },
   /*
    * **El combustible, de la misma CR-2144** (p. 212, figura IX-1): el 747 con la
@@ -5141,6 +5164,8 @@ export const TIJERETA: AircraftConfig = {
    * el morro: no rotaba hasta cinco segundos después de tirar.
    */
   chord: 8.37,
+  // Ala en flecha: la pérdida empieza en las puntas. Ver el ADR 0039.
+  dondeEmpiezaLaPerdida: "punta",
   /*
    * **Escaladas desde la NASA CR-2144**, con la masa y el tamaño: el balanceo con
    * la envergadura al cuadrado, el cabeceo con el largo al cuadrado y la guiñada

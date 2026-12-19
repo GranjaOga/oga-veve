@@ -151,3 +151,33 @@ una duna. Lo que la hizo volcánica:
   juguete sobre una ladera parda no se veía en final a dos kilómetros. Con el
   firme oscuro y la franja de tierra apisonada alrededor, se ve como cualquier
   pista desde el aire: una raya clara con otra oscura dentro.
+
+### El desierto Yvyku'ity, el segundo
+
+Por la misma puerta que la isla (`src/world/desierto-inventado.ts`), y con
+lo que la isla dejó aprendido: por piezas, la paleta mirada con la Intel y la
+pista oscura en su franja clara. Lo que el desierto añadió:
+
+- **En un desierto el color no va por altitud.** Lo pone de qué está hecho el
+  suelo —arena, grava, roca, limo, arcilla—, así que no se pinta con bandas: la
+  misma cuenta que da la cota dice cuánto hay de cada pieza en cada nudo, y
+  `pintarDesierto` pinta con eso. Las bandas del escenario quedan para la
+  ficha del hangar.
+- **Una duna no es una loma.** Una loma simétrica color arena se lee como
+  una playa grande. La duna tiene una cara tendida a barlovento y otra de
+  caída a sotavento, y todas miran al mismo lado: el perfil va en diente de
+  sierra a lo largo del viento, con las crestas torcidas y partidas para que
+  no salga una chapa ondulada.
+- **Con el sol en la vertical las dunas no hacen sombra**, y a mediodía en
+  verano a veinticinco grados sur es lo que hay. Lo que las deja leer es el
+  seno entre hileras, más gris: el suelo de debajo asomando.
+- **El agua no sube.** Un lecho de uadi que copie el reg ondula con él y sube
+  a trozos. Se recorre de la meseta a la hoya quedándose con lo más bajo, y la
+  hoya va a la cota donde llega el lecho y no a la de su reg.
+- **Un reg liso no tiene nada que mirar.** Con lenguas de arena clara a lo
+  largo del viento, como las de cualquier reg desde el aire, tiene textura y
+  vuelve a decir de dónde sopla. Pero cortas y lejos de la pista: el viento de
+  las dunas es el de la pista, y las cintas largas corrían paralelas a la final
+  y se leían como cinco pistas.
+- **Los árboles, solo donde hay agua debajo**: en el uadi y en el borde de la
+  hoya, en fila.

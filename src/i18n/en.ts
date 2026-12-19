@@ -324,6 +324,7 @@ export const EN: Dictionary = {
   "scenario.yvytu.name": "Yvytu Rape, Granja Óga",
   "scenario.chaco.name": "Chaco Plain",
   "scenario.islaYvyty.name": "Yvyty Island",
+  "scenario.desiertoYvykuity.name": "Yvyku'ity Desert",
   "scenario.tenerife.name": "Tenerife North",
   "scenario.laPalma.name": "La Palma",
   "scenario.tenerifeSur.name": "Tenerife South",
@@ -725,6 +726,12 @@ export const EN: Dictionary = {
     "There it is again: one side green and the other dry. Remember? The trade wind leaves its water on one side of the mountain.",
   "palabra.ladoVerde": "Green and dry",
   "hud.ladoVerde": "The green side and the dry side of the mountain",
+  "vuelo.umbria.porque":
+    "Look at those hills: one side has forest and the other hardly anything. The side that faces the sun heats up and dries out; the side turned away stays more in the shade, keeps its water, and that's where the forest grows.",
+  "vuelo.umbria.otraVez":
+    "There it is again: the shady side green and the sunny side dry. Remember? The sun dries out the slope that faces it.",
+  "palabra.umbria": "Sun and shade",
+  "hud.umbria": "The sunny side and the shady side",
   "hud.volverAlCampo": "Turn back to the airfield",
   "vuelo.final": "Come down gently",
   "vuelo.terrenoBajo": "You are very low",

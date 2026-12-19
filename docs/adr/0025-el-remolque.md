@@ -6292,6 +6292,181 @@ tres cosas, y no cupieron en esta tanda: las dos rayas por la receta (la del 25 
 dos, que `empujeDesdeElPuesto` no sabe hacer (gira a una sola calle); y del 26, meterse de espaldas en la curva de la Z, que no está
 en la raya del plan.
 
+## Enmienda (19-12-2026, H305): el piloto de las emergencias ya no vuela la final en pérdida
+
+Solo bancos: el juego no cambia. Ni el modelo de vuelo ni el umbral de la prueba: lo que estaba mal era cómo vuela quien mide.
+
+### El caso
+
+Con la pérdida por semiala (ADR 0039, H304), `la-final-con-un-motor.test.mjs` salió en rojo en 3 de 16 finales: el JAZ 90 con un motor
+no llegaba a la pista. La H304 vio por qué, y lo dejó dicho en su ADR: el piloto del banco de las emergencias **vuela la final en
+pérdida**, el modelo de antes se lo perdonaba y el de ahora deja caer el ala.
+
+### Lo medido
+
+La mesa (`mesa-de-la-final.mjs`) cuenta ahora, paso a paso, los segundos con la bandera de pérdida del modelo (`stalled`) puesta en el
+aire, el mayor ángulo de ataque y cómo iba el avión la primera vez. Las dieciséis finales de la prueba, con el piloto tal cual, con el
+código de antes de la H304 (915d4b2b) y con el de ahora (966eaad9):
+
+| | antes de la H304 | con la H304 |
+|---|---|---|
+| finales con la bandera de pérdida puesta | **16 de 16** | 16 de 16 |
+| segundos en pérdida, en total y por final | 274; de 0,8 a 35,6 | 377; de 0,7 a 70,7 |
+| ángulo de ataque, el mayor | 26,8° | 34,4° |
+| no llegan a la pista | ninguna | 3 (semillas 8, 12 y 13) |
+| al tocar, metros del eje: media y peor | 1,6 y 3,9 | 1,0 de las trece que llegan, y las otras tres fuera |
+
+No son seis: son las dieciséis. La primera pérdida es la misma con los dos códigos, porque hasta ese instante el vuelo es idéntico: en
+trece finales, **en el viraje a la final**, entre 535 y 554 m sobre el campo, a 117–130 nudos indicados, con 13 a 19 grados de alabeo y
+el ángulo en 15,0–15,3°, que es la pérdida de su ala; en las otras tres, ya alineado, a 328–520 m y a 118–125 nudos. Mientras dura, en las
+muestras de cada medio segundo, va de 208 a 554 m, a 115–130 nudos (122 de media), con el gas de 0 a 1 y **siempre con los primeros
+flaps**: ni una muestra con los segundos puestos. Con el código de antes, el ala que había pasado su pérdida perdía poco y las dos por
+igual, y el avión seguía; con el de ahora, en tres finales cae el ala, el alabeo pasa de cincuenta grados y no se sale.
+
+### Por qué
+
+El piloto volaba la final del JAZ 90 **con los primeros flaps a la velocidad de los de aterrizar**: la Vref y un diez por ciento desde que
+entraba, a once kilómetros, y los segundos flaps a cuatro, los de aterrizar a 1.800 m. En el JAZ 90 la pérdida con los primeros flaps es
+su Vref: 117,2 nudos con la masa de la ficha, y la Vref son 117,7 (`perdidaCon`, en `velocidades-de-despegue.ts`). Virando a la final con
+dieciocho grados, a 1,06 veces esa pérdida, el ala estaba en el borde. Es la misma raíz que la H240 vio en la sesión de simulador
+—«a 1,1 de la Vref con ellos el avisador de pérdida sonaba en la final larga»— y que apañó allí volando a 1,35 la Vref hasta los
+4.200 m, en unos modos y no en `despues`.
+
+### Lo que dice el manual de su clase
+
+- **Configurar antes de frenar, con un motor como con los dos.** En el ILS con un motor: «Intercept the localizer with flaps 5 at flaps
+  5 speed. When the glide slope is alive, lower the landing gear, extend flaps to 15. At glide slope capture, select flaps 30, set VREF
+  30 + 5 knots» (*737 NG FCTM*, p. 5.32, «One Engine Inoperative - Fail Operational Airplanes»), con los treinta si las actuaciones
+  lo permiten: «If flaps 30 performance is not satisfactory, a flaps 15 engine inoperative landing is required». La final del banco
+  empieza en la senda, así que al entrar en ella van el tren, los quince y los treinta. En el JAZ 90 los tres son sus muescas
+  (`muescasDeFlaps`: 0, 5, 15 y 30), y con uno le sobra motor: en la mesa, el gas de la final no pasa de 0,9.
+- **Y nunca por debajo del punto verde de los flaps que se llevan**: «lower flaps before going below green dot SPD» (C. Regli, *Embraer
+  EMB190 – Summary*, 2025, p. 2-19), que en el juego es `maniobraCon`, 1,3 veces la pérdida con esos flaps, y la banda verde de
+  `minimaConFlaps`.
+- **El motor parado, con el pie**: «the pilot must use rudder pedal pressure to control yaw, followed by rudder trim» (p. 5.32). El
+  banco ya lo hacía: el pie lleva el derrape a cero (`pedal`). En la mesa, el derrape de la final con un motor sale con 0,90° de media
+  cuadrática con el arreglo, y 1,08° con el piloto de antes.
+- **Los quince como flaps de aterrizar con un motor**, que el mismo manual da en el circuito visual («Approaching intercept heading:
+  Gear down, Flaps 15 (landing flaps for 1 engine)», p. 5.77) y en el ILS volado a mano o con un solo automático («extend flaps to 15,
+  set final approach speed, and decelerate», p. 5.32), y que sería lo de un banco que vuela a mano, **no**: se volaron y el juego los
+  rechaza. Ver abajo, «Volado en el navegador».
+
+### Decisión
+
+En la final del piloto de `verificar-emergencias.mjs`, el texto que lee la mesa:
+
+1. **Los flaps antes que la velocidad**, con uno y con dos motores, y en los de hélice: si la de la toma queda por debajo del punto verde
+   de los flaps que lleva, se piden los siguientes; en el reactor, con los segundos, el tren, que es lo que pide el juego
+   (`trenQuePide`). Los de siempre, a cuatro mil y a mil ochocientos metros, siguen ahí si llegan antes, y nunca se recogen. En `morro`
+   no: vuela a los ochenta nudos de su prueba de la rueda. En el JAZ 90, en calma, eso es tren y los treinta en el viraje a la final;
+   con mucho margen de viento, los quince bastan hasta los 1.800 m.
+2. **Mientras los flaps corren, no por debajo de su punto verde**: la velocidad que se pide es la mayor de la de la toma y la de maniobra
+   de los flaps que hay fuera, entre muesca y muesca por la recta; con los de aterrizar, la de la toma, la de siempre.
+3. **Fuera el apaño de la H240**: en `reventon`, `toma`, `ave`, `parabrisas` y la sesión de simulador se volaba a 1,35 veces la Vref
+   con los flaps de despegue hasta los 4.200 m, porque a 1,1 con ellos sonaba el avisador. Es la misma raíz, y el apaño la dejaba a
+   medias: 1,35 veces la Vref es el punto verde de los primeros flaps del JAZ 90, y con las rachas del guion `motor-tras-v1` el
+   avisador sonó ahí (abajo). Ahora esos modos configuran al entrar en la final, como los demás.
+4. La mesa le da al piloto lo que le da el juego: `maniobraPorMuesca` en `o.avion()` con el peso que lleva, y los motores en
+   `o.ejercicio()`. Y cuenta también los segundos del avisador.
+5. Y la prueba mira las dos cosas: el eje al tocar, con el umbral de siempre, y **que ninguna final vuele con la bandera de pérdida
+   puesta**. Hasta ahora solo miraba el eje, y el eje salía bien con el avión en pérdida.
+
+### Las dieciséis finales, antes y después
+
+| | eje, media y peor | finales en pérdida | segundos | ángulo, el mayor |
+|---|---|---|---|---|
+| antes de la H304 | 1,6 y 3,9 | 16 | 274 | 26,8° |
+| con la H304, sin el arreglo | 1,0 y tres sin llegar | 16 | 377 | 34,4° |
+| **con el arreglo** | **0,8 y 2,5** | **0** | **0** | **11,3°** |
+
+Toca de 201 a 305 m pasado el umbral, a 121–128 nudos. La prueba entera, en verde: 12 de 12, y `el-mismo-aire`, que también monta este
+piloto, 2 de 2.
+
+### Lo demás de la mesa
+
+Las otras finales de la prueba, ocho por caso, con la H304 y sin el arreglo, y con él:
+
+| | finales en pérdida | segundos | eje, peor | con el arreglo |
+|---|---|---|---|---|
+| JAZ 90, dos motores | 4 de 8 | 25,1 | 1,8 | ninguna; 1,3 m |
+| JAZ 90, cruzado 12 a 60° | 4 de 8 | 21,4 | 3,0 | ninguna; 2,7 m |
+| JAZ 50, un motor | 2 de 8 | 9,3 | 1,4 | ninguna; 1,8 m |
+| JAZ 60, un motor | 1 de 8 | 0,8 | 2,0 | ninguna; 2,4 m |
+| JAZ 110, un motor | ninguna | 0 | 2,7 | ninguna; 2,8 m |
+| JAZ 20, JAZ 40, JAZ 40 en `morro`, JAZ 120 y el regreso pesado | ninguna | 0 | de 0,4 a 2,5 | ninguna; de 0,4 a 2,1 m |
+
+El JAZ 50 con un motor es la misma raíz con otra cara: volaba la final a 76,8 nudos con los primeros flaps, cuyo punto verde es 81,9;
+al virar a la final iba a 88, el gas se iba al ralentí, el motor tardaba en volver y la velocidad caía a 64–69 nudos con el gas ya a
+fondo, tirando para coger la senda. Con los segundos flaps desde la entrada y el punto verde, ya no.
+
+### Volado en el navegador
+
+Con la Intel (`ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL 4.6)`) y `OGA_PUERTO=5693`.
+
+**Primero, con los quince como flaps de aterrizar con un motor** y su Vref con el viento (8c442138 y 5adb2d00):
+
+- `despues` (Gran Canaria, JAZ 90, Taguató): 13 de 13, el ángulo nunca por encima de 6,7° en la final, en la puerta de los quinientos
+  pies a 139 nudos con los quince.
+- `simulador` con `OGA_GUION=motor-tras-v1` (Gran Canaria, en el peldaño Taguató Ruvichá, 20 kt con rachas de 30): 15 de 18. **El primer oficial dijo «go around»
+  en la puerta, a 152 m y a 153 nudos**, el banco se fue, se le felicitó, y al volver se acabó el reloj a 583 m. Sin «stall, stall».
+  La puerta mide la velocidad contra la Vref de los flaps de aterrizar (`porQueNoEstaEstabilizada`): quince nudos y lo que suma el
+  viento. La Vref de los quince del JAZ 90 son once nudos más que la de los treinta, y con el máximo del viento, veinte, se pasa.
+
+El juego enseña a aterrizar con los de aterrizar también con un motor —los pide `flapsQuePide` y los mira la puerta—, y el manual de
+la clase lo da en el ILS con un motor. Así que el banco vuela eso (526d8e1a):
+
+- `despues`: **13 de 13**. Entra en la final con los primeros flaps y los treinta salen en el viraje; el ángulo no pasa de 9,7° en toda
+  la final; en la puerta, 129 nudos con los treinta; toca a 194 m del umbral, y rodando no se va más de 1,3 m del eje.
+- `simulador` con `motor-tras-v1`: 17 de 18. Toca a 317 m del umbral, llega estabilizado a la puerta —139 nudos— y el primer oficial
+  no dice nada. **Pero sonó «stall, stall» en la final, a 319 m, a 146 nudos indicados, con 1,39 g y los flaps de despegue**: en el
+  tramo de 1,35 veces la Vref de la H240, que este código aún volaba igual que el de antes. De ahí el punto 3 de la decisión.
+
+Y sin el apaño (bdb60633):
+
+- `simulador` con `motor-tras-v1`: **18 de 18**, sin «stall, stall», llega estabilizado a la puerta —142 nudos, con los quince— y el
+  primer oficial no dice nada; el ángulo no pasa de 6,9° en toda la final; toca a 648 m del umbral y firme, a 1,6 m/s. Con las rachas
+  de treinta nudos, la de la toma lleva veinte de margen y queda por encima del punto verde de los quince: los treinta salen a los
+  1.800 m de siempre.
+- `toma` (la rueda que revienta al tomar, con los dos motores y en calma): **12 de 12**. Tren y los treinta desde la entrada en la final,
+  a 575 m; el ángulo no pasa de 11,1°; en la puerta, 129 nudos con los treinta; toca a 432 m del umbral y a 0,2 m del eje, y para en la
+  pista.
+
+`reventon`, `ave` y `parabrisas`, que también volaban el apaño, no se han volado con el navegador.
+
+### Los otros pilotos de banco
+
+Contados con una sonda temporal que envuelve el paso del modelo y apunta, prueba a prueba, los segundos que cada vuelo lleva la
+bandera de pérdida puesta en el aire. Probada primero con `la-final-con-un-motor`, donde dio lo mismo que la mesa (el JAZ 50, 2 de 8 y
+9,3 s; el JAZ 60, 1 de 8 y 0,8 s). Después, las pruebas de las mesas del piloto del vuelo entero y de las tomas, con el código de
+ahora:
+
+| prueba | mesa | pruebas | vuelos | en pérdida | ángulo, el mayor |
+|---|---|---|---|---|---|
+| `la-puerta-del-reactor` | `mesa-del-arco` | 10 | 118 | 0 | 15,9° |
+| `recogida-del-banco` | `mesa-de-la-recogida` | 22 | 7.360 | 0 | 13,9° |
+| `recogida-con-el-morro-pesado` | `mesa-de-la-recogida` | 7 | 2.100 | 0 | 14,0° |
+| `recogida-del-reactor` | `mesa-de-la-recogida` | 14 | 541 | 0 | 13,2° |
+| `recogida-contra-la-pista` | `mesa-de-la-recogida` | 3 | 323 | 0 | 11,9° |
+| `recogida-del-turbohelice` | `mesa-de-la-recogida` | 9 | 262 | 0 | 12,9° |
+| `la-frustrada` | | 10 | 88 | 0 | 13,6° |
+| `el-mismo-aire` | `mesa-de-la-final` | 2 | 7 | 0 | 10,8° |
+| `gas-de-la-recogida` | | 6 | 2 | 0 | 4,0° |
+| `el-eje-de-la-carrera` | | 2 | 3 | 0 | 0,0° |
+
+**Ni un paso en pérdida en 10.804 vuelos.** El piloto del vuelo entero ya tenía su red: vuela la final con los flaps de aterrizar y su
+banco cuenta en rojo cualquier «stall, stall» («y en un vuelo normal no suena el avisador de pérdida», en `verificar-vuelo-entero.mjs`).
+El de las emergencias solo lo mira en la sesión de simulador, y en la mesa no había nada que lo viera: era el único. El vuelo entero en
+el navegador no se ha volado aquí.
+
+### Lo que no
+
+- **El gas de la final con un motor sigue yendo y viniendo**, de 0 a 0,9 en la mesa: «Minimize thrust lever movements» (p. 5.32) pide
+  otra cosa. No es de esta raíz y no se ha tocado.
+- **El banco de las emergencias no cuenta la bandera de pérdida en el navegador**: solo el «stall, stall» de la sesión de simulador. Lo
+  que lo vigila ahora es la mesa, en `la-final-con-un-motor.test.mjs`, con el mismo texto del piloto.
+- **La puerta del juego no sabe de los quince con un motor.** Quien juegue con un motor y aterrice con los quince a su Vref y el viento,
+  como en el circuito visual del manual, oirá «go around» por rápido con viento fuerte. Es del juego, no del banco, y no se ha tocado.
+
 ## Lo que queda
 
 **Barajas sin ruta, con voz paraguaya y aterrizando por la 36L** (H66): su despegue es una vuelta al campo y la torre

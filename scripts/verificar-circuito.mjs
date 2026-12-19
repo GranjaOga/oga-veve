@@ -43,6 +43,8 @@ const TODOS = [
   ["cuatro-vientos", "jaz-20"],
   // La isla inventada: la pista en una repisa con la montaña a dos kilómetros, que es para lo que está esta prueba.
   ["isla-yvyty", "jaz-20"],
+  // Y el desierto: la pista en el reg con el escarpe de la meseta a dos kilómetros y pico.
+  ["desierto-yvykuity", "jaz-20"],
 ];
 
 /**

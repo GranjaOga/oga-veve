@@ -642,11 +642,18 @@ export const RELEVO_EN_CABEZA = 30;
  * Y la isla inventada tampoco: es de los inventados, pero un tuyuyú o un
  * jabirú planeando sobre un volcán en medio del mar enseñarían lo que no es.
  * Las de una isla así serían aves marinas, y ninguna está escrita para ella.
+ *
+ * Ni el desierto inventado: una garza blanca sobre las dunas sería un error
+ * que se ve desde el aire, y las de un desierto de costa —gaviotas, cormoranes
+ * en la orilla, algún buitre arriba— no están escritas.
  */
 export function regionDe(
-  escenario: Pick<Scenario, "pais" | "aerodrome"> & { readonly isla?: unknown },
+  escenario: Pick<Scenario, "pais" | "aerodrome"> & {
+    readonly isla?: unknown;
+    readonly desierto?: unknown;
+  },
 ): Region | null {
-  if (escenario.isla) return null;
+  if (escenario.isla || escenario.desierto) return null;
   const origen = escenario.aerodrome?.origin;
   if (origen && enCanarias(origen)) return "canarias";
   if (escenario.pais === "py" || escenario.pais === "inventado") return "paraguay";

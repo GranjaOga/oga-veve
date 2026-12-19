@@ -70,6 +70,14 @@ import {
   prepararIsla,
   type IslaInventada,
 } from "./isla-inventada";
+import {
+  ladoDelVientoDelDesierto,
+  piezasDelDesierto,
+  pintarDesierto,
+  prepararDesierto,
+  type DesiertoInventado,
+  type Piezas,
+} from "./desierto-inventado";
 import { esAguaDeCasa } from "./agua-de-casa";
 import { mallarConDetalle } from "./malla-lejana";
 import {
@@ -563,8 +571,11 @@ export class Terrain {
     this.group.add(this.buildWater());
     // Y en la isla inventada, la espuma de la orilla, que no trae ninguna
     // fotografía. Ver `world/rompiente.ts`.
+    // Y en la costa del desierto inventado, la misma: el mar del Namib rompe
+    // con todo contra la arena.
     const isla = scenario.isla;
-    if (isla)
+    const desierto = scenario.desierto;
+    if (isla || desierto)
       this.group.add(
         crearRompiente({
           heights: this.heights,
@@ -572,7 +583,9 @@ export class Terrain {
           step: this.step,
           half: this.half,
           nivel: scenario.waterLevel,
-          viento: (x, z) => ladoDelViento(isla, x, z),
+          viento: isla
+            ? (x, z) => ladoDelViento(isla, x, z)
+            : (x, z) => ladoDelVientoDelDesierto(desierto!, x, z),
           ruido: new ValueNoise2D(scenario.seed ^ 0x5ea),
         }),
       );
@@ -2471,6 +2484,33 @@ export class Terrain {
       : null;
     const { runway } = this.scenario;
     const [pistaSin, pistaCos] = delante(runway.heading);
+    // El desierto inventado no se pinta por bandas: ver `pintarDesierto`.
+    const desierto = this.scenario.desierto;
+    const desiertoPreparado = desierto ? prepararDesierto(desierto, this.scenario.seed) : null;
+    const piezas: Piezas = { altura: 0, erg: 0, duna: 0, meseta: 0, uadi: 0, vlei: 0, costa: 0 };
+    const guardadas = PIEZAS_DEL_DESIERTO.get(heights);
+    /** La franja de la pista: los mismos ejes con los que se dibuja. */
+    const franjaEn = (x: number, z: number): number => {
+      const dx = x - runway.x;
+      const dz = z - runway.z;
+      const largo = Math.abs(dx * pistaSin + dz * pistaCos);
+      const ancho = Math.abs(dx * pistaCos - dz * pistaSin);
+      return (
+        smoothFalloff(ancho, FRANJA_DE_PISTA, FRANJA_DE_PISTA + 45) *
+        smoothFalloff(largo, runway.length / 2 + 60, runway.length / 2 + 110)
+      );
+    };
+    /** Y la explanada del desierto, más ancha: ver `pintarDesierto`. */
+    const explanadaEn = (x: number, z: number): number => {
+      const dx = x - runway.x;
+      const dz = z - runway.z;
+      const largo = Math.abs(dx * pistaSin + dz * pistaCos);
+      const ancho = Math.abs(dx * pistaCos - dz * pistaSin);
+      return (
+        smoothFalloff(ancho, 150, 320) *
+        smoothFalloff(largo, runway.length / 2 + 200, runway.length / 2 + 450)
+      );
+    };
 
     for (let row = 0; row < resolution; row++) {
       for (let col = 0; col < resolution; col++) {
@@ -2491,14 +2531,31 @@ export class Terrain {
           volcan.cono = conoEn(islaPreparada, x, z);
           volcan.colada = coladaEn(islaPreparada, x, z);
           volcan.fajana = fajanaEn(islaPreparada, x, z);
-          // La franja de la pista: los mismos ejes con los que se dibuja.
-          const dx = x - runway.x;
-          const dz = z - runway.z;
-          const largo = Math.abs(dx * pistaSin + dz * pistaCos);
-          const ancho = Math.abs(dx * pistaCos - dz * pistaSin);
-          volcan.franja =
-            smoothFalloff(ancho, FRANJA_DE_PISTA, FRANJA_DE_PISTA + 45) *
-            smoothFalloff(largo, runway.length / 2 + 60, runway.length / 2 + 110);
+          volcan.franja = franjaEn(x, z);
+        }
+        if (desiertoPreparado) {
+          const x = positions[index * 3]!;
+          const z = positions[index * 3 + 2]!;
+          if (guardadas) leerPiezas(guardadas, index, piezas);
+          else piezasDelDesierto(desiertoPreparado, x, z, piezas);
+          // La cota, la de la malla: la pista la ha allanado.
+          piezas.altura = height;
+          pintarDesierto(
+            desiertoPreparado,
+            piezas,
+            x,
+            z,
+            this.slopeAt(row, col),
+            variation,
+            this.sunlightAt(row, col, sun),
+            franjaEn(x, z),
+            explanadaEn(x, z),
+            tint,
+          );
+          colours[index * 3] = tint.r;
+          colours[index * 3 + 1] = tint.g;
+          colours[index * 3 + 2] = tint.b;
+          continue;
         }
         colourFor(
           height,
@@ -3133,6 +3190,7 @@ function desdeRelieve(scenario: Scenario): Float32Array {
 
 function generarHeightfield(scenario: Scenario): Float32Array {
   if (scenario.isla) return generarIsla(scenario, scenario.isla);
+  if (scenario.desierto) return generarDesierto(scenario, scenario.desierto);
   const resolution = scenario.segments + 1;
   const heights = new Float32Array(resolution * resolution);
   const noise = new ValueNoise2D(scenario.seed);
@@ -3183,6 +3241,65 @@ function generarIsla(scenario: Scenario, isla: IslaInventada): Float32Array {
     }
   }
   return heights;
+}
+
+/**
+ * El relieve del desierto inventado, igual que el de la isla: el mismo
+ * recorrido de nudos con el desierto en vez del ruido suelto. Ver
+ * `desierto-inventado.ts`.
+ */
+function generarDesierto(scenario: Scenario, desierto: DesiertoInventado): Float32Array {
+  const resolution = scenario.segments + 1;
+  const heights = new Float32Array(resolution * resolution);
+  const preparado = prepararDesierto(desierto, scenario.seed);
+  const step = scenario.size / scenario.segments;
+  const half = scenario.size / 2;
+  const guardadas = new Float32Array(resolution * resolution * PIEZAS_POR_NUDO);
+  const piezas: Piezas = { altura: 0, erg: 0, duna: 0, meseta: 0, uadi: 0, vlei: 0, costa: 0 };
+  for (let row = 0; row < resolution; row++) {
+    const z = -half + row * step;
+    for (let col = 0; col < resolution; col++) {
+      const x = -half + col * step;
+      const i = row * resolution + col;
+      piezasDelDesierto(preparado, x, z, piezas);
+      heights[i] = piezas.altura;
+      guardarPiezas(guardadas, i, piezas);
+    }
+  }
+  PIEZAS_DEL_DESIERTO.set(heights, guardadas);
+  return heights;
+}
+
+/**
+ * **Las piezas de cada nudo del desierto, guardadas al sacar la cota** para
+ * pintarlo sin volver a hacer la cuenta: es la misma, y cada pasada son de
+ * ciento noventa a doscientos sesenta milisegundos medidos sin navegador. En
+ * el banco de rendimiento el arranque no se movió de 3,4 s, así que lo que el
+ * desierto tarda de más que la isla (2,1 s) está en otra parte y no se ha
+ * buscado. Van con el mapa de alturas al que pertenecen, que es el que lleva
+ * el terreno.
+ */
+const PIEZAS_DEL_DESIERTO = new WeakMap<Float32Array, Float32Array>();
+const PIEZAS_POR_NUDO = 6;
+
+function guardarPiezas(guardadas: Float32Array, i: number, p: Piezas): void {
+  const k = i * PIEZAS_POR_NUDO;
+  guardadas[k] = p.erg;
+  guardadas[k + 1] = p.duna;
+  guardadas[k + 2] = p.meseta;
+  guardadas[k + 3] = p.uadi;
+  guardadas[k + 4] = p.vlei;
+  guardadas[k + 5] = p.costa;
+}
+
+function leerPiezas(guardadas: Float32Array, i: number, p: Piezas): void {
+  const k = i * PIEZAS_POR_NUDO;
+  p.erg = guardadas[k]!;
+  p.duna = guardadas[k + 1]!;
+  p.meseta = guardadas[k + 2]!;
+  p.uadi = guardadas[k + 3]!;
+  p.vlei = guardadas[k + 4]!;
+  p.costa = guardadas[k + 5]!;
 }
 
 /**
@@ -3708,11 +3825,11 @@ interface Volcan {
 }
 
 /**
- * **La franja de la pista de la isla**, m a cada lado del eje: la tierra
- * despejada y apisonada que rodea el asfalto, como en cualquier campo de
- * verdad. En la isla hace además lo que el asfalto solo no podía: el firme
- * pardo de siempre sobre una ladera parda no se veía en final a dos
- * kilómetros.
+ * **La franja de la pista de la isla y del desierto**, m a cada lado del eje:
+ * la tierra despejada y apisonada que rodea el asfalto, como en cualquier
+ * campo de verdad. En la isla hace además lo que el asfalto solo no podía: el
+ * firme pardo de siempre sobre una ladera parda no se veía en final a dos
+ * kilómetros. En el desierto, lo mismo sobre el reg pardo.
  */
 const FRANJA_DE_PISTA = 55;
 

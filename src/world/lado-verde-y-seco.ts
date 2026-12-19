@@ -163,7 +163,9 @@ export interface RayaALaVista {
  *
  * `suelo` contesta la cota del terreno, como en `seVe`; `capa`, la del parte;
  * y `ademas`, si se da, lo que además tiene que cumplir cada punto —el juego
- * mira la nube y la bruma que se pintan—.
+ * mira la nube y la bruma que se pintan—. `alcance` es hasta dónde se mira:
+ * la raya del alisio parte una isla entera, y la de la umbría y la solana
+ * (`world/umbria-y-solana.ts`), que usa esta misma cuenta, una loma.
  */
 export function seVenLasDosCaras(
   tramos: readonly TramoDeLaRaya[],
@@ -171,13 +173,14 @@ export function seVenLasDosCaras(
   suelo: ((x: number, z: number) => number | null) | null,
   capa: CapaDeNubes | null,
   ademas?: (p: { readonly x: number; readonly y: number; readonly z: number }) => boolean,
+  alcance: number = ALCANCE_DE_LA_RAYA,
 ): RayaALaVista | null {
   const cerca: { tramo: TramoDeLaRaya; d: number; rel: number }[] = [];
   for (const tramo of tramos) {
     const dx = tramo.cresta.x - ojo.x;
     const dz = tramo.cresta.z - ojo.z;
     const d = Math.hypot(dx, dz);
-    if (d > ALCANCE_DE_LA_RAYA) continue;
+    if (d > alcance) continue;
     if (ojo.y < tramo.cresta.ele + POR_ENCIMA_DE_LA_CRESTA) continue;
     const rel = anguloRelativo(ojo.rumbo, rumboHacia(dx, dz));
     const bajoElHorizonte = (Math.atan2(ojo.y - tramo.cresta.ele, d) * 180) / Math.PI;

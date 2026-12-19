@@ -88,6 +88,16 @@ export const PAISAJES = {
     <path d="M3 29 Q9 28 12.5 22 L17 11 Q20 12.5 23 11 L27.5 22 Q31 28 37 29 M17 11 Q20 9.5 23 11
              M16.5 16 L14.5 24 M20 14 V25 M23.5 16 L25.5 24
              M2 33 Q6 30 10 33 Q14 30 18 33 Q22 30 26 33 Q30 30 34 33 Q36 31.5 38 33" />`,
+  /*
+   * El desierto inventado: una duna de perfil, con la cara tendida a barlovento y la de caída a sotavento, otra detrás,
+   * el viento que llega por la izquierda y el sol. No es ningún sitio, y no lleva silueta. Las de Corralejo, más abajo,
+   * son otro dibujo: aquel es un sitio de verdad visto desde la playa, y este es cómo está hecha una duna.
+   */
+  erg: `
+    <path class="estampa__tinte" d="M2 31 Q15 25 24 15 L31 31 Z" />
+    <path d="M2 31 Q15 25 24 15 L31 31 M27 31 Q32 26 35 23 L38 31 M2 31 H38
+             M3 11 H13 M6 15 H14 M4 19 H10
+             M33 8 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0" />`,
   /* Tenerife Norte: el Teide con el Pilón y el hombro de Pico Viejo al oeste, sobre el mar de nubes de Los Rodeos. */
   teide: `
     <path class="estampa__tinte" d="M3 27 Q9 19 12.5 10.5 L14 10 L15.6 6 H17.4 L19 10 L20.5 10.6 Q22 14 25 15 H31 Q34 18 38 27 Z" />

@@ -356,6 +356,7 @@ export const ES_PY = {
   "scenario.yvytu.name": "Yvytu Rape, Granja Óga",
   "scenario.chaco.name": "Llanura del Chaco",
   "scenario.islaYvyty.name": "Isla Yvyty",
+  "scenario.desiertoYvykuity.name": "Desierto Yvyku'ity",
   "scenario.tenerife.name": "Tenerife Norte",
   "scenario.laPalma.name": "La Palma",
   "scenario.tenerifeSur.name": "Tenerife Sur",
@@ -2356,6 +2357,20 @@ export const ES_PY = {
     "Ahí está otra vez: un lado verde y el otro seco. ¿Te acordás? El alisio deja su agua de un lado de la montaña.",
   "palabra.ladoVerde": "Verde y seco",
   "hud.ladoVerde": "El lado verde y el lado seco de la montaña",
+  /*
+   * **La ladera del sol y la de la sombra** (#87): la raya de la umbría y la
+   * solana, cuando desde el avión se ven a la vez las dos laderas de una loma.
+   * Sin «umbría» ni «solana», que en Paraguay no se dicen: el lado del sol y
+   * el de la sombra. Y sin decir hacia dónde está el sol, que en Madrid es el
+   * sur y en Asunción el norte: lo que vale en los dos sitios es «el lado que
+   * mira al sol». Ver `world/umbria-y-solana.ts`.
+   */
+  "vuelo.umbria.porque":
+    "Mirá esas lomas: de un lado tienen bosque y del otro, casi nada. El lado que mira al sol se calienta y se seca; el que le da la espalda queda más a la sombra, guarda el agua y ahí crece el bosque.",
+  "vuelo.umbria.otraVez":
+    "Ahí está otra vez: el lado de la sombra, verde, y el del sol, seco. ¿Te acordás? El sol seca la ladera que lo mira.",
+  "palabra.umbria": "Sol y sombra",
+  "hud.umbria": "El lado del sol y el lado de la sombra",
   "hud.volverAlCampo": "Volver al campo",
   "vuelo.final": "Bajá suavecito",
   /*

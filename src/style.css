@@ -1014,12 +1014,84 @@ body {
  * North», con el principio tapado. Reservar siempre habría encogido los
  * botones de la barra de 34 a 27 px justo en la tablet, que es el aparato
  * donde menos se puede permitir (#150).
+ *
+ * Ese x=202 era **con el dedo**: es la franja de la palanca (190 px, ver
+ * `pointer: coarse` más abajo) la que aparta la columna del medio de la
+ * esquina. Sin dedo, ver la regla de después.
  */
 @media (min-width: 850px) {
   .hud__arriba {
     justify-self: stretch;
     justify-content: center;
     padding-inline: 58px;
+  }
+}
+
+/*
+ * **Y sin dedo, apartada de toda la esquina, también de la vuelta y el
+ * tiempo** (H298).
+ *
+ * Sin dedo el HUD solo deja 16 píxeles a la izquierda, y en el puesto y en
+ * cabina la columna 1 de la rejilla —las tarjetas de la izquierda— está
+ * vacía: por debajo de 850, sin reserva, la barra empezaba en x=28, debajo
+ * del ojo, las gafas y la pausa. En una ventana de 600 × 900 el ojo tapaba el
+ * principio del rótulo del destino y los botones de la barra se mezclaban
+ * con los de la columna y con la vuelta al avión y el tiempo; igual en
+ * 500 × 800, 700 × 1000, 820 × 1100 y tumbada en 800 × 600, en los dos
+ * juegos y en las dos vistas. Y por encima de 850 la reserva de 58 era la de
+ * la columna sola: la segunda fila de la barra llegaba a la vuelta y el
+ * tiempo, que cuelgan al lado de las gafas antes de arrancar (en 900 × 600,
+ * en cabina, en Guyrami, el plano encima del tiempo).
+ *
+ * Así que por debajo de 850 la barra no cuenta con lo que haya en la columna
+ * 1, que va y viene, sino con la esquina, que cuelga del mismo borde que la
+ * rejilla: ocupa la fila de arriba de lado a lado —ahí no vive nada más: la
+ * columna de mandos y el rincón empiezan debajo de ella— y reserva a los dos
+ * lados lo que mide la columna de la cámara con su respiro, como por encima
+ * de 850, para seguir centrada. Y deja de encajonarse en la columna del
+ * medio: en cabina, de pie, la columna de mandos mide 284 y la barra se
+ * quedaba en 262 píxeles, en cuatro pisos. (Y de lado a lado tapa la columna
+ * de la brújula del parabrisas, que la cámara baja hasta la columna de mandos:
+ * ver ADR 0030, H298.) Antes de arrancar, a la izquierda
+ * reserva también la fila de la vuelta y el tiempo, y a la derecha lo
+ * devuelve: ya no va centrada, y así no pierde más ancho del que ocupa esa
+ * fila.
+ *
+ * Por encima de 850 sigue en su columna, y antes de arrancar se corre a la
+ * derecha lo que mide esa fila, sin cambiar de ancho: lo que deja a la
+ * izquierda lo coge de la fila de arriba de la columna 3, que está vacía.
+ * Con el ancho de siempre lleva las mismas filas, y nada de lo que se coloca
+ * por su alto se mueve. Cuenta con la columna 1 vacía, que es como está en
+ * el puesto; con tarjetas, solo se correría de más.
+ *
+ * Por hermanas y no por la raíz: en la pizarra la cámara, la pausa y la
+ * vuelta bajan a su franja (`bajarALaPizarra`) y arriba no hay que apartarse
+ * de nada. Y con el dedo ya lo hace la franja de la palanca.
+ */
+@media not all and (pointer: coarse) {
+  @media not all and (min-width: 850px) {
+    .hud__vistas ~ .hud__arriba {
+      grid-column: 1 / -1;
+      justify-self: stretch;
+      padding-inline: calc(var(--tacto) + 10px);
+    }
+
+    .antes:not([hidden]) + .hud__arriba {
+      padding-left: calc(3 * var(--tacto) + 3 * 10px);
+      padding-right: 0;
+    }
+  }
+
+  /*
+   * Lo que mide la fila de la vuelta y el tiempo con su respiro, menos el
+   * hueco de la rejilla que la columna del medio ya deja: de 70 a 174 desde
+   * el borde.
+   */
+  @media (min-width: 850px) {
+    .antes:not([hidden]) + .hud__arriba {
+      margin-left: calc(2 * var(--tacto) + 2 * 10px - 12px);
+      margin-right: calc(-2 * var(--tacto) - 2 * 10px + 12px);
+    }
   }
 }
 
@@ -17953,14 +18025,74 @@ oksigenia-access-panel::part(trigger):focus-visible {
   }
 
   /*
-   * Y el aviso, apoyado en el cuadro, hasta la columna de mandos y no por
-   * delante de ella: de pie, la columna baja hasta el cuadro y el aviso más
-   * largo, centrado en la pantalla, tapaba el botón del tren. Ahí no cabe en
-   * una línea y va en dos, que crecen hacia arriba desde el cuadro: nada se
-   * coloca debajo de él de fuera.
+   * **Y el aviso, arriba, en el sitio de la tarjeta de la orden** (H301).
+   * Apoyado en el cuadro iba hasta la columna de mandos, que de pie baja
+   * hasta el cuadro: en 600 le quedaban 420 píxeles y el más largo iba en dos
+   * líneas. Debajo de la barra, de la columna de la pausa al borde, tiene
+   * casi la pantalla entera: es el sitio de la tarjeta de la orden, que ya espera
+   * mientras dura el aviso —las dos dicen qué hacer, y el aviso lo está
+   * diciendo ahora— sin dejar su hueco. Lo que va debajo se aparta una fila
+   * (`--fila-del-aviso`): la columna de mandos siempre, que lo que se toca
+   * no se mueve cuando sale un aviso, y el subtítulo y la lámpara mientras
+   * dura.
    */
   .hud:not(.hud--cabina) .hud__abajo > .aviso-hud {
+    top: calc(var(--alto-de-la-barra, 58px) + 16px + 8px);
+    bottom: auto;
+    /* La columna de la pausa, que es lo que baja hasta aquí; no
+       `--vistas-derecha`, que antes de arrancar cuenta la vuelta y el tiempo,
+       y ésos cuelgan más arriba, al lado de la barra (H298). */
+    left: calc(max(16px, env(safe-area-inset-left)) + var(--tacto) + 10px);
+    right: 16px;
+  }
+
+  .hud:not(.hud--cabina).hud--avisando .torre,
+  .hud:not(.hud--cabina).hud--avisando .hud__abajo > [data-hud="hint"] {
+    --debajo-del-rincon: calc(
+      var(--alto-de-la-barra, 58px) + 16px +
+        max(var(--rincon-alto, 0px), 8px + var(--fila-del-aviso)) + 8px
+    );
+  }
+
+  /*
+   * **Y el volumen, tumbado encima del cuadro, a la izquierda** (H301). De
+   * pie el cuadro va de lado a lado —su alto por su proporción siempre pasa
+   * del ancho—, así que a su lado no queda hueco: la cápsula se quedaba en su
+   * ancho mínimo, se ponía de pie y caía encima de la cinta de velocidad de
+   * la pantalla de vuelo. Va apoyada en el cuadro, a la misma distancia de
+   * su asa que el aviso tenía, y el tutor, que se apoyaba en el cuadro a su
+   * lado, sube una fila (`--fila-del-volumen`): el volumen se toca, y lo que
+   * se lee no se le pone encima. Con el cuadro bajado vuelve abajo, como en
+   * cabina.
+   */
+  .hud:not(.hud--cabina):not(.hud--cuadro-bajado) {
+    --fila-del-volumen: calc(var(--tacto) + 8px);
+  }
+
+  .hud:not(.hud--cabina):not(.hud--cuadro-bajado) .volumen {
+    width: 220px;
+    bottom: calc(
+      var(--panel-alto, 0px) + var(--tirador-asoma, 34px) + 6px +
+        env(safe-area-inset-bottom)
+    );
+  }
+
+  /*
+   * El tutor, encima de esa fila y no a su lado, y sin pasar de la columna
+   * de mandos: de pie va en filas y llega a media pantalla (ver «La columna
+   * de mandos, en filas»), y el tutor, que no se mueve, esperaba debajo de
+   * ella. Con su ancho y arrimado a su sitio de siempre, a la izquierda.
+   */
+  .hud:not(.hud--cabina) .tutor {
     right: max(16px, 100% - var(--columna-izquierda, 100%) + 8px);
+    width: fit-content;
+    bottom: max(
+      calc(
+        var(--panel-alto, 0px) + var(--tirador-asoma, 34px) + 6px +
+          var(--fila-del-volumen, 0px)
+      ),
+      calc(var(--pulgares, 0px) * 2.1)
+    );
   }
 }
 
@@ -18260,6 +18392,85 @@ oksigenia-access-panel::part(trigger):focus-visible {
       var(--franja) + var(--torre-alto, 0px) + var(--rincon-alto, 0px) + 8px +
         var(--subtitulo-alto, 0px) + 18px
     );
+  }
+
+  /*
+   * **Y en cabina, el rincón en fila**: la tarjeta de la orden y el
+   * cronómetro de la estima, uno al lado del otro si caben, y si no, uno
+   * debajo del otro como siempre (H301). De pie lo que falta es alto: con la
+   * radio en la barra, el cronómetro debajo de la tarjeta bajaba hasta el
+   * volumen, y el subtítulo, que empieza debajo del rincón, se le cruzaba.
+   * De fuera no: el rincón va a la derecha, el subtítulo a su izquierda, y
+   * en fila el rincón le quitaba ese lado y lo dejaba esperando.
+   */
+  .hud.hud--cabina .rincon {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  /*
+   * **La columna de mandos, en filas, de fuera y en cabina** (H301). En una
+   * de fondo, de fuera, bajaba hasta el cuadro: en 600 × 900, con el
+   * reactor, el gas, el freno, el tren, los aerofrenos, los flaps y el
+   * destino medían 463 píxeles y entre el rincón y el cuadro quedaban 280;
+   * los aerofrenos y los flaps quedaban debajo del asa, que se llevaba su
+   * toque, y el destino detrás de las esferas. Y en dos de fondo, como iba
+   * en cabina, medía 293: tampoco cabía. En filas que se llenan de derecha a
+   * izquierda, arriba las dos tarjetas —el gas y a dónde se va— y debajo el
+   * freno y los botones redondos juntos, mide 227. El ancho, como mucho, es
+   * el de esa fila de abajo, el freno y tres redondos, que es también lo que
+   * miden lado a lado las dos tarjetas: seis yemas y un respiro. Lo que no
+   * cabe baja a la fila siguiente, así que vale para cada avión con lo que
+   * lleve, y una columna corta se queda en lo que mide.
+   */
+  .hud .hud__derecha {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: flex-start;
+    align-content: flex-start;
+    width: max-content;
+    max-width: calc(var(--tacto) * 6 + 10px);
+  }
+
+  .hud .hud__derecha > * {
+    order: 2;
+  }
+
+  .hud .hud__derecha > .motor,
+  .hud .hud__derecha > .casa {
+    order: 1;
+  }
+
+  /* Y de fuera, debajo de la fila del aviso aunque no haya tarjeta de la
+     orden: el aviso va arriba (ver más arriba) y lo que se toca no se mueve
+     cuando sale. */
+  .hud:not(.hud--cabina) .hud__derecha {
+    margin-top: calc(
+      max(
+          var(--rincon-alto-mandos, var(--rincon-alto, 0px)),
+          8px + var(--fila-del-aviso)
+        ) +
+        12px
+    );
+  }
+
+  /*
+   * **Y con la brújula del parabrisas, la columna del ancho de su tarjeta
+   * más ancha** (H301). En dos de fondo medía 320 y en una pantalla de 600
+   * empezaba en 264, y en filas mide casi lo mismo: llega al centro del
+   * parabrisas, que es donde cuelga la brújula, y la cámara la baja justo
+   * hasta ahí para sacarla de debajo de la barra (H26q). Quedaba debajo de
+   * la tarjeta de los flaps. Del ancho del destino, la brújula queda a su
+   * izquierda, y sigue en filas: el freno y los flaps juntos. En una de fondo
+   * bajaba 130 píxeles más que en dos, y lo que se lee, que empieza debajo,
+   * llegaba al panel del avión. Bajar la brújula hasta debajo de la columna
+   * se probó en H298 y corta el panel por abajo.
+   */
+  .hud.hud--cabina.hud--con-brujula .hud__derecha {
+    width: min-content;
+    max-width: none;
   }
 }
 
