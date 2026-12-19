@@ -179,3 +179,63 @@ metros por debajo de la senda de tres grados.
   hoya, que es donde hay agua debajo.
   Desde el aire es una hilera de puntos oscuros que dice por dónde corre el
   agua cuando corre.
+
+### Lo medido
+
+**Las fotos**, con la Intel (`ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics
+(RPL-P))`), en 1280 × 800 y en 915 × 412, con `scripts/ver-el-desierto.mjs`:
+de lejos desde el sudoeste y desde el nordeste, sobre las dunas a favor del
+viento y de través, el escarpe desde el reg, el uadi y la hoya desde arriba, y
+la final de la 21 a dos y a un kilómetro, de fuera y desde la cabina. Tres
+tandas, y cada una cambió algo:
+
+- La primera: el desierto se leía como desierto —hileras con su cara de caída,
+  la arena roja al este y pálida en la costa, la hoya blanca entre dunas como
+  Sossusvlei, la meseta con su pared en capas—, pero el reg era una manta parda
+  lisa. Entraron las lenguas de arena y las acacias también en el cauce.
+- La segunda: las lenguas, largas y paralelas a la final, se leían como cinco
+  pistas a dos kilómetros. Se acortaron y se apartaron de la explanada.
+- La tercera: en final se ve una pista, clara con el firme oscuro dentro, sobre
+  una explanada más oscura. El umbral de la 21 cae en el píxel 149 de alto a
+  dos kilómetros y en el 163 a uno, con la cámara de fuera en 1280 × 800; desde
+  la cabina, en el 220 y el 231, debajo de la brújula del parabrisas y sin que
+  la tape. En 915 × 412, en el 96 y el 97 de fuera y en el 126 y el 125 desde la
+  cabina.
+
+**El rendimiento**, `OGA_GPU=1 verificar-rendimiento.mjs` con la Intel y la CPU
+estrangulada a ×4, en la misma máquina y la misma tarde que la isla:
+
+| | puesto | aire | crucero | triángulos | arranque |
+|---|---|---|---|---|---|
+| isla Yvyty | 5,4 ms | 8,7 ms | 5,8 ms | 231 mil | 2,1 s |
+| desierto Yvyku'ity | 7,6 ms | 10,7 ms | 8,0 ms | 250 mil | 3,4 s |
+
+Medianas, todas dentro de los 33,3 ms que se exigen a ×4, sin un ✗; la tarjeta,
+por debajo de un milisegundo por cuadro a ×4. Cuesta algo más que la isla
+porque tiene más tierra que mallar —la isla es media mar, y el mar no se malla—:
+diecinueve mil triángulos más. El arranque, 1,3 s más que la isla, no se ha
+buscado: guardar las piezas al sacar la cota, para no repetir la cuenta al
+pintar, no lo movió de 3,4 s.
+
+**El circuito**, `verificar-circuito.mjs desierto-yvykuity`: por la izquierda
+de la 21, que es el lado del reg —por la derecha está el erg—, a 250 m sobre
+la pista. Lo peor, 81 m sobre el terreno en la base; los tramos llanos, a 242.
+Las cuatro comprobaciones en verde.
+
+**Las pruebas**, sin navegador: `desierto-inventado.test.ts` (quince) y los
+sesenta y ocho ficheros de pruebas de lo que se tocó, por `grep -rl`, sin
+cambiar un umbral. La
+de la vegetación pedía más de quinientos árboles en cada escenario y el
+desierto plantaba 378, todos en las orillas del uadi: con las acacias también
+en el cauce, como en el del Tsauchab, pasa.
+
+### Lo que no hace
+
+- **El calor que tiembla en el horizonte.** No hay con qué, y no entra un
+  efecto nuevo para esto.
+- **Que las térmicas suban más sobre la arena que sobre el reg.** El modelo no
+  sabe de suelos, solo de tierra y agua, y no se ha tocado.
+- **Otra cosa que mar más allá de los catorce kilómetros.** Como todos los
+  inventados: desde lejos el desierto es una isla.
+- **El banco del vuelo entero y el de la toma**, que no vuelan un mundo sin
+  aeródromo; le pasa igual a la isla, al Valle y al Chaco.
