@@ -65,3 +65,32 @@ sotavento.
 | `vientoDe`| Con qué alisio salió la raya, grados                                        |
 
 Se rehace con `node scripts/lado-verde-y-seco.mjs` (necesita `ffmpeg`).
+
+## `umbria-y-solana.json`: la ladera del sol y la de la sombra
+
+Dónde se ve la raya entre la ladera que mira al sol de mediodía —la solana— y
+la que le da la espalda —la umbría— (#87). Tampoco se elige a mano: lo mide
+`scripts/umbria-y-solana.mjs` cruzando cada zona con rectas de sur a norte. En
+cada una busca las crestas locales con una ladera a cada lado; de cada ladera
+cuenta solo lo que de verdad mira al norte o al sur y está a la misma altura
+que la otra, y mide su verde en la ortofoto con el índice de exceso de verde.
+Qué lado es la solana lo dice la latitud: al sur en Canarias y en Madrid, al
+norte en Paraguay. En Canarias aparta lo que hace el alisio, que también
+hace más verde la cara norte, y deja solo las crestas a sotavento de la isla.
+
+Una región —las islas, Madrid, Paraguay— solo da raya si pasa la prueba de
+control: que la umbría salga más verde claramente más veces que la solana,
+con una prueba de signos. Hoy solo la pasa Madrid; las otras dos quedan con su
+resumen y sin tramos.
+
+| Campo        | Qué es                                                                        |
+| ------------ | ----------------------------------------------------------------------------- |
+| `regiones`   | Por región, fuera del alisio: crestas, cuántas con cada cara más verde, `p` y si pasa |
+| `zonas[]`    | Cada zona medida, con su relieve, su foto, `laderas` (ladera a ladera) y `resumen` (por crestas) |
+| `cresta`     | `[lat, lon, cota]` de la cresta: la raya                                      |
+| `umbria`     | Un punto de la ladera que da la espalda al sol, a media ladera, con su cota   |
+| `solana`     | Lo mismo en la que mira al sol                                                |
+| `indice`     | El verde medio de cada ladera, umbría y solana                                |
+| `contraste`  | La diferencia                                                                 |
+
+Se rehace con `node scripts/umbria-y-solana.mjs` (necesita `ffmpeg`).
