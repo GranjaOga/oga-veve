@@ -3825,11 +3825,11 @@ interface Volcan {
 }
 
 /**
- * **La franja de la pista de la isla**, m a cada lado del eje: la tierra
- * despejada y apisonada que rodea el asfalto, como en cualquier campo de
- * verdad. En la isla hace además lo que el asfalto solo no podía: el firme
- * pardo de siempre sobre una ladera parda no se veía en final a dos
- * kilómetros.
+ * **La franja de la pista de la isla y del desierto**, m a cada lado del eje:
+ * la tierra despejada y apisonada que rodea el asfalto, como en cualquier
+ * campo de verdad. En la isla hace además lo que el asfalto solo no podía: el
+ * firme pardo de siempre sobre una ladera parda no se veía en final a dos
+ * kilómetros. En el desierto, lo mismo sobre el reg pardo.
  */
 const FRANJA_DE_PISTA = 55;
 
