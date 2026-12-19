@@ -320,6 +320,14 @@ describe("el subtítulo de pie, al otro lado", () => {
     expect(sitio!.der).toBeLessThanOrEqual(416 - RESPIRO);
   });
 
+  it("si con su hueco cabe en alguna fila, el del otro lado no cambia nada", () => {
+    const sinCrono = ocupado.filter((o) => o.arr !== 301);
+    const p = { natural, hueco, ancla: "arriba" as const, sitios: [], mueve: true, alOtroLado: true };
+    const suyo = colocar(p, sinCrono, pie, sub);
+    expect(suyo).not.toBeNull();
+    expect(colocar({ ...p, huecoAlOtroLado: huecoAlOtroLado(hueco, pie) }, sinCrono, pie, sub)).toEqual(suyo);
+  });
+
   it("al otro lado llega al borde con el margen de la izquierda, y nunca menos que su hueco", () => {
     expect(huecoAlOtroLado(hueco, pie)).toEqual([15, 585]);
     expect(huecoAlOtroLado([300, 590], pie)).toEqual([300, 590]);

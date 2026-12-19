@@ -291,7 +291,7 @@ export interface Colocable {
  * el cartel y ese borde, cinco líneas que no cabían encima del cronómetro, y
  * esperaba con 115 libres más a la derecha, hasta la tarjeta de la orden. Lo
  * que hay en esa fila ya lo mide el reparto: el borde de la hoja no hace
- * falta.
+ * falta. Y solo cuando con su hueco no cabe en ninguna fila: ver `colocar`.
  */
 export function huecoAlOtroLado(hueco: readonly [number, number], limites: Caja): [number, number] {
   return [hueco[0], Math.max(hueco[1], limites.der - (hueco[0] - limites.izq))];
@@ -361,13 +361,10 @@ export function colocar(
         )
         .sort((a, b) => (arriba ? b - a : a - b))
     : [];
-  const filas: Array<{ fila: number; hueco: readonly [number, number] }> = [];
-  const conHueco = (fs: readonly number[], hueco: readonly [number, number]): void => {
-    for (const f of fs) if (!filas.some((g) => Math.abs(g.fila - f) <= 1)) filas.push({ fila: f, hueco });
-  };
-  conHueco([filaNatural, ...orden(p.sitios), ...orden(haciaDondeCrece)], p.hueco);
-  conHueco(alOtroLado, p.huecoAlOtroLado ?? p.hueco);
-  for (const { fila, hueco } of filas) {
+  const filas: number[] = [];
+  for (const f of [filaNatural, ...orden(p.sitios), ...orden(haciaDondeCrece), ...alOtroLado])
+    if (!filas.some((g) => Math.abs(g - f) <= 1)) filas.push(f);
+  const enLaFila = (fila: number, hueco: readonly [number, number]): Caja | null => {
     let alto = p.natural.aba - p.natural.arr;
     // La altura depende del ancho y el ancho de lo que hay en la banda: dos
     // vueltas bastan, porque estrechar solo hace crecer.
@@ -386,7 +383,23 @@ export function colocar(
       if (nuevo <= alto + 1) break;
       alto = nuevo;
     }
+    return null;
+  };
+  for (const fila of filas) {
+    const caja = enLaFila(fila, p.hueco);
+    if (caja) return caja;
   }
+  /*
+   * Y con el hueco del otro lado, solo si con el suyo no cabe en ninguna
+   * fila (H311): es para no esperar, no para cambiar de sitio lo que ya
+   * cabía. Con él antes que el suyo, en 680 × 960 con el aviso el subtítulo
+   * bajaba de 444 a 547, al lado del freno, con 444 libre.
+   */
+  if (p.huecoAlOtroLado)
+    for (const fila of alOtroLado) {
+      const caja = enLaFila(fila, p.huecoAlOtroLado);
+      if (caja) return caja;
+    }
   return null;
 }
 
