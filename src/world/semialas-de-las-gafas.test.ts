@@ -14,7 +14,7 @@
  * de una imagen a otra.
  */
 
-import { BufferAttribute, BufferGeometry, Group, Mesh, MeshBasicMaterial, Quaternion, Vector3 } from "three";
+import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, Quaternion, Vector3 } from "three";
 import { describe, expect, it } from "vitest";
 import { AIRCRAFT, type AircraftConfig } from "../flight/aircraft";
 import type { AssistLayers } from "../flight/assists";
@@ -239,6 +239,26 @@ describe("el dibujo de las semialas", () => {
       expect(g, `malla ${i}`).toBe(antes[i]);
       expect((g.getAttribute("position") as BufferAttribute).version, `malla ${i}`).toBe(versiones[i]);
     });
+    s.dispose();
+  });
+
+  it("se pinta de una pasada: ningún material transparente de dos caras sin forzarlo", () => {
+    /*
+     * three pinta lo transparente de dos caras en dos pasadas y le pone
+     * `needsUpdate` al material en cada una: dos cambios de versión por imagen,
+     * que el banco de rendimiento cuenta como un material que se recompila.
+     */
+    const s = new SemialasDeLasGafas();
+    s.medir({}, PLANTA, 11);
+    let materiales = 0;
+    s.grupo.traverse((o) => {
+      if (!(o instanceof Mesh)) return;
+      for (const m of [o.material].flat() as MeshBasicMaterial[]) {
+        materiales++;
+        if (m.transparent && m.side === DoubleSide) expect(m.forceSinglePass, o.parent?.name).toBe(true);
+      }
+    });
+    expect(materiales).toBeGreaterThan(0);
     s.dispose();
   });
 });

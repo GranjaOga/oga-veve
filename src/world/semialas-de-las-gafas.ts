@@ -255,6 +255,14 @@ class UnaSemiala {
     depthTest: false,
     depthWrite: false,
     side: DoubleSide,
+    /*
+     * De una pasada: three pinta lo transparente de dos caras en dos, la de
+     * atrás y la de delante, y en cada una le pone `needsUpdate` al material.
+     * Eran dos cambios de versión por imagen, y el banco de rendimiento lo
+     * cuenta como un material que se recompila. Una placa plana no necesita
+     * ordenar sus dos caras.
+     */
+    forceSinglePass: true,
   });
   private estado: EstadoDeLaSemiala | null = null;
   readonly cifra: CifraDeLaSemiala;
@@ -412,6 +420,8 @@ export class SemialasDeLasGafas {
     depthTest: false,
     depthWrite: false,
     side: DoubleSide,
+    // De una pasada, como la marca: ver `UnaSemiala`.
+    forceSinglePass: true,
   });
   /** El arco del par de alabeo y el grupo que lo gira al plano de las alas. */
   private readonly alabeo = new Group();
