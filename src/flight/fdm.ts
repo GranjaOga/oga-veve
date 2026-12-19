@@ -333,6 +333,12 @@ export interface FdmOptions {
 }
 
 import { ROZAMIENTO, type Superficie } from "../world/superficie";
+import {
+  brazoDeLaPerdida,
+  restoEnReposo,
+  semialasDelPaso,
+  semialasEnReposo,
+} from "./semialas";
 import { duroDeEsteAvion } from "./toma-pesada";
 import { perdidaCon, V2_SOBRE_LA_PERDIDA } from "./velocidades-de-despegue";
 import { avanzarGiro, gasQueDa, giroAsentado, type GiroDelMotor } from "./respuesta-del-motor";
@@ -930,7 +936,11 @@ export class CoefficientFlightModel implements FlightModel {
     cabeceo: 0,
     cabeceoDelTimon: 0,
     aireQueBaja: 0,
+    semialas: semialasEnReposo(),
   };
+
+  /** Lo que suma la pérdida por semiala en el paso. Ver `semialasDelPaso`. */
+  private readonly restoDeLasSemialas = restoEnReposo();
 
   fuerzas(): Readonly<Fuerzas> {
     return this.ultimasFuerzas;
@@ -1545,8 +1555,43 @@ export class CoefficientFlightModel implements FlightModel {
         ac.alturaDelAla * this.down.y -
         this.ground(s.position.x, s.position.z),
     );
+    /*
+     * **Y cada semiala con su ángulo**, que al alabear o al derrapar no es el
+     * mismo: la que baja y la de barlovento ven más. Mientras las dos y el
+     * plano de simetría siguen en la recta no suman nada y esto vuela como
+     * siempre, bit a bit; pasada la pérdida de una, cae la que entró antes.
+     * Ver `flight/semialas.ts` y el ADR 0038.
+     *
+     * El `p̂` es el del amortiguamiento, con su ráfaga de alabeo y su suelo de
+     * velocidad: la misma cuenta, calculada aquí y usada abajo.
+     */
+    const vRef = Math.max(speed, ac.cruiseSpeed * 0.35);
+    const pHat = ((s.rollRate - this.rachaDeAlabeo) * ac.wingSpan) / (2 * vRef);
+    const semialas = this.restoDeLasSemialas;
+    const vistaDeLasSemialas = this.ultimasFuerzas.semialas;
+    vistaDeLasSemialas.anguloDePerdida = stallAngle;
+    vistaDeLasSemialas.perdidaDeLaFicha = perdidaDelAla;
+    vistaDeLasSemialas.alabeo = 0;
+    vistaDeLasSemialas.guinada = 0;
+    if (speed > MIN_AIRSPEED)
+      semialasDelPaso(
+        semialas,
+        vistaDeLasSemialas,
+        a,
+        brazoDeLaPerdida(ac),
+        s.alpha,
+        s.beta,
+        pHat,
+        stallAngle,
+        conLosFlaps,
+        suelo.sustentacion,
+      );
+    else semialas.activa = vistaDeLasSemialas.cuenta = false;
     const clDelAla =
-      (liftCoefficient(s.alpha, a, stallAngle) + conLosFlaps) *
+      ((semialas.activa
+        ? liftCoefficient(s.alpha, a, stallAngle) + semialas.sustentacion
+        : liftCoefficient(s.alpha, a, stallAngle)) +
+        conLosFlaps) *
       suelo.sustentacion;
     /*
      * **Y lo que se llevan los frenos de tierra.** Con todos los paneles
@@ -1566,7 +1611,9 @@ export class CoefficientFlightModel implements FlightModel {
      */
     const inducida =
       ((cl * cl) / (Math.PI * aspectRatio * a.oswald)) * suelo.inducida;
-    const enPerdida = postStallDrag(s.alpha, stallAngle);
+    const enPerdida = semialas.activa
+      ? postStallDrag(s.alpha, stallAngle) + semialas.resistencia
+      : postStallDrag(s.alpha, stallAngle);
     const cd =
       a.cd0 +
       inducida +
@@ -1776,8 +1823,6 @@ export class CoefficientFlightModel implements FlightModel {
     // Momentos. Las velocidades angulares se adimensionalizan con la
     // semi-envergadura y la cuerda partido por la velocidad; a velocidad
     // baja eso se dispara, así que el divisor tiene suelo.
-    const vRef = Math.max(speed, ac.cruiseSpeed * 0.35);
-    const pHat = ((s.rollRate - this.rachaDeAlabeo) * ac.wingSpan) / (2 * vRef);
     const qHat = (s.pitchRate * ac.chord) / (2 * vRef);
     const rHat = (s.yawRate * ac.wingSpan) / (2 * vRef);
 
@@ -1819,6 +1864,19 @@ export class CoefficientFlightModel implements FlightModel {
     let rollMoment = qS * ac.wingSpan * clMoment;
     let pitchMoment = qSSimetria * ac.chord * cmMoment;
     /*
+     * **Y lo que suma la pérdida por semiala**: la que ha perdido sostiene
+     * menos y frena más, y baja y se va hacia atrás. Con la presión del plano
+     * de simetría, como la sustentación de la que sale. Ver `semialasDelPaso`.
+     */
+    let guinadaDeLasSemialas = 0;
+    if (semialas.activa) {
+      const alabeoDeLasSemialas = qSSimetria * ac.wingSpan * semialas.alabeo;
+      guinadaDeLasSemialas = qSSimetria * ac.wingSpan * semialas.guinada;
+      rollMoment += alabeoDeLasSemialas;
+      vistaDeLasSemialas.alabeo = alabeoDeLasSemialas;
+      vistaDeLasSemialas.guinada = guinadaDeLasSemialas;
+    }
+    /*
      * **Y el centrado de hoy.** Los coeficientes de cabeceo de la ficha están
      * ajustados para un centro de gravedad, el de la carga de su ficha; con
      * otra carga, la fuerza del aire sigue pasando por el mismo sitio y el
@@ -1841,6 +1899,7 @@ export class CoefficientFlightModel implements FlightModel {
         : 0);
     // Y lo que le falta al motor del ave, que tira del morro hacia su lado.
     if (this.tocado !== null) yawMoment += leFalta * (ac.motoresA[this.tocado.motor] ?? 0);
+    if (semialas.activa) yawMoment += guinadaDeLasSemialas;
 
     // Con las ruedas en el suelo, lo que manda en el cabeceo es el tren. Ver
     // `momentoDelTren`.
