@@ -9,6 +9,13 @@
  * Aquí se vuela el banco **tal cual está escrito**, con el modelo, las ayudas y
  * las rachas del juego y el viento de allí: ver `mesa-de-la-final.mjs`. El de
  * antes es ese mismo texto con la mano floja y la mirada fija.
+ *
+ * **Y sin volar en pérdida** (H305). El piloto volaba la final del JAZ 90 con
+ * los primeros flaps a la velocidad de los de aterrizar, que en ese avión es su
+ * pérdida con ellos: en las dieciséis finales llevaba la bandera de pérdida
+ * puesta, de uno a treinta y seis segundos. El modelo de antes de la pérdida
+ * por semiala (ADR 0039) se lo perdonaba y el eje salía bien; esta prueba solo
+ * miraba el eje, y no lo vio. Ahora mira las dos cosas.
  */
 import { describe, expect, it } from "vitest";
 import { elPiloto, textoDelBanco, vuelaLaFinal } from "./mesa-de-la-final.mjs";
@@ -31,18 +38,29 @@ function elDeAntes() {
   );
 }
 
+/** Las finales, una por semilla, con el motor parado alternando. */
+const finales = (p, cuantas) =>
+  Array.from({ length: cuantas }, (_, k) => vuelaLaFinal({ motor: k % 2, ...p, semilla: k + 1 }));
+
 /** Lo que se aparta del eje al tocar, en cada final. Sin tocar, o fuera de la pista, mil. */
-const alTocar = (p, finales) =>
-  Array.from({ length: finales }, (_, k) => {
-    const r = vuelaLaFinal({ motor: k % 2, ...p, semilla: k + 1 });
-    return r.toco && r.toco.a > -50 && !r.roto ? Math.abs(r.toco.c) : 1000;
-  });
+const alTocar = (p, cuantas) =>
+  finales(p, cuantas).map((r) => (r.toco && r.toco.a > -50 && !r.roto ? Math.abs(r.toco.c) : 1000));
+
+/** El eje al tocar y los segundos con la bandera de pérdida puesta, de cada final (H305). */
+const ejeYPerdida = (p, cuantas) => {
+  const r = finales(p, cuantas);
+  return {
+    eje: r.map((x) => (x.toco && x.toco.a > -50 && !x.roto ? Math.abs(x.toco.c) : 1000)),
+    perdida: r.map((x) => x.enPerdida),
+  };
+};
 
 describe("la final del piloto de las emergencias", () => {
-  it("el JAZ 90 con un motor toca a menos de cinco metros del eje", () => {
-    // Medido: 1,1 m de media y 3,2 el peor de 48.
-    const r = alTocar({ avion: "jaz-90", piloto: ahora }, 16);
-    expect(Math.max(...r), r.map((x) => x.toFixed(1)).join(" ")).toBeLessThan(5);
+  it("el JAZ 90 con un motor toca a menos de cinco metros del eje, y sin volar en pérdida", () => {
+    // Medido (H305): 0,6 m de media y 2,9 el peor de 16, y ninguna en pérdida; antes, las dieciséis.
+    const { eje, perdida } = ejeYPerdida({ avion: "jaz-90", piloto: ahora }, 16);
+    expect(Math.max(...eje), eje.map((x) => x.toFixed(1)).join(" ")).toBeLessThan(5);
+    expect(Math.max(...perdida), perdida.map((x) => x.toFixed(1)).join(" ")).toBe(0);
   });
 
   it("y con la mano de antes no: la mesa ve el fallo", () => {
@@ -69,8 +87,9 @@ describe("la final del piloto de las emergencias", () => {
      * aterrizaje al entrar, por debajo de su placa.
      */
     ["jaz-90", { motor: null, modo: "pesado", masa: 37100, vref: 117.7 * 0.514444 * Math.sqrt(37100 / 30000), flaps0: 0, trenFuera: false }],
-  ])("%s %o, en el eje", (avion, mas) => {
-    const r = alTocar({ avion, piloto: ahora, ...mas }, 8);
-    expect(Math.max(...r), r.map((x) => x.toFixed(1)).join(" ")).toBeLessThan(7);
+  ])("%s %o, en el eje y sin volar en pérdida", (avion, mas) => {
+    const { eje, perdida } = ejeYPerdida({ avion, piloto: ahora, ...mas }, 8);
+    expect(Math.max(...eje), eje.map((x) => x.toFixed(1)).join(" ")).toBeLessThan(7);
+    expect(Math.max(...perdida), perdida.map((x) => x.toFixed(1)).join(" ")).toBe(0);
   });
 });

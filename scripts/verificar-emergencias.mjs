@@ -2032,29 +2032,32 @@ try {
           } else if (conUno) {
             o.pedirTren(true);
             if (s.airspeed < vfe * 1.05 && (o.controles().flaps ?? 0) < deLaToma - 0.01) o.pedirFlaps(deLaToma);
-          } else if (!esReactor || !maniobras) {
+          } else if (!maniobras || modo === "morro") {
             // Y en `morro`, no mientras la compañera lo sube y lo baja: el «recycle» (H233).
             if (u < 5000 && !(modo === "morro" && ej?.morro?.reciclando)) o.pedirTren(true);
             if (u < 4000 && s.airspeed < vfe * 1.05) o.pedirFlaps(u < 1800 ? 1 : 2 / 3);
           } else {
             /*
-             * **Y en el reactor, los flaps antes que la velocidad** (H305), con
-             * los dos motores también: frenar a la de la toma con los primeros
-             * flaps es la misma pérdida, y la mesa la veía en cuatro de cada
-             * ocho finales. Si la de la toma queda por debajo del punto verde
-             * de los que lleva, los siguientes, y con los segundos, el tren:
-             * «When the glide slope is alive, lower the landing gear, extend
-             * flaps to 15. At glide slope capture, select flaps 30, set VREF 30
-             * + 5 knots» (*737 NG FCTM*, p. 5.32), y la final del banco empieza
-             * en la senda. Los de siempre, a cuatro mil y a mil ochocientos
-             * metros, siguen ahí si llegan antes. Nunca se recogen.
+             * **Y los flaps antes que la velocidad** (H305), también con los dos
+             * motores y en los de hélice: frenar a la de la toma con los
+             * primeros flaps es la misma pérdida. La mesa la veía en cuatro de
+             * cada ocho finales del JAZ 90 con los dos, y en dos de ocho del
+             * JAZ 50 con uno, que volaba a 76,8 nudos con los primeros, cuyo
+             * punto verde es 81,9. Si la de la toma queda por debajo del punto
+             * verde de los que lleva, los siguientes, y en el reactor, con los
+             * segundos, el tren: «When the glide slope is alive, lower the
+             * landing gear, extend flaps to 15. At glide slope capture, select
+             * flaps 30, set VREF 30 + 5 knots» (*737 NG FCTM*, p. 5.32), y la
+             * final del banco empieza en la senda. Los de siempre, a cuatro mil
+             * y a mil ochocientos metros, siguen ahí si llegan antes. Nunca se
+             * recogen. En `morro`, no: vuela a los ochenta nudos de su prueba.
              */
             const n = maniobras.length - 1;
             const f = o.controles().flaps ?? 0;
             const muesca = Math.min(n, Math.floor(f * n + 0.02));
             let quiere = u < 4000 ? (u < 1800 ? 1 : 2 / 3) : 0;
             if (muesca < n && paraLaToma < puntoVerde(muesca / n)) quiere = Math.max(quiere, (muesca + 1) / n);
-            if (u < 5000 || quiere > 1 / n + 0.01) o.pedirTren(true);
+            if (u < 5000 || (esReactor && quiere > 1 / n + 0.01)) o.pedirTren(true);
             if (quiere > f + 0.01 && s.airspeed < vfe * 1.05) o.pedirFlaps(quiere);
           }
           /*
@@ -2063,7 +2066,9 @@ try {
            */
           const flapsAhora = o.controles().flaps ?? 0;
           const enLaFinal =
-            esReactor && flapsAhora < deLaToma - 0.01 ? Math.max(paraLaToma, puntoVerde(flapsAhora)) : paraLaToma;
+            maniobras && modo !== "morro" && flapsAhora < deLaToma - 0.01
+              ? Math.max(paraLaToma, puntoVerde(flapsAhora))
+              : paraLaToma;
           /*
            * Y sin radio, nunca a fondo en la final: a fondo y subiendo es
            * irse al aire para la torre (`seVaDeVerdad`), que retira el
