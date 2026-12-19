@@ -324,10 +324,10 @@ OGA_SITIOS=aire,crucero node scripts/verificar-rendimiento.mjs tenerife-norte`,
 Taguató, la Intel), la mediana por imagen a ×4, la tablet de gama media, con el
 p95 entre paréntesis; «antes» es fc6917c2 en una copia fija, dos vueltas de cada:
 
-| ×4 | antes | antes, otra vez | después | después, otra vez |
-|---|---|---|---|---|
-| en el aire | 12,8 ms (17,9) | 13,2 ms (29,9) | 12,6 ms (15,9) | 13,2 ms (32,6) |
-| en crucero | 12,1 ms (16,0) | 12,7 ms (21,1) | 12,3 ms (16,2) | 12,4 ms (18,5) |
+| ×4 | antes | antes, otra vez | después | después, otra vez | con una pasada | con una pasada, otra vez |
+|---|---|---|---|---|---|---|
+| en el aire | 12,8 ms (17,9) | 13,2 ms (29,9) | 12,6 ms (15,9) | 13,2 ms (32,6) | 13,4 ms (27,6) | 13,3 ms (29,6) |
+| en crucero | 12,1 ms (16,0) | 12,7 ms (21,1) | 12,3 ms (16,2) | 12,4 ms (18,5) | 12,8 ms (30,1) | 12,4 ms (16,4) |
 
 Los mismos dibujos antes y después (153 en el aire, 149 en crucero) y los
 mismos triángulos. Lo que cambia es menos que lo que cambian dos vueltas del
@@ -342,7 +342,9 @@ transparente de dos caras en dos pasadas, la de atrás y la de delante, y le pon
 `needsUpdate` al material en cada una (`renderObject` en `WebGLRenderer`). Ahora
 van de una pasada (`forceSinglePass`), que una placa plana no necesita ordenar
 sus dos caras, y una prueba mira que ningún material del dibujo vuelva a ser
-transparente de dos caras sin forzarlo.
+transparente de dos caras sin forzarlo. Con eso, las dos vueltas de las
+columnas «con una pasada»: todo dentro, sin `✗` y sin ningún material que se
+recompile, y la captura de Ruvichá igual que antes del arreglo.
 
 Lo que queda en cada imagen es la lectura y la decisión, medidas en node (dos
 millones de imágenes, JAZ 20): **65 ns por imagen lejos de la pérdida** —la
