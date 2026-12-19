@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
+import HUD from "./hud.ts?raw";
 import {
   type Caja,
   colocar,
   correrEnSuFila,
   hastaDondeEnSuSitio,
+  LO_QUE_NO_SE_TAPA,
   pisa,
   RESPIRO,
   tramosLibres,
@@ -255,5 +257,21 @@ describe("correrEnSuFila", () => {
     const estrecha = caja(0, 0, 600, 900);
     const volumen = caja(16, 840, 196, 890);
     expect(correrEnSuFila(caja(83, 858, 271, 958), [volumen], estrecha)).toBeNull();
+  });
+});
+
+/*
+ * **Los carteles entran en la cuenta** (H311). El del cinturón no se toca, y
+ * el reparto solo veía lo que se toca: de pie con ratón, en 600 × 900, el
+ * subtítulo se ponía encima de su mitad de abajo. Lo mira en el navegador
+ * `npm run carteles`; esto mira que lleven la marca que los mete en la cuenta.
+ */
+describe("lo que no se tapa", () => {
+  it("el cartel del cinturón y la luz de llamada del pasaje llevan la marca de lo que no se tapa", () => {
+    const marca = LO_QUE_NO_SE_TAPA.slice(1, -1);
+    for (const que of ["cinturon", "llamada-de-pasaje"]) {
+      const etiqueta = new RegExp(`<div [^>]*data-hud="${que}"[^>]*>`).exec(HUD)?.[0] ?? "";
+      expect(etiqueta, que).toContain(marca);
+    }
   });
 });

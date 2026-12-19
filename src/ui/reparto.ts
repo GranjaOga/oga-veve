@@ -35,6 +35,8 @@
  *   aparta es lo que se lee: la tarjeta de la orden y el cronómetro, que no
  *   dejan su rincón por un botón, **se corren en su fila** hasta el lado del
  *   plano (`correrEnSuFila`) antes de recogerse o esperar.
+ * - **Y los carteles tampoco** (H311): el del cinturón no se toca, pero se lee
+ *   y no se mueve, así que cuenta como lo que se toca (`LO_QUE_NO_SE_TAPA`).
  *
  * Por qué midiendo y no con más CSS: lo que hay que esquivar depende de lo que
  * esté encendido en cada momento —el freno sale al tocar suelo, la barra se
@@ -66,6 +68,24 @@ export const LO_QUE_SE_TOCA =
   'button:not(:disabled), [role="button"], a[href], input, select, textarea, ' +
   "[data-tocable], [data-touch], [data-tel-grande], [data-mcp-rueda], [data-mcp-alt], [data-radio-mando], " +
   "[data-explica]:not([data-explica-fondo])";
+
+/**
+ * **Lo que se lee y no se mueve ni se tapa: los carteles** (ADR 0030, enmienda
+ * H307, la línea de H311). El del cinturón —y la luz de llamada del pasaje,
+ * que es la misma pieza— vive en la columna de la izquierda, debajo de la
+ * cámara y la pausa, y no se toca: no es un botón ni lleva `data-tocable`, y
+ * por eso el reparto no lo veía. De pie con ratón, en 600 × 900 con el
+ * reactor, el subtítulo buscaba fila al otro lado del rincón y se ponía
+ * encima de su mitad de abajo: el cartel que se enciende con el *ding* y que
+ * ya se escondió dos veces detrás de las tarjetas (DESIGN.md §7).
+ *
+ * No va en `LO_QUE_SE_LEE` porque no tiene nada que decidir: no se estrecha,
+ * no cambia de fila y no espera, que un cartel que espera es un timbre sin
+ * cartel. Así que cuenta como lo que se toca —lo demás se aparta de él— y
+ * lleva su marca, `data-no-se-tapa`: lo que se añada mañana con ella entra
+ * solo en la cuenta, como con `data-tocable`.
+ */
+export const LO_QUE_NO_SE_TAPA = "[data-no-se-tapa]";
 
 /** Cómo se comporta cada cosa que se lee cuando choca. */
 export interface PiezaQueSeLee {
@@ -591,7 +611,8 @@ export function repartirLoQueSeLee(
    */
   const svgs = new Map<Element, DOMRect>();
   const tocables: Caja[] = [];
-  for (const el of document.querySelectorAll<HTMLElement>(LO_QUE_SE_TOCA)) {
+  // Y los carteles, que no se tocan y tampoco se tapan: ver `LO_QUE_NO_SE_TAPA`.
+  for (const el of document.querySelectorAll<HTMLElement>(`${LO_QUE_SE_TOCA}, ${LO_QUE_NO_SE_TAPA}`)) {
     if (el.closest("[hidden]")) continue;
     if (leidas.some((l) => l.contains(el) || el.contains(l))) continue;
     // Firefox 98 no lo tiene: ahí, la cuenta a mano.
@@ -831,6 +852,12 @@ export class Repartidor {
           subtree: true,
         });
     }
+    /*
+     * Y los carteles al encenderse y apagarse: el del cinturón se enciende al
+     * despegar y al bajar, con el subtítulo ya puesto donde caerá.
+     */
+    for (const el of this.raiz.querySelectorAll(LO_QUE_NO_SE_TAPA))
+      this.observador.observe(el, { attributes: true, attributeFilter: ["hidden"] });
     addEventListener("resize", this.alCambiarDeTamano);
     document.addEventListener("animationend", this.alEntrar);
     this.pedir(true);
@@ -910,6 +937,7 @@ export class Repartidor {
       const cls = el.className.replace(ESPERA, "").replace(RECOGIDA, "");
       partes.push(`${el.hidden ? 0 : 1}${cls}${d.cuentaSola ? "" : (el.textContent ?? "")}`);
     }
+    for (const el of this.raiz.querySelectorAll<HTMLElement>(LO_QUE_NO_SE_TAPA)) partes.push(el.hidden ? "0" : "1");
     return partes.join("|");
   }
 }
