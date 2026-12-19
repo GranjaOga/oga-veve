@@ -63,7 +63,7 @@ export const CENTRO_DE_LA_RAIZ = centroDeLaMitad(0, 0.5);
  *   sosteniendo y frenando el giro. Pasada la pérdida el ala sigue amortiguada:
  *   cae poco y se para sola.
  * - **Desde la punta**, la tira entera del amortiguamiento de la ficha
- *   (`tiraDelAmortiguamiento`, 0,43 en los tres de flecha): la pérdida empieza
+ *   (`tiraDelAmortiguamiento`, 0,42–0,43 en los tres de flecha): la pérdida empieza
  *   donde está el amortiguamiento y lo lleva consigo. Pasada la pérdida, todo
  *   el amortiguamiento cambia de signo con la pendiente de la curva: autorrota.
  *
@@ -88,7 +88,8 @@ export function dondeEmpiezaEn(ac: Pick<AircraftConfig, "dondeEmpiezaLaPerdida">
  * **La tira que da el amortiguamiento de la ficha**, en fracción de la
  * semienvergadura: con dos tiras de media ala cada una, la recta da
  * `clP = −(η²/2)·CLα`, así que `η = √(2·|clP|/CLα)`. En la avioneta, 0,43.
- * Solo se usa para el derrape: ver `anguloDelDerrape`.
+ * Es la medida del derrape (`anguloDelDerrape`) y el brazo del ala en flecha
+ * (`brazoDeLaPerdida`).
  */
 export function tiraDelAmortiguamiento(aero: { readonly clP: number; readonly clAlpha: number }): number {
   return Math.sqrt((2 * Math.abs(aero.clP)) / aero.clAlpha);
