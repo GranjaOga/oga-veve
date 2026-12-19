@@ -637,7 +637,8 @@ nada.
   encima del cuadro a la izquierda**, con el tutor una fila por encima; **el aviso, arriba, en el sitio de la tarjeta
   de la orden**, que espera mientras dura; y **la columna de mandos en filas** —arriba el gas y el destino, debajo el
   freno y los botones redondos—, que en una de fondo bajaba hasta detrás de las esferas. Desde el asiento, con la
-  brújula del parabrisas, la columna va en una de fondo para no llegar al centro, que es donde cuelga.
+  brújula del parabrisas, la columna va del ancho de su tarjeta más ancha para no llegar al centro, que es donde
+  cuelga.
 - **De pie, con el dedo, no se vuela**: los mandos se esconden y el juego pide girar el teléfono con un dibujo.
   **Salvo de pasaje**, que no se pilota: ahí de pie sale todo lo de tumbado, colocado para una pantalla alta
   («El pasaje, de pie» en `src/style.css`). Arriba la columna de la pausa a la izquierda y los cuatro puntos con el
