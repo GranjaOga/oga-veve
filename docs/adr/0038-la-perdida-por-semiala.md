@@ -187,6 +187,28 @@ contrario al giro; volando, gas y las alas niveladas con el pie. Los ocho salen
 de la pérdida y a los cuarenta segundos están nivelados (menos de 5°) y sin
 girar (menos de 1 °/s).
 
+**Volado en el navegador**, en Taguató sobre Tenerife Norte, a reloj normal,
+con la Intel (`OGA_PUERTO=5694 node scripts/verificar-perdida-por-semiala.mjs
+tenerife-norte <avión> taguato`, sobre 404c49dd): el mismo resbale hacia la
+izquierda tirando despacio, con el pie automático y el amortiguamiento de ese
+peldaño puestos, unas sesenta muestras por segundo.
+
+| | JAZ 20 | JAZ 90 |
+|---|---|---|
+| Suena el avisador | 7,34 s | 5,52 s |
+| Primera semiala en pérdida | la izquierda, a 8,04 s | la izquierda, a 5,82 s |
+| Ahí, el ángulo de cada una (pérdida) | 16,1° y 15,1° (16,0°) | 15,1° y 14,4° (14,9°) |
+| Ahí, el derrape y el alabeo | −6,3° y −5,9° | −7,9° y −4,1° |
+| Bandera de pérdida del avión | 8,52 s | 6,23 s |
+| Alabeo a +0,5, +1 y +1,5 s | −7,5°, −11,0° y −14,7° | −3,8°, −7,7° y −14,9° |
+| El más inclinado en los tres segundos de después | −17,8° | −24,0° |
+| Vuelve a volar, desde que se recupera | en 0,47 s | en 0,48 s |
+| Doce segundos después | sin semiala en pérdida, 1,2° y 0,3 °/s como mucho | sin semiala en pérdida, 2,2° y 0,5 °/s como mucho |
+
+Cae la de barlovento, la de dentro del resbale, en los dos, y la recuperación
+de manual los saca. El avisador suena antes que ninguna semiala, siete décimas
+en la avioneta y tres en el reactor.
+
 **La final con un motor del JAZ 90 en la mesa sale en rojo en 3 de 16.** Es
 `la-final-con-un-motor.test.mjs`, con el piloto del banco de emergencias
 (`verificar-emergencias.mjs`) tal cual. No es fuera de la pérdida: **ese piloto
