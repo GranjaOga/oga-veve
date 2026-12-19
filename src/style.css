@@ -18465,20 +18465,20 @@ oksigenia-access-panel::part(trigger):focus-visible {
   }
 
   /*
-   * **Y con la brújula del parabrisas, la columna en una de fondo** (H301).
-   * En dos de fondo medía 320 y en una pantalla de 600 empezaba en 264, y en
-   * filas mide casi lo mismo: llega al centro del parabrisas, que es donde
-   * cuelga la brújula, y la cámara la baja justo hasta ahí para sacarla de
-   * debajo de la barra (H26q). Quedaba debajo de la tarjeta de los flaps. En
-   * una de fondo la columna mide lo que su tarjeta más ancha, y la brújula
-   * queda a su izquierda; baja unos treinta píxeles más, y lo que se lee,
-   * que empieza debajo, con ella. Bajar la brújula hasta debajo de la
-   * columna se probó en H298 y corta el panel por abajo.
+   * **Y con la brújula del parabrisas, la columna del ancho de su tarjeta
+   * más ancha** (H301). En dos de fondo medía 320 y en una pantalla de 600
+   * empezaba en 264, y en filas mide casi lo mismo: llega al centro del
+   * parabrisas, que es donde cuelga la brújula, y la cámara la baja justo
+   * hasta ahí para sacarla de debajo de la barra (H26q). Quedaba debajo de
+   * la tarjeta de los flaps. Del ancho del destino, la brújula queda a su
+   * izquierda, y sigue en filas: el freno y los flaps juntos. En una de fondo
+   * bajaba 130 píxeles más que en dos, y lo que se lee, que empieza debajo,
+   * llegaba al panel del avión. Bajar la brújula hasta debajo de la columna
+   * se probó en H298 y corta el panel por abajo.
    */
   .hud.hud--cabina.hud--con-brujula .hud__derecha {
-    display: grid;
-    grid-template-columns: auto;
-    width: auto;
+    width: min-content;
+    max-width: none;
   }
 }
 
