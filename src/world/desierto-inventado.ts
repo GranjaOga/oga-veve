@@ -404,19 +404,30 @@ export function pintarDesierto(
   sol: number,
   /** Cuánto de franja de pista, de cero a uno. */
   franja: number,
+  /**
+   * Cuánto de explanada alrededor de la pista, de cero a uno: el reg
+   * nivelado, sin lenguas de arena. Ver abajo.
+   */
+  explanada: number,
   out: Color,
 ): void {
   // El reg, más claro o más oscuro según la mancha: la grava no es pareja.
   out.copy(REG_OSCURO).lerp(REG_CLARO, clamp01(variacion * 1.4 - 0.2));
   // Y sobre la grava, las lenguas de arena que el viento arrastra por el reg:
-  // largas a lo largo de él y estrechas de través, claras sobre lo oscuro. Son
-  // las «sand streaks» que se ven desde el aire en cualquier reg, y vuelven a
+  // más largas a lo largo de él que de través, claras sobre lo oscuro. Son las
+  // «sand streaks» que se ven desde el aire en cualquier reg, y vuelven a
   // decir de dónde sopla. Con el reg liso, en final no había nada que mirar
   // más que la pista.
+  //
+  // Cortas, y no las cintas de kilómetro y medio de la primera tanda de fotos:
+  // el viento de las dunas es el de la pista, así que en final las cintas
+  // corrían paralelas a ella, claras como su franja, y a dos kilómetros se
+  // veían cinco pistas en vez de una. Por lo mismo, no hay lenguas en la
+  // explanada de alrededor de la pista: el reg nivelado de un campo de verdad.
   const a = x * p.va[0] + z * p.va[1];
   const c = x * p.traves[0] + z * p.traves[1];
-  const lengua = suave(0.52, 0.72, p.ruido.fbm(a / 1700 + 5.5, c / 120 - 3.3, 3));
-  if (lengua > 0) out.lerp(ARENA_COSTA, lengua * 0.55 * (1 - piezas.meseta));
+  const lengua = suave(0.55, 0.74, p.ruido.fbm(a / 800 + 5.5, c / 180 - 3.3, 3));
+  if (lengua > 0) out.lerp(ARENA_COSTA, lengua * 0.45 * (1 - piezas.meseta) * (1 - explanada));
 
   // La arena, que enrojece hacia el este, con su seno más gris.
   if (piezas.erg > 0) {

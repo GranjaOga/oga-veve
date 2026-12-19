@@ -2500,6 +2500,17 @@ export class Terrain {
         smoothFalloff(largo, runway.length / 2 + 60, runway.length / 2 + 110)
       );
     };
+    /** Y la explanada del desierto, más ancha: ver `pintarDesierto`. */
+    const explanadaEn = (x: number, z: number): number => {
+      const dx = x - runway.x;
+      const dz = z - runway.z;
+      const largo = Math.abs(dx * pistaSin + dz * pistaCos);
+      const ancho = Math.abs(dx * pistaCos - dz * pistaSin);
+      return (
+        smoothFalloff(ancho, 150, 320) *
+        smoothFalloff(largo, runway.length / 2 + 200, runway.length / 2 + 450)
+      );
+    };
 
     for (let row = 0; row < resolution; row++) {
       for (let col = 0; col < resolution; col++) {
@@ -2537,6 +2548,7 @@ export class Terrain {
             variation,
             this.sunlightAt(row, col, sun),
             franjaEn(x, z),
+            explanadaEn(x, z),
             tint,
           );
           colours[index * 3] = tint.r;
