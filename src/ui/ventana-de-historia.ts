@@ -44,18 +44,17 @@
  * ## Y no tapa nada aunque lo de alrededor cambie
  *
  * Va debajo de todo lo demás del HUD —`z-index: -1` dentro de él, encima del
- * mundo— y sin recoger dedos, así que lo que se encienda mientras está puesta
- * sale por encima y el dedo llega a su mando. Pero eso solo vale mientras se
- * va: **lo que sale después no se queda debajo de la foto** (H310). En la
- * esquina, mientras está puesta, se mira de nuevo cada vez que cambia lo que se
- * lee —la tarjeta de la orden, la lámpara de la torre, el aviso, el
- * subtítulo—, lo que el HUD esconde o enseña y el tamaño de la pantalla; y si
- * algo le ha caído encima, **se aparta**: se va con su fundido y vuelve a su
- * sitio en cuanto ese sitio queda libre, si la historia sigue sonando. No se
- * recoloca en otro sitio: lo que acaba de salir es lo que hay que leer, y una
- * foto que cruza al otro lado del cuadro en ese momento se lleva la mirada.
- * Lo que dice qué hacer manda sobre lo que cuenta una historia. Ver
- * `queHaceLaFoto` y `vigilarLaEsquina`.
+ * mundo— y sin recoger dedos, así que el dedo llega siempre al mando. Y **lo
+ * que sale después no se queda debajo de la foto** (H310): en la esquina,
+ * mientras está puesta, se mira de nuevo cada vez que cambia lo que se lee —la
+ * tarjeta de la orden, la lámpara de la torre, el aviso, el subtítulo—, lo que
+ * el HUD esconde o enseña y el tamaño de la pantalla; y si algo le ha caído
+ * encima, **se aparta**: se va en el acto y vuelve a su sitio con su fundido en
+ * cuanto ese sitio queda libre, si la historia sigue sonando. No se recoloca
+ * en otro sitio: lo que acaba de salir es lo que hay que leer, y una foto que
+ * cruza al otro lado del cuadro en ese momento se lleva la mirada. Lo que dice
+ * qué hacer manda sobre lo que cuenta una historia. Ver `queHaceLaFoto` y
+ * `vigilarLaEsquina`.
  *
  * ## Cristal sin `backdrop-filter`
  *
@@ -980,9 +979,14 @@ export class VentanaDeHistoria implements PonerYQuitar {
   }
 
   /**
-   * Se va con su fundido, el de siempre: va por debajo de todo el HUD, así que
-   * lo que acaba de salir ya se lee encima mientras se funde. Se sigue mirando,
-   * para volver.
+   * **Se va en el acto, sin fundido**, en el fotograma en que se ve que algo la
+   * pisa: lo que acaba de salir sale de golpe y se lee ya, y con el fundido de
+   * siempre quedaba más de medio segundo encima de una foto que se iba. En
+   * carteles, la tarjeta de la orden más larga, que el reparto lleva a su sitio
+   * un momento después de salir, seguía debajo de la foto a medio fundir
+   * (opacidad 0,09) cuando se miró. Es lo que hace la lámina cuando su camino
+   * pisa lo que no se tapa (H31a): se apaga de golpe. Vuelve con su fundido.
+   * Se sigue mirando, para volver.
    */
   private apartar(): void {
     const { caja } = this;
@@ -993,10 +997,7 @@ export class VentanaDeHistoria implements PonerYQuitar {
     this.dondeQuedo = null;
     this.ultimo = `${foto.clave}: apartada, le salió algo encima`;
     caja.classList.remove("historia--puesta");
-    const vez = this.vez;
-    setTimeout(() => {
-      if (vez === this.vez && this.apartada && !this.dondeQuedo) caja.hidden = true;
-    }, FUNDIDO);
+    caja.hidden = true;
   }
 
   /** A su sitio, con su fundido, como recién puesta. */
