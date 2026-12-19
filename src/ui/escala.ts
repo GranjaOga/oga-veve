@@ -121,8 +121,15 @@ function topeDeLaColumna(raiz: HTMLElement): string | null {
   if (!columna || columna.offsetHeight <= 0) return null;
   const escala = escalaDe(raiz);
   const caja = columna.getBoundingClientRect();
-  // Lo de dentro y no solo la caja, que en dos de fondo las tarjetas se salen.
+  /*
+   * Lo de dentro y no solo la caja, que en dos de fondo las tarjetas se salen;
+   * pero solo lo que va con ella. Con el dedo el freno es de pulgar y va fijo
+   * abajo a la derecha: contado, la columna medía hasta el borde y en la
+   * tablet de 1280 × 800 subía hasta la barra, con la lámpara encima de la
+   * tarjeta de la orden.
+   */
   const piezas = [...columna.children]
+    .filter((h) => !["fixed", "absolute"].includes(getComputedStyle(h).position))
     .map((h) => h.getBoundingClientRect())
     .filter((h) => h.width > 0 && h.height > 0);
   const izq = Math.min(caja.left, ...piezas.map((h) => h.left));

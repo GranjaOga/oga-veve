@@ -4963,7 +4963,7 @@ button.motor__tecla::after {
   }
 }
 /*
- * **Y de pie con ratón, por debajo de 700 de ancho, a escala también**
+ * **Y de pie con ratón, por debajo de 600 de ancho, a escala también**
  * (ADR 0030, enmienda H307). De pie lo que falta es ancho, y en 500 × 800 con
  * el reactor no cabía casi nada de lo de abajo: la barra en seis pisos, el
  * tren, los aerofrenos y los flaps dentro de la franja del asa del cuadro, el
@@ -4979,17 +4979,35 @@ button.motor__tecla::after {
  * queda como estaba: con la escala sin el zoom, lo que se divide por ella se
  * saldría de la pantalla.
  *
- * **Y por debajo de 700, no de 600** (H309). 600 × 900 cabía en el puesto,
- * pero no con lo que se lee encendido: la radio parte la barra en cinco pisos
- * (acaba en 317 y no en 176) y el aviso va debajo, hasta 389; de ahí al asa
- * del cuadro, en 590, quedaban 201 píxeles para una columna de mandos de 227.
- * La columna ya no baja detrás del cuadro (`--columna-tope`), pero así subía
- * hasta la fila del aviso, que no espera, y no había otra fila donde ponerlo
- * entero. En 700 × 1000 caben sin escala, y 600 × 900 a 0,8 es para el HUD
- * una de 750 × 1.125.
+ * **Y de 600 a 699, a 0,9** (H309). 600 × 900 cabía en el puesto, pero no
+ * con lo que se lee encendido: la radio parte la barra en cinco pisos (acaba
+ * en 317 y no en 176) y el aviso va debajo, hasta 389; de ahí al asa del
+ * cuadro, en 590, quedaban 201 píxeles para una columna de mandos de 227. La
+ * columna ya no baja detrás del cuadro (`--columna-tope`), pero así subía
+ * hasta la fila del aviso, que no espera, y el reparto se lo llevaba encima
+ * de las esferas. A 0,9 es para el HUD una de 667 × 1.000, con alto para los
+ * tres. A 0,8 cabía también, pero con 750 de ancho la tarjeta de la orden más
+ * larga se corría entera al lado de la columna, en un palillo de diez líneas,
+ * y el subtítulo se quedaba sin fila. En 700 × 1000 caben sin escala.
  */
+@supports (zoom: 0.9) {
+  @media (orientation: portrait) and (pointer: fine) and (min-width: 600px) and (max-width: 699px) and (min-height: 641px) {
+    .hud {
+      --escala: 0.9;
+      zoom: var(--escala);
+    }
+
+    .hud .cuadro {
+      width: min(
+        calc(100vw / var(--escala) - 16px),
+        1400px,
+        calc(var(--cuadro-alto) * var(--cuadro-proporcion))
+      );
+    }
+  }
+}
 @supports (zoom: 0.8) {
-  @media (orientation: portrait) and (pointer: fine) and (max-width: 699px) and (min-height: 641px) {
+  @media (orientation: portrait) and (pointer: fine) and (max-width: 599px) and (min-height: 641px) {
     .hud {
       --escala: 0.8;
       zoom: var(--escala);
