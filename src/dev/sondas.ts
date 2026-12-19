@@ -1671,6 +1671,15 @@ export function abrirLaVentanaDePruebas(juego: Game): void {
     vista: () => juego.cameraMode,
     /** **Las gafas de física**, puestas o quitadas, como su botón: dice si las hay. Ver `ponerGafasDeFisica`. */
     gafasDeFisica: (puestas: boolean) => juego.ponerGafasDeFisica(puestas),
+    /**
+     * **Las dos semialas del último paso**, como las leerán las gafas: el ángulo y el
+     * `C_L` de cada una, si ha pasado su pérdida y lo que suma esa pérdida. Copia, que
+     * el modelo reescribe el suyo en cada paso. Ver `flight/semialas.ts`.
+     */
+    semialas: () => {
+      const f = juego.flight.fuerzas?.();
+      return f ? structuredClone(f.semialas) : null;
+    },
     /** Y ponerse en una, sin ir pulsando la tecla a ciegas. Para el banco. */
     /** **Poner un plano de la escena de pasaje** a mano, o `null` para dejarla: ver `planoForzadoParaBanco`. */
     ponerPlano: (plano: Plano | null) => {
