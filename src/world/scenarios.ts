@@ -52,6 +52,7 @@ import type { Laguna } from "./lagunas";
 import type { Mano } from "./circuito";
 import { deFrente, type Meteo } from "./meteo";
 import type { IslaInventada } from "./isla-inventada";
+import type { DesiertoInventado } from "./desierto-inventado";
 
 export interface TerrainBand {
   /** Altitud a la que empieza la banda, en metros. */
@@ -171,6 +172,13 @@ export interface Scenario {
    * la misma semilla, la misma isla. Ver `ISLA_YVYTY`.
    */
   isla?: IslaInventada;
+  /**
+   * **El desierto inventado**, si este escenario es uno: el relieve y el color
+   * salen de `desierto-inventado.ts` —las dunas con su viento, el reg, la
+   * meseta, el uadi—, y no del ruido suelto ni de las bandas. Ver
+   * `DESIERTO_YVYKUITY`.
+   */
+  desierto?: DesiertoInventado;
   bands: readonly TerrainBand[];
   water: number;
   /** Color del rebote del suelo para el relleno hemisférico. */
@@ -641,6 +649,104 @@ export const ISLA_YVYTY: Scenario = {
   runway: { x: -2420, z: 2340, heading: 130, length: 1000, width: 23, firme: 0x4a4744 },
   // La de los demás inventados, que viven bajo el mismo cielo: trece grados
   // oeste. Con 130° verdaderos, 143° magnéticos: la 14 y la 32.
+  magneticVariation: 13,
+};
+
+/**
+ * Desierto Yvyku'ity — un desierto de costa, **inventado**.
+ *
+ * El segundo de los inventados que pide el issue #14. No es ningún desierto de
+ * verdad ni lleva el nombre de ninguno: «yvyku'i» es «arena» en guaraní
+ * —literalmente «tierra molida», *yvy* más *ku'i*—, y el sufijo «-ty» hace
+ * colectivos de lugar, como *avatity*, el maizal, o *kapi'ity*, el pastizal.
+ * «Yvyku'ity» es el arenal, y eso es lo que es. Las dos piezas, en el
+ * Wikcionario en inglés, entradas «yvyku'i» y «-ty» (guaraní paraguayo).
+ *
+ * Lo que se enseña dentro es lo de siempre —el viento, el circuito, la toma—
+ * y lo que trae de nuevo es lo que trae un desierto:
+ *
+ * - **El viento que se ve en el suelo.** Las dunas las forma el viento de
+ *   siempre, y se leen como una manga de viento del tamaño del paisaje: la
+ *   cara tendida mira a donde viene, la de caída a donde va. Es el mismo
+ *   viento del parte, el del sursudoeste que manda en la costa del Namib, y
+ *   por eso la pista corre de cara a él.
+ * - **El calor.** Treinta y cinco grados a mediodía: las térmicas del modelo
+ *   suben con todo, y con el aire tan seco el nivel de condensación queda a
+ *   cuatro kilómetros, por encima de donde llegan: térmicas sin cúmulo, las
+ *   «azules» de los manuales de vuelo a vela. Se sube sin nube que lo avise.
+ *   Y la pista larga para una avioneta, porque con ese calor el avión corre
+ *   más antes de irse al aire.
+ * - **Lo que se ve desde el aire**: el erg, el reg, la meseta con su escarpe,
+ *   el uadi y la hoya blanca donde muere. Ver `desierto-inventado.ts`.
+ *
+ * Sin indicativo OACI, como la isla: inventarse uno es inventarse el de
+ * alguien. Y sin aves: las de Paraguay no viven aquí, y las de un desierto así
+ * no están escritas.
+ */
+export const DESIERTO_YVYKUITY: Scenario = {
+  id: "desierto-yvykuity",
+  nameKey: "scenario.desiertoYvykuity.name",
+  pais: "inventado",
+  // El viento que formó las dunas, el del parte: del sursudoeste. Y el aire
+  // seco y caliente de un desierto a mediodía: treinta y cinco grados con el
+  // rocío a tres.
+  vientoDominante: { vientoDe: 200, vientoKt: 14, temp: 35, rocio: 3 },
+  seed: 20261219,
+  size: 14000,
+  segments: 384,
+  // Lo más alto, la tapa de la meseta: para quien divide por esto, como la
+  // vegetación.
+  reliefHeight: 260,
+  reliefScale: 1,
+  ridgeMix: 0,
+  waterLevel: 2,
+  riverWidth: 0,
+  desierto: {
+    vientoDeLasDunas: 200,
+    costa: { oeste: -5200, lado: 6300 },
+    reg: { cota: 60, subida: 6 },
+    // Al norte y al oeste de la pista, hasta el mar.
+    erg: { centro: [-1500, -3100], semiejes: [6400, 4300], alto: 38, separacion: 560 },
+    // Al sudeste: el escarpe mira a la pista desde dos kilómetros y pico.
+    meseta: { centro: [3700, 3900], semiejes: [1800, 1150], eje: 50, alto: 150 },
+    // Sale de la meseta por su cañón, cruza el reg al este de la pista y se
+    // mete entre las dunas hasta la hoya, bajo la final de la 21.
+    uadi: [
+      [4200, 4400],
+      [3600, 3700],
+      [2900, 2700],
+      [2400, 1500],
+      [2050, 300],
+      [1750, -500],
+      [1550, -1000],
+    ],
+    vlei: { x: 1550, z: -1000, radio: 480 },
+  },
+  // Las bandas no pintan el desierto —lo pinta `pintarDesierto`—, pero las
+  // leen la ficha del hangar y la carta: el fondo del mar, la playa, el reg,
+  // la arena y la arenisca de la meseta.
+  bands: [
+    { from: -300, colour: 0x3a5a5e },
+    { from: 2, colour: 0xb19d7c },
+    { from: 8, colour: 0x6c5a48 },
+    { from: 90, colour: 0xa8744a },
+    { from: 180, colour: 0x7d4c33 },
+  ],
+  // El Atlántico frío de la costa del Namib, verdoso.
+  water: 0x386a78,
+  fill: 0x8a7458,
+  // Cielo seco, de un azul más hondo arriba, y el horizonte pálido de polvo:
+  // la calima que deja el viento que mueve la arena.
+  sky: { horizon: 0xebe3d3, zenith: 0x3f84cc },
+  fog: { colour: 0xe0d5c1, density: 0.000045 },
+  // En el reg, a sesenta y pico metros. Mil doscientos: con treinta y cinco
+  // grados el avión corre más antes de irse al aire.
+  //
+  // Y el firme oscuro en su franja clara, como en la isla: una raya clara con
+  // otra oscura dentro es lo que se ve de una pista en final a dos kilómetros.
+  runway: { x: 500, z: 2400, heading: 200, length: 1200, width: 23, firme: 0x4a4642 },
+  // La de los demás inventados, que viven bajo el mismo cielo: trece grados
+  // oeste. Con 200° verdaderos, 213° magnéticos: la 21 y la 03.
   magneticVariation: 13,
 };
 
@@ -2810,6 +2916,7 @@ export const SCENARIOS: readonly Scenario[] = [
   VALLE_CORDILLERA,
   CHACO,
   ISLA_YVYTY,
+  DESIERTO_YVYKUITY,
   YVYTU_RAPE,
   PETTIROSSI,
   GUARANI,
