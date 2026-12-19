@@ -4954,6 +4954,42 @@ button.motor__tecla::after {
   }
 }
 /*
+ * **Y de pie con ratón, por debajo de 600 de ancho, a escala también**
+ * (ADR 0030, enmienda H307). De pie lo que falta es ancho, y en 500 × 800 con
+ * el reactor no cabía casi nada de lo de abajo: la barra en seis pisos, el
+ * tren, los aerofrenos y los flaps dentro de la franja del asa del cuadro, el
+ * freno sobre el cuadro, la lámpara sobre el altavoz y el aviso en dos
+ * líneas. No era una pieza: al lado de la columna de mandos, que mide lo que
+ * miden el gas y el destino lado a lado, a lo que se lee le quedaban 162
+ * píxeles. Es lo de las pantallas bajas con el ancho, y se resuelve igual: el
+ * mismo reparto de 600 × 900, que cabe entero, dibujado más pequeño. A 0,8 una
+ * ventana de 500 × 800 es para el HUD una de 625 × 1.000, entre las de 600 y
+ * 700 de ancho, que ya caben. Sin dedo no hay yema que guardar: un botón
+ * de 38 píxeles se acierta con el ratón. Y solo de 641 de alto para arriba,
+ * que por debajo manda el corte de alto. Donde no hay `zoom` (Firefox 98) se
+ * queda como estaba: con la escala sin el zoom, lo que se divide por ella se
+ * saldría de la pantalla.
+ */
+@supports (zoom: 0.8) {
+  @media (orientation: portrait) and (pointer: fine) and (max-width: 599px) and (min-height: 641px) {
+    .hud {
+      --escala: 0.8;
+      zoom: var(--escala);
+    }
+
+    /* Y el cuadro, de lado a lado igual: de pie lo que manda es el ancho de la
+       pantalla, y en los píxeles del HUD es ese ancho dividido por la escala.
+       Sin dividir se quedaba en ocho décimas de la pantalla. */
+    .hud .cuadro {
+      width: min(
+        calc(100vw / var(--escala) - 16px),
+        1400px,
+        calc(var(--cuadro-alto) * var(--cuadro-proporcion))
+      );
+    }
+  }
+}
+/*
  * La escala vale también **sin dedo**: una ventana de portátil a media altura
  * tiene el mismo problema que un teléfono, y la tarjeta del destino se le iba
  * igual por debajo. Lo que es solo del dedo es la reserva de los pulgares.
@@ -5150,6 +5186,21 @@ button.motor__tecla::after {
    encima del cartel, pidiendo que se tocara lo que no se puede pilotar. */
 @media (pointer: coarse) and (orientation: portrait) {
   .pad {
+    visibility: hidden;
+  }
+
+  /*
+   * **Y lo de arriba que se toca: la barra, la columna de la pausa y la
+   * vuelta y el tiempo** (H307). De pie con el dedo la barra va encajonada
+   * entre las franjas de los pulgares y baja en columna por el medio de la
+   * pantalla, que desde el asiento es el parabrisas, y la vuelta y el tiempo
+   * llegan hasta el centro en una pantalla de 400. Ahí cuelga la brújula de la
+   * avioneta, y la cámara no tiene dónde bajarla: la columna de la barra llega
+   * casi al borde de abajo. Debajo del cartel nada de eso se puede tocar, así
+   * que no asoma; ocupa su sitio igual. De pasaje no sale el cartel y la barra
+   * tiene su fila («El pasaje, de pie»).
+   */
+  :root:not(.con-pasaje) :is(.hud__arriba, .hud__vistas, .antes) {
     visibility: hidden;
   }
 }

@@ -169,8 +169,8 @@ const PANTALLAS = [
   [780, 360, "dedo"],
   [864, 330, "dedo"],
   /*
-   * **Y una ventana de pie con ratón** (H298), la única de la lista sin dedo
-   * y por debajo de 850 de ancho. De pie con el dedo sale el cartel de
+   * **Y una ventana de pie con ratón** (H298), la primera de la lista sin
+   * dedo y por debajo de 850 de ancho. De pie con el dedo sale el cartel de
    * girar, y con el dedo la franja de la palanca aparta la barra de la
    * esquina; sin dedo no hay ni lo uno ni lo otro, y la barra caía debajo de
    * la columna de la cámara sin que nada lo mirase. Hasta H298 se miraba
@@ -178,6 +178,14 @@ const PANTALLAS = [
    * el reactor: ahora pasa por todo, y en los dos juegos.
    */
   [600, 900],
+  /*
+   * **Y la más estrecha de pie con ratón** (H307). En 600 × 900 cabía todo
+   * desde H301, y en 500 × 800, con el reactor, no: la barra en seis pisos,
+   * el tren, los aerofrenos y los flaps dentro de la franja del asa del
+   * cuadro, el freno sobre el cuadro y la lámpara sobre el altavoz. Se miraba
+   * solo pidiéndola con `OGA_PANTALLA`, y así se quedó sin arreglar.
+   */
+  [500, 800],
 ];
 
 /*
@@ -203,8 +211,8 @@ const JUEGOS = [
  * `OGA_TRAMO=taguato` si se quiere uno solo de los dos juegos. Con
  * `OGA_FOTOS`, una foto de cada manera en que coincide lo que se lee. Una
  * pedida que no está en la lista se mira igual (H301): las ventanas de pie
- * de 500 × 800, 700 × 1000 y 820 × 1100 no van en cada tanda, pero se miran
- * así cuando se toca lo de abajo.
+ * de 700 × 1000 y 820 × 1100 no van en cada tanda, pero se miran así cuando
+ * se toca lo de abajo.
  */
 const SOLO_PANTALLAS = process.env.OGA_SOLO === "pantallas";
 /*
@@ -798,6 +806,18 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
       gira ? `tapa ${gira.tapa ? "todo" : "a medias"}, ${gira.delante ? "por delante" : "por detrás"}` : "no está",
       "de pie no cabe la palanca, el motor y el cuadro: se pide girarla con un dibujo",
     );
+    /*
+     * **Y detrás del cartel, desde el asiento de la avioneta, la brújula
+     * libre** (H307). De pie con el dedo la barra, encajonada entre las
+     * franjas de los pulgares, bajaba en columna por el medio de la pantalla,
+     * y la brújula quedaba debajo de la baliza en 565 × 641 y del rótulo en
+     * 400 × 780. Lo tapaba el cartel, y este bucle no llegaba ahí.
+     */
+    if (juego.avion === "jaz-20") {
+      await page.evaluate(() => globalThis.__oga?.ponerVista?.("cockpit"));
+      await page.waitForTimeout(500);
+      await mirarLaBrujulaDelParabrisas(page, donde0);
+    }
     await page.close();
     continue;
   }
@@ -1251,50 +1271,7 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
      * flaps (H298). En cada pantalla: nada de lo que se toca —la columna, la
      * barra, la esquina, el volumen y la tarjeta de la orden— encima de ella.
      */
-    if (vista === "cockpit" && juego.avion === "jaz-20") {
-      // La brújula sale con el modelo de Blender, que llega después del juego.
-      const conBrujula = await page
-        .waitForFunction(() => !!globalThis.__oga?.juegoParaTrazas?.()?.hud?.cajaDeLaBrujula, null, {
-          timeout: 30000,
-        })
-        .then(() => true)
-        .catch(() => false);
-      // Su caja se mide dos veces por segundo, y la columna se recoloca al saberla.
-      await page.waitForTimeout(1200);
-      const brujula = await page.evaluate(() => {
-        const b = globalThis.__oga?.juegoParaTrazas?.()?.hud?.cajaDeLaBrujula;
-        if (!b) return null;
-        const r = { left: b.izq, top: b.arr, right: b.der, bottom: b.aba };
-        const pisa = (x, y) =>
-          Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 &&
-          Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 1;
-        const seVe = (e) => {
-          if (e.closest("[hidden]")) return false;
-          const cs = getComputedStyle(e);
-          if (cs.display === "none" || cs.visibility === "hidden") return false;
-          const c = e.getBoundingClientRect();
-          return c.width > 2 && c.height > 2;
-        };
-        const nombre = (e) => e.dataset?.hud ?? String(e.className).split(" ")[0];
-        const encima = [
-          ...document.querySelectorAll(
-            ".hud__derecha > *, .hud__arriba button, .hud__arriba .tarjeta, .hud__vistas button, .antes button, [data-hud='volumen-caja'], [data-hud='senal']",
-          ),
-        ]
-          .filter(seVe)
-          .filter((e) => pisa(e.getBoundingClientRect(), r))
-          .map(nombre);
-        return { caja: [b.izq, b.arr, b.der, b.aba].map(Math.round), encima: [...new Set(encima)] };
-      });
-      comprobar(
-        `${donde} en cabina: nada de lo que se toca pisa la brújula del parabrisas`,
-        conBrujula && !!brujula && brujula.encima.length === 0,
-        !brujula
-          ? "no se midió la brújula"
-          : `${brujula.encima.join(" · ") || "libre"} (brújula en ${brujula.caja.join(",")})`,
-        "la brújula se lee desde el asiento, y un botón encima la tapa justo donde se mira",
-      );
-    }
+    if (vista === "cockpit" && juego.avion === "jaz-20") await mirarLaBrujulaDelParabrisas(page, donde);
   }
 
   /*
@@ -2512,6 +2489,58 @@ async function medirAvisoYLampara() {
   } finally {
     await page.close();
   }
+}
+
+/**
+ * **Desde el asiento de la avioneta, nada de lo que se toca encima de la
+ * brújula del parabrisas** (H301): la columna, la barra, la esquina, el
+ * volumen y la tarjeta de la orden. Con la página ya en cabina. De pie con el
+ * dedo también (H307), con el cartel de girar delante: el cartel no cuenta,
+ * que la brújula que hay detrás es la que se ve al tumbar el teléfono.
+ */
+async function mirarLaBrujulaDelParabrisas(page, donde) {
+  // La brújula sale con el modelo de Blender, que llega después del juego.
+  const conBrujula = await page
+    .waitForFunction(() => !!globalThis.__oga?.juegoParaTrazas?.()?.hud?.cajaDeLaBrujula, null, {
+      timeout: 30000,
+    })
+    .then(() => true)
+    .catch(() => false);
+  // Su caja se mide dos veces por segundo, y la columna se recoloca al saberla.
+  await page.waitForTimeout(1200);
+  const brujula = await page.evaluate(() => {
+    const b = globalThis.__oga?.juegoParaTrazas?.()?.hud?.cajaDeLaBrujula;
+    if (!b) return null;
+    const r = { left: b.izq, top: b.arr, right: b.der, bottom: b.aba };
+    const pisa = (x, y) =>
+      Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 &&
+      Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 1;
+    const seVe = (e) => {
+      if (e.closest("[hidden]")) return false;
+      const cs = getComputedStyle(e);
+      if (cs.display === "none" || cs.visibility === "hidden") return false;
+      const c = e.getBoundingClientRect();
+      return c.width > 2 && c.height > 2;
+    };
+    const nombre = (e) => e.dataset?.hud ?? String(e.className).split(" ")[0];
+    const encima = [
+      ...document.querySelectorAll(
+        ".hud__derecha > *, .hud__arriba button, .hud__arriba .tarjeta, .hud__vistas button, .antes button, [data-hud='volumen-caja'], [data-hud='senal']",
+      ),
+    ]
+      .filter(seVe)
+      .filter((e) => pisa(e.getBoundingClientRect(), r))
+      .map(nombre);
+    return { caja: [b.izq, b.arr, b.der, b.aba].map(Math.round), encima: [...new Set(encima)] };
+  });
+  comprobar(
+    `${donde} en cabina: nada de lo que se toca pisa la brújula del parabrisas`,
+    conBrujula && !!brujula && brujula.encima.length === 0,
+    !brujula
+      ? "no se midió la brújula"
+      : `${brujula.encima.join(" · ") || "libre"} (brújula en ${brujula.caja.join(",")})`,
+    "la brújula se lee desde el asiento, y un botón encima la tapa justo donde se mira",
+  );
 }
 
 /** Corre en la página: lo que se lee desde el asiento contra la brújula, y el cuadro. */
