@@ -290,6 +290,13 @@ par, con la vuelta que da el aire en el borde del núcleo (`torbellinosDelAvion`
 Por las dos corren rayitas, que son aire: se van hacia atrás a la velocidad del avión y, en el torbellino, giran lo
 que gira el aire. Las dos mallas están hechas una vez y las dobla el sombreador; cuatro dibujos.
 
+Y **las dos semialas** (`src/world/semialas-de-las-gafas.ts`; ADR 0039, enmienda H306), en todos los peldaños con
+gafas: cada semiala pintada encima del ala, siguiendo la planta del modelo, con los colores de la cuña sobre su propio
+ángulo —ámbar `#ffb02e`, rojo `#ff3b30`, los de la cabina—, translúcida para que se vea qué ala es; verde no se pinta,
+así que lejos de la pérdida no hay nada. La que ha pasado su pérdida, rayada con franjas de tinta de la raíz a la punta.
+El par de alabeo de esa pérdida, una flecha curva celeste alrededor del fuselaje, de frente desde detrás, que baja hacia
+el ala que cae. Desde Taguató, el ángulo de cada semiala encima de ella, en su color y con el contorno de tinta.
+
 **El panel: la concha** (`src/ui/concha.ts`). Todos los paneles tienen la misma anatomía, para que aprender uno sea
 aprenderlos todos: cabecera con **el mismo dibujo del botón que la abre** (28 px, en `--ocre-tinta`) y el título (19
 px); cuerpo, que es lo único que rueda; y la fila de acciones abajo a la derecha, con la principal la última, que es

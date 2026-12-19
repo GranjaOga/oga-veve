@@ -121,7 +121,8 @@ export interface Semiala {
 }
 
 /**
- * **Las dos semialas en un paso**, lo que leerán las gafas de física.
+ * **Las dos semialas en un paso**, lo que leen las gafas de física
+ * (`lecturaDeLasSemialas` en `flight/gafas-de-fisica.ts`).
  *
  * Los dos ángulos y los dos `C_L` salen siempre, también lejos de la pérdida,
  * porque es lo que ve cada semiala; el alabeo y la guiñada son solo lo que

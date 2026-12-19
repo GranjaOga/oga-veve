@@ -34,7 +34,7 @@ import { ARCO_DE_DENTRO, ARCO_HASTA, type ArcosDelCabeceo, type Flecha } from ".
 
 export type NombreDeFuerza = "sustentacion" | "peso" | "empuje" | "resistencia";
 
-const COLORES: Readonly<Record<NombreDeFuerza, number>> = {
+export const COLORES: Readonly<Record<NombreDeFuerza, number>> = {
   sustentacion: 0x6fcff5,
   peso: 0xc98d52,
   empuje: 0xf2f5f7,
@@ -42,7 +42,7 @@ const COLORES: Readonly<Record<NombreDeFuerza, number>> = {
 };
 
 /** El contorno, el negro de la pantalla de la cabina. */
-const CONTORNO = 0x0b0d10;
+export const CONTORNO = 0x0b0d10;
 
 /** Por debajo de esto, m, la flecha no se dibuja: un punto no es una fuerza. */
 const MINIMA = 0.05;
@@ -119,8 +119,8 @@ class UnaFlecha {
 const TRAMOS = 72;
 const LADOS = 6;
 /** El grueso del tubo y de su contorno, y lo que mide la punta, en veces el radio del arco. */
-const TUBO = 0.045;
-const TUBO_BORDE = 0.07;
+export const TUBO = 0.045;
+export const TUBO_BORDE = 0.07;
 const PUNTA_LARGO = 0.3;
 const PUNTA_ANCHO = 0.12;
 /** Por debajo de estos grados el arco no se dibuja: un par que no se ve no se dibuja. */
@@ -141,7 +141,7 @@ function puntoDelArco(fi: number, out: Vector3): Vector3 {
  * índices tramo a tramo para cortarlo con `drawRange` y los triángulos con la
  * cara hacia fuera.
  */
-function tuboDelArco(grueso: number): BufferGeometry {
+export function tuboDelArco(grueso: number): BufferGeometry {
   const total = (ARCO_HASTA * Math.PI) / 180;
   const pos = new Float32Array((TRAMOS + 1) * LADOS * 3);
   const c = new Vector3();
@@ -173,7 +173,7 @@ function tuboDelArco(grueso: number): BufferGeometry {
 /** Cuántos índices tiene cada tramo del tubo. */
 const INDICES_POR_TRAMO = LADOS * 6;
 
-class UnArco {
+export class UnArco {
   readonly grupo = new Group();
   private readonly tubo: Mesh;
   private readonly tuboBorde: Mesh;

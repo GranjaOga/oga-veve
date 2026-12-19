@@ -119,6 +119,7 @@ rojo sería dibujar algo que el avión del juego no hace.
    ficha (la de los colores de la cuña), el brazo, si la pérdida por semiala
    está sumando (`cuenta`) y los pares que suma, en N·m. El banco lo lee con
    `__oga.semialas()`. Las gafas no lo dibujan todavía: es la segunda parte.
+   (Ya lo dibujan: ver la enmienda H306, al final.)
 
 ## Lo que cambia y lo que no, medido
 
@@ -257,3 +258,142 @@ umbral del eje de siempre.
 - **Las gafas dibujando las dos semialas**, las voces y el helicóptero: fuera
   de esta parte. El modelo sencillo de Guyrami no tiene fuerzas, así que no
   tiene semialas.
+
+## Enmienda (19-12-2026, H306): las gafas dibujan las dos semialas (#40)
+
+La segunda parte de este encargo: las gafas de física leen `Fuerzas.semialas`
+y pintan cada semiala con lo suyo, sin contar nada que no haya contado el
+modelo en ese paso (`lecturaDeLasSemialas` en `flight/gafas-de-fisica.ts`, el
+dibujo en `world/semialas-de-las-gafas.ts`).
+
+### Lo que se dibuja
+
+- **Cada semiala, pintada encima del ala con los colores de la cuña sobre su
+  propio ángulo** (`estadoDeLaSemiala`): ámbar con menos margen que el de una
+  final (1,3 veces la pérdida de la ficha), roja desde 1,1. Los umbrales son
+  los de la cuña (`umbralesDeLaCuna`, la pérdida de la ficha con esos flaps y
+  sin la red del peldaño), para que una semiala roja y la cuña roja digan lo
+  mismo. **Verde no se pinta**: lejos de la pérdida no hay marca en ninguna
+  ala y el dibujo es el de antes.
+- **La que ha pasado su pérdida, rayada**: roja con franjas oscuras de la raíz a
+  la punta. Las dos semialas de un resbale llegan rojas a la pérdida —la de
+  barlovento solo va un grado por delante—, y lo que las distingue es cuál se ha
+  roto. La bandera es la del modelo (`enPerdida`), con la pérdida de la física
+  de ese paso, que es la que hace caer el ala; en los peldaños con red, la
+  semiala está roja un rato antes de rayarse, igual que la cuña.
+- **El par de alabeo que suma esa pérdida** (`Semialas.alabeo`), como una
+  flecha curva alrededor del fuselaje en el plano de las alas: sale de arriba
+  y baja hacia el ala que cae, y se ve de frente desde la cámara de detrás.
+  Celeste, como la sustentación, que es la que falta de un lado. **Una vuelta
+  entera es el par de una semiala que dejara de sostener del todo**: la mitad
+  del peso en el brazo donde el modelo pone lo que pierde (`brazo·b/2`), así
+  que el arco dice qué parte de una semiala se ha perdido de más en la otra.
+  Medido sin navegador en el resbale de las pruebas, en el segundo y medio
+  después de la primera semiala, llega a 90–125° en los de ala recta y a
+  140–165° en los de flecha. Por debajo de dos grados no se dibuja, como los
+  arcos de cabeceo.
+- **Desde el peldaño de las cifras**, el ángulo de cada semiala en grados,
+  encima de ella, en su color: quien ya lee números ve cuál va más cerca. En
+  los de abajo, solo el dibujo y el color.
+
+Va **en todos los peldaños con gafas** (de Tukã arriba; Guyrami no tiene
+fuerzas): es dibujo, color y movimiento —la marca que aparece, cambia de color
+y se raya, y la flecha que crece hacia el ala que cae mientras el avión se
+tumba—, y se entiende sin leer. Ninguna frase hablada nueva.
+
+**Con las dos semialas igual, las dos igual.** En una pérdida simétrica las dos
+marcas cambian juntas y no hay flecha curva, porque el par es de redondeo.
+
+**La marca sigue la planta del ala de cada modelo**: se mide una vez, de la
+chapa `ala` del modelo pasada a los ejes del avión —la raíz junto al fuselaje y
+la punta, con su borde de ataque y su borde de salida—, así que en los de
+flecha la marca va hacia atrás con el ala. Mientras llega el modelo, con las
+cajas, un rectángulo de la envergadura y la cuerda media.
+
+### Lo que cuesta
+
+Lejos de la pérdida el grupo entero está escondido: cero dibujos. Las mallas se
+hacen una vez por modelo (dos triángulos por semiala, doce las franjas); el
+color cambia solo cuando cambia el estado, el arco se corta con `drawRange`
+como los de cabeceo, y la cifra se reescribe cuando cambia el grado, cuatro
+veces por segundo como mucho. Una prueba vuela doscientas imágenes cambiando de
+estado y comprueba que ninguna malla se rehace ni se vuelve a subir.
+
+Con el banco de rendimiento de las gafas (`OGA_GPU=1 OGA_FISICA=1
+OGA_SITIOS=aire,crucero node scripts/verificar-rendimiento.mjs tenerife-norte`,
+Taguató, la Intel), la mediana por imagen a ×4, la tablet de gama media, con el
+p95 entre paréntesis; «antes» es fc6917c2 en una copia fija, dos vueltas de cada:
+
+| ×4 | antes | antes, otra vez | después | después, otra vez | con una pasada | con una pasada, otra vez |
+|---|---|---|---|---|---|---|
+| en el aire | 12,8 ms (17,9) | 13,2 ms (29,9) | 12,6 ms (15,9) | 13,2 ms (32,6) | 13,4 ms (27,6) | 13,3 ms (29,6) |
+| en crucero | 12,1 ms (16,0) | 12,7 ms (21,1) | 12,3 ms (16,2) | 12,4 ms (18,5) | 12,8 ms (30,1) | 12,4 ms (16,4) |
+
+Los mismos dibujos antes y después (153 en el aire, 149 en crucero) y los
+mismos triángulos. Lo que cambia es menos que lo que cambian dos vueltas del
+mismo código.
+
+**Y un `✗` que salió y se arregló.** Esas dos vueltas del después daban, en el
+aire a ×1, «2 materiales que se recompilan» (1,2 y 1,4 cambios de versión por
+imagen), que el antes no daba. Ese sitio coloca el avión a 36 nudos, cerca de la
+pérdida, y mientras se mide a ×1 las semialas salen pintadas. Eran la marca y
+las franjas: three pinta lo
+transparente de dos caras en dos pasadas, la de atrás y la de delante, y le pone
+`needsUpdate` al material en cada una (`renderObject` en `WebGLRenderer`). Ahora
+van de una pasada (`forceSinglePass`), que una placa plana no necesita ordenar
+sus dos caras, y una prueba mira que ningún material del dibujo vuelva a ser
+transparente de dos caras sin forzarlo. Con eso, las dos vueltas de las
+columnas «con una pasada»: todo dentro, sin `✗` y sin ningún material que se
+recompile, y la captura de Ruvichá igual que antes del arreglo.
+
+Lo que queda en cada imagen es la lectura y la decisión, medidas en node (dos
+millones de imágenes, JAZ 20): **65 ns por imagen lejos de la pérdida** —la
+lectura, la comprobación de la planta y el grupo escondido— y 400 ns con las
+semialas pintadas y el arco cambiando. Al lado de los 16,7 ms de una imagen, nada.
+En el navegador, a reloj normal, las capturas de abajo van a 16,7 ms por imagen
+de mediana tanto nivelado como en el segundo y medio con una semiala pasada: no
+se sale de los sesenta (la sincronía vertical está puesta en ese banco, así que
+no dice más que eso).
+
+### Volado en el navegador
+
+Con la Intel (`ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL
+4.6)` en todas las capturas), en Tenerife Norte, el resbale de este ADR con el
+banco de la pérdida por semiala, que ahora se pone las gafas y mira desde
+detrás (`OGA_CAPTURAS`, `OGA_PANTALLA`), en el portátil (1280 × 800) y en el
+teléfono apaisado con el dedo (915 × 412):
+
+| | JAZ 20, Taguató | JAZ 20, Taguató Ruvichá | JAZ 90, Taguató |
+|---|---|---|---|
+| Primera semiala en pérdida | la izquierda, a 8,02 s | la izquierda, a 8,10 s | la izquierda, a 5,81 s |
+| Cerca (las dos rojas) | 15,0° y 14,0° | 14,6° y 12,7° | 14,5° y 13,8° |
+| Al pasar la primera | izquierda rayada, derecha roja; 16,8° y 15,7° | izquierda rayada, derecha roja; 16,7° y 14,4° | las dos rayadas en la misma captura |
+| Medio segundo después | las dos rayadas, la flecha curva baja a la izquierda | izquierda rayada, derecha roja, la flecha curva baja a la izquierda | las dos rayadas, la flecha curva baja a la izquierda |
+
+Lo que se ve, mirado como quien no sabe de aviones: en cuanto una semiala se
+raya, es la de ese lado la que está mal, y medio segundo después la flecha curva
+señala hacia ella mientras el avión se tumba hacia ese lado. En Ruvichá, donde el
+derrape es mayor, la derecha sigue roja sin rayar y la diferencia se ve entera.
+En el instante en que se raya la primera, el par es todavía de pocos grados de
+arco y la flecha no sale: crece en las décimas siguientes.
+
+**En Tukã no se raya ninguna**: con la red de ese peldaño la pérdida de la física
+va más allá de lo que alcanza este piloto, y las dos semialas se quedan rojas,
+como la cuña. Es lo que hace el avión en ese peldaño, no algo del dibujo.
+
+**El cartel de la pérdida tapa el avión** en el teléfono y, en el JAZ 90, también
+en el portátil: «Stall! Lower the nose» va en el centro de la pantalla, encima
+del avión que se ve desde detrás, y se come media ala. La flecha curva y las
+cifras quedan por encima y siguen diciendo cuál cae. El cartel es del HUD y esta
+enmienda no lo mueve.
+
+### Lo que no
+
+- **El par de guiñada** de la pérdida por semiala (`Semialas.guinada`) no se
+  dibuja: el de alabeo es el que tumba el avión, y dos flechas curvas en una
+  pérdida ya no se leen.
+- **La pérdida avanzando por el ala**: el modelo pierde cada semiala entera
+  (arriba, «Lo que no»), y la marca la pinta entera; no se dibuja la mancha que
+  crece desde la raíz o desde la punta, porque sería dibujar algo que el modelo
+  no cuenta.
+

@@ -24,11 +24,15 @@
  * y el ángulo de ataque es lo que la manda; por eso la cuña va al lado de las
  * flechas, y no un dibujo de caminos por encima y por debajo del ala.
  *
- * **Y lo que todavía no se dibuja: la pérdida por semiala.** El modelo ya la
- * calcula (ADR 0039, `flight/semialas.ts`): cada semiala con su ángulo —la que
- * baja y la de barlovento ven más—, su `C_L`, si ha pasado su pérdida y el par
- * que suma esa pérdida, en `Fuerzas.semialas`. Pintar cada una con su color es
- * la segunda parte de ese encargo; el dato está ahí para cuando se haga.
+ * **Y cada semiala con lo suyo** (ADR 0039, enmienda H306). El modelo cuenta
+ * la pérdida por semiala (`flight/semialas.ts`): cada una con su ángulo —la que
+ * baja y la de barlovento ven más—, si ha pasado su pérdida y el par que suma
+ * esa pérdida, en `Fuerzas.semialas`. Las gafas lo leen como la cuña
+ * (`lecturaDeLasSemialas`): cada semiala con los colores de la cuña sobre su
+ * propio ángulo, la que ha pasado su pérdida rayada, y el par de alabeo que
+ * sale de la diferencia como una flecha curva alrededor del fuselaje. Lejos de
+ * la pérdida no se pinta nada: con las dos semialas verdes, el dibujo es el de
+ * siempre.
  */
 
 import {
@@ -42,6 +46,7 @@ import {
 import { MIN_AIRSPEED } from "./fdm";
 import { anguloDePerdida, sustentacionDeLosFlaps } from "./flaps";
 import type { Fuerzas } from "./model";
+import type { Semiala, Semialas } from "./semialas";
 
 /** Lo que la cuña necesita de la ficha. */
 export interface FichaDeLaCuna {
@@ -225,6 +230,96 @@ export function arcosDelCabeceo(f: Readonly<Fuerzas>, radio: number, cuerda: num
   const grados = (m: number): number =>
     ref > 0 ? Math.max(-ARCO_HASTA, Math.min(ARCO_HASTA, (360 * m) / ref)) : 0;
   return { timon: grados(f.cabeceoDelTimon), resto: grados(f.cabeceo - f.cabeceoDelTimon), radio };
+}
+
+/*
+ * ── Las dos semialas (#40; ADR 0039, enmienda H306) ──
+ *
+ * Lo que se lee es lo que el modelo acaba de usar en `semialasDelPaso`: el
+ * ángulo de cada semiala, si ha pasado su pérdida y el par de alabeo que suma
+ * esa pérdida. Nada se cuenta aquí.
+ */
+
+/**
+ * **Cómo va una semiala**: los tres colores de la cuña sobre su propio ángulo,
+ * y `perdida` si ha pasado la suya.
+ *
+ * Los colores, con los mismos umbrales que la cuña —los de la pérdida de la
+ * ficha con esos flaps, sin la red del peldaño—, para que una semiala roja y la
+ * cuña roja digan lo mismo. Y la pérdida, con la bandera del modelo, que mira
+ * la pérdida de la física de ese paso: es la que hace caer el ala. En los
+ * peldaños con red las dos no coinciden, y entonces la semiala está roja un
+ * rato antes de pasar la suya, igual que la cuña.
+ */
+export type EstadoDeLaSemiala = ColorDeLaCuna | "perdida";
+
+export function estadoDeLaSemiala(s: Readonly<Semiala>, u: UmbralesDeLaCuna): EstadoDeLaSemiala {
+  return s.enPerdida ? "perdida" : colorDeLaCuna(s.alpha, u);
+}
+
+/** Lo que dibujan las gafas de las dos semialas en una imagen. */
+export interface LecturaDeLasSemialas {
+  izquierda: EstadoDeLaSemiala;
+  derecha: EstadoDeLaSemiala;
+  /** El ángulo de cada una, rad, para la cifra de los peldaños de arriba. */
+  alphaIzquierda: number;
+  alphaDerecha: number;
+  /**
+   * El par de alabeo de la pérdida por semiala, en grados de arco con signo
+   * (positivo, el ala derecha abajo): `arcoDelAlabeo`.
+   */
+  alabeo: number;
+}
+
+export function lecturaEnReposo(): LecturaDeLasSemialas {
+  return { izquierda: "normal", derecha: "normal", alphaIzquierda: 0, alphaDerecha: 0, alabeo: 0 };
+}
+
+/**
+ * **Lo que mide el arco del alabeo**, en grados con signo.
+ *
+ * Una vuelta entera es **el par de una semiala que dejara de sostener del
+ * todo**: la mitad del peso, en el brazo donde el modelo pone lo que pierde
+ * (`brazo·b/2`, ver `brazoDeLaPerdida`). Así el arco dice qué parte de una
+ * semiala se ha perdido de más en la otra, que es de donde sale el par, y la
+ * escala sale del avión y de su ala, no de una mano. Pasada la pérdida en un
+ * resbale, la avioneta lleva unos cuantos grados de arco y el reactor de flecha,
+ * con el brazo en la punta, algo más.
+ */
+export function arcoDelAlabeo(alabeo: number, peso: number, brazo: number, envergadura: number): number {
+  const ref = 0.5 * peso * brazo * 0.5 * envergadura;
+  if (!(ref > 0)) return 0;
+  return Math.max(-ARCO_HASTA, Math.min(ARCO_HASTA, (360 * alabeo) / ref));
+}
+
+/**
+ * **Las dos semialas del paso, para dibujarlas**: escribe en `out`, que esto
+ * va en cada imagen y no tiene por qué dejar basura.
+ */
+export function lecturaDeLasSemialas(
+  out: LecturaDeLasSemialas,
+  f: Readonly<Pick<Fuerzas, "peso">> & { readonly semialas: Readonly<Semialas> },
+  u: UmbralesDeLaCuna,
+  envergadura: number,
+): LecturaDeLasSemialas {
+  const s = f.semialas;
+  out.izquierda = estadoDeLaSemiala(s.izquierda, u);
+  out.derecha = estadoDeLaSemiala(s.derecha, u);
+  out.alphaIzquierda = s.izquierda.alpha;
+  out.alphaDerecha = s.derecha.alpha;
+  out.alabeo = arcoDelAlabeo(s.alabeo, f.peso, s.brazo, envergadura);
+  return out;
+}
+
+/**
+ * **Si hay algo de las semialas que pintar**: alguna fuera del verde. Lejos de
+ * la pérdida las dos están verdes y no se pinta nada, que es el dibujo de
+ * siempre: una marca en cada ala volando recto sería ruido. El par no hace
+ * falta mirarlo: solo lo hay con una semiala, o el avión, pasada la pérdida, y
+ * entonces ya no están verdes.
+ */
+export function semialasALaVista(l: Readonly<LecturaDeLasSemialas>): boolean {
+  return l.izquierda !== "normal" || l.derecha !== "normal";
 }
 
 /*
