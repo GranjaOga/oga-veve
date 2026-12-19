@@ -3430,3 +3430,202 @@ y las demás que leen la hoja, `DESIGN.md` o `carteles` (`navegador-viejo`,
   la hoja).
 - **El ajuste de tamaño de los botones** (`--escala-hud`): la reserva va en
   `--tacto`, que crece con él, como la columna y la fila de antes.
+
+## Enmienda H301 (19-12-2026): de pie y con ratón, lo de abajo cabe, y la brújula de la avioneta queda libre
+
+Con 600 × 900 en la lista de `npm run carteles` (H298) salieron siete fallos que
+ya estaban antes y que nadie miraba: en una ventana de pie con ratón, **lo de
+abajo no cabía**. El volumen encima del cuadro, en los dos juegos; en Taguató,
+la columna de mandos hasta detrás de las esferas, con el asa del cuadro
+llevándose el toque de los flaps y los aerofrenos; el aviso más largo en dos
+líneas; y en cabina, el cronómetro de la estima encima del volumen y el
+subtítulo solo esperando. Y uno que H298 empeoró y `carteles` no veía: desde
+el asiento de la avioneta, en 500 × 800 y 600 × 900, la brújula del parabrisas
+debajo de la tarjeta de los flaps (en 700 × 1000 ya pasaba).
+
+### Por qué pasaba: de pie, el cuadro va de lado a lado
+
+El cuadro saca su ancho de su alto —cuarenta o cuarenta y cuatro centésimas de
+pantalla por su proporción, 2,37— con el tope del ancho de la pantalla. De pie
+ese producto siempre pasa del ancho, así que **el cuadro llena la franja de
+abajo entera**, y todo lo que se había pensado para vivir **a su lado** se
+quedaba sin sitio:
+
+- **el volumen** pregunta a su hueco, que es lo que deja el cuadro a su
+  izquierda; de pie ese hueco es negativo, la cápsula se quedaba en su ancho
+  mínimo, se ponía de pie y caía encima de la cinta de velocidad de la
+  pantalla de vuelo;
+- **la columna de mandos** empieza debajo del rincón y va en una de fondo, sin
+  saber dónde empieza el cuadro: con el reactor —gas, freno, tren, aerofrenos,
+  flaps y destino— medía 463 píxeles, y entre el rincón y el asa quedaban
+  280. Los aerofrenos y los flaps caían debajo del asa, que va por delante y
+  se llevaba el toque, y el destino, detrás de las esferas;
+- **el aviso**, apoyado en el cuadro, iba de la izquierda hasta esa columna, y
+  en 600 le quedaban 420 píxeles para una frase que mide 490.
+
+En cabina el cuadro no sale, pero **la columna en dos de fondo** mide 320 y en
+600 empieza en 264: el centro del parabrisas. Ahí cuelga la brújula de la
+avioneta, y desde H298 la cámara la baja justo hasta debajo de la barra, que
+es donde empieza la columna.
+
+### Lo hecho
+
+Una regla para la ventana de pie con ratón, `(orientation: portrait) and
+(pointer: fine)`, que es justo donde el cuadro va de lado a lado; con el dedo
+de pie sale el cartel de girar, y tumbado nada cambia. Lo que vivía al lado del
+cuadro sube, cada cosa a donde ya tenía un sitio parecido:
+
+- **El volumen, tumbado encima del cuadro, a la izquierda**, apoyado a la
+  distancia del asa a la que iba el aviso. El tutor, que se apoyaba ahí al
+  lado, sube una fila (`--fila-del-volumen`, el tacto y un respiro). Con el
+  cuadro bajado, abajo del todo, como en cabina. El volumen pasa a leer
+  `--panel-alto` (`medidas-del-hud.ts`).
+- **El aviso, arriba, en el sitio de la tarjeta de la orden**, de la columna
+  de la pausa al borde (`--tacto` y su respiro, y no `--vistas-derecha`, que
+  antes de arrancar cuenta la vuelta y el tiempo, que cuelgan más arriba). La
+  tarjeta ya esperaba mientras dura un aviso —las
+  dos dicen qué hacer, y el aviso lo está diciendo ahora— sin dejar su hueco;
+  ahora el aviso lo usa. Debajo se aparta una fila (`--fila-del-aviso`): la
+  columna de mandos siempre, que lo que se toca no se mueve cuando sale un
+  aviso, y el subtítulo y la lámpara mientras dura.
+- **La columna de mandos en filas, de fuera y en cabina**: arriba las dos
+  tarjetas, el gas y a dónde se va, y debajo el freno y los botones redondos
+  juntos, que se llenan de derecha a izquierda y bajan a la fila siguiente lo
+  que no cabe. Mide 216 en vez de 463, y como mucho seis yemas y un respiro de
+  ancho, que es lo que mide esa fila de abajo y lo que miden las dos tarjetas
+  lado a lado. Una columna corta se queda en lo que mide.
+- **El tutor**, con su ancho, en su sitio de la izquierda y sin pasar de la
+  columna (lee `--columna-izquierda`): en filas la columna llega a media
+  pantalla, y el tutor, que no se mueve, habría esperado debajo de ella.
+- **Con la brújula del parabrisas, la columna del ancho de su tarjeta más
+  ancha.** El HUD pone `hud--con-brujula` cuando el juego le dice dónde cae la
+  brújula (`Hud.ponerLaBrujula`), y la columna, en filas igual, se queda en el
+  ancho del destino: la brújula queda a su izquierda. Se probó primero en una
+  de fondo, y bajaba 130 píxeles más que en dos: la tarjeta de la orden, que de
+  pie empieza debajo de la columna, llegaba al panel de la avioneta. Lo que se
+  probó en H298 —bajar la brújula hasta debajo de la columna— corta el panel
+  por abajo, y no se toca.
+- **Y el rincón en fila**, de fuera y en cabina: la tarjeta de la orden y el
+  cronómetro de la estima uno al lado del otro si caben, y si no, uno debajo
+  del otro como siempre. En cabina, con la radio en la barra, el cronómetro
+  debajo de la tarjeta bajaba hasta el volumen, y el subtítulo, que empieza
+  debajo del rincón, se le cruzaba.
+- **`carteles` mira la brújula contra lo que se toca** en cada pantalla, desde
+  el asiento de la avioneta de Guyrami: la columna, la barra, la esquina, el
+  volumen y la tarjeta de la orden. Hasta ahora solo se miraba en el teléfono
+  apaisado y contra lo que se lee. Y `OGA_PANTALLA` acepta pantallas que no
+  están en la lista, para mirar 500 × 800, 700 × 1000 y 820 × 1100 sin
+  meterlas en cada tanda.
+
+### Lo medido
+
+Con la sonda de cajas de H298, en el puesto y sin arrancar, en Chrome sin
+cabeza, de fuera (la columna de mandos, el volumen y el asa del cuadro, en
+píxeles de pantalla):
+
+| De fuera | Columna, antes | Columna, después | Volumen, después | Asa |
+|---|---|---|---|---|
+| 600 × 900, Taguató | 294–757, una de fondo | **304–531**, en filas | 16–198 × 516–566 | desde 590 |
+| 600 × 900, Guyrami | 314–602 | **294–502** | 576–626 | desde 650 |
+| 700 × 1000, Taguató | hasta detrás del cuadro | **246–547** | 574–624 | desde 648 |
+| 820 × 1100, Taguató | hasta detrás del cuadro | **260–567** | 624–674 | desde 698 |
+| 500 × 800, Taguató | 372–835 | **372–599** | 459–509, toca el freno | desde 533 |
+
+Antes, el volumen era en todas una cápsula de pie de 50 × 180 encima de la
+cinta de velocidad. En cabina el volumen no cambia —abajo a la izquierda, sin
+cuadro—, y la columna del reactor pasa de 293 de alto a 227. Con la avioneta la
+brújula, medida con la caja que el juego le da al HUD (`cajaDeLaBrujula`):
+
+| Cabina, JAZ 20 | Antes | Después |
+|---|---|---|
+| 500 × 800 | debajo de la tarjeta de los flaps | **libre** |
+| 600 × 900 | debajo de la tarjeta de los flaps | **libre** |
+| 700 × 1000 | debajo de la tarjeta de los flaps | **libre** |
+| 820 × 1100, y tumbadas con y sin dedo | libre | libre |
+
+Y el panel, entero: la brújula no se ha movido —la cámara no cuenta la columna—,
+y en 600 × 900 sigue entre 261 y 339 de ancho y 178 y 258 de alto.
+
+Se probó también **el rincón en fila de fuera**, y no se queda: en 600 × 900
+con el reactor, la tarjeta de la orden y el cronómetro cabían uno al lado del
+otro, el rincón se ensanchaba hacia la izquierda y el subtítulo, que de pie va a
+su izquierda, se quedaba esperando (lo vio `carteles` entero: 1.514 de 1.515).
+
+### `npm run carteles`
+
+Desde copias fijas, en el puerto 5693, con `OGA_SOLO=pantallas` y las cuatro
+ventanas de pie, la de antes (254b8b35, con el `carteles` de ahora) y la de
+después:
+
+| Sin dedo, de pie | Antes | Después |
+|---|---|---|
+| 600 × 900, Taguató | 6 fallos de 39 | **ninguno** |
+| 600 × 900, Guyrami | 2 de 40 (el volumen, la brújula) | **ninguno** |
+| 700 × 1000, Taguató | 3 (el volumen; el destino detrás del cuadro y su toque al asa) | **ninguno** |
+| 700 × 1000, Guyrami | 2 (el volumen, la brújula) | **ninguno** |
+| 820 × 1100, Taguató | 3 (los mismos que en 700) | **ninguno** |
+| 820 × 1100, Guyrami | 1 (el volumen) | **ninguno** |
+| 500 × 800, Guyrami | 2 (el volumen, la brújula) | **ninguno** |
+| 500 × 800, Taguató | 11 | **13**: ver más abajo |
+
+La comprobación nueva de la brújula ve, en la copia de antes, lo que H298 dejó
+dicho: en 500 × 800, 600 × 900 y 700 × 1000 la brújula debajo de la tarjeta de
+los flaps; en 820 × 1100, libre.
+
+`carteles` entero, desde la copia fija con el rincón en fila también de fuera,
+de 15:43 a 16:03: **1.514 de 1.515**. Son nueve más que con H298: la brújula
+contra lo que se toca, en las nueve pantallas en que se mira desde el asiento de
+la avioneta. El que falla es el del rincón en fila de fuera («el subtítulo solo
+espera», Taguató, 600 × 900 de fuera), que se quitó; las demás de 600 × 900,
+las siete de H298 incluidas, pasan.
+
+### Lo que no se arregla: 500 × 800 con el reactor
+
+Ahí no cabe: antes de arrancar la barra baja hasta 244 —seis filas, con la
+vuelta y el tiempo a la izquierda—, el rincón llega a 409 y el asa del cuadro
+empieza en 519. Quedan 110 píxeles para la columna de mandos, que en filas mide
+216; y el aviso más largo no cabe en una línea ni de borde a borde, que son 468.
+Mejora lo que más importaba —el volumen ya no está encima de la cinta de
+velocidad, el destino vuelve a la pantalla y de la columna solo el freno llega
+al cuadro, en vez del freno, el tren, los aerofrenos, los flaps y el destino—,
+pero el tren, los aerofrenos y los flaps siguen dentro de la franja de toque
+del asa, y salen dos que no estaban: la lámpara de la torre llega al altavoz y
+la tecla que toca, a la tarjeta del gas. Resolverlo es decidir qué se deja de enseñar en una ventana así
+—la barra de antes de arrancar en menos filas, la columna al lado del rincón—,
+y no es de esta enmienda. No está en la lista de `carteles`; se mira con
+`OGA_PANTALLA=500x800`.
+
+### Lo que se mueve en las demás pantallas
+
+Nada fuera de la ventana de pie con ratón: todo lo nuevo de la hoja va dentro de
+`(orientation: portrait) and (pointer: fine)`, y lo que el HUD escribe de más
+—`hud--con-brujula` y dos medidas en dos cajas más— solo lo lee esa regla. Con
+el dedo, en 565 × 641, 400 × 780, 915 × 412 y 1024 × 600, la sonda no mueve ni
+una caja de las 1.219 a 1.613 del HUD (lo único, el teléfono del cartel de
+girar, que se balancea). Tumbadas y sin dedo, `carteles` entero pasa todo lo
+que pasaba.
+
+### Las pruebas
+
+`style.test.ts`, `medidas-del-hud.test.ts`, `medir-antes-de-escribir.test.ts`
+y las demás que leen la hoja, `hud.ts` o `carteles` (`navegador-viejo`,
+`telefono`, `pizarra`, `ejes-del-mando`, `palanca-de-mando`,
+`cruce-de-la-ventanilla`, `lista-interrumpida`, `ventana-de-historia`,
+`rotulos` y `rotulos-del-plano`): 203 de 203. Y las que leen `DESIGN.md` y los
+ADR (`sin-puntos-medios`, `panel-de-acceso`). `npx tsc --noEmit` limpio.
+
+### Lo que no se ha comprobado
+
+- **En vuelo**: las sondas y `carteles` miden en el puesto. Volando, de fuera,
+  la columna de la izquierda lleva las tarjetas de velocidad, altura y rumbo,
+  centradas a media altura, y el aviso arriba y el volumen encima del cuadro
+  viven a su lado; no se ha medido si se cruzan con ellas.
+- **500 × 800 con el reactor**, que sigue sin caber (ver arriba).
+- **Con el dedo y de pie**, desde el asiento de la avioneta, la brújula queda
+  debajo de botones de la barra (la baliza en 565 × 641, el rótulo en 400 ×
+  780), igual que antes: lo tapa el cartel de girar, y `carteles` no llega ahí.
+- **Una ventana de escritorio de verdad**, con su barra de título y su zoom, y
+  Firefox 98 (que entiende `min-content`, `fit-content` y el `gap` de flex,
+  como el resto de la hoja).
+- **El ajuste de tamaño de los botones** (`--escala-hud`): el tope de la
+  columna va en `--tacto`, que crece con él, pero las tarjetas no crecen igual.
