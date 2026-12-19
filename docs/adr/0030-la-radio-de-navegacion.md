@@ -3792,6 +3792,18 @@ la barra), en el puerto 5694 y con la GPU, de 19:59 a 20:20: **1.618 de
   caiga fuera, y la lámpara va entera debajo del aviso (274–381), con la orden
   debajo de los aviones, en tres líneas.
 
+**Y la columna de mandos ya no baja detrás del cuadro (H309).** Colgaba de lo
+que tiene encima, que crece con lo que se lee: con la orden y el cronómetro,
+en 500 × 800 el freno caía en 469–543 con el asa en 538; en 600 × 900 la radio
+sola, que parte la barra, llevaba la fila del freno a 556–648 con el asa en
+590; tumbada, en 1280 × 800, el destino salía por debajo de la pantalla. Ahora
+baja como mucho hasta acabar encima del asa y dentro de la pantalla
+(`--columna-tope`, en `escribirRincon`), y lo que no cabe encima lo aparta el
+reparto. En 600 × 900 eso no bastaba —del aviso, que acaba en 389, al asa
+quedaban 201 píxeles para 227 de columna, y el reparto llevaba el aviso encima
+de las esferas—, así que el corte de escala de pie pasa de 600 a 700 de ancho.
+`carteles` lo mira ya con lo que se lee encendido.
+
 ### Las pruebas
 
 `style.test.ts`, `medidas-del-hud.test.ts`, `medir-antes-de-escribir.test.ts`
