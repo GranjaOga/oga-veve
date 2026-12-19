@@ -41,7 +41,7 @@ export const LECTORES = {
   "--rincon-derecha": [".torre", SUBTITULO],
   "--subtitulo-alto": [".tutor", ".torre", AVISO],
   "--torre-alto": [".rincon", ".tutor", SUBTITULO, AVISO],
-  "--panel-alto": [".tutor", SUBTITULO, AVISO],
+  "--panel-alto": [".tutor", SUBTITULO, AVISO, ".volumen"],
 } as const satisfies Record<string, readonly string[]>;
 
 export type Medida = keyof typeof LECTORES;

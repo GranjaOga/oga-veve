@@ -4929,6 +4929,12 @@ export class Hud {
    */
   ponerLaBrujula(caja: Caja | null): void {
     this.brujula = caja;
+    /*
+     * Y la hoja sabe que está, sin medirla: de pie, la columna de mandos en
+     * dos de fondo llega al centro del parabrisas, que es donde cuelga
+     * (H301). Ver `.hud--con-brujula` en la hoja.
+     */
+    this.root.classList.toggle("hud--con-brujula", !!caja);
     this.repartidor?.ponerLoDelAvion(caja ? [caja] : []);
   }
 
