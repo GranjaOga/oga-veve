@@ -46,6 +46,8 @@
  * son unas decenas de cajas y una o dos maquetaciones.
  */
 
+import { escalaDe } from "./escala";
+
 /** Una caja en píxeles de pantalla. */
 export interface Caja {
   readonly izq: number;
@@ -604,7 +606,8 @@ export function repartirLoQueSeLee(
   raiz: HTMLElement,
   delAvion: readonly Caja[] = [],
 ): Record<string, string> {
-  const escala = Number.parseFloat(getComputedStyle(raiz).zoom) || 1;
+  // Con `zoom` o, en Firefox 98, con `transform` (H311): ver `escalaDe`.
+  const escala = escalaDe(raiz);
   const piezas = LO_QUE_SE_LEE.map((d) => ({
     d,
     el: raiz.querySelector<HTMLElement>(d.sel) ?? document.querySelector<HTMLElement>(d.sel),

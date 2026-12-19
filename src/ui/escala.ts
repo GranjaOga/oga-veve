@@ -18,10 +18,23 @@ export function aPxDelHud(raiz: Element, pxDePantalla: number): number {
   return pxDePantalla / escalaDe(raiz);
 }
 
-/** La escala efectiva con la que se dibuja `raiz`; 1 si no hay ninguna. */
+/**
+ * La escala efectiva con la que se dibuja `raiz`; 1 si no hay ninguna.
+ *
+ * Con `zoom` y, donde no lo hay, con la escala de su `transform`: Firefox 98
+ * no entiende `zoom`, y de pie con ratón, de 600 a 699 de ancho, el HUD se
+ * dibuja ahí a escala con `transform: scale()` (ADR 0030, enmienda H307, la
+ * línea de H311). `getBoundingClientRect` da las cajas ya escaladas por los
+ * dos caminos, así que lo que se convierte se convierte igual.
+ */
 export function escalaDe(raiz: Element): number {
-  const z = Number.parseFloat(getComputedStyle(raiz).zoom);
-  return Number.isFinite(z) && z > 0 ? z : 1;
+  const cs = getComputedStyle(raiz);
+  const z = Number.parseFloat(cs.zoom);
+  const zoom = Number.isFinite(z) && z > 0 ? z : 1;
+  // «matrix(a, b, c, d, e, f)»: sin giro, «a» es la escala.
+  const m = /^matrix\(([^,]+),/.exec(cs.transform ?? "");
+  const t = m ? Number.parseFloat(m[1] ?? "") : 1;
+  return zoom * (Number.isFinite(t) && t > 0 ? t : 1);
 }
 
 /**
