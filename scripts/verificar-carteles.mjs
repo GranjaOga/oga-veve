@@ -1928,8 +1928,8 @@ async function mirarLoQueSeLee(page, donde) {
  * de la historia no queda debajo de ella».
  *
  * Antes de poner la foto, la tarjeta de la orden se queda **escondida y con la
- * prioridad más alta**: así el juego no saca la suya mientras tanto. Medido en
- * la t145, sin eso la baliza que espera a que la enciendas volvía a salir
+ * prioridad más alta**: así el juego no saca la suya mientras tanto. Medido el
+ * 19-12-2026, sin eso la baliza que espera a que la enciendas volvía a salir
  * cuando quería, a veces antes de colocar la foto y a veces después, y la
  * comprobación miraba una cosa distinta cada vez. Después, con la foto puesta:
  *

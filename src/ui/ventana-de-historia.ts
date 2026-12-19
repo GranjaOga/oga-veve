@@ -982,11 +982,10 @@ export class VentanaDeHistoria implements PonerYQuitar {
    * **Se va en el acto, sin fundido**, en el fotograma en que se ve que algo la
    * pisa: lo que acaba de salir sale de golpe y se lee ya, y con el fundido de
    * siempre quedaba más de medio segundo encima de una foto que se iba. En
-   * carteles, la tarjeta de la orden más larga, que el reparto lleva a su sitio
-   * un momento después de salir, seguía debajo de la foto a medio fundir
-   * (opacidad 0,09) cuando se miró. Es lo que hace la lámina cuando su camino
-   * pisa lo que no se tapa (H31a): se apaga de golpe. Vuelve con su fundido.
-   * Se sigue mirando, para volver.
+   * carteles, a los 900 ms de salir la tarjeta de la orden más larga, la foto
+   * seguía en su sitio a medio fundir (opacidad 0,09). Es lo que hace la
+   * lámina cuando su camino pisa lo que no se tapa (H31a): se apaga de golpe.
+   * Vuelve con su fundido. Se sigue mirando, para volver.
    */
   private apartar(): void {
     const { caja } = this;
