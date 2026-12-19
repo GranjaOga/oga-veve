@@ -1,4 +1,4 @@
-# 0038 — La pérdida por semiala
+# 0039 — La pérdida por semiala
 
 **Fecha**: 2026-12-19 · **Estado**: aceptada · #40 · enmienda el modelo de
 coeficientes del [ADR 0002](0002-modelo-de-vuelo-propio.md)

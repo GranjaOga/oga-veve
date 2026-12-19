@@ -989,7 +989,7 @@ export interface AircraftConfig {
    * recta con torsión, o en la punta, en una en flecha. Decide el brazo de lo
    * que pierde la semiala que entra antes en pérdida, y con él cuánto cae el
    * ala: poco desde la raíz, mucho desde la punta. Sin decirlo, en la raíz.
-   * Ver `flight/semialas.ts` y el ADR 0038.
+   * Ver `flight/semialas.ts` y el ADR 0039.
    */
   dondeEmpiezaLaPerdida?: DondeEmpiezaLaPerdida;
   /**
@@ -2041,7 +2041,7 @@ export const PYKASU: AircraftConfig = {
   wingArea: 16.2,
   wingSpan: 11.0,
   chord: 1.5,
-  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0038.
+  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0039.
   dondeEmpiezaLaPerdida: "raiz",
   inertia: { xx: 1290, yy: 1830, zz: 2900 },
   /*
@@ -2268,7 +2268,7 @@ export const MAINUMBY: AircraftConfig = {
   wingArea: 24.0,
   wingSpan: 12.5,
   chord: 1.7,
-  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0038.
+  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0039.
   dondeEmpiezaLaPerdida: "raiz",
   inertia: { xx: 1600, yy: 2400, zz: 3600 },
   /*
@@ -2520,7 +2520,7 @@ export const PANAMBI: AircraftConfig = {
   wingArea: 19.0,
   wingSpan: 11.9,
   chord: 1.6,
-  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0038.
+  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0039.
   dondeEmpiezaLaPerdida: "raiz",
   /*
    * Las inercias, escaladas del JAZ 20 por masa y por tamaño: crecen con el
@@ -2934,7 +2934,7 @@ export const JAZ_50: AircraftConfig = {
   wingArea: 39.02,
   wingSpan: 19.81,
   chord: 1.98,
-  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0038.
+  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0039.
   dondeEmpiezaLaPerdida: "raiz",
   /*
    * **Las del Twin Otter de la NASA**, medidas: 26.660, 34.650 y 51.650 kg·m² a
@@ -3514,7 +3514,7 @@ export const ARASUNU: AircraftConfig = {
   wingArea: 28.8,
   wingSpan: 17.66,
   chord: 1.63,
-  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0038.
+  // Ala recta con torsión: la pérdida empieza en la raíz. Ver el ADR 0039.
   dondeEmpiezaLaPerdida: "raiz",
   // Escaladas por masa y envergadura con la proporción que comparten el Navion
   // y los tres de la flota: `Ixx ≈ 0,012·m·b²`; las otras dos, en la misma
@@ -4003,7 +4003,7 @@ export const ARAI: AircraftConfig = {
   wingArea: 72.0,
   wingSpan: 26.0,
   chord: 3.0,
-  // Ala en flecha: la pérdida empieza en las puntas. Ver el ADR 0038.
+  // Ala en flecha: la pérdida empieza en las puntas. Ver el ADR 0039.
   dondeEmpiezaLaPerdida: "punta",
   /*
    * **Cortas, y se quedan así de momento.** Puestas a mano al nacer el avión,
@@ -4606,7 +4606,7 @@ export const YVAGA: AircraftConfig = {
   wingArea: 511,
   wingSpan: 59.64,
   chord: 8.32,
-  // Ala en flecha: la pérdida empieza en las puntas. Ver el ADR 0038.
+  // Ala en flecha: la pérdida empieza en las puntas. Ver el ADR 0039.
   dondeEmpiezaLaPerdida: "punta",
   inertia: { xx: 18570000, yy: 41350000, zz: 58440000 },
   /*
@@ -5164,7 +5164,7 @@ export const TIJERETA: AircraftConfig = {
    * el morro: no rotaba hasta cinco segundos después de tirar.
    */
   chord: 8.37,
-  // Ala en flecha: la pérdida empieza en las puntas. Ver el ADR 0038.
+  // Ala en flecha: la pérdida empieza en las puntas. Ver el ADR 0039.
   dondeEmpiezaLaPerdida: "punta",
   /*
    * **Escaladas desde la NASA CR-2144**, con la masa y el tamaño: el balanceo con

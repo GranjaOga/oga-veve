@@ -1,5 +1,5 @@
 /**
- * **La pérdida por semiala** (#40, ADR 0038).
+ * **La pérdida por semiala** (#40, ADR 0039).
  *
  * El modelo de coeficientes tiene un solo ángulo de ataque, el del aire en el
  * plano de simetría, y lo que cada semiala ve de más o de menos al alabear o
@@ -30,7 +30,7 @@ import { liftCoefficient, postStallDrag } from "./fdm";
  * rectangular o de poco estrechamiento, y con torsión (la punta con menos
  * incidencia que la raíz), entra en pérdida por la raíz y los alerones siguen
  * mordiendo; un ala en flecha la empieza por las puntas, porque la corriente
- * que se va hacia fuera engorda allí la capa límite. Ver el ADR 0038.
+ * que se va hacia fuera engorda allí la capa límite. Ver el ADR 0039.
  */
 export type DondeEmpiezaLaPerdida = "raiz" | "punta";
 

@@ -1560,7 +1560,7 @@ export class CoefficientFlightModel implements FlightModel {
      * mismo: la que baja y la de barlovento ven más. Mientras las dos y el
      * plano de simetría siguen en la recta no suman nada y esto vuela como
      * siempre, bit a bit; pasada la pérdida de una, cae la que entró antes.
-     * Ver `flight/semialas.ts` y el ADR 0038.
+     * Ver `flight/semialas.ts` y el ADR 0039.
      *
      * El `p̂` es el del amortiguamiento, con su ráfaga de alabeo y su suelo de
      * velocidad: la misma cuenta, calculada aquí y usada abajo.

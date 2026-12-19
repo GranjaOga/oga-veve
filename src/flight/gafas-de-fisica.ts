@@ -25,7 +25,7 @@
  * flechas, y no un dibujo de caminos por encima y por debajo del ala.
  *
  * **Y lo que todavía no se dibuja: la pérdida por semiala.** El modelo ya la
- * calcula (ADR 0038, `flight/semialas.ts`): cada semiala con su ángulo —la que
+ * calcula (ADR 0039, `flight/semialas.ts`): cada semiala con su ángulo —la que
  * baja y la de barlovento ven más—, su `C_L`, si ha pasado su pérdida y el par
  * que suma esa pérdida, en `Fuerzas.semialas`. Pintar cada una con su color es
  * la segunda parte de ese encargo; el dato está ahí para cuando se haga.

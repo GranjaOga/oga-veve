@@ -1,5 +1,5 @@
 /**
- * **Una pérdida resbalando, volada en el juego** (#40, ADR 0038).
+ * **Una pérdida resbalando, volada en el juego** (#40, ADR 0039).
  *
  * Coloca el avión a mil quinientos metros sobre el campo, en el peldaño que se
  * pida (Taguató sin decir nada), y lo vuela como `semialas.test.ts`: pie a la

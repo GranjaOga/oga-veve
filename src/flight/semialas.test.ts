@@ -1,5 +1,5 @@
 /**
- * **La pérdida por semiala** (#40, ADR 0038), sin navegador.
+ * **La pérdida por semiala** (#40, ADR 0039), sin navegador.
  *
  * Lo que se fija aquí:
  *
@@ -142,7 +142,7 @@ describe("fuera de la pérdida, el vuelo de siempre", () => {
    * Mientras `cuenta` es falso el paso no toca nada nuevo: la cuenta de siempre,
    * con el `p̂` de siempre calculado unas líneas antes. Así que basta con ver que
    * no se enciende para saber que el vuelo es el mismo bit a bit (medido además
-   * contra el código de antes: ver el ADR 0038).
+   * contra el código de antes: ver el ADR 0039).
    */
   const maniobras: [string, number, number, (t: number) => Partial<ControlInputs>][] = [
     ["alabeos a fondo a 1,4 veces la pérdida", 1.4, 0, (t) => ({ throttle: 0.6, aileron: Math.sign(Math.sin(t * 1.2)) })],
