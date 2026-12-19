@@ -1660,6 +1660,27 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
   );
 
   /*
+   * **Y lo que sale después de la foto no se queda debajo de ella** (H310).
+   * La comprobación de arriba coloca la foto con lo que ya hay; en la ronda de
+   * la t142 y en la de la t144, a 1024 × 600 con el dedo en Taguató, la
+   * tarjeta del mando recién conectado salió encima de la foto ya puesta, y
+   * eso solo se veía cuando el orden de los pasos lo dejaba ver. Aquí se pone
+   * primero la foto y después, de una en una, la tarjeta de la orden —por su
+   * camino de verdad, `Senal.mostrar`, con la orden más larga— y el subtítulo
+   * —`Hud.flash`—. Con lo nuevo encendido, la foto no puede pisarlo: o no le
+   * cae encima, o se ha apartado. Y cuando lo nuevo se va, la foto vuelve.
+   * Se dice en cada pantalla cuál de las dos cosas ha pasado, que un «no
+   * pisa» donde no cae nada encima no prueba nada.
+   */
+  const despues = await page.evaluate(fotoYLoQueSaleDespues, LA_ORDEN_MAS_LARGA);
+  comprobar(
+    `${donde}: lo que sale después de la foto de la historia no queda debajo de ella`,
+    despues.malos.length === 0,
+    despues.malos.join(" · ") || despues.vistos.join(" · "),
+    "la tarjeta es lo que se tiene que leer y la foto acompaña: si le sale encima, se aparta",
+  );
+
+  /*
    * **Y el panel del final, con un vuelo detrás.** Sin vuelo no hay plano del
    * recorrido y el panel cabe siempre; con él, en un teléfono apaisado «Otro
    * vuelo» quedaba por debajo del borde y la barra del timón encima. Se
@@ -1901,6 +1922,102 @@ async function mirarLoQueSeLee(page, donde) {
  * lleva cada cosa, durante unos fotogramas —el juego apaga y borra lo suyo en
  * cada uno, y el reparto coloca en el siguiente—, y mide.
  */
+/**
+ * Corre en la página: la foto de la historia primero y, con ella puesta, lo
+ * que sale después, de uno en uno (H310). Ver «lo que sale después de la foto
+ * de la historia no queda debajo de ella».
+ *
+ * - **La tarjeta del mando**, la que salió encima en la t142 y en la t144, por
+ *   su camino de verdad: el juego la enseña en cuanto tiene un mando por
+ *   enseñar (`Game.mostrarElMando`).
+ * - **La tarjeta con la orden más larga**, que es la más grande que hay.
+ * - **El subtítulo**, con la frase más larga del banco (`Hud.flash`).
+ */
+async function fotoYLoQueSaleDespues(ORDEN_LARGA) {
+  const SUB =
+    "Nos queda justo, así que avisamos a la torre: combustible mínimo. No es una emergencia: es avisarle que no podemos esperar.";
+  const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+  const o = globalThis.__oga;
+  const juego = o?.juegoParaTrazas?.();
+  const hud = juego?.hud;
+  if (!hud?.senal?.mostrar || !hud.senal.limpiar || !hud.flash || !("mandoPorMostrar" in juego))
+    return { malos: ["no hay con qué encender la tarjeta ni el subtítulo"], vistos: [] };
+  const sinLetras = !!document.querySelector(".hud")?.classList.contains("hud--sin-letras");
+  const pisa = (a, b) =>
+    Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+    Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+  const r = (c) => `${Math.round(c.left)},${Math.round(c.top)} → ${Math.round(c.right)},${Math.round(c.bottom)}`;
+  const seVe = (el) => {
+    if (!el || el.closest("[hidden]")) return false;
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) <= 0.05) return false;
+    const b = el.getBoundingClientRect();
+    return b.width > 2 && b.height > 2;
+  };
+  const ventana = document.querySelector('[data-hud="historia"]');
+  const malos = [];
+  const vistos = [];
+  const nuevos = [
+    [
+      "la tarjeta del mando",
+      '[data-hud="senal"]',
+      async () => {
+        juego.mandoPorMostrar = "hotas-x";
+        for (let i = 0; i < 20 && o.tarjeta().dibujo !== "mando-joystick"; i++) await esperar(50);
+      },
+      () => hud.senal.limpiar(),
+    ],
+    [
+      "la tarjeta de la orden más larga",
+      '[data-hud="senal"]',
+      async () => hud.senal.mostrar("llave", sinLetras ? "" : ORDEN_LARGA, null, { segundos: 30, prioridad: 99 }),
+      () => hud.senal.limpiar(),
+    ],
+    ["el subtítulo", '[data-hud="hint"]', async () => hud.flash(SUB, 30), () => hud.flash("", 0)],
+  ];
+  for (const [que, sel, encender, apagar] of nuevos) {
+    o.historia(null);
+    hud.senal.limpiar();
+    hud.flash("", 0);
+    await esperar(700);
+    o.historia("rio-paraguay");
+    await esperar(1500);
+    const puesta = o.historia();
+    if (puesta.donde !== "esquina") {
+      vistos.push(`${que}: la foto no sale en la esquina (${puesta.donde ?? "no cabe"})`);
+      continue;
+    }
+    await encender();
+    // El fotograma en que se mira y el fundido de la foto al irse, 600 ms.
+    await esperar(1000);
+    const el = document.querySelector(sel);
+    if (!seVe(el)) {
+      vistos.push(`${que}: no sale (espera)`);
+      apagar();
+      continue;
+    }
+    const nuevo = el.getBoundingClientRect();
+    const foto = ventana.getBoundingClientRect();
+    const opacidad = Number(getComputedStyle(ventana).opacity);
+    const fotoSeVe = !ventana.hidden && opacidad > 0.05;
+    const leCae = pisa(puesta.caja, nuevo);
+    if (fotoSeVe && pisa(foto, nuevo))
+      malos.push(`${que} ${r(nuevo)} queda debajo de la foto ${r(foto)}, opacidad ${opacidad}`);
+    apagar();
+    await esperar(1000);
+    if (!leCae) vistos.push(`${que}: no le cae encima`);
+    else {
+      const vuelta = o.historia();
+      vistos.push(
+        `${que}: le cae encima y se aparta; al irse, ` +
+          (vuelta.donde === "esquina" ? "vuelve" : `no vuelve (${vuelta.ultimo})`),
+      );
+    }
+  }
+  o.historia(null);
+  return { malos, vistos };
+}
+
 async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
   const AVISO = "Se rompió algo. Volvemos al helipuerto…";
   const SUB =

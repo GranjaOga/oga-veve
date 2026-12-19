@@ -44,10 +44,18 @@
  * ## Y no tapa nada aunque lo de alrededor cambie
  *
  * Va debajo de todo lo demás del HUD —`z-index: -1` dentro de él, encima del
- * mundo— y sin recoger dedos: si mientras está
- * puesta se enciende un aviso o crece la columna de mandos, lo que sale encima
- * es el aviso, y el dedo llega al mando. Lo que dice qué hacer manda sobre lo
- * que cuenta una historia.
+ * mundo— y sin recoger dedos, así que lo que se encienda mientras está puesta
+ * sale por encima y el dedo llega a su mando. Pero eso solo vale mientras se
+ * va: **lo que sale después no se queda debajo de la foto** (H310). En la
+ * esquina, mientras está puesta, se mira de nuevo cada vez que cambia lo que se
+ * lee —la tarjeta de la orden, la lámpara de la torre, el aviso, el
+ * subtítulo—, lo que el HUD esconde o enseña y el tamaño de la pantalla; y si
+ * algo le ha caído encima, **se aparta**: se va con su fundido y vuelve a su
+ * sitio en cuanto ese sitio queda libre, si la historia sigue sonando. No se
+ * recoloca en otro sitio: lo que acaba de salir es lo que hay que leer, y una
+ * foto que cruza al otro lado del cuadro en ese momento se lleva la mirada.
+ * Lo que dice qué hacer manda sobre lo que cuenta una historia. Ver
+ * `queHaceLaFoto` y `vigilarLaEsquina`.
  *
  * ## Cristal sin `backdrop-filter`
  *
@@ -63,6 +71,7 @@ import { urlDelDibujo, type DibujoDelPasaje } from "./dibujos-del-pasaje";
 import { aPxDelHud } from "./escala";
 import { ilustracion, ilustracionDelDibujo, PREFIJO_DE_ILUSTRACION } from "./ilustraciones";
 import { FOCO_CENTRADO, ilustracionDeLaHistoria } from "./ilustraciones-de-las-historias";
+import { LO_QUE_SE_LEE } from "./reparto";
 
 /**
  * **Lo que sale en la ventana**: la ilustración de una historia, un dibujo o
@@ -199,6 +208,36 @@ function loMasAbajo(
     return caja;
   }
   return null;
+}
+
+/**
+ * **Qué hace la foto de la esquina cuando cambia lo de alrededor** (H310).
+ * `caja` es donde está, o donde estaba si se apartó, y `obstaculos`, lo que
+ * hay ahora: lo que se lee, lo que se toca y el cuadro.
+ *
+ * La foto se coloca midiendo lo que hay en ese momento, y la pantalla sigue
+ * cambiando: la tarjeta del mando que se acaba de conectar, la lámpara de la
+ * torre, el aviso o el subtítulo salen después y le caían encima. Con la
+ * regla de `DESIGN.md` —lo que se lee manda, y la foto acompaña—:
+ *
+ * - **puesta, se aparta** en cuanto algo la pisa o deja de caber en la
+ *   pantalla;
+ * - **apartada, vuelve a su sitio** cuando ese sitio queda libre con el hueco
+ *   de siempre alrededor, el mismo que pide al colocarse; si no, espera.
+ *
+ * Se aparta con solo pisarla y vuelve con el hueco entero a propósito: algo
+ * que se queda a seis píxeles no la echa, y para volver tiene que irse del
+ * todo lo que la echó, sin que parpadee en el borde.
+ */
+export function queHaceLaFoto(
+  pantalla: { readonly ancho: number; readonly alto: number },
+  caja: Caja,
+  apartada: boolean,
+  obstaculos: readonly Caja[],
+): "se queda" | "se aparta" | "vuelve" | "espera" {
+  const dentro = caja.left >= 0 && caja.top >= 0 && caja.right <= pantalla.ancho && caja.bottom <= pantalla.alto;
+  if (!apartada) return dentro && !obstaculos.some((o) => seTocan(caja, o)) ? "se queda" : "se aparta";
+  return dentro && !obstaculos.some((o) => seTocan(caja, o, VENTANA.hueco - 0.5)) ? "vuelve" : "espera";
 }
 
 /**
@@ -539,6 +578,31 @@ export class VentanaDeHistoria implements PonerYQuitar {
    * ve pueda decir por qué: no cabía, no bajó la imagen o no tiene ilustración.
    */
   private ultimo: string | null = null;
+  /**
+   * **La de la esquina que se apartó** porque algo que salió después le cayó
+   * encima, con el sitio al que vuelve (H310). Ver `queHaceLaFoto`.
+   */
+  private apartada: { foto: ImagenDeLaVentana; caja: Caja } | null = null;
+  /** Lo que mira si cambia algo alrededor de la foto de la esquina. Ver `vigilarLaEsquina`. */
+  private observador: MutationObserver | null = null;
+  private pedido = 0;
+  private forzar = false;
+  private firma = "";
+  /** Las piezas de lo que se lee que se miran, para no contar lo que cambia dentro de ellas sin moverlas. */
+  private piezas = new Set<Node>();
+  /** Las veces que se ha medido lo de alrededor: lo lee el banco, para ver lo que cuesta. */
+  private vistazos = 0;
+  private readonly alCambiarDeTamano = (): void => this.pedirVistazo(true);
+  /*
+   * **Y cuando acaba de entrar algo**, que con su fundido no se veía al medir:
+   * lo que se lee cuenta aunque aún sea transparente, pero un botón no.
+   */
+  private readonly alAcabarDeEntrar = (e: Event): void => {
+    const propiedad = (e as Partial<TransitionEvent>).propertyName;
+    if (propiedad !== undefined && propiedad !== "opacity" && propiedad !== "visibility") return;
+    if (e.target instanceof Node && this.caja?.contains(e.target)) return;
+    this.pedirVistazo(true);
+  };
 
   static markup(): string {
     return `
@@ -551,12 +615,15 @@ export class VentanaDeHistoria implements PonerYQuitar {
 
   /** Se ata al HUD recién pintado; si había una puesta, se vuelve a poner. */
   bind(raiz: HTMLElement): void {
+    // Lo que se miraba es del marcado de antes.
+    this.dejarDeVigilar();
     this.raiz = raiz;
     this.caja = raiz.querySelector('[data-hud="historia"]');
     this.foto = raiz.querySelector('[data-hud="historia-foto"]');
     this.caja?.classList.toggle("historia--grande", !!this.escena);
     const puesta = this.sitio;
     this.dondeQuedo = null;
+    this.apartada = null;
     if (puesta) {
       this.sitio = null;
       this.mostrar(puesta);
@@ -570,6 +637,8 @@ export class VentanaDeHistoria implements PonerYQuitar {
     caja: Caja | null;
     ultimo: string | null;
     fichero: string | null;
+    apartada: Caja | null;
+    vistazos: number;
   } {
     const url = this.dondeQuedo ? this.fotoPuesta?.url : undefined;
     return {
@@ -579,6 +648,9 @@ export class VentanaDeHistoria implements PonerYQuitar {
       ultimo: this.ultimo,
       // El fichero de la imagen puesta; un dibujo hecho en código no lo tiene, va en una URL de datos.
       fichero: url && !url.startsWith("data:") ? url : null,
+      // El sitio al que vuelve la de la esquina que se apartó, y las veces que se ha mirado alrededor (H310).
+      apartada: this.apartada?.caja ?? null,
+      vistazos: this.vistazos,
     };
   }
 
@@ -680,6 +752,8 @@ export class VentanaDeHistoria implements PonerYQuitar {
     this.sitio = null;
     this.dondeQuedo = null;
     this.esperando = null;
+    this.apartada = null;
+    this.dejarDeVigilar();
     this.quitarDeLaPlaca();
     const caja = this.caja;
     if (!caja || caja.hidden) return;
@@ -695,6 +769,8 @@ export class VentanaDeHistoria implements PonerYQuitar {
     this.vez++;
     this.dondeQuedo = null;
     this.esperando = null;
+    this.apartada = null;
+    this.dejarDeVigilar();
     this.quitarDeLaPlaca();
     if (this.caja) {
       this.caja.classList.remove("historia--puesta");
@@ -766,10 +842,170 @@ export class VentanaDeHistoria implements PonerYQuitar {
     if (!raiz || !caja) return;
     const cuadroEl = raiz.querySelector('[data-hud="cuadro"]');
     const cuadro = visible(cuadroEl) ? cuadroEl!.getBoundingClientRect() : null;
-    const obstaculos = this.obstaculos(OBSTACULOS, cuadroEl);
+    const obstaculos = [...this.obstaculos(OBSTACULOS, cuadroEl), ...loQueSeLeeEncendido(raiz)];
     const donde = dondeCabeLaVentana({ ancho: innerWidth, alto: innerHeight }, cuadro, obstaculos);
     if (!donde) return;
     this.colocar(foto, donde, "esquina");
+  }
+
+  /**
+   * **Lo que hay ahora alrededor de la foto de la esquina**: lo mismo que se
+   * mide al colocarla, con el cuadro.
+   */
+  private loQueHayEnLaEsquina(): Caja[] {
+    const raiz = this.raiz;
+    if (!raiz) return [];
+    const cuadroEl = raiz.querySelector('[data-hud="cuadro"]');
+    const cajas = [...this.obstaculos(OBSTACULOS, cuadroEl), ...loQueSeLeeEncendido(raiz)];
+    if (visible(cuadroEl)) cajas.push(cuadroEl!.getBoundingClientRect());
+    return cajas;
+  }
+
+  /**
+   * **Que nada de lo que sale después se quede debajo de la foto** (H310).
+   *
+   * La foto se coloca midiendo lo que hay en ese momento, y en la ronda de la
+   * t142 y en la de la t144 la tarjeta del mando recién conectado salía
+   * encima de ella en la tablet de siete pulgadas, con el dedo: se colocó
+   * esquivando lo que había y la tarjeta llegó después. Mientras está en la
+   * esquina —puesta o apartada—, se mira otra vez en el fotograma siguiente a
+   * cada cambio de lo que puede caerle encima, y nada más:
+   *
+   * - lo que se lee —el aviso, la lámpara, la tarjeta de la orden, el
+   *   subtítulo, el tutor, la radio—, cuando se enciende, se apaga, cambia de
+   *   texto o el reparto lo mueve (`LO_QUE_SE_LEE`, en `reparto.ts`);
+   * - lo que el HUD esconde o enseña, y las clases de su raíz y del cuadro;
+   * - lo que acaba de entrar con su fundido, y el tamaño de la pantalla.
+   *
+   * Lo que se escribe igual que estaba no cuenta, y un texto que se reescribe
+   * igual tampoco (`firmaDeLoQueSeLee`): el juego reescribe cosas en cada
+   * fotograma, y medir obliga a maquetar. Lo que cambia por dentro del cuadro
+   * —las agujas, las luces— no puede caerle encima y no se mira.
+   */
+  private vigilarLaEsquina(): void {
+    const raiz = this.raiz;
+    if (this.observador || !raiz) return;
+    if (typeof MutationObserver === "undefined" || typeof requestAnimationFrame === "undefined") return;
+    const cuadro = raiz.querySelector('[data-hud="cuadro"]');
+    this.piezas = new Set();
+    const o = new MutationObserver((registros) => {
+      for (const r of registros) {
+        const el = r.target;
+        if (this.caja?.contains(el)) continue;
+        if (r.type === "attributes") {
+          // Por dentro del cuadro solo cuenta el cuadro; y por dentro de lo que se lee, su estilo no lo mueve.
+          if (el !== cuadro && cuadro?.contains(el)) continue;
+          if (r.attributeName === "style" && !this.piezas.has(el)) continue;
+          if (el instanceof Element && el.getAttribute(r.attributeName ?? "") === r.oldValue) continue;
+          this.pedirVistazo(true);
+        } else this.pedirVistazo(false);
+      }
+    });
+    o.observe(raiz, { attributes: true, attributeFilter: ["class", "hidden"], attributeOldValue: true, subtree: true });
+    for (const d of LO_QUE_SE_LEE) {
+      const el = raiz.querySelector(d.sel) ?? document.querySelector(d.sel);
+      if (!el) continue;
+      this.piezas.add(el);
+      o.observe(el, {
+        attributes: true,
+        attributeFilter: ["class", "hidden", "style"],
+        attributeOldValue: true,
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    }
+    this.observador = o;
+    this.firma = this.firmaDeLoQueSeLee();
+    addEventListener("resize", this.alCambiarDeTamano);
+    document.addEventListener("animationend", this.alAcabarDeEntrar);
+    document.addEventListener("transitionend", this.alAcabarDeEntrar);
+  }
+
+  private dejarDeVigilar(): void {
+    this.observador?.disconnect();
+    this.observador = null;
+    this.piezas.clear();
+    if (typeof removeEventListener !== "undefined") removeEventListener("resize", this.alCambiarDeTamano);
+    if (typeof document !== "undefined") {
+      document.removeEventListener("animationend", this.alAcabarDeEntrar);
+      document.removeEventListener("transitionend", this.alAcabarDeEntrar);
+    }
+    if (this.pedido) cancelAnimationFrame(this.pedido);
+    this.pedido = 0;
+    this.forzar = false;
+  }
+
+  /** Que se mire en el fotograma que viene; con `forzar`, aunque lo que se lee diga lo mismo. */
+  private pedirVistazo(forzar: boolean): void {
+    this.forzar ||= forzar;
+    if (this.pedido) return;
+    this.pedido = requestAnimationFrame(() => {
+      this.pedido = 0;
+      const firma = this.firmaDeLoQueSeLee();
+      if (!this.forzar && firma === this.firma) return;
+      this.forzar = false;
+      this.firma = firma;
+      this.mirarLaEsquina();
+    });
+  }
+
+  /** Lo que se lee, sin maquetar: si está, sus clases, su estilo y su texto. */
+  private firmaDeLoQueSeLee(): string {
+    const raiz = this.raiz;
+    if (!raiz) return "";
+    const partes = [raiz.className];
+    for (const d of LO_QUE_SE_LEE) {
+      const el = raiz.querySelector<HTMLElement>(d.sel) ?? document.querySelector<HTMLElement>(d.sel);
+      if (!el) continue;
+      partes.push(`${el.hidden ? 0 : 1}${el.className}${el.style.cssText}${d.cuentaSola ? "" : (el.textContent ?? "")}`);
+    }
+    return partes.join("|");
+  }
+
+  /** Se aparta, vuelve o se queda: ver `queHaceLaFoto`. */
+  private mirarLaEsquina(): void {
+    const puesta = this.dondeQuedo?.donde === "esquina" ? this.dondeQuedo.caja : null;
+    const apartada = this.apartada;
+    if (!this.sitio || (!puesta && !apartada)) return;
+    this.vistazos++;
+    const que = queHaceLaFoto(
+      { ancho: innerWidth, alto: innerHeight },
+      puesta ?? apartada!.caja,
+      !puesta,
+      this.loQueHayEnLaEsquina(),
+    );
+    if (que === "se aparta") this.apartar();
+    else if (que === "vuelve") this.volver();
+  }
+
+  /**
+   * Se va con su fundido, el de siempre: va por debajo de todo el HUD, así que
+   * lo que acaba de salir ya se lee encima mientras se funde. Se sigue mirando,
+   * para volver.
+   */
+  private apartar(): void {
+    const { caja } = this;
+    const puesta = this.dondeQuedo;
+    const foto = this.fotoPuesta;
+    if (!caja || !puesta || !foto) return;
+    this.apartada = { foto, caja: puesta.caja };
+    this.dondeQuedo = null;
+    this.ultimo = `${foto.clave}: apartada, le salió algo encima`;
+    caja.classList.remove("historia--puesta");
+    const vez = this.vez;
+    setTimeout(() => {
+      if (vez === this.vez && this.apartada && !this.dondeQuedo) caja.hidden = true;
+    }, FUNDIDO);
+  }
+
+  /** A su sitio, con su fundido, como recién puesta. */
+  private volver(): void {
+    const a = this.apartada;
+    if (!a) return;
+    this.apartada = null;
+    this.ultimo = `${a.foto.clave}: esquina, de vuelta`;
+    this.colocar(a.foto, a.caja, "esquina");
   }
 
   /**
@@ -908,6 +1144,8 @@ export class VentanaDeHistoria implements PonerYQuitar {
       if (this.sitio === foto.clave) caja.classList.add("historia--puesta");
     });
     this.dondeQuedo = { donde: como, caja: donde };
+    // En la esquina, lo que salga después no se queda debajo (H310); en grande lo mira `vigilar`.
+    if (como === "esquina") this.vigilarLaEsquina();
   }
 
   /**
@@ -990,6 +1228,24 @@ function visible(el: Element | null, yaCuenta = false): boolean {
   if (r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return false;
   const s = getComputedStyle(el);
   return s.display !== "none" && s.visibility !== "hidden" && (yaCuenta || Number(s.opacity) > 0.05);
+}
+
+/**
+ * **Lo que se lee y está encendido**, aunque aún esté entrando con su fundido
+ * (H310): la tarjeta, el aviso o la lámpara que acaban de salir son
+ * transparentes durante un momento, y una foto colocada en ese momento no los
+ * veía. El aviso está siempre en la página, transparente si está apagado:
+ * cuenta solo encendido. Lo que espera (`lee-espera`, escondido sin dejar su
+ * sitio) no cuenta: cuando salga, se mira otra vez.
+ */
+function loQueSeLeeEncendido(raiz: HTMLElement): Caja[] {
+  const cajas: Caja[] = [];
+  for (const d of LO_QUE_SE_LEE) {
+    const el = raiz.querySelector<HTMLElement>(d.sel) ?? document.querySelector<HTMLElement>(d.sel);
+    if (!el || !(d.encendida?.(el) ?? true) || !visible(el, true)) continue;
+    cajas.push(el.getBoundingClientRect());
+  }
+  return cajas;
 }
 
 /**
