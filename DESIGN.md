@@ -643,8 +643,9 @@ nada.
   brújula del parabrisas, la columna va del ancho de su tarjeta más ancha para no llegar al centro, que es donde
   cuelga.
 - **De pie, con el dedo, no se vuela**: los mandos se esconden y el juego pide girar el teléfono con un dibujo. La
-  barra de arriba tampoco asoma por debajo del cartel (H307): encajonada entre las franjas de los pulgares bajaba en
-  columna por el medio de la pantalla, que desde el asiento es el parabrisas, encima de la brújula de la avioneta.
+  barra de arriba, la columna de la pausa y la vuelta y el tiempo tampoco asoman por debajo del cartel (H307):
+  encajonada entre las franjas de los pulgares, la barra bajaba en columna por el medio de la pantalla, que desde el
+  asiento es el parabrisas, y con el tiempo tapaba la brújula de la avioneta.
   **Salvo de pasaje**, que no se pilota: ahí de pie sale todo lo de tumbado, colocado para una pantalla alta
   («El pasaje, de pie» en `src/style.css`). Arriba la columna de la pausa a la izquierda y los cuatro puntos con el
   volumen a la derecha; debajo, la tarjeta de quien habla de lado a lado; la lámina, en el tercio de abajo, de todo
