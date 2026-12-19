@@ -3801,8 +3801,11 @@ baja como mucho hasta acabar encima del asa y dentro de la pantalla
 (`--columna-tope`, en `escribirRincon`), y lo que no cabe encima lo aparta el
 reparto. En 600 × 900 eso no bastaba —del aviso, que acaba en 389, al asa
 quedaban 201 píxeles para 227 de columna, y el reparto llevaba el aviso encima
-de las esferas—, así que el corte de escala de pie pasa de 600 a 700 de ancho.
-`carteles` lo mira ya con lo que se lee encendido.
+de las esferas—, así que de 600 a 699 de ancho el HUD va a 0,9 (a 0,8 la
+tarjeta de la orden más larga se corría entera al lado de la columna y el
+subtítulo se quedaba sin fila). Con el dedo, el freno de pulgar, que va fijo,
+no cuenta en el alto de la columna. `carteles` lo mira ya con lo que se lee
+encendido.
 
 ### Las pruebas
 
