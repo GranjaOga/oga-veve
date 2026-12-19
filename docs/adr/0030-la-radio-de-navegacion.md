@@ -3257,3 +3257,176 @@ Hasta que esté grabada no suena. Piezas nuevas de la torre, ninguna.
   igual la voz de la torre. Un ATIS no retransmite; es la misma
   simplificación de quién habla.
 - La NAV y el ADF siguen en el peldaño de cabina.
+
+## Enmienda H298 (19-12-2026): sin dedo, la barra de arriba no pasa por debajo de la esquina
+
+Con una ventana de pie y ratón (600 × 900), la columna de la izquierda —el ojo,
+las gafas, la pausa— caía encima de la fila de botones de la barra y del rótulo
+del destino, y los botones de la barra se mezclaban con la vuelta al avión y el
+tiempo, que cuelgan al lado de las gafas antes de arrancar. H297 (ADR 0028) lo
+vio igual antes que después de su cambio. Es lo mismo que H28e con otra pareja:
+**dos cosas que se tocan, una encima de otra**, y `npm run carteles` no lo
+miraba en ninguna pantalla.
+
+### Por qué pasaba
+
+La barra vive en la columna del medio de la rejilla del HUD (`auto 1fr auto`);
+la esquina flota encima, colgada del borde. Desde 850 de ancho la barra reserva
+58 px a cada lado; por debajo no reservaba nada, y la hoja decía por qué: «por
+debajo de 850 px la barra empieza en x=202 y no los roza». Ese 202 era **con el
+dedo**: con `pointer: coarse` el HUD deja a la izquierda la franja de la
+palanca, 190 px, y la columna del medio empieza en 202, más allá de la esquina,
+que acaba en 180. Por eso de pie con el dedo no pasaba (y además lo tapa el
+cartel de girar). Sin dedo el HUD deja 16, y la columna de la izquierda —las
+tarjetas de velocidad, altura, rumbo— está vacía en el puesto y en cabina: la
+barra empezaba en x=28.
+
+Medido en el puesto, sin arrancar, en Taguató con el JAZ 90 y en Guyrami con el
+JAZ 20, de fuera y en cabina: **pisaba en las 20 maneras sin dedo por debajo de
+850** —600 × 900, 500 × 800, 700 × 1000, 820 × 1100 y tumbada en 800 × 600—, y
+en cabina, encajonada por la columna de mandos, que de pie mide 284, la barra se
+quedaba en 262 px y en cuatro pisos. Y por encima de 850, que se tenía por
+resuelto, **la reserva era la de la columna sola**: en 900 × 600 en cabina, en
+Guyrami, la segunda fila de la barra caía sobre el tiempo de antes de arrancar
+(el plano encima). Con el dedo, en 565 × 641, 400 × 780, 915 × 412 y 1024 × 600,
+ninguna.
+
+### Lo hecho
+
+- **Sin dedo y por debajo de 850, la barra va de lado a lado de la fila de
+  arriba** (`grid-column: 1 / -1`) y reserva la esquina contando desde el mismo
+  borde del que cuelga: lo que mide la columna de la cámara con su respiro
+  (`--tacto` + 10) a los dos lados, como por encima de 850, para seguir
+  centrada. En la fila de arriba no vive nada más: la columna de mandos y el
+  rincón empiezan debajo de la barra. Así no cuenta con la columna de la
+  izquierda, que va y viene, y deja de encajonarse en la del medio.
+- **Antes de arrancar, también la fila de la vuelta y el tiempo**
+  (`.antes:not([hidden]) + .hud__arriba`): por debajo de 850, a la izquierda, y
+  a la derecha lo devuelve, para no perder más ancho del que ocupa esa fila;
+  por encima de 850 la barra sigue en su columna y se corre a la derecha lo que
+  mide esa fila (104 px), sin cambiar de ancho —lo coge de la fila de arriba de
+  la columna 3, que está vacía—, así que lleva las mismas filas y nada de lo
+  que se coloca por su alto se mueve. Cuenta con la columna de la izquierda
+  vacía, que es como está en el puesto; con tarjetas, solo se correría de más.
+- **Por hermanas y no por la raíz** (`.hud__vistas ~ .hud__arriba`): en la
+  pizarra la cámara, la pausa y la vuelta bajan a su franja y arriba no hay que
+  apartarse de nada. La barra es de lo que el HUD mide, así que no lee nada de
+  lo medido (`medir-antes-de-escribir.test.ts`): solo `--tacto`.
+- **`carteles` mira una ventana de pie con ratón**: 600 × 900 entra en la lista
+  de pantallas, la única sin dedo por debajo de 850, con todas las
+  comprobaciones y en los dos juegos. El bloque aparte que desde H28e la miraba
+  solo para lo que se lee, con el reactor, se quita: lo hace ahora la lista. Y
+  **una comprobación nueva en todas las pantallas**, de fuera y en cabina: nada
+  de lo que se ve de la barra —sus botones, el rótulo, lo que se toca— pisa la
+  columna de la cámara ni los botones de antes de arrancar. «Todos los botones
+  reciben el toque» lo veía a medias: pregunta solo en el centro de cada botón,
+  y el rótulo del destino no es un botón.
+
+### Lo medido
+
+Con una sonda de cajas (la barra, lo de dentro, la esquina, y todas las cajas
+del HUD a la centésima) desde una copia fija de antes y desde esta rama, en el
+puesto y sin arrancar, en Chrome sin cabeza:
+
+| | Antes | Después |
+|---|---|---|
+| Sin dedo, por debajo de 850 (5 pantallas × 2 juegos × 2 vistas) | pisa en las 20 | **ninguna** |
+| Alto de la barra en 600 × 900, en cabina | 228 px (Taguató), 228 (Guyrami) | **160, 150** |
+| Alto de la barra en 500 × 800, en cabina | 360, 400 | **228, 170** |
+| 900 × 600 en cabina, Guyrami | el plano sobre el tiempo | **ninguna** |
+| 900 × 600 y 1280 × 800 sin dedo, el resto | sin pisar | sin pisar |
+| Con el dedo (565 × 641, 400 × 780, 915 × 412, 1024 × 600) | sin pisar | sin pisar, **ninguna caja se mueve** |
+
+**Lo que se mueve en las demás.** Con el dedo, nada: ni una caja de las 1.219 a
+1.613 del HUD (lo único, el teléfono del cartel de girar, que se balancea). En
+900 × 600 y 1280 × 800 sin dedo, antes de arrancar, solo la barra y lo de
+dentro: se corren a la derecha 104 px del HUD (89 de pantalla en 900 × 600, que
+va con `zoom`), con el mismo alto y las mismas filas; al arrancar vuelven a su
+sitio. Y en cabina con el JAZ 20, en 1280 × 800, al correrse la barra tapa la
+columna de la brújula del parabrisas, y la cámara la baja para que quede
+debajo (H26q): la caja pasa de empezar a 77 px a empezar a 132, libre. Por debajo de 850 sin dedo se mueve lo que tiene que moverse: la barra,
+y lo que se coloca por su alto, que en cabina sube porque la barra baja de
+cuatro pisos a tres o a dos.
+
+### Lo que empeora: la brújula, debajo de la columna de mandos
+
+Con la barra de lado a lado, en cabina de pie y sin dedo la barra tapa la
+columna de la brújula del parabrisas, y la cámara la baja hasta ponerla debajo
+de la barra (H26q). Ahí empieza la columna de mandos de cabina, que va en dos de
+fondo y en una pantalla estrecha llega al centro. Medido con la caja que el
+juego le da al HUD (`cajaDeLaBrujula`), en el JAZ 20 de Guyrami, en el puesto:
+
+| Cabina, JAZ 20 | Antes | Después |
+|---|---|---|
+| 500 × 800 | libre, arriba | **debajo de la tarjeta de los flaps** |
+| 600 × 900 | libre, arriba | **debajo de la tarjeta de los flaps** |
+| 700 × 1000 | debajo de la tarjeta de los flaps | igual |
+| 820 × 1100, 800 × 600, 900 × 600, 1280 × 800, 1024 × 600 y 915 × 412 con el dedo | libre | libre |
+
+En 700 × 1000 ya pasaba: la columna llegaba hasta la brújula con la barra
+estrecha. En 500 × 800 y 600 × 900 la brújula se libraba porque la barra,
+encajonada a la izquierda, no llegaba a su columna.
+
+**Lo que se probó y no se queda**: contar la columna de mandos para el
+encuadre como la fila de arriba (`loQueTapaLaFilaDeArriba`). La brújula queda
+libre en las tres, pero baja hasta la mitad de la pantalla y, con el ángulo en
+su tope, el panel se corta por abajo en 500 × 800 y 600 × 900: un instrumento
+cortado es peor que una brújula tapada. Resolverlo es decidir dónde va la
+columna de mandos de cabina en una pantalla de pie, y no es de esta enmienda.
+`carteles` no lo ve: la brújula contra lo que se toca solo se mira en el
+teléfono apaisado.
+
+### `npm run carteles`
+
+Con 600 × 900 en la lista, desde una copia fija de esta rama y en el puerto
+5693, de 14:34 a 14:53: **1.499 de 1.506**. La comprobación nueva pasa en las
+36 maneras en que se mira (nueve pantallas, dos juegos, dos vistas), y en 600 × 900 «todos los botones reciben el toque» deja de
+ver los de la barra debajo de la columna (el cinturón sobre las gafas de física,
+la baliza sobre la vuelta, las teclas). Solo 600 × 900, con el mismo guion sobre
+una copia de antes del arreglo: 67 de 78; después, 71 de 78.
+
+**Lo que falla son siete comprobaciones de 600 × 900 que no son de la barra**,
+y fallan igual antes que después del arreglo: el bloque aparte de H28e no las
+miraba, y su comentario lo decía —«ahí faltan cosas que no se pidieron para
+ella»—. Son de cómo cabe lo de abajo en una pantalla alta y estrecha, donde el
+cuadro llena el ancho:
+
+- **el volumen pisa el cuadro** (en los dos juegos): sin hueco al lado del
+  cuadro, la cápsula se queda en su ancho mínimo y cae encima de la cinta de
+  velocidad de la pantalla de vuelo;
+- **la columna de mandos baja hasta el cuadro** (Taguató): el gas, el freno,
+  el tren, los flaps, los aerofrenos y el destino miden más que lo que queda
+  entre el rincón y el cuadro, y **el asa del cuadro se lleva el toque de los
+  flaps y los aerofrenos**;
+- **el aviso más largo no cabe en una línea** al lado de la columna (420 px de
+  hueco); la hoja ya lo había decidido así de pie —«ahí no cabe en una línea y
+  va en dos»— y la comprobación pide una;
+- **en cabina, el cronómetro de la estima pisa el volumen**, y **el subtítulo
+  solo espera** (Taguató). El bloque aparte medía lo mismo con la página recién
+  cargada y pasaba (en el `carteles` de H297); en el bucle de pantallas se mide
+  después de las demás comprobaciones —con el cuadro abierto y el destino más
+  largo puesto—, y ahí no pasa. Qué de eso lo cambia no se ha mirado.
+
+Arreglarlas es decidir dónde va cada cosa de abajo en una pantalla de pie sin
+dedo —el volumen, la columna de mandos, el aviso—, y no es de esta enmienda.
+`carteles` las enseña desde ahora en cada tanda.
+
+### Las pruebas
+
+`style.test.ts`, `medidas-del-hud.test.ts`, `medir-antes-de-escribir.test.ts`
+y las demás que leen la hoja, `DESIGN.md` o `carteles` (`navegador-viejo`,
+`telefono`, `palanca-de-mando`, `lista-interrumpida`, `panel-de-acceso`,
+`ventana-de-historia`, `rotulos`, `rotulos-del-plano` y `sin-puntos-medios`):
+173 de 173.
+
+### Lo que no se ha comprobado
+
+- **En vuelo**: las sondas miden en el puesto, que es cuando están la vuelta y
+  el tiempo. Volando, sin ellos, la barra reserva solo la columna, y en el aire
+  la columna de la izquierda puede llevar tarjetas: la barra ya no cuenta con
+  ellas, así que no cambia nada.
+- **Una ventana de escritorio de verdad**, con su barra de título y su zoom, y
+  Firefox 98 (que entiende las consultas anidadas y `:not()`, como el resto de
+  la hoja).
+- **El ajuste de tamaño de los botones** (`--escala-hud`): la reserva va en
+  `--tacto`, que crece con él, como la columna y la fila de antes.

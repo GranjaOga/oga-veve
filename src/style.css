@@ -1050,7 +1050,9 @@ body {
  * lados lo que mide la columna de la cámara con su respiro, como por encima
  * de 850, para seguir centrada. Y deja de encajonarse en la columna del
  * medio: en cabina, de pie, la columna de mandos mide 284 y la barra se
- * quedaba en 262 píxeles, en cuatro pisos. Antes de arrancar, a la izquierda
+ * quedaba en 262 píxeles, en cuatro pisos. (Y de lado a lado tapa la columna
+ * de la brújula del parabrisas, que la cámara baja hasta la columna de mandos:
+ * ver ADR 0030, H298.) Antes de arrancar, a la izquierda
  * reserva también la fila de la vuelta y el tiempo, y a la derecha lo
  * devuelve: ya no va centrada, y así no pierde más ancho del que ocupa esa
  * fila.
