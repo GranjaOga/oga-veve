@@ -71,7 +71,6 @@ import {
   type IslaInventada,
 } from "./isla-inventada";
 import {
-  alturaDelDesierto,
   ladoDelVientoDelDesierto,
   piezasDelDesierto,
   pintarDesierto,
@@ -2489,6 +2488,7 @@ export class Terrain {
     const desierto = this.scenario.desierto;
     const desiertoPreparado = desierto ? prepararDesierto(desierto, this.scenario.seed) : null;
     const piezas: Piezas = { altura: 0, erg: 0, duna: 0, meseta: 0, uadi: 0, vlei: 0, costa: 0 };
+    const guardadas = PIEZAS_DEL_DESIERTO.get(heights);
     /** La franja de la pista: los mismos ejes con los que se dibuja. */
     const franjaEn = (x: number, z: number): number => {
       const dx = x - runway.x;
@@ -2536,7 +2536,8 @@ export class Terrain {
         if (desiertoPreparado) {
           const x = positions[index * 3]!;
           const z = positions[index * 3 + 2]!;
-          piezasDelDesierto(desiertoPreparado, x, z, piezas);
+          if (guardadas) leerPiezas(guardadas, index, piezas);
+          else piezasDelDesierto(desiertoPreparado, x, z, piezas);
           // La cota, la de la malla: la pista la ha allanado.
           piezas.altura = height;
           pintarDesierto(
@@ -3253,14 +3254,49 @@ function generarDesierto(scenario: Scenario, desierto: DesiertoInventado): Float
   const preparado = prepararDesierto(desierto, scenario.seed);
   const step = scenario.size / scenario.segments;
   const half = scenario.size / 2;
+  const guardadas = new Float32Array(resolution * resolution * PIEZAS_POR_NUDO);
+  const piezas: Piezas = { altura: 0, erg: 0, duna: 0, meseta: 0, uadi: 0, vlei: 0, costa: 0 };
   for (let row = 0; row < resolution; row++) {
     const z = -half + row * step;
     for (let col = 0; col < resolution; col++) {
       const x = -half + col * step;
-      heights[row * resolution + col] = alturaDelDesierto(preparado, x, z);
+      const i = row * resolution + col;
+      piezasDelDesierto(preparado, x, z, piezas);
+      heights[i] = piezas.altura;
+      guardarPiezas(guardadas, i, piezas);
     }
   }
+  PIEZAS_DEL_DESIERTO.set(heights, guardadas);
   return heights;
+}
+
+/**
+ * **Las piezas de cada nudo del desierto, guardadas al sacar la cota** para
+ * pintarlo sin volver a hacer la cuenta: es la misma, y hacerla dos veces eran
+ * doscientos milisegundos más de arranque. Van con el mapa de alturas al que
+ * pertenecen, que es el que lleva el terreno.
+ */
+const PIEZAS_DEL_DESIERTO = new WeakMap<Float32Array, Float32Array>();
+const PIEZAS_POR_NUDO = 6;
+
+function guardarPiezas(guardadas: Float32Array, i: number, p: Piezas): void {
+  const k = i * PIEZAS_POR_NUDO;
+  guardadas[k] = p.erg;
+  guardadas[k + 1] = p.duna;
+  guardadas[k + 2] = p.meseta;
+  guardadas[k + 3] = p.uadi;
+  guardadas[k + 4] = p.vlei;
+  guardadas[k + 5] = p.costa;
+}
+
+function leerPiezas(guardadas: Float32Array, i: number, p: Piezas): void {
+  const k = i * PIEZAS_POR_NUDO;
+  p.erg = guardadas[k]!;
+  p.duna = guardadas[k + 1]!;
+  p.meseta = guardadas[k + 2]!;
+  p.uadi = guardadas[k + 3]!;
+  p.vlei = guardadas[k + 4]!;
+  p.costa = guardadas[k + 5]!;
 }
 
 /**

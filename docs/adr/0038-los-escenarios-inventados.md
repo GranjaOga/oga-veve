@@ -128,10 +128,14 @@ misma cuenta que da la cota.
 - **El reg, pardo oscuro** (`#5a4a3b` a `#7e6a56`): grava con el barniz del
   desierto, la película de óxidos de hierro y manganeso que oscurece la piedra
   con los siglos (Dorn y Oberlander, *Science* 213, 1981). Y encima, lenguas
-  de arena clara, largas a lo largo del viento y estrechas de través, como las
-  que se ven desde el aire en cualquier reg: en la primera tanda de fotos el
-  reg era una manta parda lisa, y en final no había nada que mirar más que la
-  pista. Vuelven a decir de dónde sopla.
+  de arena clara, más largas a lo largo del viento que de través, como las que
+  se ven desde el aire en cualquier reg: en la primera tanda de fotos el reg
+  era una manta parda lisa, y en final no había nada que mirar más que la
+  pista. Vuelven a decir de dónde sopla. Cortas, de unos ochocientos metros, y
+  no en la explanada de alrededor de la pista: en la segunda tanda eran cintas
+  de kilómetro y medio, y como el viento de las dunas es el de la pista, en
+  final corrían paralelas a ella, claras como su franja, y a dos kilómetros se
+  veían cinco pistas en vez de una.
 - **La meseta**: la tapa, casi negra de barniz (`#463931`); la pared, en capas
   de arenisca parda y rojiza por la cota; el talud, de derrubios.
 - **El uadi y la vlei**, lo más claro del desierto: limo (`#b3a589`) y arcilla

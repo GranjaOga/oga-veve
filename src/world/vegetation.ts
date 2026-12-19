@@ -40,7 +40,7 @@ import {
 import { enEjesDePista } from "./rumbo";
 import { ValueNoise2D, mulberry32 } from "./noise";
 import { ladoDelViento } from "./isla-inventada";
-import { piezasDelDesierto, prepararDesierto, type Piezas } from "./desierto-inventado";
+import { cauceYHoya, prepararDesierto } from "./desierto-inventado";
 import type { Scenario } from "./scenarios";
 import type { Aerodrome, Punto } from "./aerodrome";
 import { techoSobreLaPista } from "./superficie-de-aproximacion";
@@ -361,7 +361,7 @@ export function createVegetation(
   const desierto = scenario.desierto
     ? prepararDesierto(scenario.desierto, scenario.seed)
     : null;
-  const piezas: Piezas = { altura: 0, erg: 0, duna: 0, meseta: 0, uadi: 0, vlei: 0, costa: 0 };
+  const piezas = { uadi: 0, vlei: 0 };
 
   for (let i = 0; i < CANDIDATES; i++) {
     const x = (random() - 0.5) * scenario.size * 0.98;
@@ -431,7 +431,7 @@ export function createVegetation(
      */
     let orilla = 0;
     if (desierto) {
-      piezasDelDesierto(desierto, x, z, piezas);
+      cauceYHoya(desierto, x, z, piezas);
       const bordeDeLaHoya = piezas.vlei > 0.05 && piezas.vlei < 0.7 ? 0.7 : 0;
       orilla = Math.max(piezas.uadi > 0.1 ? 1 : 0, bordeDeLaHoya);
       if (orilla === 0) continue;

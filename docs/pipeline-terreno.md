@@ -174,8 +174,10 @@ pista oscura en su franja clara. Lo que el desierto añadió:
 - **El agua no sube.** Un lecho de uadi que copie el reg ondula con él y sube
   a trozos. Se recorre de la meseta a la hoya quedándose con lo más bajo, y la
   hoya va a la cota donde llega el lecho y no a la de su reg.
-- **Un reg liso no tiene nada que mirar.** Con lenguas de arena clara largas a
-  lo largo del viento, como las de cualquier reg desde el aire, tiene textura y
-  vuelve a decir de dónde sopla.
+- **Un reg liso no tiene nada que mirar.** Con lenguas de arena clara a lo
+  largo del viento, como las de cualquier reg desde el aire, tiene textura y
+  vuelve a decir de dónde sopla. Pero cortas y lejos de la pista: el viento de
+  las dunas es el de la pista, y las cintas largas corrían paralelas a la final
+  y se leían como cinco pistas.
 - **Los árboles, solo donde hay agua debajo**: en el uadi y en el borde de la
   hoya, en fila.

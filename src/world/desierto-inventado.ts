@@ -185,6 +185,24 @@ export interface Piezas {
   costa: number;
 }
 
+/**
+ * **Solo el cauce y la hoya**, para quien no necesita más: la vegetación
+ * pregunta por noventa mil sitios y solo planta donde hay agua debajo. Las
+ * mismas cuentas que `piezasDelDesierto`, sin el resto.
+ */
+export function cauceYHoya(
+  p: Preparado,
+  x: number,
+  z: number,
+  out: Pick<Piezas, "uadi" | "vlei">,
+): void {
+  const { d } = distanciaAlUadi(p, x, z);
+  out.uadi = 1 - suave(45, 150, d);
+  const v = p.desierto.vlei;
+  const borde = v.radio * (0.85 + 0.3 * p.ruido.fbm(x / 300 + 6.6, z / 300 - 1.1, 2));
+  out.vlei = 1 - suave(borde * 0.75, borde, Math.hypot(x - v.x, z - v.z));
+}
+
 /** La cota del desierto en un punto, m. En el mar, cero, como el de la isla. */
 export function alturaDelDesierto(p: Preparado, x: number, z: number): number {
   return piezasDelDesierto(p, x, z).altura;
