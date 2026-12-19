@@ -82,5 +82,78 @@ export function escribirRincon(raiz: HTMLElement): void {
     "--rincon-alto-mandos": `${Math.round(aPxDelHud(raiz, c.height) - sobra)}px`,
     "--rincon-izquierda": c.width > 2 ? `${Math.round(aPxDelHud(raiz, c.left))}px` : null,
     "--rincon-derecha": derecha > 0 ? `${Math.round(aPxDelHud(raiz, derecha))}px` : null,
+    "--columna-tope": topeDeLaColumna(raiz),
   });
+}
+
+/** Lo que se deja entre la columna de mandos y el cuadro, en píxeles del HUD. */
+const ENCIMA_DEL_CUADRO = 8;
+
+/**
+ * **Hasta dónde puede bajar la columna de mandos**: el margen de arriba más
+ * grande con el que acaba encima del cuadro —el asa incluida, que va por
+ * delante y se lleva el toque— y dentro de la pantalla, en píxeles del HUD; o
+ * nada si no hay columna (ADR 0030, enmienda H307, la línea de H309).
+ *
+ * La columna cuelga de lo que tiene encima —la barra, el rincón con la tarjeta
+ * en su dibujo, la fila del aviso de pie— **sin saber dónde empieza el
+ * cuadro**, y todo eso crece con lo que se lee: la radio alarga la barra y el
+ * cronómetro de la estima, el rincón. De pie con el reactor, en 600 × 900 la
+ * radio sola llevaba el freno, el tren, los aerofrenos y los flaps detrás del
+ * asa; con el cronómetro y la orden más larga, en 500 × 800 el freno caía
+ * debajo del asa, y en una de 1280 × 800 tumbada la tarjeta del destino salía
+ * por debajo de la pantalla. Se había arreglado por piezas —la frase de la
+ * tarjeta fuera de la cuenta (H28f), la columna en filas (H301), el HUD a
+ * escala (H307)—, y cada pieza nueva encima la volvía a bajar. Así que la
+ * columna lo sabe: baja lo que pide la hoja **hasta aquí**, y lo que se lee y
+ * ya no cabe encima lo coloca el reparto, que es quien se aparta
+ * (`ui/reparto.ts`).
+ *
+ * El cuadro se cuenta **subido** aunque esté recogido: se sube de un toque, y
+ * la columna no puede quedar detrás ni saltar cuando se sube. Y solo lo que le
+ * queda debajo: tumbado el cuadro va en el medio y la columna, al lado, hasta
+ * el borde de la pantalla. No depende del margen que se escribe —ni el alto de
+ * la columna, ni dónde empieza su fila, ni el cuadro—, así que escribirlo no
+ * vuelve a cambiar la medida.
+ */
+function topeDeLaColumna(raiz: HTMLElement): string | null {
+  const columna = raiz.querySelector<HTMLElement>(".hud__derecha");
+  if (!columna || columna.offsetHeight <= 0) return null;
+  const escala = escalaDe(raiz);
+  const caja = columna.getBoundingClientRect();
+  /*
+   * Lo de dentro y no solo la caja, que en dos de fondo las tarjetas se salen;
+   * pero solo lo que va con ella. Con el dedo el freno es de pulgar y va fijo
+   * abajo a la derecha: contado, la columna medía hasta el borde y en la
+   * tablet de 1280 × 800 subía hasta la barra, con la lámpara encima de la
+   * tarjeta de la orden.
+   */
+  const piezas = [...columna.children]
+    .filter((h) => !["fixed", "absolute"].includes(getComputedStyle(h).position))
+    .map((h) => h.getBoundingClientRect())
+    .filter((h) => h.width > 0 && h.height > 0);
+  const izq = Math.min(caja.left, ...piezas.map((h) => h.left));
+  const der = Math.max(caja.right, ...piezas.map((h) => h.right));
+  const abajo = Math.max(caja.bottom, ...piezas.map((h) => h.bottom));
+  const margen = Number.parseFloat(getComputedStyle(columna).marginTop) || 0;
+  // Donde empezaría sin margen, en píxeles de pantalla: el principio de su fila.
+  const sinMargen = caja.top - margen * escala;
+  let suelo = window.innerHeight - 16 * escala;
+  const cuadro = raiz.querySelector<HTMLElement>('[data-hud="cuadro"]');
+  if (cuadro) {
+    // Recogido baja con `transform`: se le quita para contarlo subido.
+    const t = getComputedStyle(cuadro).transform;
+    const baja =
+      t && t !== "none" && typeof DOMMatrixReadOnly === "function"
+        ? (new DOMMatrixReadOnly(t).m42 || 0) * escala
+        : 0;
+    for (const sel of ['[data-hud="cuadro-tirador"]', '[data-hud="tablero"]', '[data-hud="cuadro-tel"]']) {
+      const pieza = cuadro.querySelector(sel)?.getBoundingClientRect();
+      if (!pieza || pieza.width <= 0 || pieza.height <= 0) continue;
+      if (Math.min(pieza.right, der) - Math.max(pieza.left, izq) <= 1) continue;
+      suelo = Math.min(suelo, pieza.top - baja);
+    }
+  }
+  const tope = (suelo - ENCIMA_DEL_CUADRO * escala - (abajo - caja.top) - sinMargen) / escala;
+  return `${Math.max(0, Math.floor(tope))}px`;
 }

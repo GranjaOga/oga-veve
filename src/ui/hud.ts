@@ -4836,6 +4836,13 @@ export class Hud {
      */
     const tutor = this.root.querySelector('[data-hud="tutor"]');
     if (tutor) this.barraObservada.observe(tutor);
+    /*
+     * Y el cuadro, que es el suelo de la columna de mandos (`--columna-tope`,
+     * en `escribirRincon`): crece y encoge con la ventana aunque la barra, la
+     * columna y el rincón se queden igual, y desde el asiento no sale (H309).
+     */
+    const cuadro = this.root.querySelector('[data-hud="cuadro"]');
+    if (cuadro) this.barraObservada.observe(cuadro);
   }
 
   /**
