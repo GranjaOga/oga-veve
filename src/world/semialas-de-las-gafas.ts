@@ -282,10 +282,14 @@ class UnaSemiala {
     this.franjas.geometry.dispose();
     this.marca.geometry = marcaDeLaSemiala(p, alto, this.lado);
     this.franjas.geometry = franjasDeLaSemiala(p, alto, this.lado);
-    // La cifra, encima del medio de la semiala.
-    const [x, y, z] = enLaPlanta(p, 0.5, 0.5, 0.07 * envergadura, this.lado);
+    /*
+     * La cifra, encima de la semiala y hacia la punta: por dentro la pisaba la
+     * flecha curva del alabeo, que baja a 0,6 semienvergaduras del eje. Del
+     * tamaño que se lee en el teléfono apaisado, donde el avión es la mitad.
+     */
+    const [x, y, z] = enLaPlanta(p, 0.8, 0.5, 0.09 * envergadura, this.lado);
     this.cifra.sprite.position.set(x, y, z);
-    this.cifra.sprite.scale.set(0.15 * envergadura, 0.075 * envergadura, 1);
+    this.cifra.sprite.scale.set(0.24 * envergadura, 0.12 * envergadura, 1);
   }
 
   /** Lo pinta como va; solo toca el material si ha cambiado. */
