@@ -854,8 +854,6 @@ try {
         const i = Math.min(n - 1, Math.floor(x));
         return maniobras[i] + (maniobras[i + 1] - maniobras[i]) * (x - i);
       };
-      /** Con un motor parado de los dos de un birreactor, que es de quien habla el manual de su clase. */
-      const unoDeDos = (ej) => esReactor && conUnoParado(ej) && (ej?.motores?.length ?? 0) === 2;
       /*
        * **El amerizaje** (H237): ni pista ni circuito. Tren dentro (AFH, p.
        * 18-7) y, por debajo de la VFE, los flaps de aterrizar, a la VREF y algo
@@ -1910,27 +1908,6 @@ try {
               }
             }
           }
-          /*
-           * **Con un motor parado, la final del manual de su clase** (H305).
-           * Volaba la de los dos: los primeros flaps hasta cuatro kilómetros y
-           * la Vref y un diez por ciento, que es la de los de aterrizar. En el
-           * JAZ 90 la pérdida con los primeros flaps es su Vref, 117 nudos:
-           * entraba en la final virando a 1,06 veces su pérdida, y en la mesa
-           * llevaba la bandera de pérdida puesta en las dieciséis finales, a
-           * 540 m y a 120 nudos, con quince grados de ángulo y dieciocho de
-           * alabeo. Lo que dice el manual es otra cosa: «Approaching intercept
-           * heading: Gear down, Flaps 15 (landing flaps for 1 engine)», y «slow
-           * to flaps 15 maneuvering speed or approach speed plus wind correction
-           * if landing at flaps 15. […] Once the final approach is established,
-           * the airplane configuration remains fixed» (*737 NG FCTM*, pp.
-           * 5.77-5.78, «Visual Traffic Pattern»). Los quince grados son la
-           * segunda muesca del JAZ 90, la de aproximación (`muescasDeFlaps`, 0,
-           * 5, 15 y 30), y su Vref, la de los de aterrizar por la razón entre
-           * las dos pérdidas, que las dos se cuentan sobre la suya.
-           */
-          const conUno = unoDeDos(ej);
-          const deLaToma = conUno && maniobras && maniobras.length > 2 ? (maniobras.length - 2) / (maniobras.length - 1) : 1;
-          const vrefDeLaToma = deLaToma < 1 ? (vref * maniobras[maniobras.length - 2]) / maniobras[maniobras.length - 1] : vref;
           const senda = (u + 350) * Math.tan((3 * Math.PI) / 180);
           let quiereVs = acota(
             -s.airspeed * Math.sin((3 * Math.PI) / 180) + (senda - sobre) * 0.1,
@@ -2017,10 +1994,7 @@ try {
              * de en medio, y al sostener la senda tiraba 1,2 g: «stall, stall»
              * a 119 m. Quien vuela con rachas lleva el margen de las rachas.
              */
-            : conUno
-              ? // Con un motor, la del manual: «approach speed plus wind correction» con sus flaps, y nunca menos de cinco (H305).
-                vrefDeLaToma + Math.max(5, o.margenDeLaFinal?.() ?? 0) * 0.514444
-              : Math.max(vref * 1.1, vref + (o.margenDeLaFinal?.() ?? 0) * 0.514444);
+            : Math.max(vref * 1.1, vref + (o.margenDeLaFinal?.() ?? 0) * 0.514444);
           /*
            * En el regreso pesado, el tren ya viene de la base y los flaps de
            * aterrizaje van al entrar en la final, por debajo de su placa: ver
@@ -2029,28 +2003,43 @@ try {
           if (modo === "pesado") {
             o.pedirTren(true);
             if (s.airspeed < vfe) o.pedirFlaps(1);
-          } else if (conUno) {
-            o.pedirTren(true);
-            if (s.airspeed < vfe * 1.05 && (o.controles().flaps ?? 0) < deLaToma - 0.01) o.pedirFlaps(deLaToma);
-          } else if (!maniobras || modo === "morro") {
+          } else if (!maniobras || maniobras.length < 2 || modo === "morro") {
             // Y en `morro`, no mientras la compañera lo sube y lo baja: el «recycle» (H233).
             if (u < 5000 && !(modo === "morro" && ej?.morro?.reciclando)) o.pedirTren(true);
             if (u < 4000 && s.airspeed < vfe * 1.05) o.pedirFlaps(u < 1800 ? 1 : 2 / 3);
           } else {
             /*
-             * **Y los flaps antes que la velocidad** (H305), también con los dos
-             * motores y en los de hélice: frenar a la de la toma con los
-             * primeros flaps es la misma pérdida. La mesa la veía en cuatro de
-             * cada ocho finales del JAZ 90 con los dos, y en dos de ocho del
-             * JAZ 50 con uno, que volaba a 76,8 nudos con los primeros, cuyo
-             * punto verde es 81,9. Si la de la toma queda por debajo del punto
-             * verde de los que lleva, los siguientes, y en el reactor, con los
-             * segundos, el tren: «When the glide slope is alive, lower the
+             * **Los flaps antes que la velocidad** (H305). Volaba la final con
+             * los primeros flaps a la de los de aterrizar, la Vref y un diez
+             * por ciento, hasta los cuatro kilómetros. En el JAZ 90 la pérdida
+             * con los primeros flaps es su Vref, 117 nudos: entraba en la
+             * final virando a 1,06 veces esa pérdida, y en la mesa, con un
+             * motor, llevaba la bandera de pérdida puesta en las dieciséis
+             * finales, a 540 m y a 120 nudos, con quince grados de ángulo y
+             * dieciocho de alabeo; con los dos, en cuatro de ocho; y el JAZ 50
+             * con uno, que volaba a 76,8 nudos con los primeros, cuyo punto
+             * verde es 81,9, en dos de ocho.
+             *
+             * Lo que dice el manual de su clase, con un motor y con los dos, es
+             * configurar antes de frenar: «Intercept the localizer with flaps
+             * 5 at flaps 5 speed. When the glide slope is alive, lower the
              * landing gear, extend flaps to 15. At glide slope capture, select
-             * flaps 30, set VREF 30 + 5 knots» (*737 NG FCTM*, p. 5.32), y la
-             * final del banco empieza en la senda. Los de siempre, a cuatro mil
-             * y a mil ochocientos metros, siguen ahí si llegan antes. Nunca se
-             * recogen. En `morro`, no: vuela a los ochenta nudos de su prueba.
+             * flaps 30, set VREF 30 + 5 knots» (*737 NG FCTM*, p. 5.32, «ILS -
+             * One Engine Inoperative»), y la final del banco empieza en la
+             * senda. Así que si la de la toma queda por debajo del punto verde
+             * de los flaps que lleva, los siguientes, y en el reactor, con los
+             * segundos, el tren, que es lo que pide el juego (`trenQuePide`).
+             * Los de siempre, a cuatro mil y a mil ochocientos metros, siguen
+             * ahí si llegan antes. Nunca se recogen. En `morro`, no: vuela a
+             * los ochenta nudos de su prueba de la rueda.
+             *
+             * **Con los de aterrizar también con un motor**, y no con los
+             * quince que el mismo manual da en el circuito visual («Flaps 15
+             * (landing flaps for 1 engine)», p. 5.77): el juego pide los de
+             * aterrizar y la puerta de los quinientos pies mide la velocidad
+             * contra su Vref. Volado así en la sesión de simulador, con la Vref
+             * de los quince y el viento, el primer oficial dijo «go around» a
+             * 152 m y a 153 nudos.
              */
             const n = maniobras.length - 1;
             const f = o.controles().flaps ?? 0;
@@ -2062,13 +2051,11 @@ try {
           }
           /*
            * Y mientras los flaps corren, no por debajo del punto verde de los
-           * que ya hay fuera (H305): la de la toma, solo con los de la toma.
+           * que ya hay fuera (H305): la de la toma, solo con los de aterrizar.
            */
           const flapsAhora = o.controles().flaps ?? 0;
           const enLaFinal =
-            maniobras && modo !== "morro" && flapsAhora < deLaToma - 0.01
-              ? Math.max(paraLaToma, puntoVerde(flapsAhora))
-              : paraLaToma;
+            maniobras && modo !== "morro" && flapsAhora < 0.99 ? Math.max(paraLaToma, puntoVerde(flapsAhora)) : paraLaToma;
           /*
            * Y sin radio, nunca a fondo en la final: a fondo y subiendo es
            * irse al aire para la torre (`seVaDeVerdad`), que retira el
