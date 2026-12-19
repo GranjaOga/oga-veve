@@ -425,6 +425,10 @@ mismo. Lo miran `npm run acceso` y `npm run carteles` (`OGA_SOLO=ejes`) con mand
   rincón; arriba a la derecha, el rincón con los pictogramas y la señal; abajo en el centro, el cuadro, con el aviso
   encima; y el tutor abajo a la izquierda, a la altura del borde de arriba del cuadro y nunca por debajo de la palanca
   de pulgar. Delante del avión no va nada: la cámara lo encuadra en la franja que dejan la barra y el cuadro.
+- **La barra no pasa por debajo de la esquina** (H298): ni de la columna de la cámara ni, antes de arrancar, de la fila
+  de la vuelta al avión y el tiempo, que cuelga a su lado. Con el dedo la aparta la franja de la palanca; sin dedo la
+  barra reserva lo que mide la esquina contando desde el mismo borde del que cuelga, y no cuenta con que haya tarjetas
+  en la columna de la izquierda, que en el puesto y en cabina está vacía.
 - **Lo que va apilado se mete en la misma caja** y lo apila el navegador. Una posición contada a mano («dos botones y
   pico por encima») vale hasta que alguien añade un botón: así se escondió el cinturón. Cuando no pueden ir en la misma
   caja (el aviso, la lámpara de la torre y el subtítulo viven en tres sitios del marcado), lo de debajo se coloca con
@@ -589,9 +593,9 @@ nada.
 - **El tacto mide 48 px** (`--tacto`, por la escala del ajuste de tamaño). **Con el dedo, nada que se toque por debajo
   de 44 × 44 px de pantalla**: en pantallas bajas el HUD se dibuja reducido, y ahí el tacto se divide por la escala
   (`--yema: calc(44px / var(--escala))`), porque el dedo no encoge con la pantalla. Lo mide `npm run carteles`
-  (`scripts/verificar-carteles.mjs`) en diez pantallas —565 × 641, 900 × 600, 400 × 780, 1280 × 800 (con y sin
-  dedo), 1024 × 600, 915 × 412, 800 × 360, 780 × 360 y 864 × 330, más la ventana de pie de 600 × 900 con ratón para lo
-  que se lee contra lo que se toca— y dos juegos: un reactor en Tenerife Norte en
+  (`scripts/verificar-carteles.mjs`) en once pantallas —565 × 641, 900 × 600, 400 × 780, 1280 × 800 (con y sin
+  dedo), 1024 × 600, 915 × 412, 800 × 360, 780 × 360, 864 × 330 y la ventana de pie de 600 × 900 con ratón, que es la
+  única sin dedo por debajo de 850 de ancho (H298)— y dos juegos: un reactor en Tenerife Norte en
   Taguato, que lleva la columna de mandos más larga, y la avioneta en Pettirossi en Guyrami, que lleva el rincón más
   alto. El peor caso real es el teléfono pequeño que llega a Paraguay: 780 × 360 con la pantalla completa, 330 de alto
   con la barra del navegador.

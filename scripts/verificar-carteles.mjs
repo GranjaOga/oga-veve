@@ -168,6 +168,16 @@ const PANTALLAS = [
    */
   [780, 360, "dedo"],
   [864, 330, "dedo"],
+  /*
+   * **Y una ventana de pie con ratón** (H298), la única de la lista sin dedo
+   * y por debajo de 850 de ancho. De pie con el dedo sale el cartel de
+   * girar, y con el dedo la franja de la palanca aparta la barra de la
+   * esquina; sin dedo no hay ni lo uno ni lo otro, y la barra caía debajo de
+   * la columna de la cámara sin que nada lo mirase. Hasta H298 se miraba
+   * aparte y solo lo que se lee contra lo que se toca (ADR 0030, H28e), con
+   * el reactor: ahora pasa por todo, y en los dos juegos.
+   */
+  [600, 900],
 ];
 
 /*
@@ -1172,6 +1182,58 @@ for (const [ancho, alto, dedo] of PANTALLAS.filter(deLasPedidas)) {
         t.tapa.length ? `encima de ${t.tapa.join(" y ")}` : "libre",
         "la lámpara y la orden se leen juntas: «esperá a la luz» y la luz",
       );
+  }
+
+  /*
+   * **Y la barra de arriba, fuera de la esquina de la cámara** (H298). Sin
+   * dedo y por debajo de 850 la barra empezaba debajo del ojo, las gafas y la
+   * pausa: el ojo encima del rótulo del destino y los botones de la barra
+   * mezclados con los de la columna y con la vuelta y el tiempo de antes de
+   * arrancar. «Todos los botones reciben el toque» no lo veía, porque solo
+   * pregunta en el centro de cada uno. Se mira en las dos vistas, que en
+   * cabina la columna de mandos se ensancha y la barra se encajonaba: nada de
+   * lo que se ve de la barra pisa nada de la columna ni de los botones de
+   * antes.
+   */
+  for (const vista of ["chase", "cockpit"]) {
+    await page.evaluate((v) => globalThis.__oga?.ponerVista?.(v), vista);
+    await page.waitForTimeout(500);
+    const esquina = await page.evaluate(() => {
+      const pisa = (a, b) =>
+        Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+        Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+      const seVe = (e) => {
+        if (e.closest("[hidden]")) return false;
+        const cs = getComputedStyle(e);
+        if (cs.display === "none" || cs.visibility === "hidden") return false;
+        const r = e.getBoundingClientRect();
+        return r.width > 2 && r.height > 2 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight;
+      };
+      const nombre = (e) => e.dataset?.hud ?? String(e.className).split(" ")[0];
+      const deLaBarra = [
+        ...document.querySelectorAll(
+          '.hud__arriba button, .hud__arriba [role="button"], .hud__arriba .tarjeta, .hud__arriba [data-tocable]',
+        ),
+      ].filter(seVe);
+      const deLaEsquina = [...document.querySelectorAll(".hud__vistas button, .hud__vistas .cinturon, .antes button")].filter(
+        seVe,
+      );
+      return [
+        ...new Set(
+          deLaBarra.flatMap((b) =>
+            deLaEsquina
+              .filter((e) => pisa(b.getBoundingClientRect(), e.getBoundingClientRect()))
+              .map((e) => `${nombre(b)} sobre ${nombre(e)}`),
+          ),
+        ),
+      ];
+    });
+    comprobar(
+      `${donde} ${vista === "chase" ? "de fuera" : "en cabina"}: la barra de arriba no pisa la columna de la cámara ni los botones de antes de arrancar`,
+      esquina.length === 0,
+      esquina.slice(0, 4).join(" · ") || "libre",
+      "dos cosas que se tocan una encima de otra: una no se encuentra y la otra no se lee",
+    );
   }
 
   /*
@@ -2329,31 +2391,6 @@ async function medirAvisoYLampara() {
   salida.entreSi.push(...entreSi("el subtítulo solo", elSubSolo));
   hint.textContent = "";
   return salida;
-}
-
-/*
- * **Y de pie con ratón**, una ventana de 600 × 900: no es de las pantallas de
- * arriba —ahí faltan cosas que no se pidieron para ella—, pero en cabina la
- * tarjeta de la orden y la columna de mandos se cruzaban aun sin lámpara
- * (ADR 0030, H28e). Solo lo que se lee contra lo que se toca, con el reactor
- * de Tenerife Norte.
- */
-{
-  const page = await navegador.newPage({ viewport: { width: 600, height: 900 } });
-  await page.goto(
-    `${BASE}/?escenario=tenerife-norte&hora=16&leccion=despegue&tramo=taguato&avion=jaz-90&meteo=`,
-  );
-  const arranco = await page
-    .waitForFunction(() => globalThis.__oga?.estado?.(), null, { timeout: 60000 })
-    .then(() => true)
-    .catch(() => false);
-  if (!arranco)
-    comprobar("taguato 600×900 de pie: el juego arrancó", false, "no arrancó en 60 s", "");
-  else {
-    await page.waitForTimeout(1200);
-    await mirarLoQueSeLee(page, "taguato 600×900 de pie");
-  }
-  await page.close();
 }
 
 /*

@@ -1014,12 +1014,82 @@ body {
  * North», con el principio tapado. Reservar siempre habría encogido los
  * botones de la barra de 34 a 27 px justo en la tablet, que es el aparato
  * donde menos se puede permitir (#150).
+ *
+ * Ese x=202 era **con el dedo**: es la franja de la palanca (190 px, ver
+ * `pointer: coarse` más abajo) la que aparta la columna del medio de la
+ * esquina. Sin dedo, ver la regla de después.
  */
 @media (min-width: 850px) {
   .hud__arriba {
     justify-self: stretch;
     justify-content: center;
     padding-inline: 58px;
+  }
+}
+
+/*
+ * **Y sin dedo, apartada de toda la esquina, también de la vuelta y el
+ * tiempo** (H298).
+ *
+ * Sin dedo el HUD solo deja 16 píxeles a la izquierda, y en el puesto y en
+ * cabina la columna 1 de la rejilla —las tarjetas de la izquierda— está
+ * vacía: por debajo de 850, sin reserva, la barra empezaba en x=28, debajo
+ * del ojo, las gafas y la pausa. En una ventana de 600 × 900 el ojo tapaba el
+ * principio del rótulo del destino y los botones de la barra se mezclaban
+ * con los de la columna y con la vuelta al avión y el tiempo; igual en
+ * 500 × 800, 700 × 1000, 820 × 1100 y tumbada en 800 × 600, en los dos
+ * juegos y en las dos vistas. Y por encima de 850 la reserva de 58 era la de
+ * la columna sola: la segunda fila de la barra llegaba a la vuelta y el
+ * tiempo, que cuelgan al lado de las gafas antes de arrancar (en 900 × 600,
+ * en cabina, en Guyrami, el plano encima del tiempo).
+ *
+ * Así que por debajo de 850 la barra no cuenta con lo que haya en la columna
+ * 1, que va y viene, sino con la esquina, que cuelga del mismo borde que la
+ * rejilla: ocupa la fila de arriba de lado a lado —ahí no vive nada más: la
+ * columna de mandos y el rincón empiezan debajo de ella— y reserva a los dos
+ * lados lo que mide la columna de la cámara con su respiro, como por encima
+ * de 850, para seguir centrada. Y deja de encajonarse en la columna del
+ * medio: en cabina, de pie, la columna de mandos mide 284 y la barra se
+ * quedaba en 262 píxeles, en cuatro pisos. Antes de arrancar, a la izquierda
+ * reserva también la fila de la vuelta y el tiempo, y a la derecha lo
+ * devuelve: ya no va centrada, y así no pierde más ancho del que ocupa esa
+ * fila.
+ *
+ * Por encima de 850 sigue en su columna, y antes de arrancar se corre a la
+ * derecha lo que mide esa fila, sin cambiar de ancho: lo que deja a la
+ * izquierda lo coge de la fila de arriba de la columna 3, que está vacía.
+ * Con el ancho de siempre lleva las mismas filas, y nada de lo que se coloca
+ * por su alto se mueve. Cuenta con la columna 1 vacía, que es como está en
+ * el puesto; con tarjetas, solo se correría de más.
+ *
+ * Por hermanas y no por la raíz: en la pizarra la cámara, la pausa y la
+ * vuelta bajan a su franja (`bajarALaPizarra`) y arriba no hay que apartarse
+ * de nada. Y con el dedo ya lo hace la franja de la palanca.
+ */
+@media not all and (pointer: coarse) {
+  @media not all and (min-width: 850px) {
+    .hud__vistas ~ .hud__arriba {
+      grid-column: 1 / -1;
+      justify-self: stretch;
+      padding-inline: calc(var(--tacto) + 10px);
+    }
+
+    .antes:not([hidden]) + .hud__arriba {
+      padding-left: calc(3 * var(--tacto) + 3 * 10px);
+      padding-right: 0;
+    }
+  }
+
+  /*
+   * Lo que mide la fila de la vuelta y el tiempo con su respiro, menos el
+   * hueco de la rejilla que la columna del medio ya deja: de 70 a 174 desde
+   * el borde.
+   */
+  @media (min-width: 850px) {
+    .antes:not([hidden]) + .hud__arriba {
+      margin-left: calc(2 * var(--tacto) + 2 * 10px - 12px);
+      margin-right: calc(-2 * var(--tacto) - 2 * 10px + 12px);
+    }
   }
 }
 
