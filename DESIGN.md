@@ -454,7 +454,10 @@ mismo. Lo miran `npm run acceso` y `npm run carteles` (`OGA_SOLO=ejes`) con mand
   prioridad —el aviso, la lámpara, la tarjeta de la orden, el subtítulo, el tutor y la radio—**: primero la estrecha en
   el tramo libre de su fila, sin bajar de la mitad de su hueco; luego la prueba en el sitio de una que va detrás o
   debajo de lo ya puesto; y si no cabe en ninguno, **espera** (`.lee-espera`, escondida sin dejar su sitio), como en un
-  avión: uno a la vez y por orden, y lo que espera no se pierde. El aviso no espera nunca, **ni la lámpara**, que es
+  avión: uno a la vez y por orden, y lo que espera no se pierde. **Lo que está encendido cuenta aunque la hoja lo deje
+  fuera de la pantalla** (H308): fuera no se lee, y la pantalla es un sitio más donde no cabe; contado solo lo que se
+  veía, la lámpara de pie en 500 × 800 caía debajo del borde y nadie la movía. El aviso no espera nunca, **ni la
+  lámpara**, que es
   seguridad (H28g): si hacia donde crece no cabe, busca fila al otro lado; si aun así no, se recoge a su dibujo —la luz
   y la fila de aviones—, como la tarjeta de la orden; y con la pantalla en grande del teléfono, la pantalla le cede lo
   que ella mide (`LO_QUE_CEDE`), como le cede una fila al aviso. **La radio, que vive en la barra, no se estrecha ni

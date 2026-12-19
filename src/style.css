@@ -18076,6 +18076,25 @@ oksigenia-access-panel::part(trigger):focus-visible {
   }
 
   /*
+   * **Y la orden, debajo de los aviones**, como en cabina (H308). Al lado de
+   * la columna de mandos la lámpara se queda en 230 píxeles de pantalla en
+   * 500 × 800 y en 262 en 600 × 900, y la luz, la fila de aviones y el tuyo
+   * con su placa se llevan casi todo: la orden iba en un palillo de ocho
+   * líneas, de 62 y de 77 píxeles de ancho. Debajo, de lado a lado, va en
+   * tres. Con ancho de sobra sigue a su lado.
+   */
+  .hud:not(.hud--cabina) .torre {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    border-radius: var(--r-l);
+  }
+
+  .hud:not(.hud--cabina) .torre__texto {
+    flex: 1 1 12em;
+    min-width: 0;
+  }
+
+  /*
    * **Y el aviso, arriba, en el sitio de la tarjeta de la orden** (H301).
    * Apoyado en el cuadro iba hasta la columna de mandos, que de pie baja
    * hasta el cuadro: en 600 le quedaban 420 píxeles y el más largo iba en dos

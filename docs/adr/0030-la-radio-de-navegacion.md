@@ -3784,7 +3784,13 @@ la barra), en el puerto 5694 y con la GPU, de 19:59 a 20:20: **1.618 de
   reparto deja esperando a la lámpara, que es lo que no puede hacer. Fallaba
   igual antes del cambio, y es el único de los 13 que la escala no arregla: en
   600 × 900 pasa, y no se ha mirado qué la deja sin sitio en 625 × 1.000. No
-  hubo otra vez el navegador para mirarlo: queda abierto.
+  hubo otra vez el navegador para mirarlo: queda abierto. **Ya no espera
+  (H308)**: la hoja la ponía debajo del rincón, que con el aviso guarda el
+  sitio de la orden más larga (731 píxeles del HUD), y caía en 806–954 en una
+  ventana de 800, entera fuera de la pantalla; el reparto solo colocaba lo que
+  se veía, y en 600 × 900 empezaba dentro. Ahora cuenta lo encendido aunque
+  caiga fuera, y la lámpara va entera debajo del aviso (274–381), con la orden
+  debajo de los aviones, en tres líneas.
 
 ### Las pruebas
 
