@@ -593,9 +593,9 @@ nada.
 - **El tacto mide 48 px** (`--tacto`, por la escala del ajuste de tamaño). **Con el dedo, nada que se toque por debajo
   de 44 × 44 px de pantalla**: en pantallas bajas el HUD se dibuja reducido, y ahí el tacto se divide por la escala
   (`--yema: calc(44px / var(--escala))`), porque el dedo no encoge con la pantalla. Lo mide `npm run carteles`
-  (`scripts/verificar-carteles.mjs`) en once pantallas —565 × 641, 900 × 600, 400 × 780, 1280 × 800 (con y sin
-  dedo), 1024 × 600, 915 × 412, 800 × 360, 780 × 360, 864 × 330 y la ventana de pie de 600 × 900 con ratón, que es la
-  única sin dedo por debajo de 850 de ancho (H298)— y dos juegos: un reactor en Tenerife Norte en
+  (`scripts/verificar-carteles.mjs`) en doce pantallas —565 × 641, 900 × 600, 400 × 780, 1280 × 800 (con y sin
+  dedo), 1024 × 600, 915 × 412, 800 × 360, 780 × 360, 864 × 330 y las ventanas de pie de 600 × 900 y 500 × 800 con
+  ratón, las únicas sin dedo por debajo de 850 de ancho (H298, H307)— y dos juegos: un reactor en Tenerife Norte en
   Taguato, que lleva la columna de mandos más larga, y la avioneta en Pettirossi en Guyrami, que lleva el rincón más
   alto. El peor caso real es el teléfono pequeño que llega a Paraguay: 780 × 360 con la pantalla completa, 330 de alto
   con la barra del navegador.
@@ -604,6 +604,9 @@ nada.
   va abajo en el centro.
 - **Los cortes son de alto**, que es lo que falta en un teléfono tumbado: a 640, 560, 460 y 400 px el HUD entero se
   dibuja a 0,86, 0,78, 0,70 y 0,60. Un solo reparto a escala y no un segundo diseño. Los mandos de pulgar no escalan.
+  **Y uno de ancho, de pie y con ratón**: por debajo de 600 de ancho, a 0,8 (ADR 0030, H307). De pie lo que falta es
+  ancho, y una ventana de 500 × 800 es así para el HUD una de 625 × 1.000, con el reparto de 600 × 900. Sin dedo no
+  hay yema que guardar.
 - **El teléfono apaisado** es `(pointer: coarse) and (orientation: landscape) and (max-height: 500px)`
   (`src/ui/telefono.ts`): el cuadro pasa a cuatro losas y los botones de la barra de arriba se recogen en un menú que
   se abre con un botón y sale en rejilla encima del vuelo, con botones más grandes.
@@ -639,7 +642,9 @@ nada.
   freno y los botones redondos—, que en una de fondo bajaba hasta detrás de las esferas. Desde el asiento, con la
   brújula del parabrisas, la columna va del ancho de su tarjeta más ancha para no llegar al centro, que es donde
   cuelga.
-- **De pie, con el dedo, no se vuela**: los mandos se esconden y el juego pide girar el teléfono con un dibujo.
+- **De pie, con el dedo, no se vuela**: los mandos se esconden y el juego pide girar el teléfono con un dibujo. La
+  barra de arriba tampoco asoma por debajo del cartel (H307): encajonada entre las franjas de los pulgares bajaba en
+  columna por el medio de la pantalla, que desde el asiento es el parabrisas, encima de la brújula de la avioneta.
   **Salvo de pasaje**, que no se pilota: ahí de pie sale todo lo de tumbado, colocado para una pantalla alta
   («El pasaje, de pie» en `src/style.css`). Arriba la columna de la pausa a la izquierda y los cuatro puntos con el
   volumen a la derecha; debajo, la tarjeta de quien habla de lado a lado; la lámina, en el tercio de abajo, de todo
