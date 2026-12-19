@@ -614,9 +614,10 @@ nada.
   va abajo en el centro.
 - **Los cortes son de alto**, que es lo que falta en un teléfono tumbado: a 640, 560, 460 y 400 px el HUD entero se
   dibuja a 0,86, 0,78, 0,70 y 0,60. Un solo reparto a escala y no un segundo diseño. Los mandos de pulgar no escalan.
-  **Y uno de ancho, de pie y con ratón**: por debajo de 600 de ancho, a 0,8 (ADR 0030, H307). De pie lo que falta es
-  ancho, y una ventana de 500 × 800 es así para el HUD una de 625 × 1.000, con el reparto de 600 × 900. Sin dedo no
-  hay yema que guardar.
+  **Y uno de ancho, de pie y con ratón**: por debajo de 700 de ancho, a 0,8 (ADR 0030, H307 y H309). De pie lo que
+  falta es ancho, y una ventana de 500 × 800 es así para el HUD una de 625 × 1.000. Con la radio partiendo la barra y
+  el aviso debajo, en 600 × 900 la columna de mandos ya no cabía encima del cuadro: a 0,8 es una de 750 × 1.125. Sin
+  dedo no hay yema que guardar.
 - **El teléfono apaisado** es `(pointer: coarse) and (orientation: landscape) and (max-height: 500px)`
   (`src/ui/telefono.ts`): el cuadro pasa a cuatro losas y los botones de la barra de arriba se recogen en un menú que
   se abre con un botón y sale en rejilla encima del vuelo, con botones más grandes.
@@ -649,7 +650,10 @@ nada.
   alto por su proporción siempre pasa del ancho. Lo que vivía a su lado sube (ADR 0030, H301): **el volumen, tumbado
   encima del cuadro a la izquierda**, con el tutor una fila por encima; **el aviso, arriba, en el sitio de la tarjeta
   de la orden**, que espera mientras dura; y **la columna de mandos en filas** —arriba el gas y el destino, debajo el
-  freno y los botones redondos—, que en una de fondo bajaba hasta detrás de las esferas. Desde el asiento, con la
+  freno y los botones redondos—, que en una de fondo bajaba hasta detrás de las esferas. **Y la columna sabe dónde
+  empieza el cuadro** (H309): cuelga de lo que tiene encima, que crece con lo que se lee —la radio parte la barra, el
+  cronómetro de la estima alarga el rincón—, y baja como mucho hasta acabar encima del asa y dentro de la pantalla
+  (`--columna-tope`, que mide `escribirRincon`); lo que ya no cabe encima lo aparta el reparto. Desde el asiento, con la
   brújula del parabrisas, la columna va del ancho de su tarjeta más ancha para no llegar al centro, que es donde
   cuelga.
 - **De pie, con el dedo, no se vuela**: los mandos se esconden y el juego pide girar el teléfono con un dibujo. La
