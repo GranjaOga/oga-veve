@@ -311,9 +311,9 @@ function empujonEnLaPerdida(ac: AircraftConfig): number {
 describe("la avioneta cae poco y el reactor de flecha, más", () => {
   it("con un empujón de alabeo en la pérdida, el ala recta se queda y la de flecha sigue cayendo", () => {
     const caida = Object.fromEntries(AIRCRAFT.map((ac) => [ac.id, empujonEnLaPerdida(ac)]));
-    const rectas = AIRCRAFT.filter((ac) => ac.dondeEmpiezaLaPerdida !== "punta");
-    const flechas = AIRCRAFT.filter((ac) => ac.dondeEmpiezaLaPerdida === "punta");
-    for (const ac of rectas) expect(caida[ac.id]!, ac.id).toBeLessThan(8);
-    for (const ac of flechas) expect(caida[ac.id]!, ac.id).toBeGreaterThan(8);
+    // Por su nombre y no por la ficha: sin la ficha dicha, la lista de flechas
+    // saldría vacía y la prueba pasaría sin mirar nada.
+    for (const id of ["jaz-20", "jaz-25", "jaz-40", "jaz-50", "jaz-60"]) expect(caida[id]!, id).toBeLessThan(8);
+    for (const id of ["jaz-90", "jaz-110", "jaz-120"]) expect(caida[id]!, id).toBeGreaterThan(8);
   });
 });
