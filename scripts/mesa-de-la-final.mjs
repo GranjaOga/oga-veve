@@ -17,6 +17,8 @@ import { neutralControls } from "../src/flight/model";
 import { Rafagas } from "../src/flight/rafagas";
 import { airDensity, aireDelParte, indicadaDe } from "../src/flight/atmosphere";
 import { alabeoAFondo } from "../src/flight/mano";
+import { maniobraCon } from "../src/flight/velocidades-de-despegue";
+import { muescasDeLaPalanca } from "../src/flight/flaps";
 import { bankAngleOf, pitchAngleOf } from "../src/ui/actitud";
 import { causasDe, constanciaDe, cuantoSeMueve } from "../src/flight/turbulencia";
 
@@ -136,10 +138,18 @@ export function vuelaLaFinal(p) {
   let pideTren = p.trenFuera === false ? 0 : 1;
   c.tren = pideTren;
   let reloj = 0;
+  /*
+   * Lo que el juego le da al banco del avión y del ejercicio, lo que el piloto
+   * lee en la final (H305): la de maniobra de cada muesca con el peso que
+   * lleva (`maniobraPorMuesca` en `sondas.ts`) y cómo va cada motor. Sin los
+   * motores, el piloto de la mesa no sabía que volaba con uno parado.
+   */
+  const conPeso = p.masa ? { ...a, mass: p.masa } : a;
+  const suyas = { ...a, maniobraPorMuesca: muescasDeLaPalanca(a).map((f) => maniobraCon(conPeso, f)) };
   const o = {
     estado: () => m.state,
     reloj: () => reloj,
-    ejercicio: () => ({ fase: "fallo" }),
+    ejercicio: () => ({ fase: "fallo", motores: [...(m.motoresAhora?.() ?? [])] }),
     actitud: () => ({ cabeceo: pitchAngleOf(m.state.orientation), alabeo: bankAngleOf(m.state.orientation) }),
     pedirTren: (x) => {
       pideTren = x ? 1 : 0;
@@ -150,7 +160,7 @@ export function vuelaLaFinal(p) {
     indicada: () => indicadaDe(m.state, aire),
     controles: () => c,
     trafico: () => [],
-    avion: () => a,
+    avion: () => suyas,
   };
   const piloto = p.piloto({
     o,
@@ -180,7 +190,23 @@ export function vuelaLaFinal(p) {
   const traza = [];
   let sig = 0;
   let toco = null;
-  const x = { enLos2000: 0, en500: null, caida: null, betaRms: 0, ktRms: 0, vaivenDelGas: 0 };
+  /*
+   * Y **cuánto vuela en pérdida** (H305): los segundos con la bandera de
+   * pérdida puesta en el aire, en la base y en la final, el mayor ángulo de
+   * ataque, y cómo iba la primera vez. Un piloto de verdad no vuela una final en
+   * pérdida, y el modelo de antes de la pérdida por semiala se lo perdonaba.
+   */
+  const x = {
+    enLos2000: 0,
+    en500: null,
+    caida: null,
+    betaRms: 0,
+    ktRms: 0,
+    vaivenDelGas: 0,
+    enPerdida: 0,
+    alfaMax: 0,
+    primeraPerdida: null,
+  };
   let vsAntes = 0;
   let cuantas = 0;
   let gasMin = 1;
@@ -226,6 +252,23 @@ export function vuelaLaFinal(p) {
       gasMin = Math.min(gasMin, m.gasDelMotor());
       gasMax = Math.max(gasMax, m.gasDelMotor());
     }
+    if (!s.onGround && !toco) {
+      x.alfaMax = Math.max(x.alfaMax, s.alpha / GRADO);
+      if (s.stalled) {
+        x.enPerdida += DT;
+        x.primeraPerdida ??= {
+          t: reloj,
+          final: enFinal,
+          a: q.a,
+          alto: s.position.y - COTA,
+          ias: indicadaDe(s, aire) / NUDO,
+          alfa: s.alpha / GRADO,
+          flaps: c.flaps,
+          gas: c.throttle,
+          alabeo: bankAngleOf(s.orientation) / GRADO,
+        };
+      }
+    }
     if (x.en500 === null && enFinal && s.position.y - COTA < 152) x.en500 = q.c;
     if (enFinal && !toco && s.onGround) x.caida = -vsAntes;
     vsAntes = s.velocity.y;
@@ -260,6 +303,8 @@ export function vuelaLaFinal(p) {
         ry: sopla.y,
         ral: sopla.alabeo / GRADO,
         flaps: c.flaps,
+        alfa: s.alpha / GRADO,
+        perdida: s.stalled ? 1 : 0,
         suelo: s.onGround ? 1 : 0,
       });
     }
