@@ -70,6 +70,15 @@ import {
   prepararIsla,
   type IslaInventada,
 } from "./isla-inventada";
+import {
+  alturaDelDesierto,
+  ladoDelVientoDelDesierto,
+  piezasDelDesierto,
+  pintarDesierto,
+  prepararDesierto,
+  type DesiertoInventado,
+  type Piezas,
+} from "./desierto-inventado";
 import { esAguaDeCasa } from "./agua-de-casa";
 import { mallarConDetalle } from "./malla-lejana";
 import {
@@ -563,8 +572,11 @@ export class Terrain {
     this.group.add(this.buildWater());
     // Y en la isla inventada, la espuma de la orilla, que no trae ninguna
     // fotografía. Ver `world/rompiente.ts`.
+    // Y en la costa del desierto inventado, la misma: el mar del Namib rompe
+    // con todo contra la arena.
     const isla = scenario.isla;
-    if (isla)
+    const desierto = scenario.desierto;
+    if (isla || desierto)
       this.group.add(
         crearRompiente({
           heights: this.heights,
@@ -572,7 +584,9 @@ export class Terrain {
           step: this.step,
           half: this.half,
           nivel: scenario.waterLevel,
-          viento: (x, z) => ladoDelViento(isla, x, z),
+          viento: isla
+            ? (x, z) => ladoDelViento(isla, x, z)
+            : (x, z) => ladoDelVientoDelDesierto(desierto!, x, z),
           ruido: new ValueNoise2D(scenario.seed ^ 0x5ea),
         }),
       );
@@ -2471,6 +2485,21 @@ export class Terrain {
       : null;
     const { runway } = this.scenario;
     const [pistaSin, pistaCos] = delante(runway.heading);
+    // El desierto inventado no se pinta por bandas: ver `pintarDesierto`.
+    const desierto = this.scenario.desierto;
+    const desiertoPreparado = desierto ? prepararDesierto(desierto, this.scenario.seed) : null;
+    const piezas: Piezas = { altura: 0, erg: 0, duna: 0, meseta: 0, uadi: 0, vlei: 0, costa: 0 };
+    /** La franja de la pista: los mismos ejes con los que se dibuja. */
+    const franjaEn = (x: number, z: number): number => {
+      const dx = x - runway.x;
+      const dz = z - runway.z;
+      const largo = Math.abs(dx * pistaSin + dz * pistaCos);
+      const ancho = Math.abs(dx * pistaCos - dz * pistaSin);
+      return (
+        smoothFalloff(ancho, FRANJA_DE_PISTA, FRANJA_DE_PISTA + 45) *
+        smoothFalloff(largo, runway.length / 2 + 60, runway.length / 2 + 110)
+      );
+    };
 
     for (let row = 0; row < resolution; row++) {
       for (let col = 0; col < resolution; col++) {
@@ -2491,14 +2520,27 @@ export class Terrain {
           volcan.cono = conoEn(islaPreparada, x, z);
           volcan.colada = coladaEn(islaPreparada, x, z);
           volcan.fajana = fajanaEn(islaPreparada, x, z);
-          // La franja de la pista: los mismos ejes con los que se dibuja.
-          const dx = x - runway.x;
-          const dz = z - runway.z;
-          const largo = Math.abs(dx * pistaSin + dz * pistaCos);
-          const ancho = Math.abs(dx * pistaCos - dz * pistaSin);
-          volcan.franja =
-            smoothFalloff(ancho, FRANJA_DE_PISTA, FRANJA_DE_PISTA + 45) *
-            smoothFalloff(largo, runway.length / 2 + 60, runway.length / 2 + 110);
+          volcan.franja = franjaEn(x, z);
+        }
+        if (desiertoPreparado) {
+          const x = positions[index * 3]!;
+          const z = positions[index * 3 + 2]!;
+          piezasDelDesierto(desiertoPreparado, x, z, piezas);
+          // La cota, la de la malla: la pista la ha allanado.
+          piezas.altura = height;
+          pintarDesierto(
+            piezas,
+            x,
+            this.slopeAt(row, col),
+            variation,
+            this.sunlightAt(row, col, sun),
+            franjaEn(x, z),
+            tint,
+          );
+          colours[index * 3] = tint.r;
+          colours[index * 3 + 1] = tint.g;
+          colours[index * 3 + 2] = tint.b;
+          continue;
         }
         colourFor(
           height,
@@ -3133,6 +3175,7 @@ function desdeRelieve(scenario: Scenario): Float32Array {
 
 function generarHeightfield(scenario: Scenario): Float32Array {
   if (scenario.isla) return generarIsla(scenario, scenario.isla);
+  if (scenario.desierto) return generarDesierto(scenario, scenario.desierto);
   const resolution = scenario.segments + 1;
   const heights = new Float32Array(resolution * resolution);
   const noise = new ValueNoise2D(scenario.seed);
@@ -3180,6 +3223,27 @@ function generarIsla(scenario: Scenario, isla: IslaInventada): Float32Array {
     for (let col = 0; col < resolution; col++) {
       const x = -half + col * step;
       heights[row * resolution + col] = alturaDeLaIsla(preparada, x, z);
+    }
+  }
+  return heights;
+}
+
+/**
+ * El relieve del desierto inventado, igual que el de la isla: el mismo
+ * recorrido de nudos con el desierto en vez del ruido suelto. Ver
+ * `desierto-inventado.ts`.
+ */
+function generarDesierto(scenario: Scenario, desierto: DesiertoInventado): Float32Array {
+  const resolution = scenario.segments + 1;
+  const heights = new Float32Array(resolution * resolution);
+  const preparado = prepararDesierto(desierto, scenario.seed);
+  const step = scenario.size / scenario.segments;
+  const half = scenario.size / 2;
+  for (let row = 0; row < resolution; row++) {
+    const z = -half + row * step;
+    for (let col = 0; col < resolution; col++) {
+      const x = -half + col * step;
+      heights[row * resolution + col] = alturaDelDesierto(preparado, x, z);
     }
   }
   return heights;
