@@ -3491,7 +3491,7 @@ cuadro sube, cada cosa a donde ya tenía un sitio parecido:
 - **La columna de mandos en filas, de fuera y en cabina**: arriba las dos
   tarjetas, el gas y a dónde se va, y debajo el freno y los botones redondos
   juntos, que se llenan de derecha a izquierda y bajan a la fila siguiente lo
-  que no cabe. Mide 216 en vez de 463, y como mucho seis yemas y un respiro de
+  que no cabe. Mide 227 en vez de 463, y como mucho seis yemas y un respiro de
   ancho, que es lo que mide esa fila de abajo y lo que miden las dos tarjetas
   lado a lado. Una columna corta se queda en lo que mide.
 - **El tutor**, con su ancho, en su sitio de la izquierda y sin pasar de la
@@ -3525,16 +3525,18 @@ píxeles de pantalla):
 
 | De fuera | Columna, antes | Columna, después | Volumen, después | Asa |
 |---|---|---|---|---|
-| 600 × 900, Taguató | 294–757, una de fondo | **304–531**, en filas | 16–198 × 516–566 | desde 590 |
-| 600 × 900, Guyrami | 314–602 | **294–502** | 576–626 | desde 650 |
-| 700 × 1000, Taguató | hasta detrás del cuadro | **246–547** | 574–624 | desde 648 |
-| 820 × 1100, Taguató | hasta detrás del cuadro | **260–567** | 624–674 | desde 698 |
+| 600 × 900, Taguató | 304–767, en una de fondo | **304–531**, en filas | 16–198 × 516–566 | desde 590 |
+| 600 × 900, Guyrami | 294–582 | **294–502** | 576–626 | desde 650 |
+| 700 × 1000, Taguató | 246–725 | **246–547** | 574–624 | desde 648 |
+| 820 × 1100, Taguató | 260–751 | **260–567** | 624–674 | desde 698 |
 | 500 × 800, Taguató | 372–835 | **372–599** | 459–509, toca el freno | desde 533 |
 
 Antes, el volumen era en todas una cápsula de pie de 50 × 180 encima de la
 cinta de velocidad. En cabina el volumen no cambia —abajo a la izquierda, sin
-cuadro—, y la columna del reactor pasa de 293 de alto a 227. Con la avioneta la
-brújula, medida con la caja que el juego le da al HUD (`cajaDeLaBrujula`):
+cuadro—, y la columna del reactor pasa de 293 de alto a 227. La de la
+avioneta, del ancho del destino, mide 222 en vez de 156, y lo que se lee, que
+empieza debajo, baja 66 píxeles. Con la avioneta la brújula, medida con la caja
+que el juego le da al HUD (`cajaDeLaBrujula`):
 
 | Cabina, JAZ 20 | Antes | Después |
 |---|---|---|
@@ -3555,7 +3557,7 @@ su izquierda, se quedaba esperando (lo vio `carteles` entero: 1.514 de 1.515).
 
 Desde copias fijas, en el puerto 5693, con `OGA_SOLO=pantallas` y las cuatro
 ventanas de pie, la de antes (254b8b35, con el `carteles` de ahora) y la de
-después:
+después, que es la de esta rama:
 
 | Sin dedo, de pie | Antes | Después |
 |---|---|---|
@@ -3577,14 +3579,17 @@ de 15:43 a 16:03: **1.514 de 1.515**. Son nueve más que con H298: la brújula
 contra lo que se toca, en las nueve pantallas en que se mira desde el asiento de
 la avioneta. El que falla es el del rincón en fila de fuera («el subtítulo solo
 espera», Taguató, 600 × 900 de fuera), que se quitó; las demás de 600 × 900,
-las siete de H298 incluidas, pasan.
+las siete de H298 incluidas, pasan. Lo que cambió después de esa tirada —el
+rincón en fila solo en cabina y la columna con brújula del ancho del destino—
+vive solo en la ventana de pie con ratón, que en la lista es 600 × 900, y ahí
+se volvió a mirar con la copia de esta rama: 79 de 79.
 
 ### Lo que no se arregla: 500 × 800 con el reactor
 
 Ahí no cabe: antes de arrancar la barra baja hasta 244 —seis filas, con la
-vuelta y el tiempo a la izquierda—, el rincón llega a 409 y el asa del cuadro
-empieza en 519. Quedan 110 píxeles para la columna de mandos, que en filas mide
-216; y el aviso más largo no cabe en una línea ni de borde a borde, que son 468.
+vuelta y el tiempo a la izquierda—, el rincón llega a 409 y la franja de toque
+del asa del cuadro empieza en 519. Quedan 110 píxeles para la columna de mandos, que en filas mide
+227; y el aviso más largo no cabe en una línea ni de borde a borde, que son 468.
 Mejora lo que más importaba —el volumen ya no está encima de la cinta de
 velocidad, el destino vuelve a la pantalla y de la columna solo el freno llega
 al cuadro, en vez del freno, el tren, los aerofrenos, los flaps y el destino—,
