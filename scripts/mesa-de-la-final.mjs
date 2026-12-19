@@ -192,8 +192,8 @@ export function vuelaLaFinal(p) {
   let toco = null;
   /*
    * Y **cuánto vuela en pérdida** (H305): los segundos con la bandera de
-   * pérdida puesta en el aire, en la base y en la final, el mayor ángulo de
-   * ataque, y cómo iba la primera vez. Un piloto de verdad no vuela una final en
+   * pérdida puesta en el aire, en la base y en la final, los del avisador, el
+   * mayor ángulo de ataque, y cómo iba la primera vez. Un piloto de verdad no vuela una final en
    * pérdida, y el modelo de antes de la pérdida por semiala se lo perdonaba.
    */
   const x = {
@@ -204,6 +204,7 @@ export function vuelaLaFinal(p) {
     ktRms: 0,
     vaivenDelGas: 0,
     enPerdida: 0,
+    conElAvisador: 0,
     alfaMax: 0,
     primeraPerdida: null,
   };
@@ -254,6 +255,7 @@ export function vuelaLaFinal(p) {
     }
     if (!s.onGround && !toco) {
       x.alfaMax = Math.max(x.alfaMax, s.alpha / GRADO);
+      if (s.stallWarning) x.conElAvisador += DT;
       if (s.stalled) {
         x.enPerdida += DT;
         x.primeraPerdida ??= {

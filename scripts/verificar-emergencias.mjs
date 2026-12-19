@@ -1973,18 +1973,18 @@ try {
            * nudos con todo fuera y sin gas la primera tirada tocó plana y a
            * 3,2 m/s, con la instructora diciendo «lento».
            */
+          /*
+           * En `reventon`, `toma`, `ave`, `parabrisas` y la sesión de simulador
+           * se volaba a 1,35 veces la Vref con los flaps de despegue hasta los
+           * 4.200 m, porque a 1,1 con ellos el avisador sonaba en la final
+           * larga (H240). Era la misma pérdida que la H305 arregla abajo, «los
+           * flaps antes que la velocidad», y el apaño la dejaba a medias: 1,35
+           * veces la Vref es el punto verde de los primeros flaps del JAZ 90, y
+           * con las rachas de treinta nudos del guion `motor-tras-v1` el
+           * avisador sonó a 319 m, a 146 nudos y 1,39 g. Ya no hace falta.
+           */
           const paraLaToma =
-            /*
-             * Y en `reventon`, con los flaps de despegue hasta los cuatro mil
-             * metros, a la del circuito: a 1,1 de la Vref con ellos el avisador
-             * de pérdida sonaba en la final larga. Y en todos los guiones de la
-             * sesión de simulador (H240): con el motor pasada V1, volado con lo
-             * de `despues`, sonó seis veces entre 460 y 230 m, a 134-137 nudos
-             * con los flaps de despegue y las rachas del guion, de 1,18 a 1,24 g.
-             */
-            (modo === "reventon" || modo === "toma" || modo === "ave" || modo === "parabrisas" || simulador) && u > 4200
-              ? vref * 1.35
-            : modo === "morro" && ej?.fase !== "armada" && !ej?.morro?.extension ? 80 * 0.514444
+            modo === "morro" && ej?.fase !== "armada" && !ej?.morro?.extension ? 80 * 0.514444
             /*
              * **Y con lo que el viento de hoy suma a la Vref** (H239), lo que
              * pide el juego —la mitad del de cara y la racha entera en un
