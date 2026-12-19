@@ -1,0 +1,225 @@
+# 0038 — La pérdida por semiala
+
+**Fecha**: 2026-12-19 · **Estado**: aceptada · #40 · enmienda el modelo de
+coeficientes del [ADR 0002](0002-modelo-de-vuelo-propio.md)
+
+## Contexto
+
+El modelo de coeficientes tiene **un solo ángulo de ataque**, el del aire que
+pasa por el plano de simetría (`anguloDeAtaque(u, w)` en `step`), y una sola
+sustentación para toda el ala con él. Lo que cada semiala ve de más o de menos
+entra por dos derivadas fijas: el amortiguamiento de alabeo, `clP·p̂`, y el
+efecto diedro, `clBeta·β`. Las dos son, físicamente, que cada semiala ve un
+ángulo distinto —la que baja, más; la que recibe el aire de lado, más—, pero el
+modelo no cuenta esos dos ángulos: suma su efecto con un coeficiente que vale
+lejos de la pérdida. Y la pérdida es una bandera para todo el avión: pasada,
+el `C_L` cae igual en las dos alas.
+
+Así que nada hacía que una semiala entrara en pérdida antes que la otra. No
+había caída de ala, ni autorrotación, y el amortiguamiento seguía amortiguando
+dentro de la pérdida, cuando en un ala de verdad se vuelve del revés. Las gafas
+de física (tercera parte, tanda 140) lo dejaron dicho: pintar una semiala en
+rojo sería dibujar algo que el avión del juego no hace.
+
+## Lo real
+
+- **El ángulo de cada semiala.** Un ala que gira con velocidad de alabeo `p` ve
+  en cada sección, a la distancia `y` del eje, el aire que llega con un ángulo
+  de más `p·y/V`: la que baja, más; la que sube, menos. Es la cuenta de tiras con
+  la que cualquier libro de mecánica de vuelo saca la derivada de amortiguamiento
+  de alabeo, y es la misma que da `clP`.
+- **El derrape.** Con diedro, o con el ala alta, la semiala que recibe el aire
+  de lado (la de barlovento) lo recibe algo más desde abajo y ve más ángulo: es
+  el efecto diedro visto por dentro, el que da `clBeta`.
+- **Pasada la pérdida, el amortiguamiento cambia de signo.** El amortiguamiento
+  de alabeo es proporcional a la pendiente de la curva de sustentación: mientras
+  sube, la semiala que baja sostiene más y frena el giro; pasada la pérdida la
+  curva baja, la que baja sostiene **menos** y baja más. Es la autorrotación, la
+  caída de ala y la entrada en barrena. Los problemas del ala recta a gran ángulo
+  de ataque se reflejan «sobre todo en el alabeo, por las propiedades de pérdida
+  y de autorrotación del ala» (J. R. Chambers y S. B. Grafton, *Aerodynamic
+  Characteristics of Airplanes at High Angles of Attack*, NASA TM-74097, 1977).
+- **Dónde empieza la pérdida a lo largo del ala depende de su forma.** En un ala
+  recta lo deciden el estrechamiento y la torsión (H. A. Soulé y R. F. Anderson,
+  *Design Charts Relating to the Stalling of Tapered Wings*, NACA Report 703,
+  1940): la de escuela, rectangular o de poco estrechamiento y con la punta con
+  menos incidencia que la raíz, entra por la raíz, y los alerones de la punta
+  siguen mordiendo. Un ala en flecha tiende a empezarla por las puntas, porque la
+  corriente que se va hacia fuera engorda allí la capa límite; es lo que da el
+  encabritamiento de las alas en flecha a mucho ángulo (G. C. Furlong y J. G.
+  McHugh, NACA Report 1339, 1957, que resume sus ensayos a baja velocidad; de
+  este y del anterior se ha comprobado la referencia y el asunto, no se han
+  leído enteros aquí).
+- **La norma pide menos caída al avión ligero que al de transporte.** En una
+  pérdida con las alas niveladas, la avioneta tiene que poder evitar más de 15°
+  de alabeo o de guiñada con el uso normal de los mandos (14 CFR 23.201 d; 25°
+  por encima de 25.000 ft, 23.201 e); el de transporte no puede pasar de unos 20°
+  de alabeo entre la pérdida y el final de la recuperación (14 CFR 25.203 b), y
+  en una pérdida en viraje, de unos 60° hacia el lado del viraje o 30° al
+  contrario (25.203 c). Son límites con piloto, no cifras que copiar, y dicen lo
+  mismo que la física: el ala recta cae poco, la de flecha más.
+
+## Decisión
+
+**Cada semiala con su ángulo y su `C_L`, y solo lo que la recta no da**
+(`flight/semialas.ts`, llamado desde `integrate` en `fdm.ts`).
+
+1. **El ángulo de cada semiala**: el del plano de simetría, más el del giro en
+   su brazo (`brazo·p̂`, con el mismo `p̂` del amortiguamiento, su ráfaga de
+   alabeo y su suelo de velocidad), más el del derrape. El del derrape sale de
+   `clBeta` de la ficha para que en la recta dé el mismo alabeo que siempre: con
+   dos tiras de media ala en `η = √(2·|clP|/CLα)` —la tira que da el `clP` de la
+   ficha—, `δ = −2·clBeta·β/(η·CLα)`. En la avioneta, `η` es 0,43 y diez grados de
+   derrape dan 0,8° de más a la de barlovento.
+2. **El `C_L` de cada una**, de la curva de la ficha (`liftCoefficient`) con la
+   pérdida de ese paso: la de la ficha con los flaps que lleva y la red del
+   peldaño, la misma que usa todo lo demás.
+3. **Se suma solo el resto**: lo que cada semiala da menos lo que daría la recta
+   con su mismo ángulo, `R = C_L(α) − (cl0 + CLα·α)`. En la recta es exactamente
+   cero. El alabeo sale de la diferencia de las fuerzas normales de los dos
+   restos por su brazo; la guiñada, de la de las axiales (la resistencia de la
+   pérdida de cada semiala, y la sustentación perdida, que con el ala levantada
+   tiraba un poco hacia delante). La sustentación y la resistencia de la pérdida
+   del avión entero pasan a ser la media de las dos semialas, en vez de las de su
+   ángulo único. Todo con la presión del plano de simetría y el suelo de la
+   sustentación, como la cuenta de la que sale.
+4. **El brazo, por la forma del ala** (`dondeEmpiezaLaPerdida` en la ficha,
+   `brazoDeLaPerdida`):
+   - **Desde la raíz**, el centro de la mitad de dentro de la semiala con el
+     reparto elíptico, **0,244** de la semienvergadura. Pierde la parte de dentro,
+     que casi no amortigua; la de fuera sigue frenando el giro. Pasada la
+     pérdida el alabeo sigue amortiguado: en la avioneta, el `clP` efectivo
+     tres grados pasada la pérdida baja de −0,48 a −0,24, la mitad, y no cambia
+     de signo.
+   - **Desde la punta**, la tira entera del amortiguamiento de la ficha, `η`
+     (0,42–0,43 en los tres de flecha): la pérdida empieza donde está el
+     amortiguamiento y se lo lleva. Pasada la pérdida, el amortiguamiento entero
+     cambia de signo con la pendiente de la curva: autorrota. En el JAZ 90, tres
+     grados pasada la pérdida, de −0,43 a +0,21.
+   - **Ni un brazo más fuera que `η`.** La primera versión ponía la punta en el
+     centro de la mitad de fuera, 0,705. Con eso, la parte del resto que sigue a
+     la recta crecía con el giro más deprisa que el `clP` de la ficha que la
+     compensa, y a mucho giro el avión se embalaba sin tope: medido, el JAZ 110
+     pasó de cinco mil grados por segundo y acabó en `NaN` en una recuperación.
+     Con `η`, lejos de la pérdida las dos rectas se anulan y lo que queda es la
+     curva, que tiene tope.
+5. **Por tipo**: los cinco de ala recta (JAZ 20, 25, 40, 50 y 60) desde la raíz;
+   los tres de flecha (JAZ 90, 110 y 120), desde la punta. **Ninguno tiene una
+   fuente propia**: no hay a mano ensayos de pérdida de esos aviones que digan
+   cuánto cae cada uno. Lo que tiene fuente es la clase (ala recta con torsión,
+   ala en flecha), y los dos brazos salen de una regla —el reparto elíptico y la
+   tira del `clP` de la ficha—, no de ajustar nada. La curva pasada la pérdida
+   es la misma para todos, la de siempre.
+6. **La bandera de pérdida (`stalled`) y el avisador no cambian**: siguen
+   mirando el ángulo del plano de simetría. El avisador es una veleta en el
+   costado del morro, y eso es lo que ve.
+7. **A la vista**: `Fuerzas.semialas` lleva el ángulo y el `C_L` de cada
+   semiala (siempre, también lejos de la pérdida, que la que baja ve más ángulo
+   al alabear), si ha pasado su pérdida, la pérdida de la física y la de la
+   ficha (la de los colores de la cuña), el brazo, si la pérdida por semiala
+   está sumando (`cuenta`) y los pares que suma, en N·m. El banco lo lee con
+   `__oga.semialas()`. Las gafas no lo dibujan todavía: es la segunda parte.
+
+## Lo que cambia y lo que no, medido
+
+**Fuera de la pérdida, nada, bit a bit.** Mientras `cuenta` es falso el paso
+hace las mismas operaciones que antes en el mismo orden (el `p̂` se calcula
+unas líneas antes con la misma expresión). Medido de dos maneras:
+
+- Contra el código de antes (915d4b2b) en una copia fija, paso a paso y
+  comparando posición, velocidad, orientación y giros con `Object.is`, los ocho
+  aviones a 1/120 s, con alabeos a fondo, flaps, pie y ráfagas: en todas las
+  tiradas en las que no se encendió nunca, el vuelo sale idéntico hasta el
+  último paso.
+- `semialas.test.ts` vuela los ocho, sin ayudas, en Taguató y en Tukã, cuatro
+  maniobras de veinte segundos con ráfagas (alabeos a fondo a 1,4 veces la
+  pérdida, alabeos a fondo con todos los flaps a 1,3, viraje de 30°, alabeo con
+  pie): **no se enciende ni una vez** en 96 vuelos.
+
+**Dónde sí se enciende** (las pruebas dirigidas, con una sonda temporal que
+apuntaba cada prueba en la que sumaba algo): en las que tiran hasta la pérdida
+a propósito —«entra en pérdida donde dicen sus coeficientes», el avisador
+«frenando hacia la pérdida», la mano medida, el tirón a mano del automático, las
+gafas «tirando», el «vuelo largo y brusco» de `fdm.test.ts` a 59 °/s de alabeo—
+y en la final con un motor de la mesa (abajo). En alabeos cruzados de verdad
+(alerón a fondo con medio pie, sin ayudas) también, con el JAZ 90 a 1,42 veces
+la pérdida pero con 20° de derrape y 40 °/s: eso ya es una pérdida.
+
+**En pérdida simétrica, no hay alabeo, pero no es bit a bit.** Con las alas
+niveladas y sin mandos de lado, el giro y el derrape son de redondeo, y en cuanto el ángulo pasa la pérdida el resto los multiplica: el
+vuelo se separa del de antes en la última cifra. Medido en los ocho, catorce
+segundos tirando hasta el fondo: el alabeo no pasa de 0,05°.
+
+**Resbalando, cae la semiala de dentro.** Con pie a la derecha y el alerón
+sosteniendo el ala izquierda baja, tirando despacio, en los ocho la primera
+semiala en pasar su pérdida es la izquierda, la de barlovento, y el par que suma
+la tumba hacia ella. Con los mandos quietos desde ese momento, el alabeo, ahora
+y con el código de antes (mismo vuelo hasta ese instante):
+
+| | +0,5 s | +1 s | +1,5 s | +3 s |
+|---|---|---|---|---|
+| JAZ 20 | −5,3° (antes −3,6°) | −11,5° (−2,8°) | −20,2° (−1,8°) | −49,1° (0,2°) |
+| JAZ 25 | −7,1° (−5,5°) | −12,5° (−5,4°) | −19,3° (−5,3°) | −40,3° (−5,9°) |
+| JAZ 40 | 2,1° (3,0°) | −1,2° (2,4°) | −8,6° (0,0°) | −53,7° (−7,7°) |
+| JAZ 50 | 1,1° (1,8°) | −1,1° (2,7°) | −6,0° (2,7°) | −34,6° (−0,6°) |
+| JAZ 60 | 4,1° (5,8°) | 0,3° (8,1°) | −6,3° (8,9°) | −45,3° (2,2°) |
+| JAZ 90 | 8,0° (11,2°) | 1,5° (16,8°) | −7,0° (21,4°) | −53,3° (26,4°) |
+| JAZ 110 | 3,5° (3,9°) | 2,9° (5,7°) | −0,7° (7,5°) | −24,9° (12,2°) |
+| JAZ 120 | −0,6° (−0,2°) | −2,1° (0,8°) | −6,4° (1,7°) | −37,5° (3,5°) |
+
+Con el pie y el tirón sostenidos, en tres segundos se tumban todos: es lo que
+pasa con los mandos de una barrena puestos.
+
+**La avioneta cae poco y el reactor más.** Un empujón de alabeo (medio segundo
+de ráfaga de 0,15 rad/s) con el ala dos grados pasada la pérdida, sin mandos de
+lado; el alabeo máximo en los cuatro segundos siguientes:
+
+| | ahora | antes |
+|---|---|---|
+| JAZ 20, 25, 40, 50, 60 (raíz) | 5,0–6,4° | 4,1–5,0° |
+| JAZ 90 | 17,6° | 4,4° |
+| JAZ 110 | 13,8° | 3,2° |
+| JAZ 120 | 9,0° | 3,2° |
+
+**La recuperación de manual la saca.** Un segundo y medio después de la primera
+semiala: alerones al centro, morro abajo hasta que el ala vuelve a volar, el pie
+contrario al giro; volando, gas y las alas niveladas con el pie. Los ocho salen
+de la pérdida y a los cuarenta segundos están nivelados (menos de 5°) y sin
+girar (menos de 1 °/s).
+
+**La final con un motor del JAZ 90 en la mesa sale en rojo en 3 de 16.** Es
+`la-final-con-un-motor.test.mjs`, con el piloto del banco de emergencias
+(`verificar-emergencias.mjs`) tal cual. No es fuera de la pérdida: **ese piloto
+vuela la final en pérdida**. Medido con el código de antes, en seis de sus
+finales la bandera de pérdida estaba puesta entre 8 y 26 segundos por final, a
+unos 540 m sobre el campo, a 62–65 m/s y con el ángulo hasta 18–27°; el modelo
+de antes se lo perdonaba, porque a 15° el ala que ha pasado su pérdida pierde
+poco y las dos por igual. Ahora, un reactor de flecha que vira en pérdida deja
+caer el ala: en tres finales (semillas 8, 12 y 13) no llega a la pista. El
+umbral no se ha tocado, y el arreglo no es del modelo sino de ese piloto, que
+no debería sostener la senda tirando por debajo de la pérdida.
+
+## Lo que no
+
+- **El alerón no entra en el ángulo de cada semiala.** Un alerón bajado sube el
+  `C_L` de su parte del ala y adelanta su pérdida: por eso en una pérdida no se
+  levanta el ala con el alerón, y por eso en un derrape cruzado —pie hacia
+  dentro y alerón hacia fuera para no sobrealabear— cae el ala de dentro, la del
+  alerón bajado. Ponerlo como un ángulo de más en toda la semiala lo exageraría
+  (está solo en la punta, y no adelanta la pérdida lo que sube el `C_L`), y en
+  el ala recta ni siquiera está donde empieza la pérdida. Hoy el alerón sigue
+  siendo el `clAileron·δa` de siempre. Así que **en un derrape cruzado el modelo
+  puede dejar caer el ala de fuera**, la de barlovento, donde un avión de verdad
+  suele dejar caer la de dentro: es lo primero que falta.
+- **La velocidad distinta de cada semiala al guiñar** (la de fuera va más
+  deprisa y sostiene más: `Clr`). Tampoco está en la cuenta lineal.
+- **Cómo avanza la pérdida a lo largo del ala.** Cada semiala entra entera; la
+  torsión no se cuenta como un ángulo de pérdida por tramo, porque eso movería
+  la pérdida simétrica y con ella las velocidades de pérdida de toda la flota.
+- **El efecto diedro de la flecha crece con el `C_L`** (y con él lo que el
+  derrape le da a la semiala de barlovento cerca de la pérdida); el `clBeta` de
+  las fichas es uno.
+- **El encabritamiento de la pérdida de punta** de las alas en flecha.
+- **Las gafas dibujando las dos semialas**, las voces y el helicóptero: fuera
+  de esta parte. El modelo sencillo de Guyrami no tiene fuerzas, así que no
+  tiene semialas.
