@@ -168,6 +168,16 @@ const PANTALLAS = [
    */
   [780, 360, "dedo"],
   [864, 330, "dedo"],
+  /*
+   * **Y una ventana de pie con ratón** (H298), la única de la lista sin dedo
+   * y por debajo de 850 de ancho. De pie con el dedo sale el cartel de
+   * girar, y con el dedo la franja de la palanca aparta la barra de la
+   * esquina; sin dedo no hay ni lo uno ni lo otro, y la barra caía debajo de
+   * la columna de la cámara sin que nada lo mirase. Hasta H298 se miraba
+   * aparte y solo lo que se lee contra lo que se toca (ADR 0030, H28e), con
+   * el reactor: ahora pasa por todo, y en los dos juegos.
+   */
+  [600, 900],
 ];
 
 /*
@@ -191,7 +201,10 @@ const JUEGOS = [
  * los veinte minutos de todo lo demás: `OGA_SOLO=pantallas`, con
  * `OGA_PANTALLA=900x600` (o `900x600-dedo`, varias separadas por comas) y
  * `OGA_TRAMO=taguato` si se quiere uno solo de los dos juegos. Con
- * `OGA_FOTOS`, una foto de cada manera en que coincide lo que se lee.
+ * `OGA_FOTOS`, una foto de cada manera en que coincide lo que se lee. Una
+ * pedida que no está en la lista se mira igual (H301): las ventanas de pie
+ * de 500 × 800, 700 × 1000 y 820 × 1100 no van en cada tanda, pero se miran
+ * así cuando se toca lo de abajo.
  */
 const SOLO_PANTALLAS = process.env.OGA_SOLO === "pantallas";
 /*
@@ -204,10 +217,16 @@ const LECCION = process.env.OGA_LECCION ?? "despegue";
 const PANTALLAS_PEDIDAS = (process.env.OGA_PANTALLA ?? "").split(",").filter(Boolean);
 const deLasPedidas = ([ancho, alto, dedo]) =>
   PANTALLAS_PEDIDAS.length === 0 || PANTALLAS_PEDIDAS.includes(`${ancho}x${alto}${dedo ? "-dedo" : ""}`);
+const fueraDeLaLista = PANTALLAS_PEDIDAS.filter(
+  (p) => !PANTALLAS.some(([w, h, d]) => `${w}x${h}${d ? "-dedo" : ""}` === p),
+).flatMap((p) => {
+  const m = /^(\d+)x(\d+)(-dedo)?$/.exec(p);
+  return m ? [[Number(m[1]), Number(m[2]), m[3] ? "dedo" : undefined]] : [];
+});
 const deLosPedidos = (juego) => !process.env.OGA_TRAMO || juego.tramo === process.env.OGA_TRAMO;
 
 for (const juego of JUEGOS.filter(deLosPedidos))
-for (const [ancho, alto, dedo] of PANTALLAS.filter(deLasPedidas)) {
+for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDeLaLista]) {
   const page = await navegador.newPage({
     viewport: { width: ancho, height: alto },
     hasTouch: !!dedo,
@@ -1172,6 +1191,110 @@ for (const [ancho, alto, dedo] of PANTALLAS.filter(deLasPedidas)) {
         t.tapa.length ? `encima de ${t.tapa.join(" y ")}` : "libre",
         "la lámpara y la orden se leen juntas: «esperá a la luz» y la luz",
       );
+  }
+
+  /*
+   * **Y la barra de arriba, fuera de la esquina de la cámara** (H298). Sin
+   * dedo y por debajo de 850 la barra empezaba debajo del ojo, las gafas y la
+   * pausa: el ojo encima del rótulo del destino y los botones de la barra
+   * mezclados con los de la columna y con la vuelta y el tiempo de antes de
+   * arrancar. «Todos los botones reciben el toque» no lo veía, porque solo
+   * pregunta en el centro de cada uno. Se mira en las dos vistas, que en
+   * cabina la columna de mandos se ensancha y la barra se encajonaba: nada de
+   * lo que se ve de la barra pisa nada de la columna ni de los botones de
+   * antes.
+   */
+  for (const vista of ["chase", "cockpit"]) {
+    await page.evaluate((v) => globalThis.__oga?.ponerVista?.(v), vista);
+    await page.waitForTimeout(500);
+    const esquina = await page.evaluate(() => {
+      const pisa = (a, b) =>
+        Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+        Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+      const seVe = (e) => {
+        if (e.closest("[hidden]")) return false;
+        const cs = getComputedStyle(e);
+        if (cs.display === "none" || cs.visibility === "hidden") return false;
+        const r = e.getBoundingClientRect();
+        return r.width > 2 && r.height > 2 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight;
+      };
+      const nombre = (e) => e.dataset?.hud ?? String(e.className).split(" ")[0];
+      const deLaBarra = [
+        ...document.querySelectorAll(
+          '.hud__arriba button, .hud__arriba [role="button"], .hud__arriba .tarjeta, .hud__arriba [data-tocable]',
+        ),
+      ].filter(seVe);
+      const deLaEsquina = [...document.querySelectorAll(".hud__vistas button, .hud__vistas .cinturon, .antes button")].filter(
+        seVe,
+      );
+      return [
+        ...new Set(
+          deLaBarra.flatMap((b) =>
+            deLaEsquina
+              .filter((e) => pisa(b.getBoundingClientRect(), e.getBoundingClientRect()))
+              .map((e) => `${nombre(b)} sobre ${nombre(e)}`),
+          ),
+        ),
+      ];
+    });
+    comprobar(
+      `${donde} ${vista === "chase" ? "de fuera" : "en cabina"}: la barra de arriba no pisa la columna de la cámara ni los botones de antes de arrancar`,
+      esquina.length === 0,
+      esquina.slice(0, 4).join(" · ") || "libre",
+      "dos cosas que se tocan una encima de otra: una no se encuentra y la otra no se lee",
+    );
+    /*
+     * **Y desde el asiento de la avioneta, la brújula del parabrisas libre**
+     * (H301). Se miraba solo en el teléfono apaisado y contra lo que se lee;
+     * de pie y con ratón la columna de mandos, en dos de fondo, llegaba al
+     * centro del parabrisas y la brújula quedaba debajo de la tarjeta de los
+     * flaps (H298). En cada pantalla: nada de lo que se toca —la columna, la
+     * barra, la esquina, el volumen y la tarjeta de la orden— encima de ella.
+     */
+    if (vista === "cockpit" && juego.avion === "jaz-20") {
+      // La brújula sale con el modelo de Blender, que llega después del juego.
+      const conBrujula = await page
+        .waitForFunction(() => !!globalThis.__oga?.juegoParaTrazas?.()?.hud?.cajaDeLaBrujula, null, {
+          timeout: 30000,
+        })
+        .then(() => true)
+        .catch(() => false);
+      // Su caja se mide dos veces por segundo, y la columna se recoloca al saberla.
+      await page.waitForTimeout(1200);
+      const brujula = await page.evaluate(() => {
+        const b = globalThis.__oga?.juegoParaTrazas?.()?.hud?.cajaDeLaBrujula;
+        if (!b) return null;
+        const r = { left: b.izq, top: b.arr, right: b.der, bottom: b.aba };
+        const pisa = (x, y) =>
+          Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 &&
+          Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 1;
+        const seVe = (e) => {
+          if (e.closest("[hidden]")) return false;
+          const cs = getComputedStyle(e);
+          if (cs.display === "none" || cs.visibility === "hidden") return false;
+          const c = e.getBoundingClientRect();
+          return c.width > 2 && c.height > 2;
+        };
+        const nombre = (e) => e.dataset?.hud ?? String(e.className).split(" ")[0];
+        const encima = [
+          ...document.querySelectorAll(
+            ".hud__derecha > *, .hud__arriba button, .hud__arriba .tarjeta, .hud__vistas button, .antes button, [data-hud='volumen-caja'], [data-hud='senal']",
+          ),
+        ]
+          .filter(seVe)
+          .filter((e) => pisa(e.getBoundingClientRect(), r))
+          .map(nombre);
+        return { caja: [b.izq, b.arr, b.der, b.aba].map(Math.round), encima: [...new Set(encima)] };
+      });
+      comprobar(
+        `${donde} en cabina: nada de lo que se toca pisa la brújula del parabrisas`,
+        conBrujula && !!brujula && brujula.encima.length === 0,
+        !brujula
+          ? "no se midió la brújula"
+          : `${brujula.encima.join(" · ") || "libre"} (brújula en ${brujula.caja.join(",")})`,
+        "la brújula se lee desde el asiento, y un botón encima la tapa justo donde se mira",
+      );
+    }
   }
 
   /*
@@ -2329,31 +2452,6 @@ async function medirAvisoYLampara() {
   salida.entreSi.push(...entreSi("el subtítulo solo", elSubSolo));
   hint.textContent = "";
   return salida;
-}
-
-/*
- * **Y de pie con ratón**, una ventana de 600 × 900: no es de las pantallas de
- * arriba —ahí faltan cosas que no se pidieron para ella—, pero en cabina la
- * tarjeta de la orden y la columna de mandos se cruzaban aun sin lámpara
- * (ADR 0030, H28e). Solo lo que se lee contra lo que se toca, con el reactor
- * de Tenerife Norte.
- */
-{
-  const page = await navegador.newPage({ viewport: { width: 600, height: 900 } });
-  await page.goto(
-    `${BASE}/?escenario=tenerife-norte&hora=16&leccion=despegue&tramo=taguato&avion=jaz-90&meteo=`,
-  );
-  const arranco = await page
-    .waitForFunction(() => globalThis.__oga?.estado?.(), null, { timeout: 60000 })
-    .then(() => true)
-    .catch(() => false);
-  if (!arranco)
-    comprobar("taguato 600×900 de pie: el juego arrancó", false, "no arrancó en 60 s", "");
-  else {
-    await page.waitForTimeout(1200);
-    await mirarLoQueSeLee(page, "taguato 600×900 de pie");
-  }
-  await page.close();
 }
 
 /*

@@ -1762,7 +1762,8 @@ su latido (de 1 a 50 de 255 en el canal que más cambia); nada de sitio. Y de pi
 `--debajo-del-rincon` y la `--franja` de cabina que baja hasta la columna de mandos: 600 × 900 con ratón, y 565 × 641
 y 400 × 780 con el dedo, de fuera y en cabina, otras 12 maneras, **ninguna caja se mueve**. De pie con ratón, la
 columna de la cámara y la pausa pisa los botones de la barra y el rótulo del destino, igual antes que después: no es
-de este cambio, y `carteles` no lo ve porque no mira ninguna pantalla de pie con ratón.
+de este cambio, y `carteles` no lo ve porque no mira ninguna pantalla de pie con ratón. Lo arregla H298 (ADR
+0030), que añade esa pantalla a `carteles`.
 
 **`npm run carteles` entero**, desde la copia fija de esta rama y en el puerto 5694, de 13:38 a 13:56: **1.376 de
 1.376**, sin tocar un umbral. Es el que enciende a la vez el aviso, la lámpara y el subtítulo con lo más largo que
