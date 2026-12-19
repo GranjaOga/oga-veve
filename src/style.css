@@ -5190,16 +5190,17 @@ button.motor__tecla::after {
   }
 
   /*
-   * **Y la barra de arriba**, que de pie con el dedo va encajonada entre las
-   * franjas de los pulgares y baja en columna por el medio de la pantalla,
-   * que desde el asiento es el parabrisas (H307). Ahí cuelga la brújula de la
-   * avioneta, y la cámara no tiene dónde bajarla: la columna llega casi al
-   * borde de abajo. Debajo del cartel nada de la barra se puede tocar, así
-   * que no asoma; ocupa su sitio igual, y al tumbar el teléfono vuelve sin
-   * que nada se mueva. De pasaje no sale el cartel y la barra tiene su fila
-   * («El pasaje, de pie»).
+   * **Y lo de arriba que se toca: la barra, la columna de la pausa y la
+   * vuelta y el tiempo** (H307). De pie con el dedo la barra va encajonada
+   * entre las franjas de los pulgares y baja en columna por el medio de la
+   * pantalla, que desde el asiento es el parabrisas, y la vuelta y el tiempo
+   * llegan hasta el centro en una pantalla de 400. Ahí cuelga la brújula de la
+   * avioneta, y la cámara no tiene dónde bajarla: la columna de la barra llega
+   * casi al borde de abajo. Debajo del cartel nada de eso se puede tocar, así
+   * que no asoma; ocupa su sitio igual. De pasaje no sale el cartel y la barra
+   * tiene su fila («El pasaje, de pie»).
    */
-  :root:not(.con-pasaje) .hud__arriba {
+  :root:not(.con-pasaje) :is(.hud__arriba, .hud__vistas, .antes) {
     visibility: hidden;
   }
 }
