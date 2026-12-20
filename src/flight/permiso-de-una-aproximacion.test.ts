@@ -293,6 +293,35 @@ const otraFinal = (m: Mesa): Mesa => {
   return enFinal(m, 3400).vuela(20, { vs: -2.1 });
 };
 
+/**
+ * **Con la final del plan sola**: la torre te ve en su final de lado, a 450 m
+ * del eje —la fase del plan pide menos de 400—, te vas al aire desde 240 m con
+ * el gas a fondo y, volviendo al eje sin bajar de ahí, la fase del plan dice
+ * «final» antes que la torre, que tras irse no te vuelve a ver en la suya
+ * hasta que bajes de donde te fuiste. Se montaba con un tirón de gas a cuatro
+ * millas, y desde la H318 eso no es irse: por encima de la puerta de los mil
+ * pies el gas a fondo no saca de la final, y quien vuelve a bajar por la misma
+ * final la tiene otra vez. Ver `PUERTA_DEL_GAS` y `dondeSeFue` en
+ * `flight/final-de-la-torre.ts`.
+ */
+const conLaFinalDelPlanSola = (m: Mesa): Mesa =>
+  m
+    .en({
+      x: m.pista.x - m.pista.length / 2 + (m.pista.desplazado ?? 0) - 4500,
+      eje: 450,
+      rumbo: 0,
+      h: 245,
+      vs: -1,
+      gs: 40,
+      gas: 0.4,
+    })
+    .vuela(5)
+    .vuela(7, { vs: 4, gas: 1 })
+    .en({ rumbo: -8 })
+    .vuela(40, { vs: -0.3, gas: 0.4 }, (n) => n.porDonde.length > 1)
+    // Y ya en la del plan, por el eje, como si hubiera volado hasta allí.
+    .en({ eje: 5, rumbo: 0 });
+
 /** Los casos: cada uno acaba con el avión fuera de la aproximación, en el circuito. */
 const CASOS: readonly {
   readonly nombre: string;
@@ -320,15 +349,13 @@ const CASOS: readonly {
   {
     nombre: "dado con la final del plan sola, y la frustrada",
     /*
-     * A cuatro millas, con el gas a fondo y veinte metros arriba: para la
-     * torre se fue, y no vuelve a verle en su final hasta que dé la vuelta. El
-     * sigue bajando, y a trescientos metros la fase del plan dice «final».
+     * La torre no le ve en su final y la fase del plan sí: ver
+     * `conLaFinalDelPlanSola`. Sigue bajando sin pasar de donde se fue, y se
+     * va al aire.
      */
     vuela: (m) =>
-      void enFinal(m, 4 * MILLA)
-        .vuela(5)
-        .vuela(7, { vs: 4, gas: 1 })
-        .vuela(200, { vs: -2.1, gas: 0.4 }, (n) => n.alUmbral < 2000)
+      void conLaFinalDelPlanSola(m)
+        .vuela(200, { vs: -0.3, gas: 0.4 }, (n) => n.alUmbral < 2000)
         .vuela(15, { vs: 4, gas: 1 }),
     antes: "vivo",
     porque: "seVa",
@@ -336,12 +363,7 @@ const CASOS: readonly {
   },
   {
     nombre: "dado con la final del plan sola, y fuera por un lado dándose la vuelta",
-    vuela: (m) =>
-      void enFinal(m, 4 * MILLA)
-        .vuela(5)
-        .vuela(7, { vs: 4, gas: 1 })
-        .vuela(200, { vs: -2.1, gas: 0.4 }, (n) => n.alUmbral < 3600)
-        .vuela(60, { vs: 0, giro: 3 }),
+    vuela: (m) => void conLaFinalDelPlanSola(m).vuela(60, { vs: 0, giro: 3 }),
     antes: "vivo",
     porque: "vuelta",
     enCola: true,
@@ -425,16 +447,20 @@ describe("el permiso se retira al dejar su aproximación (H73)", () => {
   it("el que se dio con la final del plan sola se gasta también al tocar", () => {
     const vuela = (regla: Regla): Mesa => {
       const m = new Mesa(regla);
-      enFinal(m, 4 * MILLA)
-        .vuela(5)
-        .vuela(7, { vs: 4, gas: 1 })
-        .vuela(300, { vs: -2.1, gas: 0.4 }, (n) => n.a.h < 1);
+      conLaFinalDelPlanSola(m).vuela(300, { vs: -2.1, gas: 0.4 }, (n) => n.a.h < 1);
       expect(m.porDonde.at(-1)).toBe("el plan");
       m.en({ enElSuelo: true, vs: 0, h: 0 }).vuela(4);
       // Y el toque y despegue.
       return m.en({ enElSuelo: false, h: 1 }).vuela(20, { vs: 4, gas: 1 });
     };
-    expect(vuela("antes").permiso).toBe("oido");
+    /*
+     * La regla de antes lo dejaba vivo. Desde la H318 lo gasta también ella,
+     * pero no por ser regla: bajando por debajo de donde se fue, la torre le
+     * vuelve a ver en su propia final, y tocar la acaba.
+     */
+    const antes = vuela("antes");
+    expect(antes.permiso).toBeNull();
+    expect(antes.retirados.at(-1)).toBe("torre");
     const ahora = vuela("ahora");
     expect(ahora.permiso).toBeNull();
     expect(ahora.retirados.at(-1)).toBe("tierra");

@@ -21,6 +21,7 @@ import { MILLA } from "./ruta";
 import { Boca } from "../audio/boca";
 import { Frecuencia } from "./radio";
 import { TurnoDePista } from "./turno-de-pista";
+import { faseQueVeLaTorre } from "./lo-que-calla-el-ejercicio";
 
 /** Una final de tres grados, a `metros` del umbral. */
 function enLaSenda(metros: number, extra: Partial<LoQueVeLaTorre> = {}): LoQueVeLaTorre {
@@ -275,5 +276,158 @@ describe("y tras irse al aire", () => {
     // El viento en cola del circuito, y de vuelta por la final: ahora sí.
     expect(f.paso(enLaSenda(3000, { alUmbral: null, torcido: 180, sobreLaPista: 300 }))).toBe(false);
     expect(f.paso(enLaSenda(4000))).toBe(true);
+  });
+});
+
+/*
+ * **La Gomera con el JAZ 60 (H318).** El vuelo entero de la ronda c186 dio dos
+ * rojas en el AFIS: la fraseología de tu «pista libre» empezó con el avión ya
+ * fuera de la final, y la segunda llegó a 489 ft. No hubo orden de irse al
+ * aire —la «go around» de esa ronda era la del guion de EC-QML, que un AFIS
+ * dice «runway occupied»—: el piloto del banco, lento, metió gas a fondo a
+ * 518 m sobre la pista y a casi diez kilómetros, subió dieciséis metros y
+ * siguió bajando por la misma final. La torre lo tomó por irse al aire, retiró
+ * el permiso y ya no le vio en final hasta la fase del plan, a 151 m, porque
+ * tras irse solo se volvía a entrar dándose la vuelta.
+ *
+ * Las alturas son las del registro de esa ronda, segundo a segundo, sobre la
+ * pista; la distancia, la de su velocidad sobre el suelo. Ver la enmienda
+ * H318 del ADR 0029.
+ */
+describe("y la final que sigue tras un tirón de gas, o tras irse y volver a bajar (H318)", () => {
+  /** Lo medido en c186: segundo de juego → metros sobre la pista. */
+  const MEDIDO: readonly (readonly [number, number])[] = [
+    [1715, 538], [1716, 537], [1717, 534], [1718, 531], [1719, 526], [1720, 524],
+    [1721, 520], [1722, 518], [1723, 518], [1724, 521], [1725, 525], [1726, 531],
+    [1727, 535], [1728, 538], [1729, 539], [1730, 538], [1731, 536], [1732, 532],
+    [1733, 528], [1734, 524], [1735, 520], [1736, 516], [1737, 512], [1738, 508],
+    [1774, 368], [1848, 158], [1850, 151], [1895, 23],
+  ];
+  /** El gas de despegue mientras sube, como lo dejó el banco: sin él no se habría salido. */
+  const CON_GAS = (t: number): boolean => t >= 1722.5 && t <= 1728.5;
+  /** Desde aquí la fase del plan es «final»: sobre el acantilado, a trescientos metros del suelo. */
+  const FASE_DEL_PLAN = 1849;
+
+  function alturaEn(perfil: readonly (readonly [number, number])[], t: number): number {
+    for (let i = 1; i < perfil.length; i++) {
+      const [t0, h0] = perfil[i - 1]!;
+      const [t1, h1] = perfil[i]!;
+      if (t <= t1) return h0 + ((h1 - h0) * (t - t0)) / (t1 - t0);
+    }
+    return perfil[perfil.length - 1]![1];
+  }
+
+  /** Lo que ve la torre cada décima, del tramo final del plan hasta la cabecera. */
+  function laFinal(
+    perfil: readonly (readonly [number, number])[],
+    conGas: (t: number) => boolean,
+    plan: number,
+  ): { t: number; v: LoQueVeLaTorre }[] {
+    const vistas: { t: number; v: LoQueVeLaTorre }[] = [];
+    const dt = 0.1;
+    const [desde] = perfil[0]!;
+    const [hasta] = perfil[perfil.length - 1]!;
+    for (let t = desde; t <= hasta; t += dt) {
+      const alto = alturaEn(perfil, t);
+      vistas.push({
+        t,
+        v: {
+          enElAire: true,
+          faseDelPlan: t >= plan ? "final" : "en-vuelo",
+          // Llegando por la ruta del plan: su tramo final empieza a unos diez kilómetros.
+          enLaFinalDelPlan: true,
+          alUmbral: 2605 + (1850 - t) * 56,
+          torcido: 0,
+          sobreLaPista: alto,
+          vertical: (alto - alturaEn(perfil, t - dt)) / dt,
+          gas: conGas(t) ? 1 : 0.4,
+        },
+      });
+    }
+    return vistas;
+  }
+
+  /** Con el turno de pista, como en el juego: ver `volarConElTurno` más arriba. */
+  function volar(vistas: { t: number; v: LoQueVeLaTorre }[]) {
+    const final = new FinalDeLaTorre();
+    const permisos: { t: number; alto: number }[] = [];
+    const salidas: { t: number; alto: number; porque: string | null }[] = [];
+    let alto = 0;
+    let ahora = 0;
+    const turno = new TurnoDePista({
+      radio: new Frecuencia(() => 0.5, "GCGM"),
+      boca: new Boca({ ahora: () => 0, cancelar: () => {} }),
+      trafico: () => null,
+      torre: () => true,
+      privado: () => false,
+      alUmbral: () => 3000,
+      alto: () => alto,
+      decirAOtro: () => null,
+      autorizarte: () => void permisos.push({ t: Math.round(ahora), alto: Math.round(alto) }),
+      mandarteAlAire: () => {},
+      retirarteElPermiso: () => {},
+      permisoSinOir: () => false,
+    });
+    let antes = "";
+    for (const { t, v } of vistas) {
+      alto = v.sobreLaPista;
+      ahora = t;
+      // La torre mira antes la fase del plan, y luego su final: ver `faseParaLaTorre` en `game.ts`.
+      const fase = faseQueVeLaTorre(v.faseDelPlan, final.paso(v), { laTorre: false });
+      if (fase !== "final" && antes === "final")
+        salidas.push({ t: Math.round(t * 10) / 10, alto: Math.round(alto), porque: final.ultimaSalida });
+      if (fase === "final" && antes !== "final") turno.pedirAterrizaje();
+      turno.paso(fase);
+      antes = fase;
+    }
+    return { permisos, salidas };
+  }
+
+  it("el gas a fondo a 1.700 ft y diez kilómetros, subiendo dieciséis metros, no es irse: una final y una «pista libre»", () => {
+    const r = volar(laFinal(MEDIDO, CON_GAS, FASE_DEL_PLAN));
+    expect(r.salidas).toEqual([]);
+    expect(r.permisos).toEqual([{ t: 1715, alto: 538 }]);
+  });
+
+  /*
+   * Y si de verdad se fue —por debajo de la puerta de los mil pies, con el
+   * gas a fondo— y vuelve a bajar por la misma final, por delante del umbral
+   * y por debajo de donde se fue, la torre le ve otra vez en final y la pista
+   * libre le llega a tiempo, no en la fase del plan a quinientos pies.
+   */
+  it("y tras irse de verdad y volver a bajar por delante del umbral, la segunda final recibe la suya antes de los 500 ft", () => {
+    // La misma final 270 m más abajo, y la fase del plan a 151 m, como allí.
+    const masBajo = [
+      ...MEDIDO.filter(([t]) => t <= 1738).map(([t, h]) => [t, h - 270] as const),
+      [1765, 151],
+      [1800, 23],
+    ] as const;
+    const r = volar(laFinal(masBajo, CON_GAS, 1765));
+    expect(r.salidas.map((s) => s.porque)).toEqual(["seVa"]);
+    expect(r.permisos.length).toBe(2);
+    for (const p of r.permisos) expect(p.alto, JSON.stringify(r.permisos)).toBeGreaterThanOrEqual(500 * 0.3048);
+  });
+
+  it("pero nivelado o subiendo por encima de donde se fue no hay final nueva, aunque se esté por delante", () => {
+    const f = new FinalDeLaTorre();
+    f.paso(enLaSenda(4000));
+    // Lo más bajo, 210 m: por debajo de la puerta, y con el gas a fondo se va.
+    f.paso(enLaSenda(3900, { sobreLaPista: 230, vertical: 6, gas: 1 }));
+    expect(f.ultimaSalida).toBe("seVa");
+    expect(f.paso(enLaSenda(3500, { sobreLaPista: 215, vertical: -0.5 }))).toBe(false);
+    expect(f.paso(enLaSenda(3400, { sobreLaPista: 230, vertical: 3 }))).toBe(false);
+    // Y por debajo de donde se fue, bajando hacia la pista: es la final que sigue.
+    expect(f.paso(enLaSenda(3000, { sobreLaPista: 200, vertical: -3 }))).toBe(true);
+    // Encima de la pista, nunca: eso es la frustrada que nivela.
+    const sobre = new FinalDeLaTorre();
+    sobre.paso(enLaSenda(1000));
+    sobre.paso(enLaSenda(900, { sobreLaPista: 52 + SUBIDA_CON_GAS + 1, vertical: 9, gas: 1 }));
+    expect(sobre.paso(enLaSenda(0, { alUmbral: null, sobreLaPista: 40, vertical: -2 }))).toBe(false);
+  });
+
+  it("y recién despegado no se entra bajando un poco: eso no viene de ninguna final", () => {
+    const f = new FinalDeLaTorre();
+    f.despegado();
+    expect(f.paso(enLaSenda(3000, { sobreLaPista: 30, vertical: -2 }))).toBe(false);
   });
 });
