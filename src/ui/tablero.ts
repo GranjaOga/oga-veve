@@ -282,6 +282,13 @@ export interface DatosDelTablero {
     readonly toca: number;
     readonly rapido: boolean;
   } | null;
+  /**
+   * **Sin GPS a la vista**: mientras corre una estima —«Rumbo y reloj» (ADR
+   * 0031, enmienda H26n), «El Chaco a estima» (ADR 0037, enmienda H317)— o
+   * con el GPS de panel sin señal (`flight/gps-con-apagones.ts`). Ver
+   * `loQueDaElGps`.
+   */
+  readonly sinGps?: boolean;
   /** Lo que hace cada mano del automático, para el FMA. `null` sin automático. */
   readonly fma?: Fma | null;
   /**
@@ -504,6 +511,32 @@ export function glosasDelFma(): string {
          style="--glosas-x: ${enTanto(pfd.x)}; --glosas-ancho: ${enTanto(pfd.ancho)}">
       ${COLUMNAS_DEL_FMA.map((col) => `<span class="fma-glosas__una" data-fma-glosa="${col}"></span>`).join("")}
     </div>`;
+}
+
+/**
+ * **Lo que el cuadro sabe por el GPS**, como se escribe: la velocidad sobre el
+ * suelo, con su barra de rodar en tierra; el viento, que la pantalla de
+ * navegación saca de esa velocidad y la verdadera; y las millas al punto.
+ *
+ * **Sin GPS, nada de eso.** Un avión de esferas sin GPS ni DME no tiene de
+ * dónde sacar la velocidad sobre el suelo, y con ella a la vista la estima no
+ * es estima: velocidad por minutos es lo andado, y el reloj sobra. «Rumbo y
+ * reloj» y «El Chaco a estima» escondían el plano y la aguja de casa y dejaban
+ * «GS 168» en el cuadro (ADR 0037, enmienda H317). Vuelve con el GPS.
+ */
+export function loQueDaElGps(d: Pick<DatosDelTablero, "sobreElSuelo" | "viento" | "objetivo" | "rodaje" | "sinGps">): {
+  readonly gs: string;
+  readonly viento: string;
+  readonly distancia: string;
+  readonly rodaje: DatosDelTablero["rodaje"] | null;
+} {
+  if (d.sinGps) return { gs: "", viento: "", distancia: "", rodaje: null };
+  return {
+    gs: `GS ${Math.round(d.sobreElSuelo)}`,
+    viento: d.viento ? `${pad3(Math.round(d.viento.desde))}/${Math.round(d.viento.nudos)}` : "",
+    distancia: d.objetivo ? `${(d.objetivo.distancia / 1852).toFixed(1)} NM` : "",
+    rodaje: d.rodaje ?? null,
+  };
 }
 
 export function placaDeMatricula(matricula: string): string {
@@ -1341,8 +1374,10 @@ export class Tablero {
     this.mandos(d, cifras);
     // Los avisos, en todas las familias: la avioneta también se cae.
     this.avisos(raiz, d, dt);
-    if (cifras) this.texto("gs", `GS ${Math.round(d.sobreElSuelo)}`);
-    this.rodaje(d.rodaje ?? null, cifras);
+    // Lo del GPS, y sin él nada: ni la cifra ni la barra de rodar. Ver `loQueDaElGps`.
+    const gps = loQueDaElGps(d);
+    if (cifras) this.texto("gs", gps.gs);
+    this.rodaje(gps.rodaje, cifras, d.sinGps === true);
     if (cifras && this.familia === "linea" && this.avion) {
       /*
        * Las mismas dos cuentas que el EICAS de la cabina, de los mismos sitios:
@@ -1443,14 +1478,9 @@ export class Tablero {
       } else {
         this.texto("mach", "");
       }
-      this.texto("viento",
-        d.viento
-          ? `${pad3(Math.round(d.viento.desde))}/${Math.round(d.viento.nudos)}`
-          : "",
-      );
-      this.texto("distancia",
-        d.objetivo ? `${(d.objetivo.distancia / 1852).toFixed(1)} NM` : "",
-      );
+      const gps = loQueDaElGps(d);
+      this.texto("viento", gps.viento);
+      this.texto("distancia", gps.distancia);
     }
 
     /*
@@ -2782,11 +2812,11 @@ export class Tablero {
   /**
    * **La GS de rodar**: grande, verde o ámbar, en tierra; y la pequeña de
    * apoyo, en el aire. Las dos no a la vez: es la misma velocidad. Ver
-   * `rodajeEnTierra` en `cristal.ts`.
+   * `rodajeEnTierra` en `cristal.ts`. Y sin GPS, ninguna: ver `loQueDaElGps`.
    */
-  private rodaje(r: DatosDelTablero["rodaje"] | null, cifras: boolean): void {
+  private rodaje(r: DatosDelTablero["rodaje"] | null, cifras: boolean, sinGps = false): void {
     poner(this.pieza('[data-cristal="rodaje"]'), "visibility", r ? "visible" : "hidden");
-    poner(this.pieza('[data-cristal="gs"]'), "visibility", r ? "hidden" : "visible");
+    poner(this.pieza('[data-cristal="gs"]'), "visibility", r || sinGps ? "hidden" : "visible");
     if (!r) return;
     this.seVe("gs-rodaje");
     const parte = parteDeLaBarra(r.nudos, r.escala);

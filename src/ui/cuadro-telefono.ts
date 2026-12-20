@@ -60,7 +60,7 @@ import { DIBUJOS } from "./senal";
 import { helicopteroDePerfil } from "./dibujos-del-helicoptero";
 import { decima, escribir, poner } from "./si-cambia";
 import { seVeEnPantalla } from "./explicaciones";
-import type { DatosDelTablero } from "./tablero";
+import { loQueDaElGps, type DatosDelTablero } from "./tablero";
 
 /** El dibujo de rodar, el del cuadro plano, para la losa de la GS. Ver `RODAR`. */
 const RODAR_SVG = `<svg viewBox="0 0 24 20"><path d="${RODAR.cuerpo}" />
@@ -286,8 +286,9 @@ export class CuadroDelTelefono {
   update(d: DatosDelTablero): void {
     const c = this.cuadro;
     if (!this.raiz || !c) return;
-    // En tierra, la GS de rodar en la misma losa. Ver `rodajeEnTierra`.
-    const r = d.rodaje ?? null;
+    // En tierra, la GS de rodar en la misma losa. Ver `rodajeEnTierra`. Sin
+    // GPS no hay de dónde sacarla, y la losa se queda en la IAS: ver `loQueDaElGps`.
+    const r = loQueDaElGps(d).rodaje;
     this.pieza("losa-ias")?.classList.toggle("tel__losa--en-tierra", r !== null);
     if (r) {
       const gs = this.pieza("gs");

@@ -4138,6 +4138,7 @@ export class Hud {
         rotor: mandos?.rotor ?? null,
         relojes: mandos?.relojes ?? null,
         rodaje: mandos?.rodaje ?? null,
+        sinGps: this.sinGps,
         resaltes: mandos?.resaltes ?? null,
         radio: mandos?.radio ?? null,
         com: mandos?.com ?? null,
@@ -5990,7 +5991,14 @@ export class Hud {
    */
   ponerSinGps(sin: boolean): void {
     this.home?.classList.toggle("casa--sin-gps", sin);
+    this.sinGps = sin;
   }
+
+  /**
+   * Si el GPS está escondido: el cuadro tampoco enseña la velocidad sobre el
+   * suelo, que sale de él. Ver `loQueDaElGps` en `tablero.ts`.
+   */
+  private sinGps = false;
 
   /**
    * **El GPS como lo anuncia la cabina**: el «LOI» y el «DR» del G1000 en el
