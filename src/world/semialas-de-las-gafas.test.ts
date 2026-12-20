@@ -14,7 +14,7 @@
  * de una imagen a otra.
  */
 
-import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, Quaternion, Vector3 } from "three";
+import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, Quaternion, Raycaster, Vector3 } from "three";
 import { describe, expect, it } from "vitest";
 import { AIRCRAFT, type AircraftConfig } from "../flight/aircraft";
 import type { AssistLayers } from "../flight/assists";
@@ -218,6 +218,21 @@ describe("el dibujo de las semialas", () => {
 
     s.poner(desde, orientacion, con({ izquierda: "limite", derecha: "perdida", alabeo: 25 }), false, 0);
     expect(s.vista.haciaLaDerecha).toBe(true);
+    s.dispose();
+  });
+
+  it("un rayo sin cámara cruza el dibujo sin romperse: lo que se pinta para leer no se toca", () => {
+    // El de los bancos que buscan el suelo debajo del avión va contra la
+    // escena entera y sin cámara, y un `Sprite` la necesita para medirse:
+    // con la cifra de cada semiala dentro, el vuelo entero se caía al empezar.
+    const s = new SemialasDeLasGafas();
+    s.medir({}, PLANTA, 11);
+    s.poner(desde, orientacion, con({ izquierda: "perdida", derecha: "limite", alabeo: -40 }), true, 0);
+    const escena = new Group();
+    escena.add(s.grupo);
+    escena.updateMatrixWorld(true);
+    const rayo = new Raycaster(new Vector3(desde.x, desde.y + 30, desde.z), new Vector3(0, -1, 0));
+    expect(() => rayo.intersectObject(escena, true)).not.toThrow();
     s.dispose();
   });
 

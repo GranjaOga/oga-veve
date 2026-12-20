@@ -355,6 +355,14 @@ class CifraDeLaSemiala {
     );
     this.sprite.renderOrder = 22;
     this.sprite.visible = false;
+    /*
+     * La cifra no se toca. Un `Sprite` necesita la cámara del rayo para
+     * medirse, y un rayo lanzado sin ella contra la escena entera —el de los
+     * bancos que buscan el suelo debajo del avión— se rompía al cruzarla, con
+     * la cifra escondida y todo: el rayo no mira si algo se ve. Lo que se
+     * pinta encima para leer no es algo que un rayo tenga que encontrar.
+     */
+    this.sprite.raycast = () => {};
   }
 
   poner(alpha: number | null, color: number, ahora: number): void {
