@@ -117,6 +117,14 @@ export interface GlaciarInventado {
     readonly boca: number;
     readonly hielo: boolean;
   }[];
+  /**
+   * **Los nunataks de la cuenca**: los lomos del lecho que asoman por encima
+   * de la nieve, `[metros de eje, metros de través, radio, alto sobre el
+   * fondo]`. Una cuenca de neviza sin una roca no tiene escala: desde el aire
+   * es una sábana blanca, y con una roca oscura en medio se ve que es grande y
+   * que la nieve la rodea y sigue.
+   */
+  readonly nunataks: readonly (readonly [number, number, number, number])[];
 }
 
 /** Lo que se calcula una vez por cordillera y no en cada nudo. */
@@ -198,6 +206,55 @@ export function alturaDelGlaciar(p: Preparado, x: number, z: number): number {
  */
 const PARED = 1100;
 const ANCHO_DE_PARED = 1150;
+
+/**
+ * **Las filas de seracs de la cascada**: cada cuántos metros de eje se repite
+ * una, y cuánto cae de golpe en su grieta. Ciento diez metros son tres nudos
+ * de la malla, lo justo para que cada fila tenga su losa y su caída; con los
+ * veintiocho de caída, la losa queda a unos diecisiete grados y la cara de la
+ * grieta pasa de los cincuenta.
+ */
+const FILA_DE_SERACS = 110;
+const ALTO_DE_SERAC = 28;
+
+/**
+ * Lo alto de una ojiva de onda sobre su seno, m, al pie de la cascada. Las
+ * de verdad, de unos metros (Nye, 1958); más, y las olas se verían como
+ * escalones.
+ */
+const ALTO_DE_OJIVA = 5;
+
+/** Cuánto de cascada hay a estos metros de eje, de cero a uno, con su labio y su pie redondeados. */
+export function enLaCascada(cascada: readonly [number, number], s: number): number {
+  const [ini, fin] = cascada;
+  return suave(ini - 100, ini + 60, s) * (1 - suave(fin - 60, fin + 120, s));
+}
+
+/**
+ * **En qué fila de seracs cae un punto**, contada en filas. La grieta va de
+ * través al flujo y se curva: el centro corre más que los bordes, así que la
+ * fila va por delante en el centro y los bordes se quedan atrás —convexa
+ * aguas abajo, como las grietas transversales de Nye (1952)—. Y se mella a lo
+ * ancho cada ciento y pico metros: los bloques de al lado no caen a la vez.
+ */
+export function faseDeLaCascada(p: Preparado, s: number, lado: number, ancho: number): number {
+  const r = lado / ancho;
+  return (s + 55 * r * r + (p.ruido.fbm(lado / 130 + 7.1, s / 300 - 2.2, 2) - 0.5) * 90) / FILA_DE_SERACS;
+}
+
+/**
+ * **En qué ojiva cae un punto**, contada en ojivas desde el pie de la
+ * cascada. Una por año: lo que avanza el hielo en un año al salir de ella, y
+ * cada vez menos aguas abajo, que el pie comprime: en las medidas clásicas,
+ * unos doscientos metros al pie que van menguando. Y curvada aguas abajo, como las
+ * grietas: el centro, que corre más, va por delante. A la primera se curvaron
+ * al revés, con los bordes por delante.
+ */
+export function faseDeLaOjiva(finCascada: number, s: number, lado: number, ancho: number): number {
+  const r = lado / ancho;
+  const k = s - finCascada + 90 * r * r;
+  return k / 180 + k * k * 2.2e-6;
+}
 
 /** La cuesta de una arista y de un horn, m por m: cuarenta y tantos grados. */
 const CUESTA_DE_ARISTA = 0.95;
@@ -295,7 +352,14 @@ export function piezasDelGlaciar(
   // Y la cabecera cerrada: detrás del circo del glaciar la pared sube igual
   // que a los lados. Sin esto, el valle seguía recto y cortaba la arista.
   const detras = Math.max(0, -s) / ANCHO_DE_PARED;
-  const valle = fondo + PARED * (fuera * fuera + detras * detras);
+  let valle = fondo + PARED * (fuera * fuera + detras * detras);
+  // Los nunataks: un lomo del lecho, de techo ancho y flancos de pared, que
+  // asoma de la cuenca. Con un cono, lo que asomaba eran sesenta metros de
+  // radio, menos de dos nudos de la malla.
+  for (const [ns, nl, radio, alto] of g.nunataks) {
+    const r = Math.hypot(s - ns, lado - nl);
+    if (r < radio) valle += alto * (1 - suave(radio * 0.45, radio, r));
+  }
   let h = Math.min(monte, valle);
   // La roca, sin el hielo encima.
   const roca = h;
@@ -313,9 +377,37 @@ export function piezasDelGlaciar(
   if (s <= frente) {
     const abombado = tabla(lengua.abombado, s);
     const ancho = Math.max(b, 300);
-    const encima = tabla(lengua.superficie, s) - abombado * (d / ancho) * (d / ancho) +
+    let encima = tabla(lengua.superficie, s) - abombado * (d / ancho) * (d / ancho) +
       // Y no es un plato: ondula algo a lo ancho y a lo largo.
       (ruido.fbm(x / 260 + 5.5, z / 260 - 2.5, 2) - 0.5) * 8;
+    const [iniCascada, finCascada] = lengua.cascada;
+    // La cuenca, con las lomas suaves del lecho que tapa: sin ellas, una
+    // sábana. Catorce metros en cuatrocientos, que no llegan a la cuesta de
+    // la cuenca: el hielo sigue bajando.
+    encima += (1 - suave(iniCascada - 500, iniCascada - 100, s)) *
+      (ruido.fbm(x / 420 - 8.2, z / 420 + 1.6, 2) - 0.5) * 14;
+    // **La cascada de seracs, rota de través.** Donde el lecho da el escalón
+    // el hielo se acelera y se estira, y se parte en grietas transversales al
+    // flujo; los bloques que quedan entre ellas son los seracs. Así que la
+    // cascada baja en filas: cada una, una losa que cae de golpe en la grieta
+    // de la siguiente. Lisa, con su cuesta de siempre, se leía como el muro
+    // de una presa.
+    const cascada = enLaCascada(lengua.cascada, s);
+    if (cascada > 0) {
+      const fila = faseDeLaCascada(p, s, lado, ancho);
+      const f = fila - Math.floor(fila);
+      encima += cascada * (ALTO_DE_SERAC * (f - 0.5) +
+        // Y cada bloque con su alto: ninguno es igual al de al lado.
+        (ruido.fbm(lado / 70 + 2.3, Math.floor(fila) * 0.71 + 4.4, 1) - 0.5) * 16);
+    }
+    // **Las ojivas de onda**, al pie: el hielo que pasó la cascada en verano y
+    // el que la pasó en invierno salen distintos, y la compresión del pie los
+    // ondula, una loma y un seno por año. Más altas junto a la cascada.
+    if (s > finCascada - 50 && s < lengua.frente) {
+      const ola = suave(finCascada - 50, finCascada + 150, s) *
+        (1 - suave(finCascada + 500, lengua.frente - 100, s));
+      encima += ola * ALTO_DE_OJIVA * Math.sin(faseDeLaOjiva(finCascada, s, lado, ancho) * Math.PI * 2);
+    }
     // El hielo llena la cuenca de arriba, pero no se sale del valle: más allá
     // del hombro lo que hay es otra vertiente. A la primera, con el límite a
     // kilómetro y medio, la cuenca salía como un rectángulo de hielo de dos
@@ -662,19 +754,12 @@ export function pintarGlaciar(
     const frente = suave(lengua.frente - 900, lengua.frente, s);
     TONO.lerp(HIELO_SUCIO, clamp01(borde * 0.8 + frente * 0.45));
     // Las ojivas, debajo de la cascada: un arco claro y uno oscuro por año,
-    // curvados aguas abajo porque el centro corre más que los bordes.
-    const [, finCascada] = lengua.cascada;
+    // curvados aguas abajo porque el centro corre más que los bordes. Lo
+    // oscuro, en el seno de la ola. Ver `faseDeLaOjiva`.
+    const [iniCascada, finCascada] = lengua.cascada;
     if (s > finCascada && s < lengua.frente - 150) {
-      const arco = (s - 90 * (piezas.lado / ancho) * (piezas.lado / ancho)) / 140;
-      const ojiva = 0.5 + 0.5 * Math.sin(arco * Math.PI * 2);
+      const ojiva = 0.5 - 0.5 * Math.sin(faseDeLaOjiva(finCascada, s, piezas.lado, ancho) * Math.PI * 2);
       TONO.lerp(HIELO_OSCURO, ojiva * 0.55 * (1 - suave(finCascada + 900, lengua.frente, s)));
-    }
-    // La cascada de seracs: hielo roto, azul en las grietas.
-    const [iniCascada] = lengua.cascada;
-    const cascada = suave(iniCascada - 60, iniCascada + 80, s) * (1 - suave(finCascada - 80, finCascada + 60, s));
-    if (cascada > 0) {
-      const grieta = ruido.fbm(x / 55 + 1.2, z / 55 - 9.4, 2);
-      TONO.lerp(HIELO_AZUL, cascada * suave(0.4, 0.65, grieta) * 0.8);
     }
     // Las morrenas centrales: dos rayas de piedra donde se juntaron los
     // hielos de los circos de arriba.
@@ -683,7 +768,44 @@ export function pintarGlaciar(
       const central = (1 - suave(18, 55, lejos)) * suave(g.lineaDeEquilibrio + 100, g.lineaDeEquilibrio - 150, h);
       if (central > 0) TONO.lerp(MORRENA_CENTRAL, central * 0.8);
     }
+    // La neviza, por encima de la línea de equilibrio, con sus manchas: la
+    // nieve que el viento barre y la que amontona.
     TONO.lerp(NEVIZA, neviza);
+    if (neviza > 0) TONO.multiplyScalar(1 + neviza * (ruido.fbm(x / 320 - 6.1, z / 320 + 2.8, 2) - 0.5) * 0.14);
+    // **La cascada de seracs**: los bloques, más claros que el hielo de la
+    // lengua —el hielo recién partido refleja más—, y la grieta al pie de cada
+    // fila, de través y azul oscura. Es la misma fila que da la cota, así que
+    // lo oscuro cae en la cara que cae. A la primera eran manchas de un ruido
+    // redondo, y en la cuesta se estiraban en rayas verticales.
+    const cascada = enLaCascada(lengua.cascada, s);
+    if (cascada > 0) {
+      const fila = faseDeLaCascada(p, s, piezas.lado, ancho);
+      const f = fila - Math.floor(fila);
+      TONO.lerp(SERAC, cascada * 0.75);
+      TONO.lerp(GRIETA, cascada * (1 - suave(0.2, 0.42, f)) * 0.85);
+    }
+    // **Las grietas de la cuenca**, donde el hielo se acelera hacia la
+    // cascada y se estira: de través, como las de la cascada pero más
+    // espaciadas y a trozos, que la nieve tapa unas y otras no.
+    const estira = suave(iniCascada - 750, iniCascada - 350, s) * (1 - suave(iniCascada - 120, iniCascada, s));
+    if (estira > 0) {
+      const fila = (s + 40 * (piezas.lado / ancho) ** 2) / 95 +
+        (ruido.fbm(piezas.lado / 150 - 3.3, s / 400 + 9.1, 2) - 0.5) * 0.6;
+      const f = fila - Math.floor(fila);
+      const aTrozos = suave(0.38, 0.55, ruido.fbm(piezas.lado / 90 + 4.2, Math.floor(fila) * 0.83 - 1.5, 1));
+      TONO.lerp(GRIETA_NIEVE, estira * aTrozos * (1 - suave(0.2, 0.36, f)) * 0.6);
+    }
+    // **Y las del borde**: el roce con la pared estira el hielo en diagonal,
+    // y las grietas salen de la orilla a unos cuarenta y cinco grados,
+    // apuntando aguas arriba (Nye, 1952). Desde el aire, una espiga a cada
+    // lado de la lengua.
+    const orilla = suave(0.62, 0.85, Math.abs(piezas.lado) / ancho) * suave(-300, 100, s) *
+      (1 - suave(lengua.frente - 600, lengua.frente - 300, s)) * (1 - cascada);
+    if (orilla > 0) {
+      const fila = (s - Math.abs(piezas.lado)) / 85;
+      const f = fila - Math.floor(fila);
+      TONO.lerp(neviza > 0.5 ? GRIETA_NIEVE : HIELO_OSCURO, orilla * (1 - suave(0.22, 0.38, f)) * 0.55);
+    }
     out.lerp(TONO, piezas.hielo);
   }
 
@@ -726,7 +848,9 @@ const NEVIZA = new Color(0xc4ccd3);
 const HIELO = new Color(0x8399a3);
 const HIELO_SUCIO = new Color(0x6b6c6a);
 const HIELO_OSCURO = new Color(0x6b7a80);
-const HIELO_AZUL = new Color(0x5d8ba3);
+const SERAC = new Color(0xa9b8bf);
+const GRIETA = new Color(0x2e5266);
+const GRIETA_NIEVE = new Color(0x8095a3);
 const MORRENA_CENTRAL = new Color(0x4f4c48);
 const PLAYA = new Color(0x77726a);
 const FRANJA = new Color(0xa39d90);

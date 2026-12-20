@@ -17,7 +17,15 @@ import { floraDe } from "./vegetation";
 import { regionDe } from "./aves";
 import { delante } from "./rumbo";
 import { sitioDelCielo } from "./cielo-de-noche";
-import { bosqueEn, piezasDelGlaciar, prepararGlaciar, tabla } from "./glaciar-inventado";
+import {
+  bosqueEn,
+  faseDeLaOjiva,
+  piezasDelGlaciar,
+  pintarGlaciar,
+  prepararGlaciar,
+  tabla,
+} from "./glaciar-inventado";
+import { Color } from "three";
 import { AIRCRAFT } from "../flight/aircraft";
 import { cabeEn, campoDe } from "../flight/cabe";
 import { t } from "../i18n";
@@ -199,6 +207,137 @@ describe("la lengua, como se lee desde el aire", () => {
   });
 });
 
+/** Lo claro que sale pintado un punto, con el sol de media mañana y sin pista cerca. */
+function claridadPintada(x: number, z: number): number {
+  const q = piezasDelGlaciar(P, x, z);
+  const c = new Color();
+  pintarGlaciar(P, q, x, z, 0.6, 0.5, 0.7, 0, 0, c);
+  return c.r + c.g + c.b;
+}
+
+/** Hacia dónde baja el hielo en un punto: por donde crecen los metros de eje de las piezas. */
+function flujoEn(x: number, z: number): [number, number] {
+  const gx = piezasDelGlaciar(P, x + 5, z).eje - piezasDelGlaciar(P, x - 5, z).eje;
+  const gz = piezasDelGlaciar(P, x, z + 5).eje - piezasDelGlaciar(P, x, z - 5).eje;
+  const n = Math.hypot(gx, gz);
+  return [gx / n, gz / n];
+}
+
+/** Cuántas veces se pasa de claro a oscuro y al revés por una línea, con la mediana de la línea como raya. */
+function cambiosDeClaro(valores: readonly number[]): number {
+  const mediana = [...valores].sort((a, b) => a - b)[Math.floor(valores.length / 2)]!;
+  let cambios = 0;
+  for (let i = 1; i < valores.length; i++)
+    if (valores[i - 1]! < mediana !== valores[i]! < mediana) cambios++;
+  return cambios;
+}
+
+describe("la cascada de seracs baja rota, y no como el muro de una presa", () => {
+  const { cascada } = GLACIAR.lengua;
+
+  it("baja en filas: losas tendidas y caídas de pared, y no una rampa de cuesta lisa", () => {
+    // Por el eje, de doce en doce metros, la cuesta de cada veinticuatro: una
+    // rampa lisa de la misma caída daba siempre entre veinticinco y cuarenta
+    // grados, sin una losa ni una pared.
+    let losas = 0;
+    let paredes = 0;
+    let antes: "losa" | "pared" | null = null;
+    for (let s = cascada[0] + 60; s < cascada[1] - 60; s += 12) {
+      const a = enElEje(s);
+      const b = enElEje(s + 24);
+      const cae = cota(a.x, a.z) - cota(b.x, b.z);
+      const grados = (Math.atan(cae / 24) * 180) / Math.PI;
+      const ahora = grados < 22 ? "losa" : grados > 45 ? "pared" : null;
+      if (ahora && ahora !== antes) {
+        if (ahora === "losa") losas++;
+        else paredes++;
+        antes = ahora;
+      }
+    }
+    expect(losas).toBeGreaterThanOrEqual(3);
+    expect(paredes).toBeGreaterThanOrEqual(3);
+  });
+
+  it("y las grietas van de través: por el eje se pasa de claro a oscuro muchas más veces que de lado a lado", () => {
+    let aLoLargo = 0;
+    let deTraves = 0;
+    for (const s of [cascada[0] + 150, (cascada[0] + cascada[1]) / 2, cascada[1] - 150]) {
+      const { x, z } = enElEje(s);
+      // A lo largo del flujo, hacia donde crecen los metros de eje, que el
+      // valle se tuerce con un ruido y no va por la línea escrita; de través,
+      // de lado.
+      const [fx, fz] = flujoEn(x, z);
+      const [tx, tz] = [-fz, fx];
+      const largo: number[] = [];
+      const traves: number[] = [];
+      for (let d = -150; d <= 150; d += 12) {
+        largo.push(claridadPintada(x + fx * d, z + fz * d));
+        traves.push(claridadPintada(x + tx * d, z + tz * d));
+      }
+      aLoLargo += cambiosDeClaro(largo);
+      deTraves += cambiosDeClaro(traves);
+    }
+    // Con las manchas de un ruido redondo, que en la cuesta salían en rayas
+    // verticales, las dos cuentas salían parejas.
+    expect(aLoLargo).toBeGreaterThanOrEqual(2 * deTraves);
+    expect(aLoLargo).toBeGreaterThanOrEqual(9);
+  });
+
+  it("las ojivas se curvan aguas abajo: el centro, que corre más, va por delante de los bordes", () => {
+    const [, fin] = cascada;
+    const ancho = tabla(GLACIAR.anchoDelFondo, fin + 400);
+    for (const s0 of [fin + 200, fin + 400, fin + 600]) {
+      const enElCentro = faseDeLaOjiva(fin, s0, 0, ancho);
+      // Dónde cae la misma ojiva a ochenta centésimas del medio ancho.
+      let a = s0 - 300;
+      let b = s0 + 300;
+      for (let i = 0; i < 40; i++) {
+        const m = (a + b) / 2;
+        if (faseDeLaOjiva(fin, m, 0.8 * ancho, ancho) < enElCentro) a = m;
+        else b = m;
+      }
+      expect(a).toBeLessThan(s0 - 30);
+    }
+  });
+});
+
+describe("la cuenca, con forma y no una sábana", () => {
+  it("cada nunatak asoma más de treinta metros de la nieve, y la nieve lo rodea", () => {
+    expect(GLACIAR.nunataks.length).toBeGreaterThanOrEqual(1);
+    for (const [ns, nl, radio] of GLACIAR.nunataks) {
+      // Por las piezas, que el valle se tuerce con un ruido.
+      let roca = -Infinity;
+      let alrededor = 0;
+      let conHielo = 0;
+      let suma = 0;
+      for (let x = -5000; x <= 0; x += 30)
+        for (let z = -1500; z <= 2000; z += 30) {
+          const q = piezasDelGlaciar(P, x, z);
+          const r = Math.hypot(q.eje - ns, q.lado - nl);
+          if (r < radio * 0.3 && q.hielo === 0) roca = Math.max(roca, q.altura);
+          if (r > radio * 1.15 && r < radio * 1.5) {
+            alrededor++;
+            if (q.hielo === 1) {
+              conHielo++;
+              suma += q.altura;
+            }
+          }
+        }
+      expect(roca - suma / conHielo).toBeGreaterThan(30);
+      expect(conHielo / alrededor).toBeGreaterThan(0.9);
+    }
+  });
+
+  it("y donde se estira hacia la cascada se agrieta de través, como la cascada pero más espaciado", () => {
+    const [ini] = GLACIAR.lengua.cascada;
+    const { x, z } = enElEje(ini - 300);
+    const [fx, fz] = flujoEn(x, z);
+    const largo: number[] = [];
+    for (let d = -200; d <= 200; d += 12) largo.push(claridadPintada(x + fx * d, z + fz * d));
+    expect(cambiosDeClaro(largo)).toBeGreaterThanOrEqual(4);
+  });
+});
+
 describe("el valle en U, el sandur y el fiordo", () => {
   it("de fondo llano y paredes empinadas donde va la pista", () => {
     const { x, z, tx, tz } = enElEje(6500);
@@ -261,6 +400,15 @@ describe("es un glaciar, y el mismo en cada partida", () => {
       Math.round(alturas[Math.floor(f * n) * n + Math.floor(n / 2)]!),
     );
     expect(huella).toEqual(HUELLA);
+    // Y la cascada, por el eje cada cincuenta metros: sus filas de seracs
+    // salen de la semilla como lo demás.
+    const [ini, fin] = GLACIAR.lengua.cascada;
+    const cascada: number[] = [];
+    for (let s = ini; s <= fin; s += 50) {
+      const { x, z } = enElEje(s);
+      cascada.push(Math.round(cota(x, z)));
+    }
+    expect(cascada).toEqual(HUELLA_DE_LA_CASCADA);
   });
 
   it("con el mar alrededor, como los demás inventados", () => {
@@ -318,3 +466,4 @@ describe("la pista, en el sandur y con la final despejada", () => {
 
 /** Ver «la semilla da la misma cordillera». */
 const HUELLA = [0, 684, 16, 995];
+const HUELLA_DE_LA_CASCADA = [673, 661, 621, 606, 590, 572, 526, 513, 475, 464, 450];
