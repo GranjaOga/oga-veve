@@ -626,6 +626,8 @@ if (conHelicoptero && escenario) {
  */
 if (mision?.aeronave !== undefined && (mision.aeronave !== avion.id || mision.scenario !== escenario?.id))
   mision = null;
+// Ni una que dice con qué aviones se vuela, con otro: el JAZ 25 no llega a Concepción con su reserva.
+if (mision?.aeronaves !== undefined && !mision.aeronaves.includes(avion.id)) mision = null;
 
 /*
  * **Y un ejercicio se practica en casa**: la vuelta al campo, sin destino que

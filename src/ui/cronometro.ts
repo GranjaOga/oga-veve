@@ -28,6 +28,12 @@ export interface LoDelCronometro {
   readonly total: number;
   /** El nombre del sitio, escrito. */
   readonly destino: string;
+  /**
+   * **Sin las cifras**, solo el disco: por debajo de Taguató, donde la
+   * escalera todavía no abre los números. Lo usa la misión a estima, que se
+   * vuela en los cuatro peldaños; el ejercicio empieza en Taguató.
+   */
+  readonly sinCifras?: boolean;
 }
 
 /** El radio del disco del tiempo, en unidades del dibujo. */
@@ -35,10 +41,16 @@ const RADIO = 10;
 /** La vuelta entera del disco: un trazo de ancho `2 · RADIO` sobre un círculo de radio `RADIO`. */
 const VUELTA = 2 * Math.PI * RADIO;
 
-/** El reloj en minutos y segundos, como un cronómetro: «18:54», «0:07». */
+/**
+ * El reloj en minutos y segundos, como un cronómetro: «18:54», «0:07». Y con
+ * la hora delante si pasa de una, «1:39:07», como lo escribe cualquier
+ * cronómetro: el cruce del Chaco a estima dura hora y media con la avioneta.
+ */
 export function minutosYSegundos(segundos: number): string {
   const s = Math.max(0, Math.ceil(segundos));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const ss = String(s % 60).padStart(2, "0");
+  if (s < 3600) return `${Math.floor(s / 60)}:${ss}`;
+  return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${ss}`;
 }
 
 /** El rumbo como se lee en una cabina: tres cifras, «005», «128», «360». */
@@ -103,7 +115,7 @@ export class Cronometro {
     }
     const reloj = minutosYSegundos(c.queda);
     const rumbo = rumboDeTresCifras(c.rumbo);
-    const clave = `${rumbo}|${reloj}|${c.destino}`;
+    const clave = `${rumbo}|${reloj}|${c.destino}|${c.sinCifras ? 1 : 0}`;
     if (clave === this.escrito && !caja.hidden) return;
     this.escrito = clave;
     if (this.rumbo) this.rumbo.textContent = `${rumbo}°`;
@@ -113,6 +125,7 @@ export class Cronometro {
     const queda = c.total > 0 ? Math.max(0, Math.min(1, c.queda / c.total)) : 0;
     this.disco?.setAttribute("stroke-dashoffset", (VUELTA * (1 - queda)).toFixed(3));
     caja.classList.toggle("cronometro--cero", c.queda <= 0);
+    caja.classList.toggle("cronometro--sin-cifras", c.sinCifras === true);
     caja.setAttribute("aria-label", t("cronometro.etiqueta", { rumbo, reloj }));
     if (caja.hidden) caja.hidden = false;
   }

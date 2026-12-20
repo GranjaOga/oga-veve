@@ -27606,5 +27606,110 @@
       "use_speaker_boost": false,
       "speed": 0.88
     }
+  },
+  {
+    "id": "mission.chaco.presenta",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "Hoy cruzamos el Chaco hasta Concepción como antes del GPS: con rumbo y reloj. El reloj arranca al despegar, encima del campo, que es el único lugar que conocemos seguro.",
+    "para": "misión El Chaco a estima, la instructora: al empezar en Estigarribia: cruzar el Chaco a Concepción con rumbo y reloj; el reloj arranca al despegar, encima del campo",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    }
+  },
+  {
+    "id": "mission.chaco.tripulacion.presenta",
+    "voz": "tierra",
+    "idioma": "es-PY",
+    "texto": "Navegación a estima a Concepción, sin GPS. Rumbo y tiempo en el cronómetro; el reloj arranca al despegar.",
+    "para": "misión El Chaco a estima, la voz de tierra, en el peldaño de cabina: al empezar en Estigarribia: cruzar el Chaco a Concepción con rumbo y reloj; el reloj arranca al despegar, encima del campo"
+  },
+  {
+    "id": "mission.chaco.rumbo",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "Ya corre el reloj. Seguí el rumbo que marca la brújula: apunta un poquito al viento, para que el viento no nos saque del camino.",
+    "para": "misión El Chaco a estima, la instructora: al despegar: el reloj corre; seguir el rumbo de la marca de la brújula, que apunta un poco al viento",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    }
+  },
+  {
+    "id": "mission.chaco.tripulacion.rumbo",
+    "voz": "tierra",
+    "idioma": "es-PY",
+    "texto": "Reloj en marcha. Mantener el rumbo del plan.",
+    "para": "misión El Chaco a estima, la voz de tierra, en el peldaño de cabina: al despegar: el reloj corre; seguir el rumbo de la marca de la brújula, que apunta un poco al viento",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.88
+    }
+  },
+  {
+    "id": "mission.chaco.rio",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "¡El río Paraguay! Es lo primero que reconocemos desde Estigarribia, y ahora sabemos dónde estamos. Concepción está en la otra orilla: buscá la pista.",
+    "para": "misión El Chaco a estima, la instructora: al llegar al río Paraguay, la primera referencia de verdad: ya se sabe dónde se está; Concepción en la otra orilla",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.95
+    }
+  },
+  {
+    "id": "mission.chaco.tripulacion.rio",
+    "voz": "tierra",
+    "idioma": "es-PY",
+    "texto": "Río Paraguay a la vista. Concepción, en la otra orilla.",
+    "para": "misión El Chaco a estima, la voz de tierra, en el peldaño de cabina: al llegar al río Paraguay, la primera referencia de verdad: ya se sabe dónde se está; Concepción en la otra orilla",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.93
+    }
+  },
+  {
+    "id": "mission.chaco.cierre",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "¡Llegamos a Concepción! Cruzamos el Chaco con un rumbo y un reloj, hasta que el río nos dijo dónde estábamos. Así se navegaba antes de la radio.",
+    "para": "misión El Chaco a estima, la instructora: en Concepción: se cruzó el Chaco con rumbo y reloj hasta que el río dijo dónde se estaba",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    }
+  },
+  {
+    "id": "mission.chaco.tripulacion.cierre",
+    "voz": "tierra",
+    "idioma": "es-PY",
+    "texto": "En Concepción. Cruce del Chaco a estima, completado.",
+    "para": "misión El Chaco a estima, la voz de tierra, en el peldaño de cabina: en Concepción: se cruzó el Chaco con rumbo y reloj hasta que el río dijo dónde se estaba",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.8
+    }
   }
 ]

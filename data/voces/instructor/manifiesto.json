@@ -1815,6 +1815,22 @@
       "ms": 616,
       "h": "84a4f65390"
     },
+    "mission.chaco.cierre": {
+      "ms": 9207,
+      "h": "e2d4188e4c"
+    },
+    "mission.chaco.presenta": {
+      "ms": 10907,
+      "h": "737e5e5549"
+    },
+    "mission.chaco.rio": {
+      "ms": 8707,
+      "h": "167969a058"
+    },
+    "mission.chaco.rumbo": {
+      "ms": 7607,
+      "h": "507e7879a8"
+    },
     "mission.creciente.cierre": {
       "ms": 5707,
       "h": "0f21ad4de4"
@@ -7946,6 +7962,18 @@
     ],
     "vuelo.glaciar.morrenas": [
       "vuelo.glaciar.morrenas"
+    ],
+    "mission.chaco.presenta": [
+      "mission.chaco.presenta"
+    ],
+    "mission.chaco.rumbo": [
+      "mission.chaco.rumbo"
+    ],
+    "mission.chaco.rio": [
+      "mission.chaco.rio"
+    ],
+    "mission.chaco.cierre": [
+      "mission.chaco.cierre"
     ]
   }
 }

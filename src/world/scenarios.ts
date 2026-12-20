@@ -2775,8 +2775,16 @@ export const ESTIGARRIBIA: Scenario = {
    * tanto—. Es la ruta que anunció en 2024 el gobernador de Boquerón para
    * unir el Chaco central con Asunción, y la más larga del juego: casi tres
    * horas en avioneta, una en turbohélice. Treinta y siete veces, 740 km.
+   *
+   * **Y a Concepción, cruzando el Chaco hasta el río**: 362 km a 115°
+   * verdaderos, por encima de nada que se reconozca —ni una loma, ni una
+   * carretera que lleve, ni un río— hasta el Paraguay, que se cruza a dos
+   * kilómetros y medio de la pista. Es la misión «El Chaco a estima» del
+   * issue #29, que la ponía a Bahía Negra, otra orilla del mismo río; mientras
+   * Bahía Negra no sea un campo del juego, se va a la orilla que sí lo es.
+   * Cabe de sobra en los 740 km: el eje es de 328. Ver el ADR 0037.
    */
-  destino: ["pettirossi"],
+  destino: ["pettirossi", "concepcion"],
   vecesLejos: 37,
 };
 

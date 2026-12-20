@@ -21,3 +21,7 @@
 021	mission.sangre.tripulacion.presenta	Vuelo sanitario a Concepción, HOSP en el plan. Ruta directa y sin demoras en tierra.
 022	mission.sangre.tripulacion.concepcion	Directo a Concepción. Toma suave: carga frágil.
 023	mission.sangre.tripulacion.cierre	En Concepción. Sangre entregada a la ambulancia.
+024	mission.chaco.tripulacion.presenta	Navegación a estima a Concepción, sin GPS. Rumbo y tiempo en el cronómetro; el reloj arranca al despegar.
+025	mission.chaco.tripulacion.rumbo	Reloj en marcha. Mantener el rumbo del plan.
+026	mission.chaco.tripulacion.rio	Río Paraguay a la vista. Concepción, en la otra orilla.
+027	mission.chaco.tripulacion.cierre	En Concepción. Cruce del Chaco a estima, completado.
