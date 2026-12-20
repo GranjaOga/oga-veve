@@ -188,35 +188,40 @@ async function unaPantalla(ancho, alto) {
    * desde la boca del fiordo; luego las morrenas, desde encima de la lengua.
    * Ver `world/lo-que-cuenta-el-glaciar.ts`.
    */
-  const hastaQueSeCuente = async (que, q, alto, hacia, nombre) => {
-    await ponerEn(q, alto, hacia, 1200);
-    await page.evaluate(
-      ({ q, alto }) => {
-        const o = globalThis.__oga;
-        o.pilotar((c) => {
-          o.estado().position.set(q.x, alto, q.z);
-          c.throttle = 0.6;
-        });
-      },
-      { q, alto },
-    );
+  const hastaQueSeCuente = async (que, sitios, nombre) => {
     let visto = null;
-    for (let i = 0; i < 120; i++) {
-      await pausa(1000);
-      visto = await page.evaluate(() => {
-        const o = globalThis.__oga;
-        return { glaciar: o.glaciar(), tarjeta: o.tarjeta(), fase: o.fase() };
-      });
+    // Cada sitio, un rato: si en uno no sale, el siguiente, más alto y fuera
+    // de la senda de la 25, que es donde la lección del aire más habla.
+    for (const { q, alto, hacia, segundos } of sitios) {
+      await ponerEn(q, alto, hacia, 1200);
+      await page.evaluate(
+        ({ q, alto }) => {
+          const o = globalThis.__oga;
+          o.pilotar((c) => {
+            o.estado().position.set(q.x, alto, q.z);
+            c.throttle = 0.6;
+          });
+        },
+        { q, alto },
+      );
+      for (let i = 0; i < segundos; i++) {
+        await pausa(1000);
+        visto = await page.evaluate(() => {
+          const o = globalThis.__oga;
+          return { glaciar: o.glaciar(), tarjeta: o.tarjeta() };
+        });
+        if (visto.glaciar[que]) break;
+        // Y cada quince segundos, cómo está el momento: la fase, la altura
+        // sobre el campo, si habla alguien y si se ve cada cosa.
+        if (i % 15 === 14) {
+          const ultimos = await page.evaluate(() => globalThis.__oga.cantados().slice(-4));
+          console.log(`    … ${que} en ${q.x},${q.z} a ${alto} m, ${i + 1} s: ${JSON.stringify(visto.glaciar)} · ${JSON.stringify(ultimos)}`);
+        }
+      }
       if (visto.glaciar[que]) break;
-      // Y cada veinte segundos, cómo está el momento: la fase, la altura
-      // sobre el campo, si habla alguien y si se ve cada cosa.
-      if (i % 20 === 19) console.log(`    … ${que} a los ${i + 1} s: ${JSON.stringify(visto.glaciar)}`);
     }
     const cantos = await page.evaluate(() => globalThis.__oga.cantados().filter((c) => String(c).startsWith("glaciar")));
-    // Y lo último que sonó, por si es eso lo que no deja hueco.
-    const ultimos = await page.evaluate(() => globalThis.__oga.cantados().slice(-6));
     console.log(`    ${que}: ${JSON.stringify(visto)} · ${cantos.join(" · ") || "sin canto"}`);
-    console.log(`    lo último que sonó: ${JSON.stringify(ultimos)}`);
     await pausa(600);
     await foto(nombre);
     await foto(`${nombre}-cabina`, "cockpit");
@@ -240,8 +245,22 @@ async function unaPantalla(ancho, alto) {
   // Y si ya salió al arrancar, se olvida: aquí se fotografía saliendo.
   await page.evaluate(() => globalThis.__oga.glaciarDeNuevo());
   const lenguaArriba = { x: -1860, z: 380 };
-  await hastaQueSeCuente("glaciar", { x: 6000, z: -1100 }, 1100, lenguaArriba, "tarjeta-del-glaciar");
-  await hastaQueSeCuente("morrenas", { x: 1500, z: 100 }, 1200, { x: -580, z: 220 }, "tarjeta-de-las-morrenas");
+  await hastaQueSeCuente(
+    "glaciar",
+    [
+      { q: { x: 6000, z: -1100 }, alto: 1100, hacia: lenguaArriba, segundos: 45 },
+      { q: { x: 2600, z: -2300 }, alto: 1700, hacia: lenguaArriba, segundos: 60 },
+    ],
+    "tarjeta-del-glaciar",
+  );
+  await hastaQueSeCuente(
+    "morrenas",
+    [
+      { q: { x: 1500, z: 100 }, alto: 1200, hacia: { x: -580, z: 220 }, segundos: 45 },
+      { q: { x: 800, z: -1200 }, alto: 1500, hacia: { x: -580, z: 220 }, segundos: 60 },
+    ],
+    "tarjeta-de-las-morrenas",
+  );
   await contexto.close();
   if (errores.length) {
     console.log(`  ✗ errores en la página: ${errores.join(" | ")}`);
