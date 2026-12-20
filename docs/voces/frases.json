@@ -27576,5 +27576,35 @@
       "use_speaker_boost": false,
       "speed": 0.95
     }
+  },
+  {
+    "id": "vuelo.glaciar.queEs",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "Mirá adelante: ese río blanco entre las montañas es un glaciar. Arriba es nieve de todo el año; abajo, donde se ve gris, es hielo viejo que se derrite en verano.",
+    "para": "con la lengua del glaciar delante, las dos primeras veces: la nieve de todo el año arriba y el hielo viejo que se derrite abajo",
+    "dicho": "Mirá adelante: ese río blanco entre las montañas es un glaciar. Arriba es nieve de todo el año; abajo, donde se ve gris, es hielo viejo que se derrite en verano.",
+    "ajustes": {
+      "stability": 0.85,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": false,
+      "speed": 0.9
+    }
+  },
+  {
+    "id": "vuelo.glaciar.morrenas",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "¿Ves esas lomas de piedra a los costados del hielo? Las dejó el glaciar cuando era más grande. Hasta ahí llegaba.",
+    "para": "ya contado el glaciar, con las dos morrenas laterales a la vista, las dos primeras veces: las dejó el glaciar cuando era más grande",
+    "dicho": "¿Ves esas lomas de piedra a los costados del hielo? Las dejó el glaciar cuando era más grande. Hasta ahí llegaba.",
+    "ajustes": {
+      "stability": 0.85,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": false,
+      "speed": 0.88
+    }
   }
 ]

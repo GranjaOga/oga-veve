@@ -258,29 +258,25 @@ describe("la cascada de seracs baja rota, y no como el muro de una presa", () =>
     expect(paredes).toBeGreaterThanOrEqual(3);
   });
 
-  it("y las grietas van de través: por el eje se pasa de claro a oscuro muchas más veces que de lado a lado", () => {
+  it("y las grietas van de través: el color cambia mucho más a lo largo del flujo que de lado a lado", () => {
+    // Por toda la cascada, cuánto cambia lo claro doce metros aguas abajo y
+    // doce metros de lado. Con grietas de través, mucho más lo primero; con
+    // las manchas de un ruido redondo, que en la cuesta salían en rayas
+    // verticales, lo mismo en las dos direcciones.
     let aLoLargo = 0;
-    let deTraves = 0;
-    for (const s of [cascada[0] + 150, (cascada[0] + cascada[1]) / 2, cascada[1] - 150]) {
-      const { x, z } = enElEje(s);
-      // A lo largo del flujo, hacia donde crecen los metros de eje, que el
-      // valle se tuerce con un ruido y no va por la línea escrita; de través,
-      // de lado.
-      const [fx, fz] = flujoEn(x, z);
-      const [tx, tz] = [-fz, fx];
-      const largo: number[] = [];
-      const traves: number[] = [];
-      for (let d = -150; d <= 150; d += 12) {
-        largo.push(claridadPintada(x + fx * d, z + fz * d));
-        traves.push(claridadPintada(x + tx * d, z + tz * d));
+    let deLado = 0;
+    for (let s = cascada[0] + 80; s <= cascada[1] - 80; s += 20) {
+      const { x: ex, z: ez, tx, tz } = enElEje(s);
+      for (let d = -200; d <= 200; d += 40) {
+        const x = ex + tx * d;
+        const z = ez + tz * d;
+        const [fx, fz] = flujoEn(x, z);
+        const aqui = claridadPintada(x, z);
+        aLoLargo += Math.abs(claridadPintada(x + fx * 12, z + fz * 12) - aqui);
+        deLado += Math.abs(claridadPintada(x - fz * 12, z + fx * 12) - aqui);
       }
-      aLoLargo += cambiosDeClaro(largo);
-      deTraves += cambiosDeClaro(traves);
     }
-    // Con las manchas de un ruido redondo, que en la cuesta salían en rayas
-    // verticales, las dos cuentas salían parejas.
-    expect(aLoLargo).toBeGreaterThanOrEqual(2 * deTraves);
-    expect(aLoLargo).toBeGreaterThanOrEqual(9);
+    expect(aLoLargo / deLado).toBeGreaterThan(2);
   });
 
   it("las ojivas se curvan aguas abajo: el centro, que corre más, va por delante de los bordes", () => {

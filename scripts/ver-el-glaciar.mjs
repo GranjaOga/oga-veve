@@ -144,6 +144,48 @@ async function unaPantalla(ancho, alto) {
   await foto("lejos-sudeste");
 
   /*
+   * **La tarjeta del glaciar y la de las morrenas, saliendo de verdad** (#14):
+   * el avión quieto en su sitio y volando, como en `ver-umbria.mjs`, hasta
+   * que la instructora cuenta cada cosa. Primero el glaciar, valle arriba
+   * desde la boca del fiordo; luego las morrenas, desde encima de la lengua.
+   * Ver `world/lo-que-cuenta-el-glaciar.ts`.
+   */
+  const hastaQueSeCuente = async (que, q, alto, hacia, nombre) => {
+    await ponerEn(q, alto, hacia, 1200);
+    await page.evaluate(
+      ({ q, alto }) => {
+        const o = globalThis.__oga;
+        o.pilotar((c) => {
+          o.estado().position.set(q.x, alto, q.z);
+          c.throttle = 0.6;
+        });
+      },
+      { q, alto },
+    );
+    let visto = null;
+    for (let i = 0; i < 120; i++) {
+      await pausa(1000);
+      visto = await page.evaluate(() => {
+        const o = globalThis.__oga;
+        return { glaciar: o.glaciar(), tarjeta: o.tarjeta(), fase: o.fase() };
+      });
+      if (visto.glaciar[que]) break;
+    }
+    const cantos = await page.evaluate(() => globalThis.__oga.cantados().filter((c) => String(c).startsWith("glaciar")));
+    console.log(`    ${que}: ${JSON.stringify(visto)} · ${cantos.join(" · ") || "sin canto"}`);
+    await pausa(600);
+    await foto(nombre);
+    await foto(`${nombre}-cabina`, "cockpit");
+    await page.evaluate(() => globalThis.__oga.pilotar(null));
+    await page.evaluate(() => globalThis.__oga.ponerVista("chase"));
+  };
+  // Si ya salió en las vistas de antes, se olvida: aquí se fotografía saliendo.
+  await page.evaluate(() => globalThis.__oga.glaciarDeNuevo());
+  const lenguaArriba = { x: -1860, z: 380 };
+  await hastaQueSeCuente("glaciar", { x: 6000, z: -1100 }, 1100, lenguaArriba, "tarjeta-del-glaciar");
+  await hastaQueSeCuente("morrenas", { x: 1500, z: 100 }, 1200, { x: -580, z: 220 }, "tarjeta-de-las-morrenas");
+
+  /*
    * **En final de la 25, a dos y a un kilómetro, desde fuera y desde la
    * cabina**, con dónde cae en pantalla cada umbral: es donde la isla no dejaba
    * ver la pista en la primera pasada.

@@ -1527,6 +1527,45 @@ const solYSombra = (lado: "izquierda" | "derecha"): string =>
   icono(lado === "izquierda" ? SOL_Y_SOMBRA : `<g transform="translate(24 0) scale(-1 1)">${SOL_Y_SOMBRA}</g>`);
 
 /**
+ * **El glaciar** (#14): el río blanco entre las montañas, mirado valle
+ * arriba, como lo ve quien lo tiene delante: baja de la del fondo y pasa entre
+ * las dos de delante. Blanco arriba, que es la nieve de
+ * todo el año, y gris azulado abajo, que es el hielo viejo; con dos ojivas,
+ * los arcos que lleva el hielo de abajo, curvados hacia quien mira porque el
+ * centro corre más. Sin una palabra: quien tiene cuatro años ve un río blanco
+ * que se vuelve gris, y la voz le dice por qué. Ver
+ * `world/lo-que-cuenta-el-glaciar.ts`.
+ */
+const GLACIAR = icono(`
+  <path class="senal__roca" d="M7.2 12.6 L12 5 L16.8 12.6 Z" />
+  <path class="senal__nieve" d="M12 5 L10.6 7.4 L12 6.8 L13.4 7.6 Z" />
+  <path class="senal__nieve" d="M10.1 8.8 Q12 8 13.9 8.8 L14.3 13.2 Q12 13.9 9.7 13.2 Z" />
+  <path class="senal__hielo" d="M9.7 13.2 Q12 13.9 14.3 13.2 L16.4 21 Q12 22 7.6 21 Z" />
+  <path d="M9.2 16 Q12 17.5 14.8 16 M8.6 18.8 Q12 20.4 15.4 18.8" fill="none" stroke="currentColor"
+        stroke-width="0.8" stroke-linecap="round" opacity="0.6" />
+  <path class="senal__roca" d="M0.6 21.6 L5.8 4.6 L9.8 11.2 L8.4 21.6 Z" />
+  <path class="senal__roca" d="M15.6 21.6 L14.2 11.2 L18.2 3.6 L23.4 21.6 Z" />
+  <path class="senal__nieve" d="M5.8 4.6 L4.4 9 L6 8.1 L7.4 9.1 Z M18.2 3.6 L16.6 7.8 L18.2 7.1 L19.8 8.4 Z" />
+  <path d="M0.6 23.2 h22.8" fill="none" stroke="currentColor" stroke-width="1.1"
+        stroke-linecap="round" opacity="0.55" />`);
+
+/**
+ * **Las morrenas** (#14): el valle cortado de través, con el hielo de hoy en
+ * el fondo y una loma de piedra a cada lado, más arriba; y entre las dos, a
+ * rayas, por dónde iba el hielo cuando era más grande. Es la frase entera
+ * dibujada: «hasta ahí llegaba».
+ */
+const MORRENAS = icono(`
+  <path class="senal__roca" d="M0.6 5.6 L3.2 5.6 Q4 19.4 12 19.6 Q20 19.4 20.8 5.6 L23.4 5.6 L23.4 21.8 L0.6 21.8 Z" />
+  <path class="senal__hielo" d="M6.6 16.6 Q12 14.6 17.4 16.6 Q15.8 19.3 12 19.5 Q8.2 19.3 6.6 16.6 Z" />
+  <path class="senal__morrena" d="M3.5 9.6 Q6.9 9.4 6.6 12.6 L4.1 13.4 Z" />
+  <path class="senal__morrena" d="M20.5 9.6 Q17.1 9.4 17.4 12.6 L19.9 13.4 Z" />
+  <path d="M6.4 10.6 H17.6" fill="none" stroke="currentColor" stroke-width="0.9"
+        stroke-dasharray="1.4 1.1" stroke-linecap="round" />
+  <path d="M0.6 23.2 h22.8" fill="none" stroke="currentColor" stroke-width="1.1"
+        stroke-linecap="round" opacity="0.55" />`);
+
+/**
  * El aviso de tráfico del TCAS: **tu avión, y dónde está el otro**.
  *
  * Tu avión en el centro, con el morro arriba, y el otro como lo pinta la
@@ -2872,6 +2911,8 @@ export const DIBUJOS = {
   // La umbría y la solana, con la ladera de la sombra del lado en que se ve. Ver `SOL_Y_SOMBRA`.
   "umbria-izquierda": solYSombra("izquierda"),
   "umbria-derecha": solYSombra("derecha"),
+  glaciar: GLACIAR,
+  morrenas: MORRENAS,
   // Las luces de otro avión, de noche. Ver `NOCHE`.
   "luces-de-frente": icono(`${NOCHE}
     <g class="senal__silueta">

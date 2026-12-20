@@ -2051,6 +2051,15 @@ import type { Hito, Mirada } from "./world/hitos";
 import { destacadosDesde } from "./world/lo-destacado";
 import { LaRayaDelAlisio, queSeDiceDeLaRaya, rayaDesde, seVenLasDosCaras } from "./world/lado-verde-y-seco";
 import { ALCANCE_DE_LA_UMBRIA, umbriaDesde } from "./world/umbria-y-solana";
+import { prepararGlaciar } from "./world/glaciar-inventado";
+import {
+  enElTrabajoDelValle,
+  LoQueCuentaElGlaciar,
+  loQueSeCuentaDelGlaciar,
+  puedeContarse,
+  seCuentaEnVoz,
+  seVeDelGlaciar,
+} from "./world/lo-que-cuenta-el-glaciar";
 import { laHistoria, loQueSeDice, type LoQueSeDice } from "./audio/ventanilla";
 import { precargarLaIlustracion } from "./ui/ilustraciones-de-las-historias";
 import { alSonarLaHistoria, type Caja, type LoQueNoSeTapa } from "./ui/ventana-de-historia";
@@ -7930,6 +7939,34 @@ export class Game {
   /** La zona de la última umbría señalada, para el banco. */
   private zonaDeLaUmbria: string | null = null;
 
+  /**
+   * **Y lo que cuenta la instructora del glaciar** (#14): qué es el glaciar
+   * y, después, qué son sus morrenas, cuando se ven. Una vez por vuelo cada
+   * una. Ver `world/lo-que-cuenta-el-glaciar.ts`.
+   */
+  private readonly loQueCuentaElGlaciar = new LoQueCuentaElGlaciar();
+
+  /** Para el banco: si hay glaciar, qué se ha contado en este vuelo y cuántas veces en el perfil. */
+  get glaciarParaBanco(): { hay: boolean; glaciar: boolean; morrenas: boolean; veces: [number, number] } {
+    return {
+      hay: this.loQueCuentaElGlaciar.hay,
+      glaciar: this.loQueCuentaElGlaciar.yaContado("glaciar"),
+      morrenas: this.loQueCuentaElGlaciar.yaContado("morrenas"),
+      veces: [this.explicacionDelGlaciar.veces, this.explicacionDeLasMorrenas.veces],
+    };
+  }
+
+  /** Para el banco: lo contado del glaciar se olvida, como en un vuelo nuevo. */
+  glaciarDeNuevoParaBanco(): void {
+    this.loQueCuentaElGlaciar.reiniciar();
+  }
+
+  /** Lo que se cuenta del glaciar de este escenario, si lo tiene: los puntos salen de sus piezas. */
+  private ponerElGlaciar(): void {
+    const g = this.scenario.glaciar;
+    this.loQueCuentaElGlaciar.poner(g ? loQueSeCuentaDelGlaciar(prepararGlaciar(g, this.scenario.seed)) : []);
+  }
+
   /** Los hitos de este vuelo, para dárselos al plano cuando exista. */
   private hitosDelVuelo: readonly Hito[] = [];
 
@@ -8455,7 +8492,11 @@ export class Game {
    * qué es, por dónde se ve y qué tarjeta lo ofrece. Ver
    * `mirarHaciaLoSenalado`.
    */
-  private loSenalado: { mirada: Mirada; dibujo: string } | null = null;
+  /**
+   * Y `delValle`, si lo señaló lo que cuenta del glaciar: se retira con su
+   * regla y no con la de la ventanilla. Ver `loSenaladoSeRetira`.
+   */
+  private loSenalado: { mirada: Mirada; dibujo: string; delValle?: true } | null = null;
   /**
    * Si la cámara de fuera se está girando **sola**, lo justo para que lo
    * señalado se vea, y no porque se tocó la tarjeta. Ver `dejarloALaVista`.
@@ -9159,6 +9200,7 @@ export class Game {
     this.ventanilla.ponerHitos(hitosDelVuelo);
     this.rayaDelAlisio.ponerTramos(this.scenario.aerodrome ? rayaDesde(this.scenario.aerodrome.origin) : []);
     this.umbriaYSolana.ponerTramos(this.scenario.aerodrome ? umbriaDesde(this.scenario.aerodrome.origin) : []);
+    this.ponerElGlaciar();
     // Y se guardan para el plano, que todavía no existe en este punto del
     // constructor: se le dan unas líneas más abajo, al montar el HUD.
     this.hitosDelVuelo = hitosDelVuelo;
@@ -17346,6 +17388,8 @@ export class Game {
     this.explicacionDelTractor.releer();
     this.explicacionDeLaRaya.releer();
     this.explicacionDeLaUmbria.releer();
+    this.explicacionDelGlaciar.releer();
+    this.explicacionDeLasMorrenas.releer();
     this.yaLoSeDelTractor = null;
     this.explicacionDeVolverACasa.releer();
     this.perdido.olvidar();
@@ -17382,6 +17426,7 @@ export class Game {
     this.ventanilla.reiniciar();
     this.rayaDelAlisio.reiniciar();
     this.umbriaYSolana.reiniciar();
+    this.loQueCuentaElGlaciar.reiniciar();
     this.cabinaDePasaje.reiniciar(this.aircraft.ventanillas ?? "persiana");
     this.lucesDeNocheContadas = null;
     // Y lo que se estaba mirando, con ella: vuelo nuevo, cabeza al frente.
@@ -23212,6 +23257,7 @@ export class Game {
     this.terrain = new Terrain(this.scenario, instante);
     this.scene.add(this.terrain.group);
     this.sky.ponerMundo(this.scenario);
+    this.ponerElGlaciar();
     this.nieblaDeCasa = this.scenario.fog.density;
     // Hasta donde llegue este mundo, como en el constructor: ver allí el porqué.
     this.camera.far =
@@ -35663,11 +35709,13 @@ export class Game {
      * a mirar el paisaje en una aproximación es exactamente lo que la cabina
      * estéril prohíbe: la tarjeta se retira y, si estaba mirando, vuelve.
      */
-    if (this.loSenalado && enFaseDeTrabajo(momento)) this.olvidarLoSenalado();
+    if (this.loSenalado && this.loSenaladoSeRetira(momento)) this.olvidarLoSenalado();
     // La raya del alisio va antes que el paisaje: sale una vez por vuelo y solo mientras se ve.
     if (this.senalarLaRaya(dt, momento)) return;
     // Y la de la umbría y la solana, igual; con su hueco detrás de la otra, si salen las dos.
     if (this.senalarLaUmbria(dt, momento)) return;
+    // Y lo que cuenta del glaciar, igual: es lo que se ve por la ventanilla en ese escenario.
+    if (this.contarElGlaciar(dt, momento)) return;
     const mirada = this.ventanilla.paso(dt, momento, () => this.loQueSeMueve());
     if (!mirada) return;
     this.huecos.usar();
@@ -35907,6 +35955,68 @@ export class Game {
     });
     this.dejarloALaVista();
     this.apuntarCanto(`umbría: ${vista.tramo.isla} → ${dicha ? que : que ? "sin voz" : "tarjeta"}`);
+    return true;
+  }
+
+  /**
+   * **Lo que cuenta la instructora del glaciar** (#14): primero qué es —la
+   * nieve de todo el año arriba y el hielo viejo abajo— y, ya contado, qué son
+   * las lomas de piedra de los costados. Con las reglas de la umbría
+   * (`senalarLaUmbria`): desde la cabina o la cámara que sigue al avión, con
+   * hueco y lo que se cuenta a la vista entero, el glaciar delante del morro
+   * (`seVeDelGlaciar`). Lo que cambia es cuándo no se habla: el glaciar está a
+   * cinco kilómetros de su campo, y lo que protege el circuito aquí es la
+   * altura y no la distancia (`puedeContarse`). Una vez por vuelo cada una. La
+   * tarjeta, en los cuatro peldaños; la voz, en los tres de abajo y las dos
+   * primeras veces del perfil.
+   */
+  private contarElGlaciar(dt: number, momento: MomentoDeMirar): boolean {
+    const desdeAqui = this.cameraMode === "cockpit" || Game.SIGUEN_AL_AVION.has(this.vistaQueHay());
+    const puede = desdeAqui && puedeContarse(momento);
+    const ojo = this.camera.position;
+    const vista = this.loQueCuentaElGlaciar.paso(dt, puede, (cosa) =>
+      seVeDelGlaciar(
+        cosa,
+        { x: ojo.x, y: ojo.y, z: ojo.z, rumbo: momento.rumbo },
+        (x, z) => this.terrain.cotaConocida(x, z),
+        this.capaDeNubes,
+        (p) => claridad(ojo, p, this.mundoQueSeMira) >= SE_DISTINGUE,
+      ),
+    );
+    if (!vista) return false;
+    this.huecos.usar();
+    const glaciar = vista.cosa.que === "glaciar";
+    const explicacion = glaciar ? this.explicacionDelGlaciar : this.explicacionDeLasMorrenas;
+    const enVoz = laInstructoraLoExplica(this.tier.avisos) && seCuentaEnVoz(explicacion.veces + 1);
+    // Con la clave escrita entera en cada llamada: así las ve la lista de grabar (`por-grabar.test.ts`).
+    const dicha = enVoz
+      ? glaciar
+        ? this.decirLoGrabado("vuelo.glaciar.queEs", "baja")
+        : this.decirLoGrabado("vuelo.glaciar.morrenas", "baja")
+      : false;
+    if (dicha) explicacion.alAbrir();
+    const { centro } = vista.cosa;
+    const dibujo = comoDibujo(glaciar ? "glaciar" : "morrenas");
+    const nombre = glaciar ? t("hud.glaciar") : t("hud.morrenas");
+    this.loSenalado = {
+      mirada: {
+        hito: { nombre, clase: "montana", x: centro.x, z: centro.z, ele: Math.round(centro.ele) },
+        lado: vista.lado,
+        distancia: vista.distancia,
+        desdeElMorro: vista.desdeElMorro,
+        punto: { x: centro.x, y: centro.ele, z: centro.z },
+      },
+      dibujo,
+      delValle: true,
+    };
+    this.hud.senal.mostrar(
+      dibujo,
+      glaciar ? this.rotulo("hud.glaciar", "palabra.glaciar") : this.rotulo("hud.morrenas", "palabra.morrenas"),
+      null,
+      { segundos: 14, prioridad: 0, accion: () => this.mirarHaciaLoSenalado() },
+    );
+    this.dejarloALaVista();
+    this.apuntarCanto(`glaciar: ${vista.cosa.que} → ${dicha ? "en voz" : enVoz ? "sin voz" : "tarjeta"}`);
     return true;
   }
 
@@ -36197,7 +36307,7 @@ export class Game {
     const senalado = this.loSenalado;
     const punto = senalado?.mirada.punto;
     if (!senalado || !punto) return false;
-    if (enFaseDeTrabajo(this.momentoDeMirar())) {
+    if (this.loSenaladoSeRetira(this.momentoDeMirar())) {
       this.olvidarLoSenalado();
       return false;
     }
@@ -36227,6 +36337,16 @@ export class Game {
    * Lo señalado deja de poder mirarse: se retira su tarjeta y, si se estaba
    * mirando, la cabeza vuelve.
    */
+  /**
+   * **Si lo señalado se retira ya**, por estar en una fase de trabajo: con la
+   * regla de la ventanilla, o con la del valle si lo señaló el glaciar, que
+   * está a cinco kilómetros de su campo y con la otra se iría en el fotograma
+   * siguiente de salir. Ver `world/lo-que-cuenta-el-glaciar.ts`.
+   */
+  private loSenaladoSeRetira(momento: MomentoDeMirar): boolean {
+    return this.loSenalado?.delValle ? enElTrabajoDelValle(momento) : enFaseDeTrabajo(momento);
+  }
+
   private olvidarLoSenalado(): void {
     if (this.loSenalado) this.hud.senal.caducar(this.loSenalado.dibujo);
     this.loSenalado = null;
@@ -49667,6 +49787,15 @@ export class Game {
   private readonly explicacionDeLaUmbria = new ExplicacionAlAbrir({
     leer: () => leerProgreso("explicacionDeLaUmbria"),
     escribir: (v) => ponerProgreso("explicacionDeLaUmbria", v),
+  });
+  /** Y las dos del glaciar, cada una con su cuenta. Ver `contarElGlaciar`. */
+  private readonly explicacionDelGlaciar = new ExplicacionAlAbrir({
+    leer: () => leerProgreso("explicacionDelGlaciar"),
+    escribir: (v) => ponerProgreso("explicacionDelGlaciar", v),
+  });
+  private readonly explicacionDeLasMorrenas = new ExplicacionAlAbrir({
+    leer: () => leerProgreso("explicacionDeLasMorrenas"),
+    escribir: (v) => ponerProgreso("explicacionDeLasMorrenas", v),
   });
 
   /** Para el banco: lo guardado de las tres explicaciones. */
