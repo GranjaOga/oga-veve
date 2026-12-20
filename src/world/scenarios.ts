@@ -993,8 +993,8 @@ export const GLACIAR_ROYRUPA: Scenario = {
       { x: 700, z: -2050, radio: 600, fondo: 900, boca: 170, hielo: true },
       { x: -1000, z: 2350, radio: 600, fondo: 950, boca: 355, hielo: false },
     ],
-    // Dos nunataks en la cuenca, uno a cada lado del eje, que asoman unos
-    // cuarenta metros de la neviza.
+    // Dos nunataks en la cuenca, uno a cada lado del eje, que asoman de
+    // cincuenta a setenta y pico metros de la neviza.
     nunataks: [
       [650, -330, 260, 215],
       [150, 380, 240, 255],

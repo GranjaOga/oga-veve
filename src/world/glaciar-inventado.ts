@@ -355,10 +355,16 @@ export function piezasDelGlaciar(
   let valle = fondo + PARED * (fuera * fuera + detras * detras);
   // Los nunataks: un lomo del lecho, de techo ancho y flancos de pared, que
   // asoma de la cuenca. Con un cono, lo que asomaba eran sesenta metros de
-  // radio, menos de dos nudos de la malla.
+  // radio, menos de dos nudos de la malla; redondo y de techo llano, desde
+  // arriba eran dos botones. Así que alargado en el sentido del hielo, que
+  // es como lo pule, con el contorno mellado y el lomo de roca rota.
   for (const [ns, nl, radio, alto] of g.nunataks) {
-    const r = Math.hypot(s - ns, lado - nl);
-    if (r < radio) valle += alto * (1 - suave(radio * 0.45, radio, r));
+    const mella = 1 + (ruido.fbm(x / 140 + ns * 0.01, z / 140 - nl * 0.01, 2) - 0.5) * 0.7;
+    const r = Math.hypot((s - ns) / 1.5, lado - nl) / mella;
+    if (r < radio) {
+      valle += alto * (1 - suave(radio * 0.3, radio, r)) +
+        (ruido.fbm(x / 60 - 2.2, z / 60 + 5.4, 2) - 0.5) * 50 * (1 - suave(radio * 0.5, radio, r));
+    }
   }
   let h = Math.min(monte, valle);
   // La roca, sin el hielo encima.
@@ -799,12 +805,17 @@ export function pintarGlaciar(
     // y las grietas salen de la orilla a unos cuarenta y cinco grados,
     // apuntando aguas arriba (Nye, 1952). Desde el aire, una espiga a cada
     // lado de la lengua.
-    const orilla = suave(0.62, 0.85, Math.abs(piezas.lado) / ancho) * suave(-300, 100, s) *
+    // Solo en una franja junto a la orilla y donde la lengua ya va encajada:
+    // en la cuenca, que se abre el doble que el fondo, la espiga rayaba la
+    // nieve entera.
+    const r = Math.abs(piezas.lado) / ancho;
+    const orilla = suave(0.7, 0.85, r) * (1 - suave(1.05, 1.25, r)) * suave(800, 1200, s) *
       (1 - suave(lengua.frente - 600, lengua.frente - 300, s)) * (1 - cascada);
     if (orilla > 0) {
-      const fila = (s - Math.abs(piezas.lado)) / 85;
+      const fila = (s - Math.abs(piezas.lado)) / 120;
       const f = fila - Math.floor(fila);
-      TONO.lerp(neviza > 0.5 ? GRIETA_NIEVE : HIELO_OSCURO, orilla * (1 - suave(0.22, 0.38, f)) * 0.55);
+      const aTrozos = suave(0.4, 0.55, ruido.fbm(piezas.lado / 80 - 6.6, Math.floor(fila) * 0.77 + 2.9, 1));
+      TONO.lerp(neviza > 0.5 ? GRIETA_NIEVE : HIELO_OSCURO, orilla * aTrozos * (1 - suave(0.22, 0.38, f)) * 0.5);
     }
     out.lerp(TONO, piezas.hielo);
   }
