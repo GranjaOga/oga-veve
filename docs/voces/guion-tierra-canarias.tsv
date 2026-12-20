@@ -10,3 +10,9 @@
 010	mission.teno.tripulacion.garachico	Rumbo al puerto de Garachico. Toma en la explanada, proa al viento.
 011	mission.teno.tripulacion.bajan	En tierra. Desembarco por delante y con calma; nadie hacia la cola.
 012	mission.teno.tripulacion.cierre	Evacuación terminada. En 2016 fueron 123 personas y cinco perros, en dos Super Puma como este y otros tres helicópteros.
+013	mission.cruzar.tripulacion.presenta	Alisio del cero tres cero, diecisiete nudos. Inversión a cinco mil pies. Cruce por encima, por la costa o por la ladera de sotavento.
+014	mission.cruzar.tripulacion.arriba	Por encima de la inversión. Aire liso, en la onda.
+015	mission.cruzar.tripulacion.lado	Por la costa, sobre el mar. Aire tranquilo.
+016	mission.cruzar.tripulacion.meneo	Turbulencia a sotavento, debajo de la inversión. Nos apartamos de la ladera.
+017	mission.cruzar.tripulacion.salio	Fuera de la turbulencia. Aire tranquilo.
+018	mission.cruzar.tripulacion.cierre	En Tenerife Sur. Cruce de la isla, completado.

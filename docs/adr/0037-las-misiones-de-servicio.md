@@ -2,8 +2,8 @@
 
 Fecha: 2026-12-19
 Estado: aceptado · recoge las decisiones de H278 y H279, que solo estaban en
-el código, y añade la enmienda H291, el traslado con reloj, y la H317, «El
-Chaco a estima»
+el código, y añade la enmienda H291, el traslado con reloj, la H317, «El
+Chaco a estima», y la H320, «Cruzar la cumbre»
 
 ## Contexto
 
@@ -446,4 +446,270 @@ tráfico de Concepción, que la torre no tenía a nadie, y no es de la misión.
   misión cumplida en la segunda tras una frustrada por toma larga (firme a
   1,25 m/s), y el tráfico de allí, sin medir por la retención de siempre: la
   torre tuvo al que salía 200 s esperando por ti y nadie más habló.
+
+## Enmienda H320 (20-12-2026): «Cruzar la cumbre»
+
+La séptima del issue #29: «Cruzar la cordillera — elegir altura y lado, onda
+contra rotor». Es `CRUZAR_LA_CUMBRE` en `content/missions.ts`, con la lógica
+en `missions/cruzar.ts`, y se cumple como las demás de servicio: aterrizando.
+
+### La ruta: de Los Rodeos a Tenerife Sur, porque el Paraguay no tiene la montaña
+
+En el Paraguay no se ha medido que los cerros levanten onda ni salto en el
+relieve del juego, y allí no hay inversión del alisio que atrape la capa de
+abajo (ADR 0011, H256: la onda es la de una capa). En Canarias sí, y
+es donde la física del juego ya los da, medidos a sotavento de Tenerife con el
+alisio y su inversión (ADR 0011, H253 a H262). De los campos del juego, el par
+que cruza una isla alta es el de la primera ruta del juego, **de Los Rodeos a
+Tenerife Sur**, «por encima de la cumbre o por la costa»: 53,7 km al 205°
+verdadero, de 633 m a 64 m. Tenerife Sur es destino de Los Rodeos y se monta
+con el vuelo.
+
+Medido sobre el relieve del juego (`data/terrain`, con `relieveDe`, y la
+cuenta de `flight/ondas.ts` en Node con la rejilla centrada a mitad de la
+recta), con el día de abajo:
+
+| Camino | Por dónde | Largo | Altura | Lo que da el aire (Node) |
+| --- | --- | --- | --- | --- |
+| **Por arriba** | la recta | 53,7 km | 6500 ft (1981 m) | ni salto ni rotor; la onda, de −0,86 a +0,37 m/s |
+| **Por el lado** | sale por Santa Cruz a 1000 m y baja por la costa este, sobre el mar a 3–8 km de la orilla | 70,7 km | 1500 ft (457 m) sobre el mar | sobre el mar, ni salto ni rotor; al salir por Santa Cruz, 0,1 m/s |
+| **Bajo por sotavento** | la recta, a mil pies del suelo | 53,7 km | de 650 a 1500 m | el salto, 0,44 m/s en el valle de Güímar (km 13) y de 0,43 a 1,18 en las faldas de encima de Granadilla (km 34 a 36) |
+
+La recta no pasa por el Teide: va por la falda este de la Dorsal, y lo más
+alto que cruza son 1202 m, a los 23 km. Por eso **la capa del alisio cruza
+esos pasos en crítico** —por debajo de lo que la capa rodea, 1589 m con este
+viento, y por encima de lo que la hace saltar, 306 m— y vuelve con su salto
+pegada a la ladera de abajo del viento: es el sitio y el lado que el *Aviation
+Weather Handbook* da para el rotor, «near or below ridge level on the
+downwind side of the mountain» (FAA-H-8083-28, 16.2.5). Por encima del techo
+de la inversión el salto es cero (H262: entero hasta la base, a cero en el
+techo) y queda la onda de una capa, que en la recta sube y baja menos de un
+metro por segundo. Sobre el mar,
+lejos de la ladera, no hay salto: el de la capa se queda en las faldas.
+
+**Las cartas.** Los puntos de notificación visual de Los Rodeos y de Tenerife
+Sur (la carta VFR de Canarias de ENAIRE y la AD 2.22 de cada campo) **no están
+en el repositorio**, y no se han metido: los caminos se dan por la geografía,
+la costa y la cumbre, y no por esos puntos. Lo que sí está y se usa es lo que
+el AIP de los dos campos dice del alisio, citado ya en la H262 del ADR 0011:
+en Los Rodeos, turbulencia y cortante en la corta final de la 30 con vientos
+del norte de más de doce nudos (AD 2.23, 23.3), y en Tenerife Sur, cortante
+orográfica en la final de la 07 con el alisio (AD 2.23, 23.2).
+
+### El día: alisio de diciembre, del 030 a diecisiete nudos
+
+`ALISIO_DE_DICIEMBRE`, `METAR GCXO 201200Z 03017KT 9999 FEW020 SCT025 15/10
+Q1018`, que la misión trae (`Mission.dia`) y que `tiempoPedido` pone antes del
+parte de hoy: lo que se enseña depende del viento, y el de hoy podría ser la
+calma. Lo pedido a mano en la dirección (`?metar=`, `?viento=`) va por delante de
+él.
+
+- **El viento.** Diecisiete nudos del nordeste, dentro de los quince a veinte
+  que pide la onda en la cumbre, «at least 15 to 20 knots at mountaintop
+  level» (*Glider Flying Handbook*, FAA-H-8083-13B, p. 9-21), y por debajo de
+  los veinte con los que la H262 midió el salto: un alisio fuerte, no uno de
+  temporal. El juego tiene un solo viento para todas las alturas, así que es
+  también el de la cumbre.
+- **La inversión**, la de los sondeos de Güímar del mes (`inversionDelDia`):
+  base a 1379 m, 235 m de grosor y 5,5 K de salto; su techo, a 1613 m
+  (5300 ft). La capa de abajo sale con `F` = 0,55: salta desde 306 m y llega
+  a 1589.
+- **La capa húmeda** del parte de la H262, la del mar de nubes.
+- **Lo que pesa en los aviones**: en Los Rodeos el alisio llega de través a
+  la 12/30, 17 nudos; en Tenerife Sur, 10,5 sobre la 07. Ver abajo.
+
+Con veinte nudos el salto de la recta llegaba a 1,4 m/s y salía también al
+dejar Los Rodeos por Santa Cruz (0,9 a 1,1 a 450 m); con quince, a 0,7. Con
+diecisiete, de 0,4 a 1,2, y la salida por Santa Cruz a mil metros, 0,1.
+
+### Lo que hace la misión, y lo que no
+
+- **En tierra**, la presentación con la tarjeta de los tres caminos
+  (`cumbre-tres-caminos`): la isla desde arriba, el alisio entrando por el
+  nordeste y los dos campos, con los tres caminos que se distinguen por el
+  trazo y no por el color —el de arriba, una onda lisa; el del lado, una curva
+  por el mar; el de abajo, en zigzag—. Se dibuja en los cuatro peldaños. La
+  elección se hace en tierra mirándola, como en un briefing: la tarjeta no
+  tiene botones ni el plan cambia con ella. Lo que el juego distingue es lo
+  que se hace volando.
+- **La raya** (`RAYA_DE_LA_CUMBRE`) cruza la isla de mar a mar, de través a
+  la recta por su mitad: del noroeste, al norte de Teno, al estesureste, sobre
+  el mar frente a Fasnia, por encima del Teide. Cualquier camino de un campo al
+  otro la cruza. Al cruzarla hacia Tenerife Sur se mira **por dónde**: sobre
+  el mar es **por el lado**; con mil pies sobre lo más alto del suelo y del
+  techo de la inversión, **por arriba**; y si no, **bajo**. Los mil pies
+  (`MARGEN`) son los del SERA sobre lo poblado (SERA.5005 f) y el margen que
+  se lleva sobre una cresta; no se ha leído una cifra del vuelo en montaña
+  que valga para todos los aviones. Por arriba y por el lado se felicitan con
+  su dibujo (`cumbre-por-arriba`, `cumbre-por-el-lado`); bajo no se dice:
+  lo cuenta el aire. Volverse hacia casa no es cruzar, y el mismo camino
+  otra vez no se vuelve a decir.
+- **El meneo** es lo que sacuden en el avión el salto de la capa de abajo y
+  el rotor, el σ_w del modelo que mueve el aire (`Game.saltoAhora` y
+  `rotorAhora`), no otro número. Cuando pasa de lo ligero de `nivelDe`
+  (0,4 m/s) durante dos segundos, la instructora cuenta qué es y qué se hace,
+  con el dibujo del remolino en la falda de abajo del viento
+  (`cumbre-meneo`): «Tranquilo: apretá el cinturón y salí hacia el mar, o
+  subí por encima de la capa». Una vez por vuelo.
+- **Salir.** Tras el meneo, si el avión hace lo que se hace —sube por encima
+  de la capa o se aparta sobre el mar— y el aire se calma cinco segundos, se
+  felicita (`cumbre-salir`): «Apartarse o volverse también es ganar». Si el
+  meneo se acaba solo porque cambió la ladera, no se felicita nada.
+- **Se cumple aterrizando en Tenerife Sur** por cualquier camino, también
+  tras una frustrada. Sin `gentle`, sin carga frágil, y nada castiga: el meneo
+  es la consecuencia, y se ve y se siente.
+
+En el peldaño de cabina lo dice la voz de tierra de Canarias, con su registro corto
+(«Turbulencia a sotavento, debajo de la inversión. Nos apartamos de la
+ladera.»). En Tukã, la palabra de la tarjeta.
+
+### Los aviones, por su techo, su viento de través y su sitio
+
+Los que caben en las dos pistas son todos. Lo que decide es el día: con el
+alisio de través a la 12/30 de Los Rodeos, 17 nudos, **el JAZ 20 queda por
+encima de sus quince demostrados** (Cessna 172R) y no se le ofrece, por la
+misma regla que la final con viento cruzado (`CRUZADO_DEMOSTRADO`). El JAZ 25,
+el fumigador, no tiene techo leído en una fuente y no se puede decir que llega
+por arriba. Quedan **el JAZ 40** (17 demostrados, techo de 25.000 ft) y **el
+JAZ 50** (25 y 25.000), los dos sin presurizar, que vuelan a la altura de la
+capa del alisio y del salto. Los de cabina presurizada cruzan las islas por
+encima de todo, en aerovía, y los tres caminos no son los suyos. La prueba
+mira que los de la lista salen y llegan con ese viento de través y tienen
+techo por encima de los 6500 ft.
+
+### Las frases
+
+Doce, grabadas y al final del guion sin renumerar (`DE_CRUZAR_LA_CUMBRE` en
+`scripts/frases-para-grabar.mjs`): seis de la instructora —la presentación,
+por arriba, por el lado, el meneo, salir y el cierre—, de 15,6 a 17,5
+caracteres por segundo, y seis de la voz de tierra para el peldaño de cabina,
+**la de Canarias**, como en Teno: es Tenerife. Con su velocidad de siempre
+salían a 16-21 caracteres por segundo, por encima de sus 13 a 16; se
+apartaron y se regrabaron más despacio (0,75), con los ajustes que tiene
+guardados la voz, y quedaron de 13,3 a 15,8. Las de la instructora, a 0,9,
+cayeron dentro a la primera. En castellano paraguayo y en inglés; el
+guaraní, como las demás.
+
+### Lo que se prueba sin navegador
+
+`content/cruzar-la-cumbre.test.ts`:
+
+- la misión está en la lista, se ofrece en Los Rodeos al JAZ 40 y al JAZ 50 y
+  no al JAZ 20, al JAZ 25 ni sin avión; acaba aterrizando en Tenerife Sur, que
+  se monta con el vuelo, y el círculo de 1700 m abarca los 3195 m de pista;
+  la recta, 53,7 km al 205°;
+- la raya: sus dos puntas sobre el mar, un campo a cada lado y más de dos mil
+  metros de isla debajo;
+- el día: del 030 a 17 kt, la inversión de diciembre con su techo a 1613 m,
+  la capa con `F` = 0,55 y pasos que la hacen saltar; los aviones de la lista
+  salen y llegan con ese viento de través y llegan por arriba con su techo,
+  y el JAZ 20 no;
+- **el aire, con la física que ya hay** (la cuenta de `ondas.ts` sobre el
+  relieve del juego): por arriba, a 6500 ft, ni salto ni rotor en toda la
+  recta; por la costa, sobre el mar a 1500 ft, tampoco; bajo, a mil pies del
+  suelo por la recta, el salto pasa de lo ligero;
+- **la misión, volada con un piloto de cinemática**: en tierra no pasa nada;
+  por arriba cruza por arriba sin meneo; por la costa, por el lado; bajo, el
+  meneo se explica una vez y la raya se cruza bajo sin decirlo; subiendo por
+  encima de la capa tras el meneo se felicita la salida, y si el meneo se
+  acaba solo, no; volverse hacia casa no cuenta y el mismo camino no se
+  repite; cumplida, nada.
+
+Fallan sin el cambio: no encuentran `CRUZAR_LA_CUMBRE` ni `missions/cruzar`.
+
+### Lo medido en el juego
+
+`scripts/ver-cruzar-la-cumbre.mjs`, en el puerto 5693, con la Intel por
+ANGLE (`OGA_GPU=1`), el JAZ 40 en Taguató, el reloj por cuatro y la misión
+puesta. Cada camino, en su página: el avión se coloca al principio de cada
+tramo, a su altura y con el morro en su rumbo, con el automático, el tren
+dentro y el gas que sostiene. El día de la misión llega en las tres: del 030
+a 17,0 kt, `N` = 0,0102 s⁻¹ y la inversión a 1379 m con 235 m de grosor.
+Por tramos de dos kilómetros, lo que sacuden el salto y el rotor (σ_w), el
+meneo entero del aire (σ, el de `cuantoSeMueve`: la mecánica del relieve, el
+camino, la térmica y lo demás, con el salto y el rotor dentro), lo que suben
+la onda y la ladera, y las ges.
+
+| Camino | Volado | Salto (σ_w) | Rotor | Meneo entero (σ) | La onda | Las ges | Lo que dijo la misión |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Por arriba**, a 6500 ft | 45,7 km, 491 muestras | **0** en toda la recta | 0 | 0 en 21 de 23 tramos; 0,70 y 0,40 al pasar la loma de 1202 m, a 767 m de ella | de −0,84 a +0,43 m/s | de 0,73 a 1,12 | cruzó la raya por arriba (1979 m sobre 948 m de suelo) y felicitó |
+| **Por el lado**, sobre el mar a 1500 ft | 57,5 km, 663 | **0** sobre el mar; 0,10 al salir por Santa Cruz | 0 | 0,31 sobre el mar; de 0,77 a 1,53 al salir por encima de Santa Cruz | de −0,17 a +0,22 | de 0,77 a 1,24 casi siempre; de 0,44 a 1,48 en los últimos doce kilómetros | cruzó por el lado (456 m, sobre el mar) y felicitó |
+| **Bajo**, a mil pies de la ladera | 43,7 km, 511 | **de 0,28 a 0,60** en el valle de Güímar (km 8 a 14) y **de 1,15 a 1,29** en las faldas de encima de Granadilla (km 30 a 34); 42 muestras por encima de lo ligero | 0 | **de 1,39 a 1,89** en todos los tramos | de −1,09 a +0,43 | **de 0,17 a 1,58**; 0,17 al pasar la loma, con la ladera subiendo 2,6 m/s y la onda bajando 1,0 | explicó el meneo a los 127 s (0,49 m/s), cruzó bajo (1261 m sobre 893) sin decirlo y, al subir a 6500 ft, felicitó la salida |
+
+Los kilómetros, desde donde empieza cada camino: la recta, a 2,7 km de Los
+Rodeos (el valle de Güímar queda así de 10,7 a 16,7 km del campo, y las
+faldas de Granadilla, de 32,7 a 36,7). Dos tiradas, iguales en el aire; la
+tabla es la segunda, con las ges ya sin los arranques de cada tramo. **15 de
+15** comprobaciones en las dos y ningún error en las páginas.
+
+Lo que dice:
+
+- **El aire distingue los tres caminos con la física que ya había, sin
+  números puestos a mano.** Por arriba, ni salto ni meneo salvo al pasar la
+  loma; por el lado, sobre el mar, un meneo de 0,31 que no es del salto; y
+  bajo, el meneo moderado de punta a punta (de 1,38 a 1,89, por encima del
+  1,15 de `nivelDe`) con el salto encima en dos sitios.
+- **Lo que menea bajo no es solo el salto.** A 330–500 m de la ladera, con 17
+  nudos, la mecánica del relieve ya sacude moderado en todo el camino; el
+  salto se suma donde la capa salta (H262: no se suman, sacude el más fuerte
+  de los dos). La instructora habla del salto y no de la mecánica: el meneo de
+  la misión cuenta solo lo que sacuden el salto y el rotor, y saltó al pasar
+  de 0,4. Con lo que se dice —«salí hacia el mar, o subí por encima de la
+  capa»— se sale de los dos.
+- **Por el lado no es liso del todo**: al salir de Los Rodeos por encima de
+  Santa Cruz, a mil metros y a 500–850 m del suelo, la mecánica de la ciudad y
+  de las faldas de Anaga sacude de 0,77 a 1,34, aunque el salto se quede en
+  0,10. Es lo que da el juego, y el camino del lado sigue siendo el tranquilo
+  en cuanto se está sobre el mar.
+- **Rotor, ninguno** en los tres, como en la H255 a la H262: con este día y
+  este relieve, lo que sacude a sotavento de Tenerife es el salto de la capa
+  de abajo. La misión lo dice así: no nombra el rotor.
+- **Las ges**, sin los diez primeros segundos de cada tramo, que son el
+  automático recogiendo el avión recién colocado (en la primera tirada, con
+  ellos, bajo daba de 0,33 a 1,74 y por el lado de 0,52 a 1,59): por arriba,
+  de 0,73 a 1,12; por el lado, de 0,77 a 1,24 casi todo el camino; bajo, de
+  0,17 a 1,58. Bajo los tramos son de dos kilómetros, diecisiete segundos de
+  vuelo después de quitar los diez, y algo del arranque puede quedar dentro.
+- **El día llega**: el alisio del 030 a 17,0 kt y la inversión de diciembre
+  en las tres páginas, sin parte a mano.
+
+Y **el vuelo entero, aterrizando de verdad**:
+`OGA_MISION=cruzar-la-cumbre node scripts/verificar-vuelo-entero.mjs
+tenerife-norte taguato 12 jaz-40 tenerife-sur`, en el mismo puerto y la misma
+tarjeta, sin parte a mano: el viento del vuelo es el de la misión, del 030 a
+17 kt, con 15 °C. El banco arranca, rueda, despega de Los Rodeos con ese
+viento de través y pasa a la final de Tenerife Sur, así que los caminos no
+los vuela: lo de arriba es lo que los mide. **75 de 75** comprobaciones y seis
+sin medir, las de siempre de un vuelo sin historia ni frustrada y las dos de
+la aguja, que con una misión lleva a su objetivo. La presentación al
+empezar, una toma suave a 0,24 m/s, 366 m pasado el umbral de la 07, y la
+misión **cumplida, 2 de 2**, con el cierre de la instructora a los 564 s.
+
+El vuelo entero destapó una cosa: **al saltar a la final, el banco cruzaba la
+raya**, y la misión lo daba por cruzada bajo (a 594 m, sobre 34 m de suelo).
+No se decía, porque bajo no se dice, pero por encima del mar habría
+felicitado por la costa a quien no la había volado. Ahora, entre dos pasos,
+más de dos kilómetros (`SALTO`) es aparecer en otro sitio y no cuenta como
+cruzar: ni a ×16 se anda tanto en un fotograma. Lo prueba
+`cruzar-la-cumbre.test.ts`, que falla sin el cambio. Volado otra vez con el
+arreglo: **75 de 75**, las mismas seis sin medir, la misión **cumplida, 2 de
+2**, con la presentación y el cierre de la instructora y ningún cruce
+apuntado al saltar a la final; esta vez la toma fue firme, a 1,58 m/s, con un
+bote de 0,3 s, 307 m pasado el umbral.
+
+### Lo que no hace
+
+- **La tarjeta no tiene botones**: la elección se hace en tierra mirando el
+  dibujo de los tres caminos, como en un briefing, y el plan de vuelo no
+  cambia con ella. El juego reconoce el camino por lo que hace el avión y lo
+  que le hace el aire, no por lo que se tocó.
+- **Los puntos de notificación visual** de Los Rodeos y Tenerife Sur, que no
+  están en el repositorio.
+- **El rotor**: con la física del juego no sale en Canarias (H255 a H262); lo
+  que sacude es el salto de la capa de abajo, y la misión no nombra el rotor.
+- **La mecánica del relieve no tiene frase de la misión**: menea bajo y al
+  salir por encima de Santa Cruz, y la instructora solo habla del salto.
+  Lo que dice que se haga saca de los dos.
+- **El JAZ 20** con este día: diecisiete nudos de través en Los Rodeos pasan
+  de sus quince demostrados.
 

@@ -1847,6 +1847,30 @@
       "ms": 5207,
       "h": "80d3ee2e95"
     },
+    "mission.cruzar.arriba": {
+      "ms": 9507,
+      "h": "d25286583b"
+    },
+    "mission.cruzar.cierre": {
+      "ms": 9307,
+      "h": "a9dc87fd0f"
+    },
+    "mission.cruzar.lado": {
+      "ms": 6007,
+      "h": "f448b54db8"
+    },
+    "mission.cruzar.meneo": {
+      "ms": 11107,
+      "h": "970b7eaf85"
+    },
+    "mission.cruzar.presenta": {
+      "ms": 13907,
+      "h": "d87a3b6fc0"
+    },
+    "mission.cruzar.salio": {
+      "ms": 6107,
+      "h": "89d820ac43"
+    },
     "mission.cumbre.name": {
       "ms": 935,
       "h": "2c006fb79a"
@@ -7974,6 +7998,24 @@
     ],
     "mission.chaco.cierre": [
       "mission.chaco.cierre"
+    ],
+    "mission.cruzar.presenta": [
+      "mission.cruzar.presenta"
+    ],
+    "mission.cruzar.arriba": [
+      "mission.cruzar.arriba"
+    ],
+    "mission.cruzar.lado": [
+      "mission.cruzar.lado"
+    ],
+    "mission.cruzar.meneo": [
+      "mission.cruzar.meneo"
+    ],
+    "mission.cruzar.salio": [
+      "mission.cruzar.salio"
+    ],
+    "mission.cruzar.cierre": [
+      "mission.cruzar.cierre"
     ]
   }
 }

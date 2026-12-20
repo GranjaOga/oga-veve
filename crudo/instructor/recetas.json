@@ -3508,5 +3508,23 @@
   ],
   "mission.chaco.cierre": [
     "mission.chaco.cierre"
+  ],
+  "mission.cruzar.presenta": [
+    "mission.cruzar.presenta"
+  ],
+  "mission.cruzar.arriba": [
+    "mission.cruzar.arriba"
+  ],
+  "mission.cruzar.lado": [
+    "mission.cruzar.lado"
+  ],
+  "mission.cruzar.meneo": [
+    "mission.cruzar.meneo"
+  ],
+  "mission.cruzar.salio": [
+    "mission.cruzar.salio"
+  ],
+  "mission.cruzar.cierre": [
+    "mission.cruzar.cierre"
   ]
 }

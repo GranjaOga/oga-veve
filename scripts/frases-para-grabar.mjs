@@ -149,7 +149,7 @@ const HABLADOS = [
     /^ejercicio\.(?:tormenta|autorrotacion|estacionario|par|efecto-suelo|carga|morro|tren-de-morro|radio|fallo-de-radio|reventon|reventon-al-tomar|rueda|ave|parabrisas|amerizaje|cortante)\.|^ejercicio\.gps\.integOk$|^ejercicio\.simulador\.(?:conTiempo|bienDos)$/,
   ],
   // Menos la de Teno, que es nueva y va al final: ver `DE_LA_MISION_DE_TENO`.
-  ["mission", "instructor", "las misiones", /^mission\.(?:teno|creciente|niebla|traslado|gigantes|jesuiticas|sangre|chaco)\.|^mission\.foto$/],
+  ["mission", "instructor", "las misiones", /^mission\.(?:teno|creciente|niebla|traslado|gigantes|jesuiticas|sangre|chaco|cruzar)\.|^mission\.foto$/],
   /*
    * Aquí estaba «la cuenta de la toma, en casa»: la instructora contando en
    * metros en los aviones sin radioaltímetro. Esa cuenta no existe en ninguna
@@ -4918,6 +4918,48 @@ for (const [paso, para, despacio] of DEL_CHACO_A_ESTIMA) {
       idioma: "es-PY",
       texto,
       para: `misión El Chaco a estima, ${quien}: ${para}`,
+      ...(speed ? { ajustes: { ...AJUSTES_DE_LA_VOZ, speed } } : {}),
+    });
+    total += texto.length;
+  }
+}
+
+/*
+ * **Y «Cruzar la cumbre»** (20-12-2026, #29, H320): de Los Rodeos a Tenerife
+ * Sur con el alisio de diciembre, por arriba, por la costa o bajo por la
+ * ladera de abajo del viento. Como las demás de servicio: la instructora en
+ * los tres peldaños de abajo y la voz de tierra en el de cabina. Al final y
+ * sin renumerar. Ver `CRUZAR_LA_CUMBRE` en `src/content/missions.ts`.
+ */
+/*
+ * La voz de tierra de Canarias, con la velocidad de siempre, salía a 16-21
+ * caracteres por segundo, por encima de sus 13 a 16: se apartaron y se
+ * regrabaron más despacio, con los ajustes que tiene guardados, que son los
+ * mismos de las otras dos.
+ */
+const DE_CRUZAR_LA_CUMBRE = [
+  ["presenta", "al empezar en Los Rodeos: tres caminos a Tenerife Sur con el alisio fuerte; mirar el dibujo y elegir en tierra", { instructor: 0.9, "tierra-canarias": 0.75 }],
+  ["arriba", "al cruzar la isla por encima de la inversión: el aire sube y baja liso, es la onda; se felicita", { instructor: 0.9, "tierra-canarias": 0.75 }],
+  ["lado", "al cruzar por la costa, sobre el mar: más largo y tranquilo; se felicita", { instructor: 0.9, "tierra-canarias": 0.75 }],
+  ["meneo", "cuando el salto de la ladera de abajo del viento sacude: qué es y qué se hace, con calma", { instructor: 0.9, "tierra-canarias": 0.75 }],
+  ["salio", "tras el meneo, al subir por encima de la capa o salir al mar: se felicita, volverse también es ganar", { instructor: 0.9, "tierra-canarias": 0.75 }],
+  ["cierre", "en Tenerife Sur: el viento fue el mismo por los tres caminos, lo que cambia es el aire", { instructor: 0.9, "tierra-canarias": 0.75 }],
+];
+for (const [paso, para, despacio] of DE_CRUZAR_LA_CUMBRE) {
+  for (const [id, voz, quien] of [
+    [`mission.cruzar.${paso}`, "instructor", "la instructora"],
+    // La de tierra de Canarias, como en Teno: es Tenerife.
+    [`mission.cruzar.tripulacion.${paso}`, "tierra-canarias", "la voz de tierra de Canarias, en el peldaño de cabina"],
+  ]) {
+    const texto = es.get(id);
+    if (!texto || filas.some((f) => f.id === id)) continue;
+    const speed = despacio[voz];
+    filas.push({
+      id,
+      voz,
+      idioma: "es-PY",
+      texto,
+      para: `misión Cruzar la cumbre, ${quien}: ${para}`,
       ...(speed ? { ajustes: { ...AJUSTES_DE_LA_VOZ, speed } } : {}),
     });
     total += texto.length;
