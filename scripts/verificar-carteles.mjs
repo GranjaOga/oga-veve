@@ -1594,9 +1594,33 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
                   return `${h.dataset.hud ?? String(h.className).slice(0, 20)} ${Math.round(b.top)}–${Math.round(b.bottom)}`;
                 })
                 .join(", ")}` +
-              `, medidas: ${["--rincon-alto", "--rincon-alto-mandos", "--alto-de-la-barra", "--fila-del-aviso", "--columna-tope"]
-                .map((v) => `${v} ${getComputedStyle(hud ?? document.documentElement).getPropertyValue(v).trim() || "-"}`)
-                .join(" ")}`
+              /*
+               * Las medidas, de quien las lee y no de la raíz: el HUD las
+               * escribe solo en sus lectores (`ui/medidas-del-hud.ts`), y
+               * leídas en `.hud` salían todas en «-» —tres tiradas sin una
+               * cifra—. Y la barra con la radio, que es de donde cuelga el
+               * rincón: lo que lo dejaba en 280 era la megafonía de la
+               * comandante en la radio, de trescientas letras, que estiraba
+               * la barra hasta 264 (H314).
+               */
+              `, medidas: ${[
+                [".rincon", "--alto-de-la-barra"],
+                [".hud__derecha", "--rincon-alto-mandos"],
+                [".hud__derecha", "--columna-tope"],
+                [".hud", "--fila-del-aviso"],
+              ]
+                .map(([s, v]) => `${v} ${getComputedStyle(document.querySelector(s) ?? document.documentElement).getPropertyValue(v).trim() || "-"}`)
+                .join(" ")}` +
+              `, la barra ${(() => {
+                const b = document.querySelector(".hud__arriba")?.getBoundingClientRect();
+                return b ? `${Math.round(b.top)}–${Math.round(b.bottom)}` : "?";
+              })()}` +
+              `, la radio ${(() => {
+                const r = document.querySelector('[data-hud="radio"]');
+                if (!r || r.hidden) return "apagada";
+                const b = r.getBoundingClientRect();
+                return `${Math.round(b.left)},${Math.round(b.top)} → ${Math.round(b.right)},${Math.round(b.bottom)}, ${r.textContent.length} letras «${r.textContent.slice(0, 40)}…»`;
+              })()}`
             );
           })()
         : "";
