@@ -207,7 +207,7 @@ export interface Mission {
    * **El día de la misión**: el parte con el que se vuela, un METAR de
    * verdad, en su formato. Lo que se enseña depende del tiempo —sin viento en
    * la cumbre no hay salto que sentir—, y el parte de hoy podría traer la
-   * calma. Una dirección con `?metar=` o `?viento=` manda sobre él. Ver
+   * calma. Una dirección con `?metar=` o `?viento=` va por delante. Ver
    * `tiempoPedido` en `main.ts`.
    */
   dia?: string;
