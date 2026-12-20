@@ -304,7 +304,7 @@ Con el sitio va lo que el sitio trae, y no solo el dibujo:
   Ushuaia, a 1.130 de media entre 1960 y 2006 (Buttstädt y otros, *Advances
   in Geosciences* 22, 2009). Este está en el lado húmedo, el del oeste.
 - **La lengua**: de 1.080 m en la cuenca de neviza a una cascada de seracs
-  sobre un escalón del lecho, de 620 a 390 m, y el frente a cuarenta metros
+  sobre un escalón del lecho, de 700 a 420 m (de 620 a 390 hasta la H313), y el frente a cuarenta metros
   sobre el lago, a 3,3 km de la cabecera. Abombada abajo y cóncava arriba,
   donde la cuenca sube hacia las paredes.
 - **El lago, a 44 m**, la cota del portillo de la morrena por donde se vacía,
@@ -395,10 +395,12 @@ piezas de la misma cuenta que da la cota:
   mediodía un blanco puro quema la foto y no deja leer la forma, y la nieve de
   verano lleva polvo. A la sombra, más azul.
 - **El hielo desnudo** por debajo de la línea de equilibrio, gris azulado
-  (`#8399a3`), sucio hacia los bordes y el frente (`#6b6c6a`); azul en las
-  grietas de la cascada (`#5d8ba3`); con las ojivas debajo de ella, un arco
-  claro y uno oscuro cada ciento cuarenta metros, curvados aguas abajo; y dos
-  morrenas centrales, rayas de piedra a lo largo.
+  (`#8399a3`), sucio hacia los bordes y el frente (`#6b6c6a`); en la
+  cascada, los bloques más claros (`#a9b8bf`) y la grieta de cada fila azul
+  oscura (`#2e5266`); con las ojivas debajo de ella, un arco claro y uno
+  oscuro por año, curvados aguas abajo; y dos morrenas centrales, rayas de
+  piedra a lo largo. Hasta la H313, la cascada era azul a manchas
+  (`#5d8ba3`) y las ojivas se curvaban al revés.
 - **La roca, gris oscura** (`#4a4a4d` a `#67645f`), de esquistos y granitos,
   y no la caliza clara de los demás escenarios. Sin nieve en las paredes de
   más de cincuenta grados.
@@ -501,11 +503,14 @@ hemisferio, el circuito sobre el terreno, el desierto, la isla, las lagunas,
 la carta, el transpondedor, el rumbo de noche y los demás de la lista—, 653
 pruebas, sin cambiar un umbral. No el vitest entero.
 
+**La segunda pasada de la cascada y la cuenca, y lo que cuenta la instructora (H313).** Desde el fiordo, la cascada era una pared lisa y clara con rayas azules verticales, el muro de una presa, y la cuenca, en la foto de la lengua de lado, una sábana blanca. En una cascada de hielo el lecho da un escalón, el hielo se acelera y se estira, y se parte en grietas **transversales al flujo**, con bloques de seracs entre ellas; al pie, la compresión las cierra y salen las ojivas, un arco claro y uno oscuro por año, **convexos aguas abajo** porque el centro corre más (Nye, *Journal of Glaciology* 2(12), 1952, para el dibujo de las grietas transversales y de borde; Nye, 1958, para las ojivas de onda y su espaciado de un año; Benn y Evans, *Glaciers and Glaciation*, 2.ª ed., 2010, de memoria y sin la página a mano). Así que la cascada baja de 700 a 420 m en medio kilómetro y no de 620 a 390 en trescientos —veintinueve grados de media y no treinta y siete, con el labio y el pie redondeados—, en filas de ciento diez metros que caen veintiocho de golpe en su grieta, convexas aguas abajo y desfasadas a lo ancho cada ciento y pico metros; los bloques, más claros que el hielo de la lengua, y la grieta de cada fila, azul oscura, en la cara que cae. Las rayas verticales eran un ruido redondo estirado por la cuesta: medido nudo a nudo, el color cambiaba más de lado que a lo largo (0,38 veces), y ahora cambia 2,9 veces más a lo largo. Las ojivas se curvaban al revés, con los bordes por delante: ahora el centro va delante, con una onda de cinco metros y el espaciado menguando de 180 a 110 m aguas abajo. Y la cuenca lleva dos nunataks que asoman unos cincuenta metros, lomas de catorce metros en cuatrocientos, las grietas de través donde se estira hacia la cascada y las de borde a cuarenta y cinco grados apuntando aguas arriba. La huella de cotas del meridiano no cambia; la de la cascada, nueva, sí lo guarda. La instructora cuenta el glaciar cuando se ve delante —la neviza de la cuenca y el hielo desnudo de abajo a la vista, a menos de diez kilómetros— y, ya contado, las morrenas desde arriba y a menos de cuatro, una vez por vuelo cada una y en voz las dos primeras veces del perfil (`world/lo-que-cuenta-el-glaciar.ts`); no con la regla de la ventanilla, que calla a la avioneta a menos de ocho kilómetros del campo, y el glaciar está a cinco del suyo: aquí lo que guarda el circuito es la altura, seiscientos metros sobre el campo.
+
 ### Lo que no hace
 
 - **Que el hielo se mueva**, que se desprendan témpanos del frente o que se
   vean las grietas una a una: la malla es de treinta y seis metros, y las
-  grietas y la cascada son color.
+  grietas son color; las filas de seracs de la cascada, de ciento diez metros,
+  son lo más fino que la malla dibuja en relieve.
 - **Las cascadas de los valles colgados**, ni el agua del río trenzado: el
   agua del juego es una lámina, y el río es grava más oscura.
 - **El viento que baja del hielo** como viento propio: el modelo de viento no
