@@ -270,6 +270,14 @@ describe("Cruzar la cumbre", () => {
       expect(c.paso({ x: 0, z: 0, y: 900, suelo: 600, enElAire: true, sacude: 2, techoDeLaInversion: techo }, 10, true)).toEqual([]);
     });
 
+    it("saltar a la final por encima de la raya no es cruzarla por ningún camino", () => {
+      const c = new CruceDeLaCumbre(m.cruce!.raya, sur);
+      const aqui = (x: number, z: number): LecturaDelCruce => ({ x, z, y: 600, suelo: 0, enElAire: true, sacude: 0, techoDeLaInversion: techo });
+      expect(c.paso(aqui(sur.x * 0.3, sur.z * 0.3), 0.1)).toEqual([]);
+      expect(c.paso(aqui(sur.x * 0.9, sur.z * 0.9), 0.1)).toEqual([]);
+      expect(c.cruzada).toBe(false);
+    });
+
     it("el camino, por lo que hay debajo: el mar es el lado, y arriba pide mil pies sobre el techo de la inversión y el suelo", () => {
       expect(caminoDe({ y: 300, suelo: 0, techoDeLaInversion: techo })).toBe("lado");
       expect(caminoDe({ y: techo + MARGEN, suelo: 1200, techoDeLaInversion: techo })).toBe("arriba");

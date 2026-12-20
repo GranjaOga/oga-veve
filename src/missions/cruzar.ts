@@ -81,6 +81,13 @@ export const DURA_EL_MENEO = 2;
 /** **Y la calma para dar por salido**, s: cinco segundos sin meneo, ya arriba o sobre el mar. */
 export const DURA_LA_CALMA = 5;
 
+/**
+ * **Lo que ya no es volar, sino aparecer en otro sitio**, m: entre dos pasos,
+ * más que esto. Ni a ×16 se anda tanto en un fotograma; es saltar a la final
+ * o volver al puesto, y saltar no es cruzar por ningún camino.
+ */
+export const SALTO = 2000;
+
 /** De qué lado de la raya está un punto: el signo del producto vectorial. */
 function lado(p: { readonly x: number; readonly z: number }, a: { readonly x: number; readonly z: number }, b: { readonly x: number; readonly z: number }): number {
   return Math.sign((b.x - a.x) * (p.z - a.z) - (b.z - a.z) * (p.x - a.x));
@@ -144,7 +151,8 @@ export class CruceDeLaCumbre {
     if (cumplida) return sucesos;
     const [a, b] = this.raya;
     const aqui = { x: l.x, z: l.z };
-    if (this.antes && l.enElAire && cortaLaRaya(this.antes, aqui, a, b)) {
+    const salto = this.antes !== null && Math.hypot(aqui.x - this.antes.x, aqui.z - this.antes.z) > SALTO;
+    if (this.antes && !salto && l.enElAire && cortaLaRaya(this.antes, aqui, a, b)) {
       // Solo hacia el destino: volverse hacia casa no es cruzar.
       if (lado(aqui, a, b) === lado(this.destino, a, b)) {
         const camino = caminoDe(l);
