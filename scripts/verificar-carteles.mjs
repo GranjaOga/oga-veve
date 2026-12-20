@@ -2372,8 +2372,8 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
    * **Y la columna de mandos, a la vista** (H309): cada pieza, contra el
    * cuadro que se ve —el dibujo o las losas, y su asa, que va por delante y
    * se lleva el toque— y contra los bordes de la pantalla. Con lo encendido
-   * aquí, que es lo que la empuja: la radio alarga la barra y el cronómetro,
-   * el rincón.
+   * aquí, que es lo que la empuja: el cronómetro alarga el rincón, y la
+   * radio, que alargaba la barra hasta H315, se mira por si vuelve a hacerlo.
    */
   const cuadro = ['[data-hud="tablero"]', '[data-hud="cuadro-tel"]', '[data-hud="cuadro-tirador"]']
     .map((s) => document.querySelector(s))

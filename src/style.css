@@ -14158,34 +14158,36 @@ button.motor__tecla::after {
 }
 
 /*
- * **La fila de la radio, que no mide nada** (ADR 0030, enmienda H315).
+ * **La radio cuelga de la barra sin estirarla** (ADR 0030, enmienda H315).
  *
- * La radio vivía en el hilo de la barra, y todo lo que cuelga de la barra
- * —el rincón con la tarjeta de la orden, la columna de mandos, la fila de la
- * rejilla— bajaba con cada frase. H314 la llevó detrás de todos los botones
- * para que creciera en líneas anchas, y aun así la bienvenida de la
- * comandante dejaba la barra de 1280 × 800 con el dedo en 259: la tarjeta de
- * la orden esperaba lo que dura el anuncio, sin fila encima del asa del
- * cuadro, y en 900 × 600 la columna de mandos acababa 14 píxeles por debajo
- * de la pantalla. Lo que se lee movía lo que se toca, y el reparto no lo
- * podía arreglar: la radio es lo último que coloca, y lo que empujaba lo
- * empujaba antes de que se colocara nada.
+ * Vivía en el hilo de la barra, y todo lo que cuelga de la barra —el rincón
+ * con la tarjeta de la orden, la columna de mandos, la fila de la rejilla—
+ * bajaba con cada frase. H314 la llevó detrás de todos los botones para que
+ * creciera en líneas anchas, y aun así la bienvenida de la comandante dejaba
+ * la barra de 1280 × 800 con el dedo en 259: la tarjeta de la orden esperaba
+ * lo que dura el anuncio, sin fila encima del asa del cuadro, y en 900 × 600
+ * la columna de mandos acababa 14 píxeles por debajo de la pantalla. Lo que se
+ * lee movía lo que se toca, y el reparto no lo podía arreglar: la radio es lo
+ * último que coloca, y lo que empujaba lo empujaba antes de que se colocara
+ * nada.
  *
- * Así que la radio cuelga de la barra **sin estirarla**: va en una fila suya,
- * detrás de todos los botones y del ancho de la barra, que mide cero de alto
- * —el margen se come el hueco entre filas— y la deja caer por debajo. La
- * barra acaba donde acaban sus botones diga lo que diga la radio, y nada de
- * lo que cuelga de ella se mueve. Y la radio pasa a ser una más de lo que se
- * lee debajo de la barra: si pisa la tarjeta, el subtítulo o un mando, el
- * reparto la lleva entera a donde quepa, y si no cabe, espera
- * (`ui/reparto.ts`). En el teléfono no hay fila: ver «La radio, en una
- * línea».
+ * Así que sale del hilo: va debajo de los botones, del ancho de ellos —lo
+ * mide el HUD, `--barra-izquierda` y `--barra-ancho`, que la hoja no sabe
+ * dónde empieza la barra en cada pantalla— y con el hueco entre filas de la
+ * barra por encima, como si fuera una fila más. La barra acaba donde acaban
+ * sus botones diga lo que diga la radio, y nada de lo que cuelga de ella se
+ * mueve. Y la radio pasa a ser una más de lo que se lee debajo de la barra:
+ * si pisa la tarjeta, el subtítulo o un mando, el reparto la lleva entera a
+ * donde quepa, y si no cabe, espera (`ui/reparto.ts`). En una fila de cero
+ * de alto dentro de la barra no bastaba: la barra pone su hueco de 10 entre
+ * filas aunque la de debajo no mida nada. En el teléfono no sale de su sitio:
+ * ver «La radio, en una línea».
  */
 .radio-fila {
-  order: 1;
-  flex: 0 0 100%;
-  height: 0;
-  margin-top: -10px;
+  position: absolute;
+  top: calc(var(--alto-de-la-barra, 58px) + 16px);
+  left: var(--barra-izquierda, 16px);
+  width: var(--barra-ancho, calc(100% - 32px));
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -14195,8 +14197,7 @@ button.motor__tecla::after {
   /*
    * **Del ancho de la barra, y no más que su frase**: centrada en su fila,
    * se para donde acaba la frase, sin fondo vacío, y una frase larga va en
-   * pocas líneas anchas. Con el hueco de entre filas de la barra por encima,
-   * como si fuera una fila más.
+   * pocas líneas anchas.
    */
   flex: 0 1 auto;
   min-width: 0;
@@ -19395,9 +19396,9 @@ oksigenia-access-panel::part(trigger):focus-visible {
    * Y en su sitio del marcado, delante del altavoz y los cuatro puntos, y no
    * detrás de todo como en las demás pantallas (H314): aquí la barra es una
    * fila sola y la radio no la parte, y los cuatro puntos se quedan en la
-   * esquina, que es donde se buscan. Sin la fila que no mide nada (H315): en
-   * una línea no estira la barra, y su caja deja pasar a la radio como un
-   * botón más de la fila.
+   * esquina, que es donde se buscan. Y sin salir del hilo como en las demás
+   * (H315): en una línea no estira la barra, y su caja deja pasar a la radio
+   * como un botón más de la fila.
    */
   .hud .radio-fila {
     display: contents;

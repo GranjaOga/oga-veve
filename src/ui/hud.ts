@@ -2054,8 +2054,8 @@ export class Hud {
           audio/voz.ts— y está por quien no oye o juega en silencio, que si no
           se perdería entero que hay alguien más ahí fuera.
 
-          En su fila, que no mide nada: cuelga debajo de los botones y no
-          estira la barra, de la que cuelgan el rincón y la columna de mandos
+          Fuera del hilo de la barra: cuelga debajo de sus botones y no la
+          estira, que de la barra cuelgan el rincón y la columna de mandos
           (ADR 0030, enmienda H315). Ver «.radio-fila» en la hoja.
         -->
         <div class="radio-fila">
@@ -4737,7 +4737,21 @@ export class Hud {
     const medir = () => {
       const escala = escalaDe(this.root);
       const alPx = (px: number): number => Math.round(px / escala);
-      const alto = alPx(barra.getBoundingClientRect().height);
+      const cajaDeLaBarra = barra.getBoundingClientRect();
+      const alto = alPx(cajaDeLaBarra.height);
+      /*
+       * **Y de dónde a dónde van sus botones**, sin el relleno que guarda la
+       * esquina, para la radio, que cuelga debajo del ancho de la barra sin
+       * estirarla (ADR 0030, enmienda H315): fuera de su hilo, la hoja no
+       * sabe dónde empieza la barra en cada pantalla —en su columna, de lado
+       * a lado, corrida antes de arrancar—, y el HUD sí. El relleno ya viene
+       * en píxeles del HUD.
+       */
+      const csBarra = getComputedStyle(barra);
+      const rellenoIzq = Number.parseFloat(csBarra.paddingLeft) || 0;
+      const rellenoDer = Number.parseFloat(csBarra.paddingRight) || 0;
+      const barraIzquierda = alPx(cajaDeLaBarra.left) + rellenoIzq;
+      const barraAncho = Math.max(0, alPx(cajaDeLaBarra.width) - rellenoIzq - rellenoDer);
       const caja = columna?.getBoundingClientRect();
       /*
        * **Y dónde acaba la columna por abajo**, para que de pie, en cabina, lo
@@ -4773,6 +4787,8 @@ export class Hud {
         .reduce((max, c) => Math.max(max, c.bottom), 0);
       return {
         alto,
+        barraIzquierda,
+        barraAncho,
         columna: caja
           ? {
               ancho: alPx(caja.width),
@@ -4800,6 +4816,9 @@ export class Hud {
     const escribirTodo = (m: ReturnType<typeof medir>): void => {
       escribirMedidas(this.root, {
         ...(m.alto > 0 ? { "--alto-de-la-barra": `${m.alto}px` } : {}),
+        ...(m.barraAncho > 0
+          ? { "--barra-izquierda": `${m.barraIzquierda}px`, "--barra-ancho": `${m.barraAncho}px` }
+          : {}),
         ...(m.columna
           ? {
               "--columna-ancho": `${m.columna.ancho}px`,
