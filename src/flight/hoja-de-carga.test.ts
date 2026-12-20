@@ -195,26 +195,30 @@ describe("la decisión de verdad: la gente o el combustible, no las dos", () => 
 
   /*
    * **El JAZ 40 de Pettirossi a Mariscal Estigarribia no llega con la
-   * reserva**, en los dos sentidos: con su alternativo, el plan pide más de lo
-   * que cabe en sus depósitos. Salía con ellos a tope y el sello verde; ni
-   * llenando se lleva el combustible legal, y la hoja lo dice (H38c).
+   * reserva**: con su alternativo, el plan pide más de lo que cabe en sus
+   * depósitos. Salía con ellos a tope y el sello verde; ni llenando se lleva
+   * el combustible legal, y la hoja lo dice (H38c).
+   *
+   * **Y de vuelta, desde que Estigarribia también va a Concepción, sí llega**
+   * (ADR 0037, enmienda H317): el alternativo de Asunción era el propio campo
+   * de salida, a 475 km por el Chaco, porque no había otro entre los campos
+   * de la ruta; ahora es Concepción, a 200, y el plan cabe. Hacia el Chaco no
+   * cambia nada: el alternativo de Estigarribia es Concepción, a 361.
    */
-  it("el JAZ 40 entre Pettirossi y Estigarribia no llega con la reserva, ni llenando", () => {
+  it("el JAZ 40 de Pettirossi a Estigarribia no llega con la reserva, ni llenando; de vuelta, con Concepción de alternativo, sí", () => {
     const a = aircraftById("jaz-40");
-    for (const [salida, destino] of [
-      ["pettirossi", "estigarribia"],
-      ["estigarribia", "pettirossi"],
-    ] as const) {
-      const plan = delPlan("jaz-40", salida, destino);
-      expect(plan, salida).toBeGreaterThan(loQueCabe(a));
-      for (const llenos of [false, true]) {
-        const p = pesar(a, { ...hojaDeSuFicha(a), llenos }, plan);
-        expect(p.llega, `${salida} ${llenos}`).toBe(false);
-        expect(p.pide).toBe(plan);
-        // Lo que se carga sigue siendo lo que cabe: el plan no se vuelve depósito.
-        expect(p.combustible).toBe(loQueCabe(a));
-      }
+    const plan = delPlan("jaz-40", "pettirossi", "estigarribia");
+    expect(plan).toBeGreaterThan(loQueCabe(a));
+    for (const llenos of [false, true]) {
+      const p = pesar(a, { ...hojaDeSuFicha(a), llenos }, plan);
+      expect(p.llega, `${llenos}`).toBe(false);
+      expect(p.pide).toBe(plan);
+      // Lo que se carga sigue siendo lo que cabe: el plan no se vuelve depósito.
+      expect(p.combustible).toBe(loQueCabe(a));
     }
+    const deVuelta = delPlan("jaz-40", "estigarribia", "pettirossi");
+    expect(deVuelta).toBeLessThan(loQueCabe(a));
+    expect(pesar(a, { ...hojaDeSuFicha(a), llenos: true }, deVuelta).llega).toBe(true);
     // Y a un destino más cerca, sí.
     expect(pesar(a, hojaDeSuFicha(a), delPlan("jaz-40", "pettirossi", "pettirossi")).llega).toBe(true);
   });

@@ -444,6 +444,8 @@ export const RUTAS_DE_PARAGUAY: readonly (readonly [string, string])[] = [
   ["SGAS", "SGCO"],
   ["SGAS", "SGPJ"],
   ["SGAS", "SGME"],
+  // Del Chaco al río por la misión «El Chaco a estima» (ADR 0037, enmienda H317).
+  ["SGME", "SGCO"],
   ["SGAS", "SGPI"],
   ["SGAS", "SGAY"],
   ["SGES", "SGOG"],
