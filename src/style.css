@@ -25790,16 +25790,25 @@ path.kit-hueco__forma {
 /*
  * Y la radio, a una línea (H315): fuera del hilo de la barra ya no empuja
  * nada, y lo que no cabe entero en ningún sitio —la bienvenida de la
- * comandante, de hasta 510 letras, con el subtítulo y la tarjeta de la orden
- * en 900 × 600— se queda en su primera línea con sus puntos suspensivos, como
- * en el teléfono; la megafonía la dice entera. Cuando hay sitio se despliega:
- * el reparto la prueba entera antes cada vez.
+ * comandante, de hasta 510 letras, con el subtítulo, la tarjeta de la orden
+ * y el cronómetro de la estima de pie en 680 × 960— se queda en su primera
+ * línea con sus puntos suspensivos, como en el teléfono; la megafonía la
+ * dice entera. Cuando hay sitio se despliega: el reparto la prueba entera
+ * antes cada vez.
+ *
+ * Y en los 18 em de los que partía en la barra, no del ancho de la barra:
+ * una línea de lado a lado no tenía hueco en ninguna fila de esa pantalla,
+ * entre el cronómetro, el freno y las palancas, y esperaba igual.
  */
 .radio.lee-recogida,
 .radio.lee-recogida :is(.radio__texto, .radio__grupos) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.radio.lee-recogida {
+  max-width: 18em;
 }
 
 .radio.lee-recogida .radio__texto {
