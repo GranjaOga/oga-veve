@@ -23,6 +23,7 @@ import { gasQueSostiene, marcaDelGas, NIVELADO, velocidadDeCrucero } from "./gas
 import { MOTOR_QUE_SOSTIENE } from "./arcade";
 import { TAGUATO } from "./tiers";
 import { topeConMargen, topeDeVelocidad } from "./limites";
+import { nivelesDelSentido } from "./nivel-de-crucero";
 
 const PIE = 0.3048;
 const DT = 1 / 60;
@@ -267,5 +268,94 @@ describe("la velocidad de la tabla de crucero", () => {
     const kt = indicatedAirspeed(v, altura) / NUDO;
     const r = nivelado(a, 2000, kt, 120);
     expect(Math.abs(r.kt - kt)).toBeLessThan(2);
+  });
+});
+
+/**
+ * Vuela nivelado `segundos` a esa altura con el gas quieto y el tren como se
+ * diga, empezando a esa verdadera, y devuelve la verdadera del final, m/s.
+ */
+function sostenido(a: AircraftConfig, altura: number, verdadera: number, gas: number, tren: number, segundos: number) {
+  const modelo = new CoefficientFlightModel({ aircraft: a, ground: () => 0, assist: TAGUATO.assists });
+  modelo.reset({ position: new Vector3(0, altura, 0), heading: 0, airspeed: verdadera, equilibrado: true });
+  const s = modelo.state;
+  const memoria = memoriaNueva();
+  const trim = modelo.timonDeEquilibrio?.() ?? 0;
+  for (let t = 0; t < segundos; t += DT) {
+    const m = mandosPara(
+      {
+        heading: s.heading,
+        alabeo: bankAngleOf(s.orientation),
+        cabeceo: pitchAngleOf(s.orientation),
+        altitud: s.position.y,
+        vertical: s.velocity.y,
+        velocidad: indicatedAirspeed(s.airspeed, s.position.y),
+        gas,
+        verdadera: s.airspeed,
+        ritmoDeCabeceo: s.pitchRate,
+        timon: t === 0 ? trim : modelo.timonAhora(),
+      },
+      { rumbo: 0, altitud: altura, velocidad: null, gases: null },
+      DT,
+      memoria,
+    );
+    modelo.step(DT, { ...neutralControls(), tren, throttle: gas, aileron: m.aileron, elevator: m.elevator, automatico: true });
+  }
+  return { verdadera: s.airspeed, altura: s.position.y };
+}
+
+/*
+ * **La tabla contra el modelo, en toda la flota y a cada nivel que puede
+ * elegir el plan** (ADR 0037, enmienda H319): los de la tabla de la OACI en
+ * los dos sentidos, desde el primero —tres mil pies con instrumentos, mil
+ * quinientos a la vista— hasta el techo de su ficha (`cruceroDelPlan`).
+ *
+ * «El Chaco a estima» midió en el navegador 168 nudos ni a fondo a 17.000 ft
+ * con el JAZ 40, donde la tabla decía 181, y el reloj llegó a cero 4,5
+ * minutos antes que el río. No era la tabla: el banco escribía la posición
+ * del tren en vez de pedirlo, el tren volvía a salir y el avión cruzó el
+ * Chaco con las patas fuera. Con ellas, el modelo da esos 168 a fondo; sin
+ * ellas, 192. Lo que se prueba aquí es lo que el plan cuenta: que con el gas
+ * de la tabla el avión va a la velocidad de la tabla, en todos y en todos sus
+ * niveles.
+ */
+describe("la tabla de crucero contra el modelo", () => {
+  it.each(AIRCRAFT.filter((x) => !x.helicoptero).map((a) => a.id))(
+    "el %s, a cada nivel del plan, va con el gas de la tabla a la de la tabla",
+    (id) => {
+      const a = de(id);
+      const visual = a.reglasDeVuelo === "visual";
+      const tren = a.trenRetractil ? 0 : 1;
+      const niveles = [...new Set([...nivelesDelSentido(90, visual), ...nivelesDelSentido(270, visual)])]
+        .filter((n) => n >= (visual ? 1500 : 3000) && n * PIE <= a.alturaDeCrucero + 1)
+        .sort((x, y) => x - y);
+      expect(niveles.length, id).toBeGreaterThan(3);
+      for (const pies of niveles) {
+        const altura = pies * PIE;
+        const tabla = velocidadDeCrucero(a, { altura, tren });
+        const gas = gasQueSostiene(a, { altura, verdadera: tabla, flaps: 0, tren, pendiente: 0 });
+        expect(gas, `${id} a ${pies} ft`).not.toBeNull();
+        const r = sostenido(a, altura, tabla, gas!, tren, 90);
+        const que = `${id} a ${pies} ft: la tabla ${(tabla / NUDO).toFixed(1)} kt con gas ${gas!.toFixed(3)}, el modelo ${(r.verdadera / NUDO).toFixed(1)}`;
+        // Un 1 %: dos nudos en una avioneta, cuatro en un reactor.
+        expect(Math.abs(r.verdadera - tabla) / tabla, que).toBeLessThan(0.01);
+        expect(Math.abs(r.altura - altura), que).toBeLessThan(30);
+      }
+    },
+  );
+
+  it("el JAZ 40 a 17.000 ft, el nivel del Chaco: la tabla con nueve décimos de gas, y a fondo más; con el tren fuera, ni a fondo", () => {
+    const a = de("jaz-40");
+    const altura = 17000 * PIE;
+    const tabla = velocidadDeCrucero(a, { altura, tren: 0 });
+    expect(tabla / NUDO).toBeGreaterThan(180);
+    const gas = gasQueSostiene(a, { altura, verdadera: tabla, flaps: 0, tren: 0, pendiente: 0 })!;
+    expect(gas).toBeLessThan(0.92);
+    const limpio = sostenido(a, altura, tabla, 1, 0, 300);
+    expect(limpio.verdadera / NUDO).toBeGreaterThan(188);
+    // Lo que midió el banco con el tren fuera: 168.
+    const conPatas = sostenido(a, altura, tabla, 1, 1, 300);
+    expect(conPatas.verdadera / NUDO).toBeLessThan(171);
+    expect(conPatas.verdadera / NUDO).toBeGreaterThan(165);
   });
 });
