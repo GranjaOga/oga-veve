@@ -646,14 +646,19 @@ export const RELEVO_EN_CABEZA = 30;
  * Ni el desierto inventado: una garza blanca sobre las dunas sería un error
  * que se ve desde el aire, y las de un desierto de costa —gaviotas, cormoranes
  * en la orilla, algún buitre arriba— no están escritas.
+ *
+ * Ni el glaciar inventado, que está a cincuenta y cuatro grados sur: las de un
+ * fiordo fueguino —el cóndor sobre las aristas, el cauquén en la vega— no
+ * están escritas.
  */
 export function regionDe(
   escenario: Pick<Scenario, "pais" | "aerodrome"> & {
     readonly isla?: unknown;
     readonly desierto?: unknown;
+    readonly glaciar?: unknown;
   },
 ): Region | null {
-  if (escenario.isla || escenario.desierto) return null;
+  if (escenario.isla || escenario.desierto || escenario.glaciar) return null;
   const origen = escenario.aerodrome?.origin;
   if (origen && enCanarias(origen)) return "canarias";
   if (escenario.pais === "py" || escenario.pais === "inventado") return "paraguay";

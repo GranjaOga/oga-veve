@@ -86,6 +86,7 @@ export const DE_CADA_CAMPO: Readonly<Record<string, DeUnCampo>> = {
   chaco: { tinta: "inventado", paisaje: "cactus" },
   "isla-yvyty": { tinta: "inventado", paisaje: "volcan" },
   "desierto-yvykuity": { tinta: "inventado", paisaje: "erg" },
+  "glaciar-royrupa": { tinta: "inventado", paisaje: "glaciar" },
   "tenerife-norte": { tinta: "canarias", paisaje: "teide" },
   "tenerife-sur": { tinta: "canarias", paisaje: "vela" },
   "la-palma": { tinta: "canarias", paisaje: "observatorio" },

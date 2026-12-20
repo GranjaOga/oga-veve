@@ -53,6 +53,7 @@ import type { Mano } from "./circuito";
 import { deFrente, type Meteo } from "./meteo";
 import type { IslaInventada } from "./isla-inventada";
 import type { DesiertoInventado } from "./desierto-inventado";
+import type { GlaciarInventado } from "./glaciar-inventado";
 
 export interface TerrainBand {
   /** Altitud a la que empieza la banda, en metros. */
@@ -179,6 +180,20 @@ export interface Scenario {
    * `DESIERTO_YVYKUITY`.
    */
   desierto?: DesiertoInventado;
+  /**
+   * **El glaciar inventado y su cordillera**, si este escenario es uno: el
+   * relieve y el color salen de `glaciar-inventado.ts` —circos, aristas y
+   * horns, la lengua con sus morrenas, el valle en U y el sandur—. Ver
+   * `GLACIAR_ROYRUPA`.
+   */
+  glaciar?: GlaciarInventado;
+  /**
+   * **Bajo qué cielo está**, si no es el de su aeródromo ni el de Asunción: el
+   * sol, la noche y la luz cocida en el relieve se miran desde aquí. Solo lo
+   * lleva un inventado que no puede vivir a veinticinco grados sur sin
+   * falsear lo que enseña. Ver `sitioDelCielo` y `GLACIAR_ROYRUPA`.
+   */
+  cielo?: { readonly lat: number; readonly lon: number };
   bands: readonly TerrainBand[];
   water: number;
   /** Color del rebote del suelo para el relleno hemisférico. */
@@ -748,6 +763,251 @@ export const DESIERTO_YVYKUITY: Scenario = {
   // La de los demás inventados, que viven bajo el mismo cielo: trece grados
   // oeste. Con 200° verdaderos, 213° magnéticos: la 21 y la 03.
   magneticVariation: 13,
+};
+
+/**
+ * Glaciar Ro'yrupa — un glaciar de valle con su cordillera, **inventados**.
+ *
+ * El tercero de los inventados que pide el issue #14, el glaciar y la
+ * cordillera seria juntos: un glaciar de valle no existe sin la cordillera que
+ * lo alimenta. «Ro'yrupa» es como llama al glaciar la Wikipedia en guaraní, la
+ * Vikipetã —*ro'y*, frío, y *rupa*, lecho—, igual que «Yvyty» es el cerro y
+ * «Yvyku'ity» el arenal. No es el nombre de ningún sitio.
+ *
+ * **No vive bajo el cielo de Asunción**, como los otros inventados. A
+ * veinticinco grados sur los Andes están en la diagonal árida, y ahí no hay
+ * glaciares de valle: la nieve permanente no empieza hasta los seis mil cien
+ * metros (Lliboutry, USGS Professional Paper 1386-I, 1998, p. I127). Ponerle
+ * una lengua de hielo bajo ese cielo enseñaría un sitio que no existe en
+ * ninguna parte del mundo. Así que va donde los glaciares de valle bajan hasta
+ * el mar: a cincuenta y cuatro grados y medio sur, bajo el cielo de la
+ * cordillera Darwin, en Tierra del Fuego, con su sol, su viento del oeste, su
+ * frío de verano y su declinación. Ver el ADR 0038, enmienda H312.
+ *
+ * Lo que se enseña dentro es lo de siempre —el viento, el circuito, la toma— y
+ * lo que trae de nuevo es lo que trae una cordillera con hielo:
+ *
+ * - **Cómo se lee un glaciar desde el aire**: el circo, las aristas y los
+ *   horns, la lengua con la nieve arriba y el hielo gris abajo, las morrenas,
+ *   el valle en U y el lago donde acaba. Ver `glaciar-inventado.ts`.
+ * - **El viento que baja por el valle.** Los oestes de Tierra del Fuego, que
+ *   el valle encauza, y el que baja del hielo, que va al mismo sitio: la
+ *   pista corre a lo largo del valle, de cara a los dos.
+ * - **La montaña de verdad**: aristas de mil quinientos a dos mil metros y
+ *   horns de dos mil trescientos a tres y pico kilómetros de la pista.
+ *
+ * Sin indicativo OACI, como los otros inventados: inventarse uno es
+ * inventarse el de alguien. Y sin aves: las de Paraguay no viven aquí, y las
+ * de un fiordo fueguino no están escritas.
+ */
+export const GLACIAR_ROYRUPA: Scenario = {
+  id: "glaciar-royrupa",
+  nameKey: "scenario.glaciarRoyrupa.name",
+  pais: "inventado",
+  // Bajo el cielo de la cordillera Darwin: el sol de mediodía a cincuenta y
+  // ocho grados en diciembre y a doce en junio, y los días largos del verano
+  // austral. Ver `sitioDelCielo`.
+  cielo: { lat: -54.6, lon: -69.5 },
+  // Los oestes, del oessudoeste, que el valle encauza: lo de siempre en el
+  // canal Beagle. Y el verano fueguino: nueve grados y medio de media en enero
+  // en Ushuaia, con el aire húmedo.
+  vientoDominante: { vientoDe: 250, vientoKt: 14, temp: 10, rocio: 5 },
+  seed: 20261220,
+  size: 14000,
+  segments: 384,
+  // El horn más alto: para quien divide por esto, como la vegetación.
+  reliefHeight: 2300,
+  reliefScale: 1,
+  ridgeMix: 0,
+  waterLevel: 2,
+  riverWidth: 0,
+  glaciar: {
+    costa: 6500,
+    // Las de la cordillera Darwin, que van de 650 a 1.100 m, más bajas al
+    // oeste, donde nieva más (Reynhout y otros, Quaternary Research, 2021).
+    lineaDeEquilibrio: 750,
+    // El de la lenga en Tierra del Fuego: unos seiscientos metros (Barrera y
+    // otros, Journal of Vegetation Science 11, 2000).
+    limiteDelBosque: 600,
+    // De la cabecera del circo, al oeste, al fiordo, al este: el valle baja
+    // hacia el 080 y la pista corre a lo largo de él.
+    eje: [
+      [-3600, 700],
+      [-2600, 520],
+      [-1500, 320],
+      [-400, 200],
+      [1000, 0],
+      [3000, -350],
+      [5000, -700],
+      [7600, -1160],
+    ],
+    // El fondo de roca: el escalón bajo la cascada, la cubeta del lago,
+    // excavada bajo el nivel del mar, la morrena y el sandur, que baja al
+    // fiordo.
+    fondo: [
+      [0, 900],
+      [600, 860],
+      [1200, 760],
+      [1700, 620],
+      [2000, 500],
+      [2300, 280],
+      [2700, 130],
+      [3100, 20],
+      [3300, -25],
+      [4150, -25],
+      [4400, 22],
+      [4750, 40],
+      [5500, 34],
+      [6500, 27],
+      [7500, 19],
+      [8400, 9],
+      [8900, 2],
+      [9300, -8],
+      [10500, -40],
+      [12000, -60],
+    ],
+    anchoDelFondo: [
+      [0, 700],
+      [700, 600],
+      [1300, 450],
+      [2300, 380],
+      [3300, 450],
+      [4300, 650],
+      [4800, 1100],
+      [5600, 1600],
+      [6500, 1900],
+      [8000, 2050],
+      [9100, 2200],
+      [11800, 2500],
+    ],
+    lengua: {
+      // La lengua en el eje: de la cuenca de neviza a mil ochenta metros a la
+      // cascada de seracs sobre el escalón, y el frente a cincuenta metros
+      // sobre el lago, donde se parte en témpanos.
+      superficie: [
+        [0, 1080],
+        [600, 1000],
+        [1200, 900],
+        [1700, 770],
+        [2000, 660],
+        [2300, 440],
+        [2700, 310],
+        [3100, 170],
+        [3300, 50],
+      ],
+      frente: 3300,
+      // Cóncava arriba, donde se acumula la nieve, y abombada abajo, donde se
+      // funde más por los bordes que por el centro.
+      abombado: [
+        [0, -15],
+        [1500, 0],
+        [2400, 30],
+        [3300, 40],
+      ],
+      cascada: [2000, 2300],
+    },
+    morrenas: {
+      // Donde llegaba el hielo en su máximo: igual que hoy arriba y bastante
+      // más alto abajo, porque la lengua ha adelgazado; y luego por las
+      // orillas del lago hasta la frontal.
+      laterales: [
+        [1800, 760],
+        [2400, 480],
+        [3000, 290],
+        [3300, 170],
+        [3800, 115],
+        [4300, 80],
+        [4450, 72],
+      ],
+      frontal: 4450,
+      altoDeLaFrontal: 32,
+    },
+    // El río sale del lago por el portillo de la morrena y corre por el lado
+    // norte del sandur, lejos de la pista.
+    rio: [
+      [4300, -150],
+      [5200, -500],
+      [6500, -900],
+      [8000, -1000],
+      [9000, -900],
+    ],
+    aristas: [
+      // La del norte, que baja hacia el fiordo.
+      [
+        [-5000, -1500, 1900],
+        [-3500, -1900, 1700],
+        [-2000, -2100, 1550],
+        [-400, -2400, 1600],
+        [1300, -3000, 1450],
+        [3000, -3600, 1250],
+        [4800, -4000, 1000],
+        [6000, -4200, 650],
+      ],
+      // La del sur.
+      [
+        [-5000, 2800, 1800],
+        [-3400, 3100, 1750],
+        [-1700, 2800, 1600],
+        [100, 2900, 1550],
+        [1900, 3000, 1350],
+        [3700, 2800, 1150],
+        [5200, 2600, 900],
+        [6200, 2400, 600],
+      ],
+      // Y la de la cabecera, que cierra el circo por el oeste.
+      [
+        [-5000, -1500, 1900],
+        [-5500, 600, 1950],
+        [-5000, 2800, 1800],
+      ],
+    ],
+    horns: [
+      // El grande, en la esquina de la cabecera, donde se juntan tres circos.
+      // Se levanta trescientos y pico metros sobre sus aristas, que es lo que
+      // hace que se lea como una pirámide y no como un bulto de la cresta.
+      [-5100, -1200, 2300, 15],
+      // Y otros dos en las aristas de los lados.
+      [-2600, -2300, 2050, 40],
+      [-3000, 3000, 2100, 0],
+    ],
+    // Los circos colgados de la pared norte miran al sur, que en este
+    // hemisferio es la sombra, y guardan su hielo; el de la pared sur mira al
+    // norte, al sol de mediodía, y está pelado.
+    circos: [
+      { x: -1300, z: -1650, radio: 650, fondo: 980, boca: 175, hielo: true },
+      { x: 700, z: -2050, radio: 600, fondo: 900, boca: 170, hielo: true },
+      { x: -1000, z: 2350, radio: 600, fondo: 950, boca: 355, hielo: false },
+    ],
+  },
+  // Las bandas no pintan el glaciar —lo pinta `pintarGlaciar`—, pero las
+  // leen la ficha del hangar y la carta: el fondo del fiordo, el sandur, el
+  // bosque, la estepa de altura, la roca y la nieve.
+  bands: [
+    { from: -300, colour: 0x3c5a5c },
+    { from: 2, colour: 0x8d8b85 },
+    { from: 12, colour: 0x2f3f27 },
+    { from: 600, colour: 0x5f6141 },
+    { from: 850, colour: 0x4a4a4d },
+    { from: 1300, colour: 0xc9d0d6 },
+  ],
+  // El agua de un fiordo con glaciares: verdosa y lechosa de la harina de
+  // roca que trae el hielo.
+  water: 0x4d7a7e,
+  fill: 0x6a6f66,
+  // Cielo húmedo y frío, de un azul más pálido que el del desierto.
+  sky: { horizon: 0xcfd8de, zenith: 0x4b7db4 },
+  fog: { colour: 0xc8d1d7, density: 0.00004 },
+  // En el sandur, a treinta metros, a lo largo del valle y de cara al viento:
+  // donde la pondría cualquiera, porque es lo único llano en kilómetros y lo
+  // único que no se inunda. Mil cien por treinta: caben la avioneta, el
+  // biplano, el bimotor de pistón y el Twin Otter, que es el avión de las
+  // pistas cortas de montaña; el JAZ 60 pide 1.203 m y no cabe. Y el firme
+  // oscuro en su franja clara, como la isla y el desierto.
+  runway: { x: 2450, z: 100, heading: 260, length: 1100, width: 30, firme: 0x4a4744 },
+  // La de la cordillera Darwin: doce grados y un tercio al este en diciembre de
+  // 2026 (WMM2025, NOAA). Este, así que se resta: 260° verdaderos son 248°
+  // magnéticos, la 25 y la 07.
+  magneticVariation: -12,
 };
 
 /**
@@ -2917,6 +3177,7 @@ export const SCENARIOS: readonly Scenario[] = [
   CHACO,
   ISLA_YVYTY,
   DESIERTO_YVYKUITY,
+  GLACIAR_ROYRUPA,
   YVYTU_RAPE,
   PETTIROSSI,
   GUARANI,

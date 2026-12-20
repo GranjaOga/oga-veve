@@ -357,6 +357,7 @@ export const ES_PY = {
   "scenario.chaco.name": "Llanura del Chaco",
   "scenario.islaYvyty.name": "Isla Yvyty",
   "scenario.desiertoYvykuity.name": "Desierto Yvyku'ity",
+  "scenario.glaciarRoyrupa.name": "Glaciar Ro'yrupa",
   "scenario.tenerife.name": "Tenerife Norte",
   "scenario.laPalma.name": "La Palma",
   "scenario.tenerifeSur.name": "Tenerife Sur",

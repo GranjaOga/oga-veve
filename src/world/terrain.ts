@@ -78,6 +78,14 @@ import {
   type DesiertoInventado,
   type Piezas,
 } from "./desierto-inventado";
+import {
+  piezasDelGlaciar,
+  piezasVacias as piezasVaciasDelGlaciar,
+  pintarGlaciar,
+  prepararGlaciar,
+  type GlaciarInventado,
+  type Piezas as PiezasDelGlaciar,
+} from "./glaciar-inventado";
 import { esAguaDeCasa } from "./agua-de-casa";
 import { mallarConDetalle } from "./malla-lejana";
 import {
@@ -2500,6 +2508,11 @@ export class Terrain {
         smoothFalloff(largo, runway.length / 2 + 60, runway.length / 2 + 110)
       );
     };
+    // El glaciar inventado tampoco: ver `pintarGlaciar`.
+    const glaciar = this.scenario.glaciar;
+    const glaciarPreparado = glaciar ? prepararGlaciar(glaciar, this.scenario.seed) : null;
+    const piezasDelHielo = piezasVaciasDelGlaciar();
+    const guardadasDelHielo = PIEZAS_DEL_GLACIAR.get(heights);
     /** Y la explanada del desierto, más ancha: ver `pintarDesierto`. */
     const explanadaEn = (x: number, z: number): number => {
       const dx = x - runway.x;
@@ -2546,6 +2559,30 @@ export class Terrain {
             x,
             z,
             this.slopeAt(row, col),
+            variation,
+            this.sunlightAt(row, col, sun),
+            franjaEn(x, z),
+            explanadaEn(x, z),
+            tint,
+          );
+          colours[index * 3] = tint.r;
+          colours[index * 3 + 1] = tint.g;
+          colours[index * 3 + 2] = tint.b;
+          continue;
+        }
+        if (glaciarPreparado) {
+          const x = positions[index * 3]!;
+          const z = positions[index * 3 + 2]!;
+          if (guardadasDelHielo) leerPiezasDelGlaciar(guardadasDelHielo, index, piezasDelHielo);
+          else piezasDelGlaciar(glaciarPreparado, x, z, piezasDelHielo);
+          // La cota, la de la malla: la pista la ha allanado.
+          piezasDelHielo.altura = height;
+          pintarGlaciar(
+            glaciarPreparado,
+            piezasDelHielo,
+            x,
+            z,
+            this.cuestaAt(row, col),
             variation,
             this.sunlightAt(row, col, sun),
             franjaEn(x, z),
@@ -3109,7 +3146,17 @@ export class Terrain {
   }
 
   /** Pendiente aproximada, 0 llano, 1 muy inclinado. */
-  private slopeAt(row: number, col: number): number {
+  /**
+   * La cuesta en un nudo, m por m y **sin tope**. `slopeAt` se satura a los
+   * treinta y dos grados, que en una llanura es todo lo que hace falta; en una
+   * cordillera hay que distinguir una ladera que sujeta la nieve de una pared
+   * que no. Ver `pintarGlaciar`.
+   */
+  private cuestaAt(row: number, col: number): number {
+    return this.slopeAt(row, col, Infinity);
+  }
+
+  private slopeAt(row: number, col: number, tope = 1): number {
     const max = this.resolution - 1;
     const left =
       this.heights[row * this.resolution + clampInt(col - 1, 0, max)] ?? 0;
@@ -3120,7 +3167,7 @@ export class Terrain {
     const down =
       this.heights[clampInt(row + 1, 0, max) * this.resolution + col] ?? 0;
     const gradient = Math.hypot(right - left, down - up) / (2 * this.step);
-    return Math.min(1, gradient * 1.6);
+    return tope === Infinity ? gradient : Math.min(tope, gradient * 1.6);
   }
 }
 
@@ -3191,6 +3238,7 @@ function desdeRelieve(scenario: Scenario): Float32Array {
 function generarHeightfield(scenario: Scenario): Float32Array {
   if (scenario.isla) return generarIsla(scenario, scenario.isla);
   if (scenario.desierto) return generarDesierto(scenario, scenario.desierto);
+  if (scenario.glaciar) return generarGlaciar(scenario, scenario.glaciar);
   const resolution = scenario.segments + 1;
   const heights = new Float32Array(resolution * resolution);
   const noise = new ValueNoise2D(scenario.seed);
@@ -3280,6 +3328,56 @@ function generarDesierto(scenario: Scenario, desierto: DesiertoInventado): Float
  * el terreno.
  */
 const PIEZAS_DEL_DESIERTO = new WeakMap<Float32Array, Float32Array>();
+
+/**
+ * El relieve del glaciar inventado y su cordillera, igual que el del desierto:
+ * el mismo recorrido de nudos, guardando las piezas para pintarlas sin volver
+ * a hacer la cuenta. Ver `glaciar-inventado.ts`.
+ */
+function generarGlaciar(scenario: Scenario, glaciar: GlaciarInventado): Float32Array {
+  const resolution = scenario.segments + 1;
+  const heights = new Float32Array(resolution * resolution);
+  const preparado = prepararGlaciar(glaciar, scenario.seed);
+  const step = scenario.size / scenario.segments;
+  const half = scenario.size / 2;
+  const guardadas = new Float32Array(resolution * resolution * PIEZAS_POR_NUDO_DEL_GLACIAR);
+  const piezas = piezasVaciasDelGlaciar();
+  for (let row = 0; row < resolution; row++) {
+    const z = -half + row * step;
+    for (let col = 0; col < resolution; col++) {
+      const x = -half + col * step;
+      const i = row * resolution + col;
+      piezasDelGlaciar(preparado, x, z, piezas);
+      heights[i] = piezas.altura;
+      const k = i * PIEZAS_POR_NUDO_DEL_GLACIAR;
+      guardadas[k] = piezas.hielo;
+      guardadas[k + 1] = piezas.eje;
+      guardadas[k + 2] = piezas.lado;
+      guardadas[k + 3] = piezas.morrena;
+      guardadas[k + 4] = piezas.recorte;
+      guardadas[k + 5] = piezas.sandur;
+      guardadas[k + 6] = piezas.cauce;
+      guardadas[k + 7] = piezas.vega;
+      guardadas[k + 8] = piezas.costa;
+    }
+  }
+  PIEZAS_DEL_GLACIAR.set(heights, guardadas);
+  return heights;
+}
+const PIEZAS_DEL_GLACIAR = new WeakMap<Float32Array, Float32Array>();
+const PIEZAS_POR_NUDO_DEL_GLACIAR = 9;
+function leerPiezasDelGlaciar(guardadas: Float32Array, i: number, p: PiezasDelGlaciar): void {
+  const k = i * PIEZAS_POR_NUDO_DEL_GLACIAR;
+  p.hielo = guardadas[k]!;
+  p.eje = guardadas[k + 1]!;
+  p.lado = guardadas[k + 2]!;
+  p.morrena = guardadas[k + 3]!;
+  p.recorte = guardadas[k + 4]!;
+  p.sandur = guardadas[k + 5]!;
+  p.cauce = guardadas[k + 6]!;
+  p.vega = guardadas[k + 7]!;
+  p.costa = guardadas[k + 8]!;
+}
 const PIEZAS_POR_NUDO = 6;
 
 function guardarPiezas(guardadas: Float32Array, i: number, p: Piezas): void {
