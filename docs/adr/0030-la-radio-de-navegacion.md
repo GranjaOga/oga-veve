@@ -3807,6 +3807,30 @@ columna y el subtítulo se quedaba sin fila). Con el dedo, el freno de pulgar, q
 no cuenta en el alto de la columna. `carteles` lo mira ya con lo que se lee
 encendido.
 
+**Y el cartel del cinturón no lo tapa lo que se lee, y Firefox 98 también va a
+0,95 (H311).** De pie con ratón, en 600 × 900 con el JAZ 90, el subtítulo solo
+y la lámpara se ponían encima de la mitad de abajo del cartel, (15, 180)–(56,
+222): el reparto solo contaba lo que se toca, y el cartel no se toca. Ahora
+lleva `data-no-se-tapa` y cuenta como ocupado (`LO_QUE_NO_SE_TAPA`), y
+`carteles` lo enciende donde el avión lo lleva y mira, en las cuatro maneras,
+que nada de lo que se lee le pise un borde: con el código de antes (ef5944f7)
+falla en 600 × 900 y en 680 × 960, la ventana del tramo de 650 a 699, que
+entra en la lista y sale en verde. Contado el cartel, el subtítulo solo
+esperaba: la hoja lo acaba en la columna de mandos, y en la fila de debajo de
+la barra, donde la columna no llega, le quedaban 233 píxeles, cinco líneas que
+llegaban al cronómetro. Al otro lado, y solo si con su hueco no cabe en
+ninguna fila, llega hasta el borde (`huecoAlOtroLado`), y va en (62, 201)–(410,
+268). Y Firefox 98, que no entiende `zoom`, se quedaba a 1: en 600 × 900 el
+aviso caía en (288, 663)–(584, 758), encima de las esferas, que empiezan en
+616. De 600 a 699 va ahora a 0,95 con `transform`, cuya escala lee
+`escalaDe`, y el aviso queda en (87, 202)–(568, 263). Lo mira `npm run
+firefox-98-de-pie`, con el Firefox 98 de verdad, en 600 × 900 y 680 × 960 y
+con la misma `medirLoQueSeLee` de `carteles`: con el código de antes, 8 de 15
+(la escala a 1, el aviso encima del cuadro en dos maneras, el subtítulo
+esperando y, en 680 × 960, encima del cartel); ahora, 15 de 15. `carteles`
+entero sobre una copia fija del último cambio del juego (7d6ce2a8), en el
+puerto 5694 y con la GPU, de 23:58 a 0:20: **1.823 de 1.823**.
+
 ### Las pruebas
 
 `style.test.ts`, `medidas-del-hud.test.ts`, `medir-antes-de-escribir.test.ts`
@@ -3825,7 +3849,8 @@ y las demás que leen la hoja, `DESIGN.md`, los ADR o `carteles`
   una de 500 × 875, que es justo la que no cabía. El corte es uno, como los de
   alto; si hace falta otro, se mide ahí.
 - **Una ventana de escritorio de verdad**, con su barra de título, y Firefox
-  98, que sin `zoom` se queda con lo de antes.
+  98 por debajo de 600 de ancho, que sin `zoom` se queda con lo de antes (de
+  600 a 699 lo mira `firefox-98-de-pie`, H311).
 - **El ajuste de tamaño de los botones** (`--escala-hud`), que se multiplica
   con la escala nueva igual que con las de alto.
 

@@ -186,6 +186,15 @@ const PANTALLAS = [
    * solo pidiéndola con `OGA_PANTALLA`, y así se quedó sin arreglar.
    */
   [500, 800],
+  /*
+   * **Y una del tramo de 650 a 699** (H311). De 600 a 699 el HUD va a 0,95
+   * (H309), y eso se eligió mirando 600 × 900: más pequeño, la tarjeta de la
+   * orden más larga cabía corrida entera al lado de la columna de mandos y el
+   * subtítulo se quedaba sin fila. En lo alto del tramo, la misma escala deja
+   * más ancho al lado de la columna, que es justo lo que la dejaba correrse, y
+   * nadie lo miraba.
+   */
+  [680, 960],
 ];
 
 /*
@@ -1870,6 +1879,8 @@ async function mirarLoQueSeLee(page, donde) {
     const malos = [];
     const perdidos = [];
     const hundidos = [];
+    const cinturon = [];
+    let cinturonMirado = 0;
     for (const estado of [
       "los tres",
       "el aviso y el subtítulo",
@@ -1891,6 +1902,10 @@ async function mirarLoQueSeLee(page, donde) {
       malos.push(...m.malos.map((x) => `${estado}: ${x}`));
       perdidos.push(...m.perdidos.map((x) => `${estado}: ${x}`));
       hundidos.push(...m.hundidos.map((x) => `${estado}: ${x}`));
+      if (m.cinturon) {
+        cinturonMirado++;
+        cinturon.push(...m.cinturon.filter((x) => !x.startsWith("libre")).map((x) => `${estado}: ${x}`));
+      }
     }
     comprobar(
       `${aqui}: con lo más largo que llevan, nada de lo que se lee pisa lo que se toca ni se pisan entre sí`,
@@ -1919,6 +1934,18 @@ async function mirarLoQueSeLee(page, donde) {
       hundidos.join(" · ") || "a la vista en las cuatro maneras",
       "lo que se toca para volar no se va detrás del cuadro porque se encienda algo que se lee",
     );
+    /*
+     * **Y el cartel del cinturón, sin nada encima** (H311), en las cuatro
+     * maneras, donde el avión lo lleva. Más arriba se mira quién está pintado
+     * en su centro; aquí, que nada de lo que se lee le pise ni un borde.
+     */
+    if (cinturonMirado)
+      comprobar(
+        `${aqui}: con lo más largo que llevan, nada de lo que se lee pisa el cartel del cinturón`,
+        cinturon.length === 0,
+        cinturon.join(" · ") || `encendido y libre en las ${cinturonMirado} maneras`,
+        "un cartel que se puede tapar no es un cartel: suena el timbre y no se ve de qué",
+      );
     if (vista === "grande")
       await page.evaluate(async (estaba) => {
         globalThis.__oga?.juegoParaTrazas?.()?.hud?.ponerGrande?.(null);
@@ -2091,8 +2118,18 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
    * avioneta de motor radial, veinte minutos y pico.
    */
   const crono = document.querySelector('[data-hud="cronometro"]');
+  /*
+   * **Y el cartel del cinturón** (H311), encendido en los aviones que lo
+   * llevan, que son los que llevan su interruptor. No se mueve ni espera: lo
+   * que se lee se aparta de él. En tierra ya está encendido; se enciende igual
+   * por si la lección empieza en el aire. De pie con ratón, en 600 × 900 con
+   * el reactor, el subtítulo solo se ponía encima de su mitad de abajo, y la
+   * comprobación de «quién le cae encima», que mira el centro, no lo veía.
+   */
+  const cinturon = document.querySelector('[data-hud="cinturon"]');
+  const cinturonMando = document.querySelector('[data-hud="cinturon-mando"]');
   if (!hud || !aviso || !torre || !hint)
-    return { malos: ["no se encontraron las piezas"], perdidos: [], hundidos: [] };
+    return { malos: ["no se encontraron las piezas"], perdidos: [], hundidos: [], cinturon: null };
   const sinLetras = hud.classList.contains("hud--sin-letras");
   const fila = torre.querySelector('[data-hud="torre-fila"]');
   const avion = torre.querySelector(".torre__quien svg");
@@ -2104,8 +2141,11 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
     senal: senal?.hidden,
     radio: radio ? [radio.hidden, radio.innerHTML] : null,
     crono: crono ? crono.hidden : null,
+    cinturon: cinturon ? cinturon.hidden : null,
   };
   globalThis.__antesDeLaFoto = dejarPuesto ? antes : undefined;
+  const llevaCinturon =
+    !!cinturon && (antes.cinturon === false || (!!cinturonMando && !cinturonMando.hidden));
   const poner = () => {
     hud.classList.toggle("hud--avisando", conAviso);
     aviso.classList.toggle("aviso-hud--visible", conAviso);
@@ -2151,6 +2191,7 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
       if (t && t.textContent !== "20:58") t.textContent = "20:58";
       if (d && d.textContent !== "Filadelfia") d.textContent = "Filadelfia";
     }
+    if (llevaCinturon && cinturon.hidden) cinturon.hidden = false;
   };
   for (let i = 0; i < 5; i++) {
     poner();
@@ -2271,10 +2312,34 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
       ];
     });
   /*
+   * El cartel del cinturón: que se vea, y que no tenga encima nada de lo que
+   * se lee, aunque sea un borde. `null` si el avión no lo lleva: un «no lo
+   * tapa nada» sin cartel encendido no prueba nada.
+   */
+  let tapanElCinturon = null;
+  if (llevaCinturon) {
+    tapanElCinturon = [];
+    if (!seVe(cinturon)) tapanElCinturon.push("no se ve");
+    else {
+      const c = cinturon.getBoundingClientRect();
+      for (const [que, el] of leidos) {
+        const r = el.getBoundingClientRect();
+        if (pisa(c, r))
+          tapanElCinturon.push(
+            `${que} encima, en (${Math.round(r.left)},${Math.round(r.top)})–(${Math.round(r.right)},${Math.round(r.bottom)})`,
+          );
+      }
+      if (!tapanElCinturon.length)
+        tapanElCinturon.push(
+          `libre en (${Math.round(c.left)},${Math.round(c.top)})–(${Math.round(c.right)},${Math.round(c.bottom)})`,
+        );
+    }
+  }
+  /*
    * Con `dejarPuesto`, sin quitar, para sacar la foto de cómo quedó; la
    * medida siguiente vuelve a ponerlo y lo deja como estaba antes de la foto.
    */
-  if (dejarPuesto) return { malos, perdidos, hundidos };
+  if (dejarPuesto) return { malos, perdidos, hundidos, cinturon: tapanElCinturon };
   // Y todo como estaba, para la vista siguiente.
   hud.classList.remove("hud--avisando");
   aviso.classList.remove("aviso-hud--visible");
@@ -2286,7 +2351,8 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
   if (senal) senal.hidden = antes.senal;
   if (radio && antes.radio) [radio.hidden, radio.innerHTML] = antes.radio;
   if (crono && antes.crono !== null) crono.hidden = antes.crono;
-  return { malos, perdidos, hundidos };
+  if (cinturon && antes.cinturon !== null) cinturon.hidden = antes.cinturon;
+  return { malos, perdidos, hundidos, cinturon: tapanElCinturon };
 }
 
 async function medirAvisoYLampara() {
