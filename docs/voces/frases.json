@@ -27711,5 +27711,173 @@
       "use_speaker_boost": true,
       "speed": 0.8
     }
+  },
+  {
+    "id": "mission.cruzar.presenta",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "Hoy cruzamos a Tenerife Sur con el alisio fuerte, y la isla está en el medio. Hay tres caminos: por arriba de todo, por la costa sobre el mar, o bajito por la ladera de abajo del viento. Mirá el dibujo y elegí antes de despegar.",
+    "para": "misión Cruzar la cumbre, la instructora: al empezar en Los Rodeos: tres caminos a Tenerife Sur con el alisio fuerte; mirar el dibujo y elegir en tierra",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    }
+  },
+  {
+    "id": "mission.cruzar.tripulacion.presenta",
+    "voz": "tierra-canarias",
+    "idioma": "es-PY",
+    "texto": "Alisio del cero tres cero, diecisiete nudos. Inversión a cinco mil pies. Cruce por encima, por la costa o por la ladera de sotavento.",
+    "para": "misión Cruzar la cumbre, la voz de tierra de Canarias, en el peldaño de cabina: al empezar en Los Rodeos: tres caminos a Tenerife Sur con el alisio fuerte; mirar el dibujo y elegir en tierra",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.75
+    }
+  },
+  {
+    "id": "mission.cruzar.arriba",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "Vamos por encima de la cumbre y de la capa del alisio. Fijate en el variómetro: el aire sube y baja despacito, liso. Es la onda de la montaña. Buen camino.",
+    "para": "misión Cruzar la cumbre, la instructora: al cruzar la isla por encima de la inversión: el aire sube y baja liso, es la onda; se felicita",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    }
+  },
+  {
+    "id": "mission.cruzar.tripulacion.arriba",
+    "voz": "tierra-canarias",
+    "idioma": "es-PY",
+    "texto": "Por encima de la inversión. Aire liso, en la onda.",
+    "para": "misión Cruzar la cumbre, la voz de tierra de Canarias, en el peldaño de cabina: al cruzar la isla por encima de la inversión: el aire sube y baja liso, es la onda; se felicita",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.75
+    }
+  },
+  {
+    "id": "mission.cruzar.lado",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "Por la costa, sobre el mar. Es más largo, pero lejos de la ladera el aire va tranquilo. Bien pensado.",
+    "para": "misión Cruzar la cumbre, la instructora: al cruzar por la costa, sobre el mar: más largo y tranquilo; se felicita",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    }
+  },
+  {
+    "id": "mission.cruzar.tripulacion.lado",
+    "voz": "tierra-canarias",
+    "idioma": "es-PY",
+    "texto": "Por la costa, sobre el mar. Aire tranquilo.",
+    "para": "misión Cruzar la cumbre, la voz de tierra de Canarias, en el peldaño de cabina: al cruzar por la costa, sobre el mar: más largo y tranquilo; se felicita",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.75
+    }
+  },
+  {
+    "id": "mission.cruzar.meneo",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "Esto que se menea es el aire del alisio, que cae por la ladera y se revuelve abajo, del lado de abajo del viento. Tranquilo: apretá el cinturón y salí hacia el mar, o subí por encima de la capa.",
+    "para": "misión Cruzar la cumbre, la instructora: cuando el salto de la ladera de abajo del viento sacude: qué es y qué se hace, con calma",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    }
+  },
+  {
+    "id": "mission.cruzar.tripulacion.meneo",
+    "voz": "tierra-canarias",
+    "idioma": "es-PY",
+    "texto": "Turbulencia a sotavento, debajo de la inversión. Nos apartamos de la ladera.",
+    "para": "misión Cruzar la cumbre, la voz de tierra de Canarias, en el peldaño de cabina: cuando el salto de la ladera de abajo del viento sacude: qué es y qué se hace, con calma",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.75
+    }
+  },
+  {
+    "id": "mission.cruzar.salio",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "¡Muy bien! Saliste del meneo: lejos de la ladera el aire se calma. Apartarse o volverse también es ganar.",
+    "para": "misión Cruzar la cumbre, la instructora: tras el meneo, al subir por encima de la capa o salir al mar: se felicita, volverse también es ganar",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    }
+  },
+  {
+    "id": "mission.cruzar.tripulacion.salio",
+    "voz": "tierra-canarias",
+    "idioma": "es-PY",
+    "texto": "Fuera de la turbulencia. Aire tranquilo.",
+    "para": "misión Cruzar la cumbre, la voz de tierra de Canarias, en el peldaño de cabina: tras el meneo, al subir por encima de la capa o salir al mar: se felicita, volverse también es ganar",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.75
+    }
+  },
+  {
+    "id": "mission.cruzar.cierre",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "¡Llegamos a Tenerife Sur! El viento fue el mismo por los tres caminos; lo que cambia es el aire que encontrás en cada uno. Elegir el camino también es volar.",
+    "para": "misión Cruzar la cumbre, la instructora: en Tenerife Sur: el viento fue el mismo por los tres caminos, lo que cambia es el aire",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    }
+  },
+  {
+    "id": "mission.cruzar.tripulacion.cierre",
+    "voz": "tierra-canarias",
+    "idioma": "es-PY",
+    "texto": "En Tenerife Sur. Cruce de la isla, completado.",
+    "para": "misión Cruzar la cumbre, la voz de tierra de Canarias, en el peldaño de cabina: en Tenerife Sur: el viento fue el mismo por los tres caminos, lo que cambia es el aire",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.75
+    }
   }
 ]
