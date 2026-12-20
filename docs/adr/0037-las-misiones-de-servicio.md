@@ -632,14 +632,15 @@ la onda y la ladera, y las ges.
 
 | Camino | Volado | Salto (σ_w) | Rotor | Meneo entero (σ) | La onda | Las ges | Lo que dijo la misión |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Por arriba**, a 6500 ft | 45,7 km, 493 muestras | **0** en toda la recta | 0 | 0 en 21 de 23 tramos; 0,65 y 0,40 al pasar la loma de 1202 m, a 767 m de ella | de −0,84 a +0,43 m/s | de 0,77 a 1,09 | cruzó la raya por arriba (1979 m sobre 950 m de suelo) y felicitó |
-| **Por el lado**, sobre el mar a 1500 ft | 57,5 km, 660 | **0** sobre el mar; 0,10 al salir por Santa Cruz | 0 | 0,31 sobre el mar; de 0,77 a 1,34 al salir por encima de Santa Cruz | de −0,17 a +0,22 | de 0,52 a 1,59 | cruzó por el lado (455 m, sobre el mar) y felicitó |
-| **Bajo**, a mil pies de la ladera | 43,7 km, 512 | **de 0,30 a 0,59** en el valle de Güímar (km 8 a 12) y **de 1,24 a 1,29** en las faldas de encima de Granadilla (km 30 a 34); 41 muestras por encima de lo ligero | 0 | **de 1,38 a 1,89** en todos los tramos | de −1,10 a +0,43 | de 0,33 a 1,74 | explicó el meneo a los 127 s (0,49 m/s), cruzó bajo (1267 m sobre 892) sin decirlo y, al subir a 6500 ft, felicitó la salida |
+| **Por arriba**, a 6500 ft | 45,7 km, 491 muestras | **0** en toda la recta | 0 | 0 en 21 de 23 tramos; 0,70 y 0,40 al pasar la loma de 1202 m, a 767 m de ella | de −0,84 a +0,43 m/s | de 0,73 a 1,12 | cruzó la raya por arriba (1979 m sobre 948 m de suelo) y felicitó |
+| **Por el lado**, sobre el mar a 1500 ft | 57,5 km, 663 | **0** sobre el mar; 0,10 al salir por Santa Cruz | 0 | 0,31 sobre el mar; de 0,77 a 1,53 al salir por encima de Santa Cruz | de −0,17 a +0,22 | de 0,77 a 1,24 casi siempre; de 0,44 a 1,48 en los últimos doce kilómetros | cruzó por el lado (456 m, sobre el mar) y felicitó |
+| **Bajo**, a mil pies de la ladera | 43,7 km, 511 | **de 0,28 a 0,60** en el valle de Güímar (km 8 a 14) y **de 1,15 a 1,29** en las faldas de encima de Granadilla (km 30 a 34); 42 muestras por encima de lo ligero | 0 | **de 1,39 a 1,89** en todos los tramos | de −1,09 a +0,43 | **de 0,17 a 1,58**; 0,17 al pasar la loma, con la ladera subiendo 2,6 m/s y la onda bajando 1,0 | explicó el meneo a los 127 s (0,49 m/s), cruzó bajo (1261 m sobre 893) sin decirlo y, al subir a 6500 ft, felicitó la salida |
 
 Los kilómetros, desde donde empieza cada camino: la recta, a 2,7 km de Los
-Rodeos (el valle de Güímar queda así de 12,7 a 14,7 km del campo, y las
-faldas de Granadilla, de 32,7 a 36,7). **15 de 15** comprobaciones y ningún
-error en las páginas.
+Rodeos (el valle de Güímar queda así de 10,7 a 16,7 km del campo, y las
+faldas de Granadilla, de 32,7 a 36,7). Dos tiradas, iguales en el aire; la
+tabla es la segunda, con las ges ya sin los arranques de cada tramo. **15 de
+15** comprobaciones en las dos y ningún error en las páginas.
 
 Lo que dice:
 
@@ -663,12 +664,12 @@ Lo que dice:
 - **Rotor, ninguno** en los tres, como en la H255 a la H262: con este día y
   este relieve, lo que sacude a sotavento de Tenerife es el salto de la capa
   de abajo. La misión lo dice así: no nombra el rotor.
-- **Las ges** de por el lado y de bajo llevan dentro los tirones de colocar el
-  avión al principio de cada tramo (cinco tramos por el lado y veintidós
-  bajo): el automático recoge la altura y el rumbo en los primeros segundos.
-  Por arriba, de un solo tramo, son las del aire: de 0,77 a 1,09, al pasar la
-  loma. Las de bajo no se pueden leer como turbulencia sin quitar esos
-  arranques, y no se quitaron.
+- **Las ges**, sin los diez primeros segundos de cada tramo, que son el
+  automático recogiendo el avión recién colocado (en la primera tirada, con
+  ellos, bajo daba de 0,33 a 1,74 y por el lado de 0,52 a 1,59): por arriba,
+  de 0,73 a 1,12; por el lado, de 0,77 a 1,24 casi todo el camino; bajo, de
+  0,17 a 1,58. Bajo los tramos son de dos kilómetros, diecisiete segundos de
+  vuelo después de quitar los diez, y algo del arranque puede quedar dentro.
 - **El día llega**: el alisio del 030 a 17,0 kt y la inversión de diciembre
   en las tres páginas, sin parte a mano.
 
