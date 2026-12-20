@@ -733,6 +733,14 @@ export const EN: Dictionary = {
     "There it is again: the shady side green and the sunny side dry. Remember? The sun dries out the slope that faces it.",
   "palabra.umbria": "Sun and shade",
   "hud.umbria": "The sunny side and the shady side",
+  "vuelo.glaciar.queEs":
+    "Look ahead: that white river between the mountains is a glacier. Up top it's snow that stays all year round; lower down, where it looks grey, it's old ice that melts in summer.",
+  "vuelo.glaciar.morrenas":
+    "See those ridges of rock along the sides of the ice? The glacier left them when it was bigger. That's how far it used to reach.",
+  "palabra.glaciar": "Glacier",
+  "hud.glaciar": "The glacier: snow above, ice below",
+  "palabra.morrenas": "Moraines",
+  "hud.morrenas": "The moraines: the ice once reached this far",
   "hud.volverAlCampo": "Turn back to the airfield",
   "vuelo.final": "Come down gently",
   "vuelo.terrenoBajo": "You are very low",

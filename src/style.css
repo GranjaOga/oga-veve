@@ -12253,6 +12253,39 @@ button.motor__tecla::after {
   stroke-linejoin: round;
 }
 
+/*
+ * **El glaciar y sus morrenas** (#14): la roca gris oscura, la nieve casi
+ * blanca, el hielo gris azulado y la piedra suelta de las morrenas, los
+ * colores que tienen en el escenario, con el filo claro de las demás figuras.
+ * Ver `GLACIAR` y `MORRENAS` en `ui/senal.ts`.
+ */
+.senal__roca {
+  fill: #5f5d5a;
+  stroke: var(--tinta);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+
+.senal__nieve {
+  fill: #eef2f4;
+  stroke: var(--tinta);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+}
+
+.senal__hielo {
+  fill: #7f9cab;
+  stroke: var(--tinta);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+}
+
+.senal__morrena {
+  fill: #a99a83;
+  stroke: var(--tinta);
+  stroke-width: 0.5;
+}
+
 .senal__luz-roja {
   fill: #ff4a3d;
 }

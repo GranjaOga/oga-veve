@@ -887,17 +887,22 @@ export const GLACIAR_ROYRUPA: Scenario = {
     lengua: {
       // La lengua en el eje: de la cuenca de neviza a mil ochenta metros a la
       // cascada de seracs sobre el escalón, y el frente a cuarenta metros
-      // sobre el lago, donde se parte en témpanos.
+      // sobre el lago, donde se parte en témpanos. La cascada, de 700 a 420 m
+      // en medio kilómetro, a veintinueve grados de media y con el labio y el
+      // pie redondeados: con 230 m en trescientos, a treinta y siete grados y
+      // con aristas, desde el fiordo se leía como el muro de una presa.
       superficie: [
         [-600, 1260],
         [0, 1080],
         [600, 1000],
         [1200, 900],
-        [1700, 750],
-        [2000, 620],
-        [2300, 390],
-        [2700, 240],
-        [3100, 125],
+        [1600, 800],
+        [1850, 700],
+        [2100, 560],
+        [2350, 420],
+        [2600, 300],
+        [2900, 200],
+        [3100, 135],
         [3300, 85],
       ],
       frente: 3300,
@@ -911,7 +916,7 @@ export const GLACIAR_ROYRUPA: Scenario = {
         [2400, 55],
         [3300, 60],
       ],
-      cascada: [2000, 2300],
+      cascada: [1850, 2350],
     },
     morrenas: {
       // Donde llegaba el hielo en su máximo: igual que hoy arriba y bastante
@@ -987,6 +992,14 @@ export const GLACIAR_ROYRUPA: Scenario = {
       { x: -1300, z: -1650, radio: 650, fondo: 980, boca: 175, hielo: true },
       { x: 700, z: -2050, radio: 600, fondo: 900, boca: 170, hielo: true },
       { x: -1000, z: 2350, radio: 600, fondo: 950, boca: 355, hielo: false },
+    ],
+    // Dos nunataks en la cuenca, uno a cada lado del eje, que asoman unos
+    // setenta metros de la neviza. A distinta altura de la cuenca: a la misma,
+    // desde el fiordo, dos manchas oscuras iguales encima de la cascada se
+    // leían como una cara.
+    nunataks: [
+      [950, -420, 240, 245],
+      [-80, 260, 250, 290],
     ],
   },
   // Las bandas no pintan el glaciar —lo pinta `pintarGlaciar`—, pero las

@@ -52,7 +52,7 @@ process.exit(codigo);
 
 async function unaPantalla(ancho, alto) {
   const contexto = await navegador.newContext({ viewport: { width: ancho, height: alto }, locale: "es-PY" });
-  const page = await contexto.newPage();
+  let page = await contexto.newPage();
   const errores = [];
   const tam = `${ancho}x${alto}`;
   page.on("pageerror", (e) => errores.push(e.message.slice(0, 200)));
@@ -123,59 +123,144 @@ async function unaPantalla(ancho, alto) {
   const lago = { x: 0, z: 150 };
   const horn = { x: -5100, z: -1200 };
 
-  // Valle arriba desde el fiordo: el sandur, la morrena, el lago, la lengua y
-  // el circo con su horn al fondo. Es la vista que dice «glaciar de valle».
-  await ponerEn({ x: 7200, z: -1300 }, 1100, { x: -2500, z: 400 }, 3000);
-  await foto("valle-arriba-desde-el-fiordo");
-  console.log(`  coste valle arriba: ${JSON.stringify(await medir())}`);
-  // La lengua de lado, desde el sur: la nieve arriba, el hielo gris abajo, la
-  // cascada y las morrenas laterales más altas que el hielo.
-  await ponerEn({ x: -900, z: 3000 }, 2300, lengua, 2500);
-  await foto("lengua-de-lado");
-  // El circo de la cabecera y el horn, desde encima de la lengua.
-  await ponerEn({ x: -500, z: 300 }, 1700, horn, 2500);
-  await foto("circo-y-horn");
-  console.log(`  coste frente al horn: ${JSON.stringify(await medir())}`);
-  // El lago y la morrena frontal, desde arriba y algo de lado.
-  await ponerEn({ x: 1800, z: 2200 }, 900, lago, 2500);
-  await foto("lago-y-morrenas");
-  // Y la cordillera entera de lejos, desde el sudeste, por encima del mar.
-  await ponerEn(desde(11000, 135, centro), 2600, centro, 3000);
-  await foto("lejos-sudeste");
+  // Con `OGA_SOLO_TARJETAS=1`, solo las tarjetas: las vistas ya están hechas.
+  if (!process.env.OGA_SOLO_TARJETAS) {
+    // Valle arriba desde el fiordo: el sandur, la morrena, el lago, la lengua y
+    // el circo con su horn al fondo. Es la vista que dice «glaciar de valle».
+    await ponerEn({ x: 7200, z: -1300 }, 1100, { x: -2500, z: 400 }, 3000);
+    await foto("valle-arriba-desde-el-fiordo");
+    console.log(`  coste valle arriba: ${JSON.stringify(await medir())}`);
+    // La lengua de lado, desde el sur: la nieve arriba, el hielo gris abajo, la
+    // cascada y las morrenas laterales más altas que el hielo.
+    await ponerEn({ x: -900, z: 3000 }, 2300, lengua, 2500);
+    await foto("lengua-de-lado");
+    // El circo de la cabecera y el horn, desde encima de la lengua.
+    await ponerEn({ x: -500, z: 300 }, 1700, horn, 2500);
+    await foto("circo-y-horn");
+    console.log(`  coste frente al horn: ${JSON.stringify(await medir())}`);
+    // El lago y la morrena frontal, desde arriba y algo de lado.
+    await ponerEn({ x: 1800, z: 2200 }, 900, lago, 2500);
+    await foto("lago-y-morrenas");
+    // Y la cordillera entera de lejos, desde el sudeste, por encima del mar.
+    await ponerEn(desde(11000, 135, centro), 2600, centro, 3000);
+    await foto("lejos-sudeste");
+
+
+    /*
+     * **En final de la 25, a dos y a un kilómetro, desde fuera y desde la
+     * cabina**, con dónde cae en pantalla cada umbral: es donde la isla no dejaba
+     * ver la pista en la primera pasada.
+     */
+    const umbral = desde(p.length / 2, p.heading + 180);
+    const enfrente = desde(p.length / 2, p.heading);
+    const cotaPista = await page.evaluate(({ x, z }) => globalThis.__oga.sueloDeVuelo(x, z), umbral);
+    const dondeCae = async (q) => {
+      const datos = await page.evaluate(
+        ({ umbral, enfrente, cotaPista, q }) => {
+          const o = globalThis.__oga;
+          const px = (r) => ({ x: Math.round(((r.x + 1) / 2) * innerWidth), y: Math.round(((1 - r.y) / 2) * innerHeight), delante: r.delante });
+          return {
+            umbral25: px(o.enElCuadro(umbral.x, cotaPista, umbral.z)),
+            umbral07: px(o.enElCuadro(enfrente.x, cotaPista, enfrente.z)),
+            sueloDebajo: Math.round(o.sueloDeVuelo(q.x, q.z)),
+            avion: Math.round(o.estado().position.y),
+          };
+        },
+        { umbral, enfrente, cotaPista, q },
+      );
+      console.log(`    dónde cae: ${JSON.stringify(datos)}`);
+    };
+    for (const km of [2, 1]) {
+      const q = desde(km * 1000, p.heading + 180, umbral);
+      await ponerEn(q, cotaPista + 15 + km * 1000 * Math.tan(rad(3)), umbral, 3000, 33);
+      await foto(`final-25-a-${km}-km`);
+      await dondeCae(q);
+      await foto(`final-25-a-${km}-km-cabina`, "cockpit");
+      await dondeCae(q);
+      if (km === 2) console.log(`  coste en final: ${JSON.stringify(await medir())}`);
+    }
+  }
 
   /*
-   * **En final de la 25, a dos y a un kilómetro, desde fuera y desde la
-   * cabina**, con dónde cae en pantalla cada umbral: es donde la isla no dejaba
-   * ver la pista en la primera pasada.
+   * **La tarjeta del glaciar y la de las morrenas, saliendo de verdad** (#14):
+   * el avión quieto en su sitio y volando, como en `ver-umbria.mjs`, hasta
+   * que la instructora cuenta cada cosa. Primero el glaciar, valle arriba
+   * desde la boca del fiordo; luego las morrenas, desde encima de la lengua.
+   * Ver `world/lo-que-cuenta-el-glaciar.ts`.
    */
-  const umbral = desde(p.length / 2, p.heading + 180);
-  const enfrente = desde(p.length / 2, p.heading);
-  const cotaPista = await page.evaluate(({ x, z }) => globalThis.__oga.sueloDeVuelo(x, z), umbral);
-  const dondeCae = async (q) => {
-    const datos = await page.evaluate(
-      ({ umbral, enfrente, cotaPista, q }) => {
-        const o = globalThis.__oga;
-        const px = (r) => ({ x: Math.round(((r.x + 1) / 2) * innerWidth), y: Math.round(((1 - r.y) / 2) * innerHeight), delante: r.delante });
-        return {
-          umbral25: px(o.enElCuadro(umbral.x, cotaPista, umbral.z)),
-          umbral07: px(o.enElCuadro(enfrente.x, cotaPista, enfrente.z)),
-          sueloDebajo: Math.round(o.sueloDeVuelo(q.x, q.z)),
-          avion: Math.round(o.estado().position.y),
-        };
-      },
-      { umbral, enfrente, cotaPista, q },
-    );
-    console.log(`    dónde cae: ${JSON.stringify(datos)}`);
+  const hastaQueSeCuente = async (que, sitios, nombre) => {
+    let visto = null;
+    // Cada sitio, un rato: si en uno no sale, el siguiente, más alto y fuera
+    // de la senda de la 25, que es donde la lección del aire más habla.
+    for (const { q, alto, hacia, segundos } of sitios) {
+      await ponerEn(q, alto, hacia, 1200);
+      await page.evaluate(
+        ({ q, alto }) => {
+          const o = globalThis.__oga;
+          o.pilotar((c) => {
+            o.estado().position.set(q.x, alto, q.z);
+            c.throttle = 0.6;
+          });
+        },
+        { q, alto },
+      );
+      for (let i = 0; i < segundos; i++) {
+        await pausa(1000);
+        visto = await page.evaluate(() => {
+          const o = globalThis.__oga;
+          return { glaciar: o.glaciar(), tarjeta: o.tarjeta() };
+        });
+        if (visto.glaciar[que]) break;
+        // Y cada quince segundos, cómo está el momento: la fase, la altura
+        // sobre el campo, si habla alguien y si se ve cada cosa.
+        if (i % 15 === 14) {
+          const ultimos = await page.evaluate(() => globalThis.__oga.cantados().slice(-4));
+          console.log(`    … ${que} en ${q.x},${q.z} a ${alto} m, ${i + 1} s: ${JSON.stringify(visto.glaciar)} · ${JSON.stringify(ultimos)}`);
+        }
+      }
+      if (visto.glaciar[que]) break;
+    }
+    const cantos = await page.evaluate(() => globalThis.__oga.cantados().filter((c) => String(c).startsWith("glaciar")));
+    console.log(`    ${que}: ${JSON.stringify(visto)} · ${cantos.join(" · ") || "sin canto"}`);
+    await pausa(600);
+    await foto(nombre);
+    await foto(`${nombre}-cabina`, "cockpit");
+    await page.evaluate(() => globalThis.__oga.pilotar(null));
+    await page.evaluate(() => globalThis.__oga.ponerVista("chase"));
   };
-  for (const km of [2, 1]) {
-    const q = desde(km * 1000, p.heading + 180, umbral);
-    await ponerEn(q, cotaPista + 15 + km * 1000 * Math.tan(rad(3)), umbral, 3000, 33);
-    await foto(`final-25-a-${km}-km`);
-    await dondeCae(q);
-    await foto(`final-25-a-${km}-km-cabina`, "cockpit");
-    await dondeCae(q);
-    if (km === 2) console.log(`  coste en final: ${JSON.stringify(await medir())}`);
-  }
+  // Con una lección en el aire, como `ver-umbria.mjs`: sin ella el vuelo no
+  // está en ninguna fase —ni siquiera «en vuelo»— y la instructora no cuenta
+  // nada. En el peldaño de Enrique, el del dibujo.
+  await page.close();
+  page = await contexto.newPage();
+  page.on("pageerror", (e) => errores.push(e.message.slice(0, 200)));
+  await page.addInitScript(() => localStorage.setItem("oga-veve:teclas-vistas", "1"));
+  await page.goto(
+    `${BASE}/?escenario=${ESCENARIO}&avion=jaz-20&hora=12&meteo=&viento=250/14&leccion=aterrizaje&tramo=${process.env.OGA_TRAMO ?? "guyrami"}`,
+  );
+  await page.waitForFunction(() => globalThis.__oga?.sueloDeVuelo != null && !!globalThis.__oga?.glaciar, null, {
+    timeout: 180_000,
+  });
+  await pausa(4000);
+  // Y si ya salió al arrancar, se olvida: aquí se fotografía saliendo.
+  await page.evaluate(() => globalThis.__oga.glaciarDeNuevo());
+  const lenguaArriba = { x: -1860, z: 380 };
+  await hastaQueSeCuente(
+    "glaciar",
+    [
+      { q: { x: 6000, z: -1100 }, alto: 1100, hacia: lenguaArriba, segundos: 45 },
+      { q: { x: 2600, z: -2300 }, alto: 1700, hacia: lenguaArriba, segundos: 60 },
+    ],
+    "tarjeta-del-glaciar",
+  );
+  await hastaQueSeCuente(
+    "morrenas",
+    [
+      { q: { x: 1500, z: 100 }, alto: 1200, hacia: { x: -580, z: 220 }, segundos: 45 },
+      { q: { x: 800, z: -1200 }, alto: 1500, hacia: { x: -580, z: 220 }, segundos: 60 },
+    ],
+    "tarjeta-de-las-morrenas",
+  );
   await contexto.close();
   if (errores.length) {
     console.log(`  ✗ errores en la página: ${errores.join(" | ")}`);
