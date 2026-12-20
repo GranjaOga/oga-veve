@@ -215,7 +215,22 @@ export const LO_QUE_SE_LEE: readonly PiezaQueSeLee[] = [
    */
   { que: "subtitulo", sel: '[data-hud="hint"]', mueve: true, espera: true, alOtroLado: true },
   { que: "tutor", sel: '[data-hud="tutor"]', mueve: false, espera: true },
-  { que: "radio", sel: '[data-hud="radio"]', mueve: false, espera: true, traslada: true },
+  /*
+   * **La radio, a una línea antes de esperar** (H315). Fuera del hilo de la
+   * barra, una frase larga ya no empuja nada, y tiene que caber entera debajo
+   * de lo que manda más: la bienvenida de la comandante, de hasta 510 letras,
+   * con el subtítulo y la tarjeta de la orden no tenía sitio en 900 × 600 ni
+   * en 1280 × 800 con el dedo, y esperaba. Recogida a su primera línea se lee
+   * que habla la megafonía, y se lleva así a donde quepa.
+   */
+  {
+    que: "radio",
+    sel: '[data-hud="radio"]',
+    mueve: false,
+    espera: true,
+    traslada: true,
+    recoge: RECOGIDA,
+  },
 ];
 
 /** Lo que se deja entre dos cosas: la separación de uso de las filas. */
@@ -798,20 +813,39 @@ export function repartirLoQueSeLee(
        */
       el.classList.add(d.recoge);
       const recogida = cajaDe(el.getBoundingClientRect());
-      const sitioRecogida = colocar(
-        {
-          natural: recogida,
-          hueco,
-          ancla,
-          sitios,
-          mueve: d.mueve,
-          alOtroLado: d.pideSitio || d.alOtroLado,
-          huecoAlOtroLado: d.alOtroLado ? huecoAlOtroLado(hueco, limites) : undefined,
-        },
-        ocupado,
-        limites,
-        probar,
-      );
+      /*
+       * Y lo que se traslada, recogido se traslada igual: la radio en su
+       * primera línea, entera a donde quepa (H315).
+       */
+      if (d.traslada) {
+        const libre = !ocupado.some((o) => pisa(recogida, o));
+        const llevada = libre ? recogida : trasladar(recogida, ancla, sitios, ocupado, limites);
+        if (llevada) {
+          if (llevada !== recogida) {
+            el.dataset.reparto = "1";
+            el.style.translate = `${(llevada.izq - recogida.izq) / escala}px ${(llevada.arr - recogida.arr) / escala}px`;
+          }
+          ocupado.push(llevada);
+          hecho[d.que] = llevada === recogida ? "recogida" : "recogida y trasladada";
+          return;
+        }
+      }
+      const sitioRecogida = d.traslada
+        ? null
+        : colocar(
+            {
+              natural: recogida,
+              hueco,
+              ancla,
+              sitios,
+              mueve: d.mueve,
+              alOtroLado: d.pideSitio || d.alOtroLado,
+              huecoAlOtroLado: d.alOtroLado ? huecoAlOtroLado(hueco, limites) : undefined,
+            },
+            ocupado,
+            limites,
+            probar,
+          );
       if (sitioRecogida) {
         if (sitioRecogida === recogida && el.dataset.reparto) {
           for (const p of PROPIEDADES) el.style.removeProperty(p);
