@@ -380,3 +380,21 @@ Lo que dice:
   (H26n). Es `velocidadDeCrucero` en altura, no la estima; con la del vuelo,
   el plan habría salido en 69 minutos.
 
+Y **el vuelo entero, aterrizando de verdad**:
+`OGA_MISION=el-chaco-a-estima node scripts/verificar-vuelo-entero.mjs
+estigarribia taguato 12 jaz-40 concepcion`, en el mismo puerto y la misma
+tarjeta. El banco arranca, rueda, hace el back-taxi de Estigarribia, despega
+y pasa a la final de Concepción, así que el tramo no se vuela: lo de arriba
+es lo que lo mide. Al despegar, el plan (HDG 125, 64,1 min) y «ya corre el
+reloj»; al cruzar a la final, el río; **una frustrada por toma larga**, y la
+misión **cumplida, 2 de 2**, en la segunda, con una toma firme a 1,31 m/s y
+el cierre de la instructora. 76 de 77 comprobaciones: la que falla es el
+tráfico de Concepción, que la torre no tenía a nadie, y no es de la misión.
+
+### Lo que no hace
+
+- **Bahía Negra**, mientras no sea un campo del juego.
+- **La velocidad sobre el suelo del tablero** («GS») sigue a la vista
+  mientras dura la estima, como en «Rumbo y reloj»: un avión de esferas sin
+  GPS no la tendría.
+
