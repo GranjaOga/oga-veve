@@ -1567,7 +1567,61 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
         ? (() => {
             const r = p.getBoundingClientRect();
             const q = p.closest("[data-hud]");
-            return `${q?.dataset.hud ?? String(p.className?.baseVal ?? p.className).slice(0, 24)} ${Math.round(r.left)},${Math.round(r.top)} → ${Math.round(r.right)},${Math.round(r.bottom)}, la tarjeta en ${Math.round(c.left)},${Math.round(c.top)} → ${Math.round(c.right)},${Math.round(c.bottom)}, opacidad ${getComputedStyle(senal).opacity}`;
+            // Y si no hay nada encima es que la tarjeta no recibe el toque
+            // porque espera escondida: con qué clase, si el HUD está avisando
+            // y qué hay en el rincón por encima de ella.
+            const hud = document.querySelector(".hud");
+            const rincon = senal.closest(".rincon");
+            const enElRincon = rincon
+              ? [...rincon.children]
+                  .filter((h) => h !== senal && !h.contains(senal) && h.getBoundingClientRect().height > 2)
+                  .map((h) => {
+                    const b = h.getBoundingClientRect();
+                    return `${h.dataset.hud ?? String(h.className).slice(0, 20)} ${Math.round(b.top)}–${Math.round(b.bottom)}`;
+                  })
+                  .join(", ")
+              : "sin rincón";
+            return (
+              `${p.tagName.toLowerCase()} ${q?.dataset.hud ?? String(p.className?.baseVal ?? p.className).slice(0, 24)} ${Math.round(r.left)},${Math.round(r.top)} → ${Math.round(r.right)},${Math.round(r.bottom)}, ` +
+              `la tarjeta en ${Math.round(c.left)},${Math.round(c.top)} → ${Math.round(c.right)},${Math.round(c.bottom)}, opacidad ${getComputedStyle(senal).opacity}, ` +
+              `visibilidad ${getComputedStyle(senal).visibility}, clases «${senal.className}», ` +
+              `${hud?.classList.contains("hud--avisando") ? "avisando" : "sin aviso"}, en el rincón: ${enElRincon || "nada"}` +
+              `, el rincón en ${rincon ? Math.round(rincon.getBoundingClientRect().top) : "?"}` +
+              `, a la derecha: ${[...(document.querySelector(".hud__derecha")?.children ?? [])]
+                .filter((h) => h.getBoundingClientRect().height > 2)
+                .map((h) => {
+                  const b = h.getBoundingClientRect();
+                  return `${h.dataset.hud ?? String(h.className).slice(0, 20)} ${Math.round(b.top)}–${Math.round(b.bottom)}`;
+                })
+                .join(", ")}` +
+              /*
+               * Las medidas, de quien las lee y no de la raíz: el HUD las
+               * escribe solo en sus lectores (`ui/medidas-del-hud.ts`), y
+               * leídas en `.hud` salían todas en «-» —tres tiradas sin una
+               * cifra—. Y la barra con la radio, que es de donde cuelga el
+               * rincón: lo que lo dejaba en 280 era la megafonía de la
+               * comandante en la radio, de trescientas letras, que estiraba
+               * la barra hasta 264 (H314).
+               */
+              `, medidas: ${[
+                [".rincon", "--alto-de-la-barra"],
+                [".hud__derecha", "--rincon-alto-mandos"],
+                [".hud__derecha", "--columna-tope"],
+                [".hud", "--fila-del-aviso"],
+              ]
+                .map(([s, v]) => `${v} ${getComputedStyle(document.querySelector(s) ?? document.documentElement).getPropertyValue(v).trim() || "-"}`)
+                .join(" ")}` +
+              `, la barra ${(() => {
+                const b = document.querySelector(".hud__arriba")?.getBoundingClientRect();
+                return b ? `${Math.round(b.top)}–${Math.round(b.bottom)}` : "?";
+              })()}` +
+              `, la radio ${(() => {
+                const r = document.querySelector('[data-hud="radio"]');
+                if (!r || r.hidden) return "apagada";
+                const b = r.getBoundingClientRect();
+                return `${Math.round(b.left)},${Math.round(b.top)} → ${Math.round(b.right)},${Math.round(b.bottom)}, ${r.textContent.length} letras «${r.textContent.slice(0, 40)}…»`;
+              })()}`
+            );
           })()
         : "";
     const dibujo = !!senal.querySelector('[data-hud="senal-dibujo"] svg');
@@ -1587,7 +1641,8 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
       .map((o) => o.dataset.hud ?? String(o.className).slice(0, 24));
     const texto = senal.querySelector('[data-hud="senal-texto"]')?.textContent ?? "";
     globalThis.__padFalso = null;
-    return { sale, dentro, delante, encima, dibujo, pisados, texto };
+    const donde = `${Math.round(c.left)},${Math.round(c.top)} → ${Math.round(c.right)},${Math.round(c.bottom)}`;
+    return { sale, dentro, delante, encima, dibujo, pisados, texto, donde };
   }, juego.avion !== "jaz-20");
   comprobar(
     `${donde}: al conectar un mando sale su dibujo, entero, por delante y sin pisar nada`,
@@ -1602,7 +1657,7 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
             ? `tapada por ${mando.encima || "nada que se encuentre"}`
             : mando.pisados.length
               ? `pisa ${mando.pisados.join(", ")}`
-              : `«${mando.texto || "solo el dibujo"}»`,
+              : `«${mando.texto || "solo el dibujo"}» en ${mando.donde}`,
     "«¿lo ha visto?»: el mando se reconoce por su nombre, y eso se enseña sin leer",
   );
 

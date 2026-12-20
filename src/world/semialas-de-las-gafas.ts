@@ -53,6 +53,7 @@ import {
   type LecturaDeLasSemialas,
 } from "../flight/gafas-de-fisica";
 import { COLORES, CONTORNO, TUBO, TUBO_BORDE, tuboDelArco, UnArco } from "./flechas-de-fisica";
+import { UNA_PASADA } from "./una-pasada";
 
 /** Los colores de la cabina, los mismos de la cuña (`--cabina-precaucion` y `--cabina-limite`). */
 export const COLOR_DE_LA_SEMIALA: Readonly<Record<Exclude<EstadoDeLaSemiala, "normal">, number>> = {
@@ -260,9 +261,9 @@ class UnaSemiala {
      * atrás y la de delante, y en cada una le pone `needsUpdate` al material.
      * Eran dos cambios de versión por imagen, y el banco de rendimiento lo
      * cuenta como un material que se recompila. Una placa plana no necesita
-     * ordenar sus dos caras.
+     * ordenar sus dos caras. Ver `una-pasada.ts`.
      */
-    forceSinglePass: true,
+    ...UNA_PASADA,
   });
   private estado: EstadoDeLaSemiala | null = null;
   readonly cifra: CifraDeLaSemiala;
@@ -429,7 +430,7 @@ export class SemialasDeLasGafas {
     depthWrite: false,
     side: DoubleSide,
     // De una pasada, como la marca: ver `UnaSemiala`.
-    forceSinglePass: true,
+    ...UNA_PASADA,
   });
   /** El arco del par de alabeo y el grupo que lo gira al plano de las alas. */
   private readonly alabeo = new Group();

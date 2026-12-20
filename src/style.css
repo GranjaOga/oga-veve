@@ -14163,7 +14163,22 @@ button.motor__tecla::after {
    * para no estirar la barra; ahora es la barra la que manda: parte de 18 em
    * —si no le quedan, baja de fila, como cualquier botón—, crece hasta llenar
    * el hueco de su fila y se para donde acaba la frase, sin fondo vacío.
+   *
+   * **Y detrás de todos los botones** (ADR 0030, enmienda H314). En el
+   * marcado va entre la baliza y el teclado, y ahí se quedaba en sus 18 em
+   * en la primera fila y echaba a la segunda los botones de detrás: con cada
+   * frase de la radio se movían de 8 a 11 de los 11 botones de la barra, y
+   * la fila crecía lo que la frase. La bienvenida de la comandante, de 244 a
+   * 393 letras, la ponía en 310 píxeles de ancho y doce líneas: en 1280 × 800
+   * con ratón la barra bajaba de 64 a 345, el rincón con ella hasta encima de
+   * la columna de mandos —que ya no puede bajar más (H309) y se salía por
+   * abajo— y la tarjeta de la orden esperaba lo que durase el anuncio. Al
+   * final, la radio llena el hueco de la última fila o abre una suya, ningún
+   * botón cambia de fila por ella —los de su fila, que va centrada, se corren
+   * lo que ella ocupa—, y la misma bienvenida deja la barra en 172. Lo que se
+   * toca no se mueve por lo que se lee.
    */
+  order: 1;
   flex: 1 1 18em;
   min-width: 0;
   max-width: max-content;
@@ -19356,8 +19371,14 @@ oksigenia-access-panel::part(trigger):focus-visible {
    * estiraba la barra y bajaba con ella la columna de mandos entera. Las
    * frases de la radio son cortas —«tripulación, sentados para el
    * despegue»— y caben; la voz dice el resto.
+   *
+   * Y en su sitio del marcado, delante del altavoz y los cuatro puntos, y no
+   * detrás de todo como en las demás pantallas (H314): aquí la barra es una
+   * fila sola y la radio no la parte, y los cuatro puntos se quedan en la
+   * esquina, que es donde se buscan.
    */
   .hud .radio {
+    order: 0;
     max-width: calc(36vw / var(--escala, 1));
     white-space: nowrap;
     overflow: hidden;
