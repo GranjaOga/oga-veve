@@ -308,7 +308,7 @@ export const EN: Dictionary = {
     "Today we cross to Tenerife South with a strong trade wind, and the island is in the way. There are three ways: over the top, along the coast over the sea, or low down the slope on the downwind side. Look at the picture and choose before takeoff.",
   "mission.cruzar.presenta.corta": "Choose",
   "mission.cruzar.arriba":
-    "We're above the ridge and the trade-wind layer. Watch the vertical speed: the air rises and sinks gently, smoothly. That's the mountain wave. Good choice.",
+    "We're above the ridge and the trade-wind layer. Up here the air rises and sinks gently, smoothly: that's the mountain wave. Good choice.",
   "mission.cruzar.arriba.corta": "Over",
   "mission.cruzar.lado":
     "Along the coast, over the sea. It's longer, but away from the slope the air is calm. Well thought out.",

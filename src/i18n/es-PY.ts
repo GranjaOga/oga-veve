@@ -345,7 +345,7 @@ export const ES_PY = {
     "Hoy cruzamos a Tenerife Sur con el alisio fuerte, y la isla está en el medio. Hay tres caminos: por arriba de todo, por la costa sobre el mar, o bajito por la ladera de abajo del viento. Mirá el dibujo y elegí antes de despegar.",
   "mission.cruzar.presenta.corta": "Elegí",
   "mission.cruzar.arriba":
-    "Vamos por encima de la cumbre y de la capa del alisio. Fijate en el variómetro: el aire sube y baja despacito, liso. Es la onda de la montaña. Buen camino.",
+    "Vamos por encima de la cumbre y de la capa del alisio. Acá arriba el aire sube y baja despacito, liso: es la onda de la montaña. Buen camino.",
   "mission.cruzar.arriba.corta": "Arriba",
   "mission.cruzar.lado":
     "Por la costa, sobre el mar. Es más largo, pero lejos de la ladera el aire va tranquilo. Bien pensado.",
