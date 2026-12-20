@@ -52,7 +52,7 @@ process.exit(codigo);
 
 async function unaPantalla(ancho, alto) {
   const contexto = await navegador.newContext({ viewport: { width: ancho, height: alto }, locale: "es-PY" });
-  const page = await contexto.newPage();
+  let page = await contexto.newPage();
   const errores = [];
   const tam = `${ancho}x${alto}`;
   page.on("pageerror", (e) => errores.push(e.message.slice(0, 200)));
@@ -143,6 +143,40 @@ async function unaPantalla(ancho, alto) {
   await ponerEn(desde(11000, 135, centro), 2600, centro, 3000);
   await foto("lejos-sudeste");
 
+
+  /*
+   * **En final de la 25, a dos y a un kilómetro, desde fuera y desde la
+   * cabina**, con dónde cae en pantalla cada umbral: es donde la isla no dejaba
+   * ver la pista en la primera pasada.
+   */
+  const umbral = desde(p.length / 2, p.heading + 180);
+  const enfrente = desde(p.length / 2, p.heading);
+  const cotaPista = await page.evaluate(({ x, z }) => globalThis.__oga.sueloDeVuelo(x, z), umbral);
+  const dondeCae = async (q) => {
+    const datos = await page.evaluate(
+      ({ umbral, enfrente, cotaPista, q }) => {
+        const o = globalThis.__oga;
+        const px = (r) => ({ x: Math.round(((r.x + 1) / 2) * innerWidth), y: Math.round(((1 - r.y) / 2) * innerHeight), delante: r.delante });
+        return {
+          umbral25: px(o.enElCuadro(umbral.x, cotaPista, umbral.z)),
+          umbral07: px(o.enElCuadro(enfrente.x, cotaPista, enfrente.z)),
+          sueloDebajo: Math.round(o.sueloDeVuelo(q.x, q.z)),
+          avion: Math.round(o.estado().position.y),
+        };
+      },
+      { umbral, enfrente, cotaPista, q },
+    );
+    console.log(`    dónde cae: ${JSON.stringify(datos)}`);
+  };
+  for (const km of [2, 1]) {
+    const q = desde(km * 1000, p.heading + 180, umbral);
+    await ponerEn(q, cotaPista + 15 + km * 1000 * Math.tan(rad(3)), umbral, 3000, 33);
+    await foto(`final-25-a-${km}-km`);
+    await dondeCae(q);
+    await foto(`final-25-a-${km}-km-cabina`, "cockpit");
+    await dondeCae(q);
+    if (km === 2) console.log(`  coste en final: ${JSON.stringify(await medir())}`);
+  }
   /*
    * **La tarjeta del glaciar y la de las morrenas, saliendo de verdad** (#14):
    * el avión quieto en su sitio y volando, como en `ver-umbria.mjs`, hasta
@@ -179,45 +213,25 @@ async function unaPantalla(ancho, alto) {
     await page.evaluate(() => globalThis.__oga.pilotar(null));
     await page.evaluate(() => globalThis.__oga.ponerVista("chase"));
   };
-  // Si ya salió en las vistas de antes, se olvida: aquí se fotografía saliendo.
+  // Con una lección en el aire, como `ver-umbria.mjs`: sin ella el vuelo no
+  // está en ninguna fase —ni siquiera «en vuelo»— y la instructora no cuenta
+  // nada. En el peldaño de Enrique, el del dibujo.
+  await page.close();
+  page = await contexto.newPage();
+  page.on("pageerror", (e) => errores.push(e.message.slice(0, 200)));
+  await page.addInitScript(() => localStorage.setItem("oga-veve:teclas-vistas", "1"));
+  await page.goto(
+    `${BASE}/?escenario=${ESCENARIO}&avion=jaz-20&hora=12&meteo=&viento=250/14&leccion=aterrizaje&tramo=${process.env.OGA_TRAMO ?? "guyrami"}`,
+  );
+  await page.waitForFunction(() => globalThis.__oga?.sueloDeVuelo != null && !!globalThis.__oga?.glaciar, null, {
+    timeout: 180_000,
+  });
+  await pausa(4000);
+  // Y si ya salió al arrancar, se olvida: aquí se fotografía saliendo.
   await page.evaluate(() => globalThis.__oga.glaciarDeNuevo());
   const lenguaArriba = { x: -1860, z: 380 };
   await hastaQueSeCuente("glaciar", { x: 6000, z: -1100 }, 1100, lenguaArriba, "tarjeta-del-glaciar");
   await hastaQueSeCuente("morrenas", { x: 1500, z: 100 }, 1200, { x: -580, z: 220 }, "tarjeta-de-las-morrenas");
-
-  /*
-   * **En final de la 25, a dos y a un kilómetro, desde fuera y desde la
-   * cabina**, con dónde cae en pantalla cada umbral: es donde la isla no dejaba
-   * ver la pista en la primera pasada.
-   */
-  const umbral = desde(p.length / 2, p.heading + 180);
-  const enfrente = desde(p.length / 2, p.heading);
-  const cotaPista = await page.evaluate(({ x, z }) => globalThis.__oga.sueloDeVuelo(x, z), umbral);
-  const dondeCae = async (q) => {
-    const datos = await page.evaluate(
-      ({ umbral, enfrente, cotaPista, q }) => {
-        const o = globalThis.__oga;
-        const px = (r) => ({ x: Math.round(((r.x + 1) / 2) * innerWidth), y: Math.round(((1 - r.y) / 2) * innerHeight), delante: r.delante });
-        return {
-          umbral25: px(o.enElCuadro(umbral.x, cotaPista, umbral.z)),
-          umbral07: px(o.enElCuadro(enfrente.x, cotaPista, enfrente.z)),
-          sueloDebajo: Math.round(o.sueloDeVuelo(q.x, q.z)),
-          avion: Math.round(o.estado().position.y),
-        };
-      },
-      { umbral, enfrente, cotaPista, q },
-    );
-    console.log(`    dónde cae: ${JSON.stringify(datos)}`);
-  };
-  for (const km of [2, 1]) {
-    const q = desde(km * 1000, p.heading + 180, umbral);
-    await ponerEn(q, cotaPista + 15 + km * 1000 * Math.tan(rad(3)), umbral, 3000, 33);
-    await foto(`final-25-a-${km}-km`);
-    await dondeCae(q);
-    await foto(`final-25-a-${km}-km-cabina`, "cockpit");
-    await dondeCae(q);
-    if (km === 2) console.log(`  coste en final: ${JSON.stringify(await medir())}`);
-  }
   await contexto.close();
   if (errores.length) {
     console.log(`  ✗ errores en la página: ${errores.join(" | ")}`);

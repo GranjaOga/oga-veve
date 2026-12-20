@@ -759,6 +759,10 @@ export function pintarGlaciar(
     // la piedra que lleva dentro.
     const ancho = Math.max(300, tabla(g.anchoDelFondo, s));
     const borde = suave(0.55, 1.05, Math.abs(piezas.lado) / ancho);
+    // Lo que es de la lengua —ojivas, cascada, grietas— solo en la lengua, como
+    // su cota (`dentro` en `piezasDelGlaciar`): el hielo de los circos colgados
+    // cae a los mismos metros de eje, y se pintaba con las filas de la cascada.
+    const deLaLengua = 1 - suave(ancho + 450, ancho + 850, Math.abs(piezas.lado));
     const frente = suave(lengua.frente - 900, lengua.frente, s);
     TONO.lerp(HIELO_SUCIO, clamp01(borde * 0.8 + frente * 0.45));
     // Las ojivas, debajo de la cascada: un arco claro y uno oscuro por año,
@@ -767,7 +771,7 @@ export function pintarGlaciar(
     const [iniCascada, finCascada] = lengua.cascada;
     if (s > finCascada && s < lengua.frente - 150) {
       const ojiva = 0.5 - 0.5 * Math.sin(faseDeLaOjiva(finCascada, s, piezas.lado, ancho) * Math.PI * 2);
-      TONO.lerp(HIELO_OSCURO, ojiva * 0.55 * (1 - suave(finCascada + 900, lengua.frente, s)));
+      TONO.lerp(HIELO_OSCURO, deLaLengua * ojiva * 0.55 * (1 - suave(finCascada + 900, lengua.frente, s)));
     }
     // Las morrenas centrales: dos rayas de piedra donde se juntaron los
     // hielos de los circos de arriba.
@@ -785,7 +789,7 @@ export function pintarGlaciar(
     // fila, de través y azul oscura. Es la misma fila que da la cota, así que
     // lo oscuro cae en la cara que cae. A la primera eran manchas de un ruido
     // redondo, y en la cuesta se estiraban en rayas verticales.
-    const cascada = enLaCascada(lengua.cascada, s);
+    const cascada = enLaCascada(lengua.cascada, s) * deLaLengua;
     if (cascada > 0) {
       const fila = faseDeLaCascada(p, s, piezas.lado, ancho);
       const f = fila - Math.floor(fila);
@@ -795,7 +799,7 @@ export function pintarGlaciar(
     // **Las grietas de la cuenca**, donde el hielo se acelera hacia la
     // cascada y se estira: de través, como las de la cascada pero más
     // espaciadas y a trozos, que la nieve tapa unas y otras no.
-    const estira = suave(iniCascada - 750, iniCascada - 350, s) * (1 - suave(iniCascada - 120, iniCascada, s));
+    const estira = suave(iniCascada - 750, iniCascada - 350, s) * (1 - suave(iniCascada - 120, iniCascada, s)) * deLaLengua;
     if (estira > 0) {
       const fila = (s + 40 * (piezas.lado / ancho) ** 2) / 95 +
         (ruido.fbm(piezas.lado / 150 - 3.3, s / 400 + 9.1, 2) - 0.5) * 0.6;

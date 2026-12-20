@@ -993,11 +993,13 @@ export const GLACIAR_ROYRUPA: Scenario = {
       { x: 700, z: -2050, radio: 600, fondo: 900, boca: 170, hielo: true },
       { x: -1000, z: 2350, radio: 600, fondo: 950, boca: 355, hielo: false },
     ],
-    // Dos nunataks en la cuenca, uno a cada lado del eje, que asoman de
-    // cincuenta a setenta y pico metros de la neviza.
+    // Dos nunataks en la cuenca, uno a cada lado del eje, que asoman unos
+    // setenta metros de la neviza. A distinta altura de la cuenca: a la misma,
+    // desde el fiordo, dos manchas oscuras iguales encima de la cascada se
+    // leían como una cara.
     nunataks: [
-      [650, -330, 260, 215],
-      [150, 380, 240, 255],
+      [950, -420, 240, 245],
+      [-80, 260, 250, 290],
     ],
   },
   // Las bandas no pintan el glaciar —lo pinta `pintarGlaciar`—, pero las
