@@ -7946,13 +7946,45 @@ export class Game {
    */
   private readonly loQueCuentaElGlaciar = new LoQueCuentaElGlaciar();
 
-  /** Para el banco: si hay glaciar, qué se ha contado en este vuelo y cuántas veces en el perfil. */
-  get glaciarParaBanco(): { hay: boolean; glaciar: boolean; morrenas: boolean; veces: [number, number] } {
+  /**
+   * Para el banco: si hay glaciar, qué se ha contado en este vuelo y cuántas
+   * veces en el perfil; y, para saber por qué no sale cuando no sale, el
+   * momento —la fase, la altura sobre el campo, si habla alguien— y si desde
+   * la cámara se ve cada cosa.
+   */
+  get glaciarParaBanco(): {
+    hay: boolean;
+    glaciar: boolean;
+    morrenas: boolean;
+    veces: [number, number];
+    fase: string;
+    sobreElCampo: number;
+    alguienHabla: boolean;
+    hueco: boolean;
+    seVe: Record<string, boolean>;
+  } {
+    const m = this.momentoDeMirar();
+    const ojo = this.camera.position;
+    const seVe: Record<string, boolean> = {};
+    for (const cosa of this.loQueCuentaElGlaciar.lista)
+      seVe[cosa.que] =
+        seVeDelGlaciar(
+          cosa,
+          { x: ojo.x, y: ojo.y, z: ojo.z, rumbo: m.rumbo },
+          (x, z) => this.terrain.cotaConocida(x, z),
+          this.capaDeNubes,
+          (p) => claridad(ojo, p, this.mundoQueSeMira) >= SE_DISTINGUE,
+        ) !== null;
     return {
       hay: this.loQueCuentaElGlaciar.hay,
       glaciar: this.loQueCuentaElGlaciar.yaContado("glaciar"),
       morrenas: this.loQueCuentaElGlaciar.yaContado("morrenas"),
       veces: [this.explicacionDelGlaciar.veces, this.explicacionDeLasMorrenas.veces],
+      fase: m.fase,
+      sobreElCampo: Math.round(m.sobreElCampo),
+      alguienHabla: m.alguienHabla,
+      hueco: this.huecos.hayHueco,
+      seVe,
     };
   }
 

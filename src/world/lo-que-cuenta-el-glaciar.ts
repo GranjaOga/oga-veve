@@ -262,6 +262,11 @@ export class LoQueCuentaElGlaciar {
     this.mirado = 0;
   }
 
+  /** Lo que se cuenta en este escenario, para el banco. */
+  get lista(): readonly LoQueSeCuentaDelGlaciar[] {
+    return this.cosas;
+  }
+
   /** Si hay glaciar en este escenario. */
   get hay(): boolean {
     return this.cosas.length > 0;

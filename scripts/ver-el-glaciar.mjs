@@ -123,60 +123,64 @@ async function unaPantalla(ancho, alto) {
   const lago = { x: 0, z: 150 };
   const horn = { x: -5100, z: -1200 };
 
-  // Valle arriba desde el fiordo: el sandur, la morrena, el lago, la lengua y
-  // el circo con su horn al fondo. Es la vista que dice «glaciar de valle».
-  await ponerEn({ x: 7200, z: -1300 }, 1100, { x: -2500, z: 400 }, 3000);
-  await foto("valle-arriba-desde-el-fiordo");
-  console.log(`  coste valle arriba: ${JSON.stringify(await medir())}`);
-  // La lengua de lado, desde el sur: la nieve arriba, el hielo gris abajo, la
-  // cascada y las morrenas laterales más altas que el hielo.
-  await ponerEn({ x: -900, z: 3000 }, 2300, lengua, 2500);
-  await foto("lengua-de-lado");
-  // El circo de la cabecera y el horn, desde encima de la lengua.
-  await ponerEn({ x: -500, z: 300 }, 1700, horn, 2500);
-  await foto("circo-y-horn");
-  console.log(`  coste frente al horn: ${JSON.stringify(await medir())}`);
-  // El lago y la morrena frontal, desde arriba y algo de lado.
-  await ponerEn({ x: 1800, z: 2200 }, 900, lago, 2500);
-  await foto("lago-y-morrenas");
-  // Y la cordillera entera de lejos, desde el sudeste, por encima del mar.
-  await ponerEn(desde(11000, 135, centro), 2600, centro, 3000);
-  await foto("lejos-sudeste");
+  // Con `OGA_SOLO_TARJETAS=1`, solo las tarjetas: las vistas ya están hechas.
+  if (!process.env.OGA_SOLO_TARJETAS) {
+    // Valle arriba desde el fiordo: el sandur, la morrena, el lago, la lengua y
+    // el circo con su horn al fondo. Es la vista que dice «glaciar de valle».
+    await ponerEn({ x: 7200, z: -1300 }, 1100, { x: -2500, z: 400 }, 3000);
+    await foto("valle-arriba-desde-el-fiordo");
+    console.log(`  coste valle arriba: ${JSON.stringify(await medir())}`);
+    // La lengua de lado, desde el sur: la nieve arriba, el hielo gris abajo, la
+    // cascada y las morrenas laterales más altas que el hielo.
+    await ponerEn({ x: -900, z: 3000 }, 2300, lengua, 2500);
+    await foto("lengua-de-lado");
+    // El circo de la cabecera y el horn, desde encima de la lengua.
+    await ponerEn({ x: -500, z: 300 }, 1700, horn, 2500);
+    await foto("circo-y-horn");
+    console.log(`  coste frente al horn: ${JSON.stringify(await medir())}`);
+    // El lago y la morrena frontal, desde arriba y algo de lado.
+    await ponerEn({ x: 1800, z: 2200 }, 900, lago, 2500);
+    await foto("lago-y-morrenas");
+    // Y la cordillera entera de lejos, desde el sudeste, por encima del mar.
+    await ponerEn(desde(11000, 135, centro), 2600, centro, 3000);
+    await foto("lejos-sudeste");
 
 
-  /*
-   * **En final de la 25, a dos y a un kilómetro, desde fuera y desde la
-   * cabina**, con dónde cae en pantalla cada umbral: es donde la isla no dejaba
-   * ver la pista en la primera pasada.
-   */
-  const umbral = desde(p.length / 2, p.heading + 180);
-  const enfrente = desde(p.length / 2, p.heading);
-  const cotaPista = await page.evaluate(({ x, z }) => globalThis.__oga.sueloDeVuelo(x, z), umbral);
-  const dondeCae = async (q) => {
-    const datos = await page.evaluate(
-      ({ umbral, enfrente, cotaPista, q }) => {
-        const o = globalThis.__oga;
-        const px = (r) => ({ x: Math.round(((r.x + 1) / 2) * innerWidth), y: Math.round(((1 - r.y) / 2) * innerHeight), delante: r.delante });
-        return {
-          umbral25: px(o.enElCuadro(umbral.x, cotaPista, umbral.z)),
-          umbral07: px(o.enElCuadro(enfrente.x, cotaPista, enfrente.z)),
-          sueloDebajo: Math.round(o.sueloDeVuelo(q.x, q.z)),
-          avion: Math.round(o.estado().position.y),
-        };
-      },
-      { umbral, enfrente, cotaPista, q },
-    );
-    console.log(`    dónde cae: ${JSON.stringify(datos)}`);
-  };
-  for (const km of [2, 1]) {
-    const q = desde(km * 1000, p.heading + 180, umbral);
-    await ponerEn(q, cotaPista + 15 + km * 1000 * Math.tan(rad(3)), umbral, 3000, 33);
-    await foto(`final-25-a-${km}-km`);
-    await dondeCae(q);
-    await foto(`final-25-a-${km}-km-cabina`, "cockpit");
-    await dondeCae(q);
-    if (km === 2) console.log(`  coste en final: ${JSON.stringify(await medir())}`);
+    /*
+     * **En final de la 25, a dos y a un kilómetro, desde fuera y desde la
+     * cabina**, con dónde cae en pantalla cada umbral: es donde la isla no dejaba
+     * ver la pista en la primera pasada.
+     */
+    const umbral = desde(p.length / 2, p.heading + 180);
+    const enfrente = desde(p.length / 2, p.heading);
+    const cotaPista = await page.evaluate(({ x, z }) => globalThis.__oga.sueloDeVuelo(x, z), umbral);
+    const dondeCae = async (q) => {
+      const datos = await page.evaluate(
+        ({ umbral, enfrente, cotaPista, q }) => {
+          const o = globalThis.__oga;
+          const px = (r) => ({ x: Math.round(((r.x + 1) / 2) * innerWidth), y: Math.round(((1 - r.y) / 2) * innerHeight), delante: r.delante });
+          return {
+            umbral25: px(o.enElCuadro(umbral.x, cotaPista, umbral.z)),
+            umbral07: px(o.enElCuadro(enfrente.x, cotaPista, enfrente.z)),
+            sueloDebajo: Math.round(o.sueloDeVuelo(q.x, q.z)),
+            avion: Math.round(o.estado().position.y),
+          };
+        },
+        { umbral, enfrente, cotaPista, q },
+      );
+      console.log(`    dónde cae: ${JSON.stringify(datos)}`);
+    };
+    for (const km of [2, 1]) {
+      const q = desde(km * 1000, p.heading + 180, umbral);
+      await ponerEn(q, cotaPista + 15 + km * 1000 * Math.tan(rad(3)), umbral, 3000, 33);
+      await foto(`final-25-a-${km}-km`);
+      await dondeCae(q);
+      await foto(`final-25-a-${km}-km-cabina`, "cockpit");
+      await dondeCae(q);
+      if (km === 2) console.log(`  coste en final: ${JSON.stringify(await medir())}`);
+    }
   }
+
   /*
    * **La tarjeta del glaciar y la de las morrenas, saliendo de verdad** (#14):
    * el avión quieto en su sitio y volando, como en `ver-umbria.mjs`, hasta
@@ -204,9 +208,15 @@ async function unaPantalla(ancho, alto) {
         return { glaciar: o.glaciar(), tarjeta: o.tarjeta(), fase: o.fase() };
       });
       if (visto.glaciar[que]) break;
+      // Y cada veinte segundos, cómo está el momento: la fase, la altura
+      // sobre el campo, si habla alguien y si se ve cada cosa.
+      if (i % 20 === 19) console.log(`    … ${que} a los ${i + 1} s: ${JSON.stringify(visto.glaciar)}`);
     }
     const cantos = await page.evaluate(() => globalThis.__oga.cantados().filter((c) => String(c).startsWith("glaciar")));
+    // Y lo último que sonó, por si es eso lo que no deja hueco.
+    const ultimos = await page.evaluate(() => globalThis.__oga.cantados().slice(-6));
     console.log(`    ${que}: ${JSON.stringify(visto)} · ${cantos.join(" · ") || "sin canto"}`);
+    console.log(`    lo último que sonó: ${JSON.stringify(ultimos)}`);
     await pausa(600);
     await foto(nombre);
     await foto(`${nombre}-cabina`, "cockpit");
