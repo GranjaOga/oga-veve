@@ -923,6 +923,116 @@ export const EL_CHACO_A_ESTIMA: Mission = {
 };
 
 /*
+ * ## Cruzar la cumbre: de Los Rodeos a Tenerife Sur con el alisio (H320)
+ *
+ * La séptima del issue #29, «Cruzar la cordillera: elegir altura y lado, onda
+ * contra rotor». En el Paraguay no hay una cordillera que levante onda y
+ * salto de verdad; en Canarias sí, y es donde el juego ya los tiene medidos
+ * (ADR 0011, H253 a H262): la onda por encima, la inversión del alisio que
+ * atrapa la capa de abajo y el salto de esa capa a sotavento de los pasos que
+ * cruza en crítico. Así que se cruza Tenerife: de Los Rodeos a Tenerife Sur,
+ * cincuenta y cuatro kilómetros al 205° verdadero, la primera ruta del juego,
+ * «por encima de la cumbre o por la costa».
+ *
+ * **El día** es uno de alisio de diciembre: del 030 a diecisiete nudos, la
+ * inversión de los sondeos de Güímar del mes (base a 1379 m, 235 m de grosor,
+ * 5,5 K; `inversionDelDia`) y la capa húmeda del parte de la H262. Diecisiete
+ * nudos están dentro de los quince a veinte que pide la onda en la cumbre
+ * (FAA-H-8083-13B, p. 9-21) y por debajo de los veinte de la H262: un alisio
+ * fuerte, no uno de temporal. Y con él, en Los Rodeos el viento llega de
+ * través a la 12/30: diecisiete nudos, lo que demostró el JAZ 40 y lo que no
+ * demostró el JAZ 20, que se queda en quince. Por eso no se le ofrece.
+ *
+ * **Los tres caminos**, que el juego distingue por lo que hace el aire y no
+ * por una regla (ver `missions/cruzar.ts`):
+ *
+ * - **Por arriba**, a 6500 pies, el nivel visual hacia el sur: sobre el techo
+ *   de la inversión (1613 m) y con margen sobre lo más alto de la recta. Ahí
+ *   solo queda la onda, que sube y baja liso.
+ * - **Por el lado**, por la costa este y sobre el mar: setenta kilómetros en
+ *   vez de cincuenta y cuatro, y sin salto, que el de la capa se queda en las
+ *   faldas.
+ * - **Bajo por sotavento**, pegado a la ladera por debajo de la inversión: es
+ *   donde la capa del alisio cruza los pasos de la Dorsal y vuelve con su
+ *   salto, en el valle de Güímar y en las faldas de encima de Granadilla.
+ *
+ * **La raya** cruza la isla de mar a mar por la mitad de la recta, de
+ * través: del noroeste, al norte de Teno, al estesureste, sobre el mar frente
+ * a Fasnia. Cualquier camino de un campo al otro la cruza. Lo comprueba
+ * `cruzar-la-cumbre.test.ts`.
+ *
+ * Tenerife Sur, el centro de su pista en el mundo de Los Rodeos:
+ * (−22.599, 48.737). El círculo de 1700 m abarca sus 3195 m de pista.
+ */
+
+/** El centro de la pista de Tenerife Sur, en el mundo de Los Rodeos. */
+export const TENERIFE_SUR_DESDE_LOS_RODEOS: Sitio = { x: -22599, z: 48737, radius: 1700 };
+
+/**
+ * **La raya**, en el mundo de Los Rodeos: de mar a mar, de través a la recta
+ * por su mitad.
+ */
+export const RAYA_DE_LA_CUMBRE: readonly [{ readonly x: number; readonly z: number }, { readonly x: number; readonly z: number }] = [
+  { x: -61200, z: 1200 },
+  { x: 15900, z: 37000 },
+];
+
+/** **El día de la misión**: alisio de diciembre, del 030 a diecisiete nudos, con su capa húmeda. */
+export const ALISIO_DE_DICIEMBRE = "METAR GCXO 201200Z 03017KT 9999 FEW020 SCT025 15/10 Q1018";
+
+export const CRUZAR_LA_CUMBRE: Mission = {
+  id: "cruzar-la-cumbre",
+  nameKey: "mission.cruzar.name",
+  scenario: "tenerife-norte",
+  destino: "tenerife-sur",
+  dia: ALISIO_DE_DICIEMBRE,
+  aeronaves: ["jaz-40", "jaz-50"],
+  cruce: {
+    raya: RAYA_DE_LA_CUMBRE,
+    arriba: {
+      dibujo: "cumbre-por-arriba",
+      instructora: "mission.cruzar.arriba",
+      corta: "mission.cruzar.arriba.corta",
+      tripulacion: "mission.cruzar.tripulacion.arriba",
+    },
+    lado: {
+      dibujo: "cumbre-por-el-lado",
+      instructora: "mission.cruzar.lado",
+      corta: "mission.cruzar.lado.corta",
+      tripulacion: "mission.cruzar.tripulacion.lado",
+    },
+    meneo: {
+      dibujo: "cumbre-meneo",
+      instructora: "mission.cruzar.meneo",
+      corta: "mission.cruzar.meneo.corta",
+      tripulacion: "mission.cruzar.tripulacion.meneo",
+    },
+    salio: {
+      dibujo: "cumbre-salir",
+      instructora: "mission.cruzar.salio",
+      corta: "mission.cruzar.salio.corta",
+      tripulacion: "mission.cruzar.tripulacion.salio",
+    },
+  },
+  presenta: {
+    dibujo: "cumbre-tres-caminos",
+    instructora: "mission.cruzar.presenta",
+    corta: "mission.cruzar.presenta.corta",
+    tripulacion: "mission.cruzar.tripulacion.presenta",
+  },
+  cierra: {
+    dibujo: "pista-de-hoy",
+    instructora: "mission.cruzar.cierre",
+    corta: "mission.cruzar.cierre.corta",
+    tripulacion: "mission.cruzar.tripulacion.cierre",
+  },
+  objectives: [
+    { kind: "takeoff" },
+    { kind: "land", sitio: TENERIFE_SUR_DESDE_LOS_RODEOS, rotulo: "mision.cruzar.sur" },
+  ],
+};
+
+/*
  * ## Las misiones de mirador: los gigantes de agua y las misiones jesuíticas
  *
  * Dos del issue #29 que no tenían servicio, hechas con la mitad que pedía el
@@ -1131,6 +1241,7 @@ export const MISSIONS: readonly Mission[] = [
   A_ANAGA,
   A_LA_CUMBRE,
   TENO,
+  CRUZAR_LA_CUMBRE,
 ];
 
 /**

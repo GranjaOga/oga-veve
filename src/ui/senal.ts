@@ -1675,6 +1675,70 @@ const TIRAR = icono(`
  */
 const AVION_DE_PERFIL = `<path d="M3.6 16.4 L12.8 13.6 L16.6 11.4 a1.6 1.6 0 0 1 2 2.4
            L16 15.9 L12 19.6 H9.9 L10.8 16.4 L5.8 17.8 Z" />`;
+/*
+ * ## Cruzar la cumbre (#29, H320)
+ *
+ * La isla, el viento y los tres caminos, sin una palabra. Los caminos se
+ * distinguen por el trazo y no por el color: el de arriba, una onda lisa; el
+ * del lado, una curva redonda por el mar; el de abajo, en zigzag, que es como
+ * se dibuja algo que se menea. El viento, la flecha de arriba que baja de
+ * través, del lado de la isla por el que llega el alisio. Ver
+ * `missions/cruzar.ts`.
+ */
+const TRAZO_DEL_CAMINO = `fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`;
+/** El viento del alisio, del nordeste: la flecha que entra por arriba a la derecha. */
+const ALISIO_EN_LA_ISLA = `<path d="M22.6 1.6 L18.4 5.8" ${TRAZO_DEL_CAMINO} />
+  <path d="M17 7.2 L17.6 3.9 L20.3 6.6 Z" />`;
+/** La isla vista desde arriba: la falda, con la cumbre en medio. */
+const ISLA_DESDE_ARRIBA = `<path class="senal__monte-seco" d="M5.6 6.4 Q9.6 3.6 14.2 5.4 Q18.4 7.4 17.4 12.4 Q16.6 17.6 11.6 19.2 Q6.4 20.4 4.6 15.6 Q3 10.4 5.6 6.4 Z" />
+  <path d="M9 10.6 L10.8 8.2 L12.6 10.6 Z" />`;
+/** Los dos campos: el de salida arriba y el de llegada abajo, dos puntos llenos. */
+const LOS_DOS_CAMPOS = `<circle cx="14.6" cy="4.6" r="1.4" /><circle cx="6.4" cy="21" r="1.4" />`;
+const CUMBRE_TRES_CAMINOS = icono(`
+  ${ISLA_DESDE_ARRIBA}
+  ${ALISIO_EN_LA_ISLA}
+  <path d="M14.6 4.6 Q12.2 8.4 11.6 12 Q10.2 15 9.4 16.6 Q8 18.6 6.4 21" ${TRAZO_DEL_CAMINO} />
+  <path d="M14.6 4.6 Q21.8 9 20.4 16 Q19 22.6 6.4 21" ${TRAZO_DEL_CAMINO} stroke-dasharray="0.1 2.4" />
+  <path d="M14.6 4.6 L15.6 7 L14 8.4 L15.4 10.4 L13.6 11.8 L14.8 14 L12.6 15 L13 17.2 L10.4 17.6 L9.4 19.8 L6.4 21" ${TRAZO_DEL_CAMINO} stroke-width="1.1" />
+  ${LOS_DOS_CAMPOS}
+`);
+/** La cumbre de canto, el viento por la izquierda y la falda de abajo del viento a la derecha. */
+const CUMBRE_DE_CANTO = `<path class="senal__monte-seco" d="M1 22 L9.4 11 L11.4 12.6 L13 10.4 L22.8 22 Z" />
+  <path d="M0.8 6.2 h4.2" ${TRAZO_DEL_CAMINO} />
+  <path d="M6.4 6.2 L3.8 4.6 L3.8 7.8 Z" />`;
+/** Por arriba: el avión encima de la cumbre, sobre una onda lisa. */
+const CUMBRE_POR_ARRIBA = icono(`
+  ${CUMBRE_DE_CANTO}
+  <path d="M7 8.6 Q10 5.4 13 7.6 Q16 9.8 19 7.4 Q21 5.8 23 6.6" ${TRAZO_DEL_CAMINO} />
+  <g transform="translate(9.4 -6.4) scale(0.5)">${AVION_DE_PERFIL}</g>
+`);
+/** Por el lado: la isla desde arriba y el avión rodeándola por el mar, con sus olas. */
+const CUMBRE_POR_EL_LADO = icono(`
+  ${ISLA_DESDE_ARRIBA}
+  ${ALISIO_EN_LA_ISLA}
+  <path d="M14.6 4.6 Q21.8 9 20.4 16 Q19 22.6 6.4 21" ${TRAZO_DEL_CAMINO} />
+  <path d="M0.8 22.4 q1 -0.8 2 0 t2 0 M15.6 22.6 q1 -0.8 2 0 t2 0" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.6" />
+  <g transform="translate(20.4 14.4) rotate(160) scale(0.42) translate(-12 -12)">${FIGURA["avion"] ?? ""}</g>
+  ${LOS_DOS_CAMPOS}
+`);
+/** El meneo: bajo, por la falda de abajo del viento, con el remolino del aire y las rayas que tiemblan. */
+const REMOLINO = `<path d="M17.2 17.4 a2.6 2.2 0 1 1 2.4 -2.6 a1.4 1.2 0 1 1 -1.6 1" ${TRAZO_DEL_CAMINO} stroke-width="1.2" />`;
+const CUMBRE_MENEO = icono(`
+  ${CUMBRE_DE_CANTO}
+  <path d="M12.6 8.4 Q15.8 9.4 17.6 13.6" ${TRAZO_DEL_CAMINO} stroke-dasharray="1.4 1.2" />
+  ${REMOLINO}
+  <g transform="translate(12.4 9.6) rotate(-14) scale(0.42)">${AVION_DE_PERFIL}</g>
+  <path d="M15.4 13.2 l0.6 -1 M18.4 10.8 l0.8 -0.6 M20.2 12.6 l1 -0.2" ${TRAZO_DEL_CAMINO} stroke-width="1" />
+`);
+/** Salir: el avión que sube y se aparta del remolino, con la marca de bien hecho. */
+const CUMBRE_SALIR = icono(`
+  ${CUMBRE_DE_CANTO}
+  ${REMOLINO}
+  <path d="M16.6 12 Q18.6 8 22.4 6.2" ${TRAZO_DEL_CAMINO} />
+  <g transform="translate(13.6 -4) rotate(-20 12 12) scale(0.46)">${AVION_DE_PERFIL}</g>
+  <path d="M1.8 14.2 L3.6 16 L7 12.2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+`);
+
 const NARIZ_ARRIBA = icono(`
   ${AVION_DE_PERFIL}
   <path d="M19.6 8.6 V4.2 M17.4 6.4 L19.6 3.8 L21.8 6.4" fill="none"
@@ -2751,6 +2815,12 @@ export const DIBUJOS = {
   "estima-a-la-izquierda": estima("izquierda"),
   "estima-delante": estima("delante"),
   "estima-detras": estima("detras"),
+  // «Cruzar la cumbre»: la isla con el viento y los tres caminos, por arriba, por el lado, el meneo y salir de él. Ver `missions/cruzar.ts`.
+  "cumbre-tres-caminos": CUMBRE_TRES_CAMINOS,
+  "cumbre-por-arriba": CUMBRE_POR_ARRIBA,
+  "cumbre-por-el-lado": CUMBRE_POR_EL_LADO,
+  "cumbre-meneo": CUMBRE_MENEO,
+  "cumbre-salir": CUMBRE_SALIR,
   // «El altímetro miente»: la aguja que miente frente al cerro, la verdad y la rueda. Ver `el-altimetro-miente.ts`.
   "altimetro-miente": ALTIMETRO_MIENTE,
   "altimetro-verdad": ALTIMETRO_VERDAD,

@@ -2864,6 +2864,10 @@ export function abrirLaVentanaDePruebas(juego: Game): void {
      * va, y lo dicho y lo de la gente en orden. Lo usa `scripts/ver-mision-teno.mjs`.
      */
     mision: () => juego.misionParaBanco,
+    /** El cruce de la cumbre: los caminos por los que se cruzó la raya, lo más que sacudió y si se explicó el meneo. */
+    cruce: () => juego.cruceParaBanco,
+    /** Lo que sacuden aquí el salto de la capa de abajo y el rotor, σ_w en m/s. */
+    sacudeLaLadera: () => ({ salto: juego.saltoAhora, rotor: juego.rotorAhora }),
     /**
      * **La gente de la misión**: cuántos esperan, andan y están dentro, el
      * tripulante, la puerta y dónde está cada uno. Ver `world/gente-de-la-mision.ts`.

@@ -196,7 +196,35 @@ export interface Mission {
    * que dice dónde se está. Ver `missions/a-estima.ts`.
    */
   aEstima?: AEstima;
+  /**
+   * **Cruzar una isla alta con el alisio**: la raya que la cruza de mar a mar
+   * entre los dos campos y lo que se dice según lo que haga el aire —por
+   * arriba, por el lado, el meneo de la ladera de abajo del viento y salir de
+   * él—. Ver `missions/cruzar.ts`.
+   */
+  cruce?: CruceDeLaMision;
+  /**
+   * **El día de la misión**: el parte con el que se vuela, un METAR de
+   * verdad, en su formato. Lo que se enseña depende del tiempo —sin viento en
+   * la cumbre no hay salto que sentir—, y el parte de hoy podría traer la
+   * calma. Una dirección con `?metar=` o `?viento=` manda sobre él. Ver
+   * `tiempoPedido` en `main.ts`.
+   */
+  dia?: string;
   objectives: readonly Objective[];
+}
+
+/** Lo que lleva una misión de cruzar la cumbre: ver `Mission.cruce`. */
+export interface CruceDeLaMision {
+  readonly raya: readonly [{ readonly x: number; readonly z: number }, { readonly x: number; readonly z: number }];
+  /** Por arriba: el techo de la inversión y la cumbre por debajo, con margen. */
+  readonly arriba: DichoDeLaMision;
+  /** Por el lado: sobre el mar. */
+  readonly lado: DichoDeLaMision;
+  /** El salto o el rotor sacudiendo: qué es y qué se hace. */
+  readonly meneo: DichoDeLaMision;
+  /** Tras el meneo, arriba o sobre el mar y en calma. */
+  readonly salio: DichoDeLaMision;
 }
 
 /**

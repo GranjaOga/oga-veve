@@ -302,6 +302,33 @@ export const EN: Dictionary = {
   "mission.chaco.tripulacion.rumbo": "Clock running. Maintain the planned heading.",
   "mission.chaco.tripulacion.rio": "Paraguay River in sight. Concepción on the far bank.",
   "mission.chaco.tripulacion.cierre": "In Concepción. Chaco crossing by dead reckoning, complete.",
+  "mission.cruzar.name": "Crossing the ridge",
+  "mision.cruzar.sur": "Land at Tenerife South",
+  "mission.cruzar.presenta":
+    "Today we cross to Tenerife South with a strong trade wind, and the island is in the way. There are three ways: over the top, along the coast over the sea, or low down the slope on the downwind side. Look at the picture and choose before takeoff.",
+  "mission.cruzar.presenta.corta": "Three ways",
+  "mission.cruzar.arriba":
+    "We're above the ridge and the trade-wind layer. Watch the vertical speed: the air rises and sinks gently, smoothly. That's the mountain wave. Good choice.",
+  "mission.cruzar.arriba.corta": "Over the top",
+  "mission.cruzar.lado":
+    "Along the coast, over the sea. It's longer, but away from the slope the air is calm. Well thought out.",
+  "mission.cruzar.lado.corta": "Along the coast",
+  "mission.cruzar.meneo":
+    "This shaking is the trade wind tumbling down the slope and churning below, on the downwind side. Stay calm: tighten your seat belt and head out to sea, or climb above the layer.",
+  "mission.cruzar.meneo.corta": "Bumps",
+  "mission.cruzar.salio":
+    "Well done! You're out of the bumps: away from the slope the air settles. Turning away or turning back is a win too.",
+  "mission.cruzar.salio.corta": "You're out!",
+  "mission.cruzar.cierre":
+    "We made it to Tenerife South! The wind was the same on all three ways; what changes is the air you meet on each. Choosing the way is part of flying.",
+  "mission.cruzar.cierre.corta": "We made it!",
+  "mission.cruzar.tripulacion.presenta":
+    "Trade wind zero three zero, seventeen knots. Inversion at five thousand feet. Cross above, along the coast or along the lee slope.",
+  "mission.cruzar.tripulacion.arriba": "Above the inversion. Smooth air, in the wave.",
+  "mission.cruzar.tripulacion.lado": "Along the coast, over the sea. Calm air.",
+  "mission.cruzar.tripulacion.meneo": "Turbulence in the lee, below the inversion. Moving away from the slope.",
+  "mission.cruzar.tripulacion.salio": "Clear of the turbulence. Calm air.",
+  "mission.cruzar.tripulacion.cierre": "On the ground at Tenerife South. Island crossing complete.",
 
   "mission.gigantes.name": "Water giants",
   "mision.gigantes.itaipu": "Photo of Itaipú, from the river",

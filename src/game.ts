@@ -1335,6 +1335,7 @@ import {
   type SucesoDeLaEstima,
 } from "./flight/estima";
 import { EstimaDeLaMision, type SucesoDeLaEstimaDeLaMision } from "./missions/a-estima";
+import { CruceDeLaCumbre, type SucesoDeLaCumbre } from "./missions/cruzar";
 import { Brujula } from "./flight/brujula";
 import {
   ALTURA_DE_LA_BRUJULA,
@@ -6403,6 +6404,11 @@ export class Game {
    * está montado: sin él no hay recta ni tiempo. Ver `llevarLaEstimaDeLaMision`.
    */
   private estimaDeLaMision: EstimaDeLaMision | null = null;
+  /**
+   * **El cruce de una misión de cruzar la cumbre**: la raya y lo que hizo el
+   * aire. Ver `llevarElCruceDeLaMision`.
+   */
+  private cruceDeLaMision: CruceDeLaCumbre | null = null;
   /** Si la estima de la misión tiene el GPS escondido: lo que se apagó, se devuelve. */
   private gpsDeLaMisionApagado = false;
   /**
@@ -12047,6 +12053,7 @@ export class Game {
     this.empezarLaCarga();
     this.ponerLaNiebla();
     this.empezarLaEstimaDeLaMision();
+    this.cruceDeLaMision = null;
     this.ponerALaGente();
     this.hud.setMissionProgress(this.missions.progress);
     this.contarLaMision();
@@ -17182,6 +17189,7 @@ export class Game {
       this.empezarLaCarga();
       this.ponerLaNiebla();
       this.empezarLaEstimaDeLaMision();
+      this.cruceDeLaMision = null;
       this.hud.setMissionProgress(this.missions.progress);
       this.contarLaMision();
       this.updateMissionMarker();
@@ -25335,7 +25343,12 @@ export class Game {
         this.flight.state.heightAboveGround,
       )),
       // Y el salto de la capa de abajo, el rotor del otro tipo. Ver «El bloqueo de la capa de abajo» en `flight/ondas.ts`.
-      salto: this.ondas.salto(s0.x, s0.z, s0.y - this.scenario.waterLevel, this.flight.state.heightAboveGround),
+      salto: (this.saltoAhora = this.ondas.salto(
+        s0.x,
+        s0.z,
+        s0.y - this.scenario.waterLevel,
+        this.flight.state.heightAboveGround,
+      )),
       /*
        * Y la nube que se está cruzando, la misma que se pinta: se nota donde
        * se ve. Solo cerca de la capa, que fuera de ella no hay nada que mirar.
@@ -39220,6 +39233,8 @@ export class Game {
   private movimientoDelAire = 0;
   /** Lo que sacude el rotor de la onda aquí, σ_w en m/s. Para el banco. */
   rotorAhora = 0;
+  /** Y lo que sacude el salto de la capa de abajo aquí, σ_w en m/s. Lo lee el cruce de la cumbre. */
+  saltoAhora = 0;
   /** El meneo de ahora, σ en m/s. Para el banco. */
   get meneoParaBanco(): number {
     return this.movimientoDelAire;
@@ -48760,6 +48775,7 @@ export class Game {
       this.empezarLaCarga();
       this.ponerLaNiebla();
       this.empezarLaEstimaDeLaMision();
+      this.cruceDeLaMision = null;
       this.ponerALaGente();
       this.hud.setMissionProgress(null);
       this.hud.flash(t("mission.none"), 3);
@@ -48769,6 +48785,7 @@ export class Game {
       this.empezarLaCarga();
       this.ponerLaNiebla();
       this.empezarLaEstimaDeLaMision();
+      this.cruceDeLaMision = null;
       this.ponerALaGente();
       this.hud.setMissionProgress(this.missions.progress);
       this.hud.flash(t("mission.started", { name: t(mission.nameKey) }), 4);
@@ -48809,6 +48826,7 @@ export class Game {
     if (!this.missions.active) return;
     this.llevarLaCarga(dt);
     this.llevarLaEstimaDeLaMision(dt);
+    this.llevarElCruceDeLaMision(dt);
     // El que había antes de mirar: si era un mirador y se cumple, es la foto.
     const antes = this.missions.current;
     const event = this.missions.update(this.flight.state, {
@@ -49095,6 +49113,60 @@ export class Game {
   private nombreDelDestinoDeLaMision(id: string | undefined): string {
     const campo = id ? this.campoPorId(id) : null;
     return campo ? nombreCorto(t(campo.escenario.nameKey as never)) || campo.id : "";
+  }
+
+  /**
+   * **Un paso del cruce de la cumbre**: por dónde se cruza la raya y lo que
+   * sacuden el salto y el rotor en el avión, el mismo σ_w que mueve el aire.
+   * Ver `missions/cruzar.ts`.
+   */
+  private llevarElCruceDeLaMision(dt: number): void {
+    const mision = this.missions.active;
+    const c = mision?.cruce;
+    if (!mision || !c) return;
+    if (!this.cruceDeLaMision) {
+      const campo = mision.destino ? this.campoPorId(mision.destino) : null;
+      if (!campo) return;
+      this.cruceDeLaMision = new CruceDeLaCumbre(c.raya, { x: campo.x, z: campo.z });
+    }
+    const s = this.flight.state;
+    const agua = this.scenario.waterLevel;
+    const inv = this.inversionDeLaOnda();
+    const sucesos = this.cruceDeLaMision.paso(
+      {
+        x: s.position.x,
+        z: s.position.z,
+        y: s.position.y - agua,
+        suelo: Math.max(0, s.position.y - s.heightAboveGround - agua),
+        enElAire: !s.onGround && s.heightAboveGround > 15,
+        sacude: Math.max(this.rotorAhora, this.saltoAhora),
+        techoDeLaInversion: inv ? inv.base + inv.grosor : null,
+      },
+      dt,
+      this.missions.finished,
+    );
+    for (const suceso of sucesos) this.atenderALaCumbre(suceso);
+  }
+
+  private atenderALaCumbre(suceso: SucesoDeLaCumbre): void {
+    if (import.meta.env.DEV)
+      this.loDeLaMision.push({
+        que: `cruce:${suceso.que}${suceso.que === "cruce" ? `:${suceso.camino}:${Math.round(suceso.y)}:${Math.round(suceso.suelo)}` : suceso.que === "meneo" ? `:${suceso.sacude.toFixed(2)}` : ""}`,
+        quien: "cruce",
+        cuando: Math.round(this.relojDelJuego * 10) / 10,
+      });
+    const c = this.missions.active?.cruce;
+    if (!c) return;
+    // Bajo no se dice: lo cuenta el aire, y el meneo, si lo hay.
+    if (suceso.que === "cruce" && suceso.camino !== "bajo") this.decirDeLaMision(suceso.camino === "arriba" ? c.arriba : c.lado);
+    if (suceso.que === "meneo") this.decirDeLaMision(c.meneo);
+    if (suceso.que === "salio") this.decirDeLaMision(c.salio);
+  }
+
+  /** Lo del cruce de la cumbre, para el banco: los caminos, lo más que sacudió y si se explicó el meneo. */
+  get cruceParaBanco(): { readonly caminos: readonly string[]; readonly masFuerte: number; readonly meneo: boolean } | null {
+    const c = this.cruceDeLaMision;
+    return c ? { caminos: [...c.caminos], masFuerte: c.masFuerte, meneo: c.explicoElMeneo } : null;
   }
 
   private atenderALaEstimaDeLaMision(suceso: SucesoDeLaEstimaDeLaMision): void {
