@@ -217,13 +217,25 @@ export function puedeContarse(m: MomentoDeMirar): boolean {
 }
 
 /**
+ * **Si se va volando**: en la fase de ir volando, o sin fase. Los inventados
+ * no tienen aeródromo, y sin aeródromo no hay plan de vuelo que diga en qué
+ * fase se está: la fase llega vacía siempre, en tierra y en el aire. Ahí lo
+ * que separa volar de estar en tierra es la altura, que se mira aparte. Con
+ * «en vuelo» a secas, en el glaciar no se contaba nunca: lo dijo el banco con
+ * la tarjeta de verdad.
+ */
+function volando(m: MomentoDeMirar): boolean {
+  return m.fase === "en-vuelo" || (m.fase as string) === "";
+}
+
+/**
  * **Si se está trabajando**, con esa misma regla: en tierra, en la final o en
  * el circuito. Es lo que retira la tarjeta del glaciar ya puesta, como
  * `enFaseDeTrabajo` retira la de cualquier sitio de la ventanilla; con aquella,
  * la tarjeta se iba en el fotograma siguiente de salir.
  */
 export function enElTrabajoDelValle(m: MomentoDeMirar): boolean {
-  return m.fase !== "en-vuelo" || m.sobreElCampo < DESDE_ARRIBA;
+  return !volando(m) || m.sobreElCampo < DESDE_ARRIBA;
 }
 
 /**

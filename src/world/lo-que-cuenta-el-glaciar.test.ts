@@ -118,6 +118,13 @@ describe("se puede contar donde está el glaciar, pero no en el circuito", () =>
     expect(enElTrabajoDelValle(momento({ fase: "final" }))).toBe(true);
   });
 
+  it("y sin plan de vuelo, que los inventados no tienen aeródromo y la fase llega vacía, cuenta la altura", () => {
+    const sinFase = (m: Partial<MomentoDeMirar>) => momento({ ...m, fase: "" as MomentoDeMirar["fase"] });
+    expect(puedeContarse(sinFase({ sobreElCampo: 1070 }))).toBe(true);
+    expect(puedeContarse(sinFase({ sobreElCampo: 0 }))).toBe(false);
+    expect(puedeContarse(sinFase({ sobreElCampo: 250 }))).toBe(false);
+  });
+
   it("en el circuito, en la final, en tierra o con alguien hablando, no", () => {
     expect(puedeContarse(momento({ sobreElCampo: 250 }))).toBe(false);
     expect(puedeContarse(momento({ fase: "final" }))).toBe(false);
