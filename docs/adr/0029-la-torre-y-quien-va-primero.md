@@ -7228,7 +7228,16 @@ La Gomera igual, por el tramo final del plan a unos diez kilómetros.
 | reloj ×3 (×1,26 de verdad) | 82 de 82, 4 sin medir | 249 s a 464 m (1.522 ft) · 253 s a 451 m (1.480 ft), las dos en la final de la torre | 0 · 1 → 1 | 0 | 1.000 ft, 112 kt (Vref 107) | 363 m pasado el umbral, 0,0 m del eje |
 | reloj ×1 | 82 de 82, 4 sin medir | 254 s a 463 m (1.519 ft) · 259 s a 450 m (1.476 ft), las dos en la final de la torre | 0 · 1 → 1 | 0 | 1.000 ft, 112 kt (Vref 107) | 436 m pasado el umbral, 0,2 m del eje |
 
+Y una tercera **con la ruta del plan**, `OGA_RUTA=1`, como la ronda, a reloj ×3 (×2,07 de verdad) para que cupiera
+antes de la entrega: **84 de 84, 3 sin medir**, 1.957 s de vuelo. Pista libre a los 1719 s a 539 m (1.768 ft) y su
+fraseología a los 1723 s a 531 m (1.742 ft), las dos en la final de la torre y con la pista libre desde hacía más de
+cinco minutos; ninguna salida de la final de la torre, un permiso (1 → 1), ninguna orden de irse, la puerta a 1.000 ft
+y 111 kt (Vref 107), y la toma a 340 m del umbral y 0,6 m del eje.
+
 En la primera, al entrar en la final de la torre a 9.969 m del umbral y 536 m sobre la pista, el banco llevaba otra
 vez el gas a fondo, bajando a 2,3 m/s: sin subida no hay salida, ni con el código de antes. El tirón de c186 no se ha
-repetido en ninguna de las dos, que es lo esperado en una secuencia rara; lo que la ve es la prueba de
+repetido en ninguna de las tres, que es lo esperado en una secuencia rara; lo que la ve es la prueba de
 `final-de-la-torre.test.ts`.
+
+La de c186 tal cual —con la ruta y a reloj ×1, media hora larga de navegador— no se ha corrido con el arreglo: no
+cabía detrás de las otras rondas de navegador antes de la entrega.
