@@ -394,7 +394,56 @@ tráfico de Concepción, que la torre no tenía a nadie, y no es de la misión.
 ### Lo que no hace
 
 - **Bahía Negra**, mientras no sea un campo del juego.
-- **La velocidad sobre el suelo del tablero** («GS») sigue a la vista
-  mientras dura la estima, como en «Rumbo y reloj»: un avión de esferas sin
-  GPS no la tendría.
+- **La velocidad sobre el suelo del tablero** («GS»), que seguía a la vista
+  mientras duraba la estima: escondida desde la H319, ver abajo.
+
+### H319 (20-12-2026): la tabla, la GS y el tráfico de Concepción
+
+- **La tabla no prometía de más: el banco volaba con el tren fuera.**
+  `controles().tren` es la posición, no la orden; la palanca seguía abajo
+  desde el suelo y el tren volvía a salir. Con las patas fuera el modelo da a
+  fondo 168 nudos a 17.000 ft, los del banco; limpio, 192, y con el gas de la
+  tabla, sus 182. Medida contra el modelo en toda la flota y en cada nivel
+  que puede elegir el plan, hasta el techo de su ficha, la tabla cuadra a
+  menos de un 1 % (`gas-que-toca.test.ts`; ver la H39a del ADR 0031), y los
+  cruceros salen de sus manuales: el JAZ 40, 189 nudos al 75 % (*Plane &
+  Pilot*, sin altura; la hoja de especificaciones de Piper del Seneca II, que
+  solo se ha podido leer a medias, pone ese 75 % a su altura óptima, 20.000
+  ft), y el modelo a su techo de 18.000, 183. Sin cambio en la tabla, ni en
+  el modelo, ni en la altura del plan: un bimotor con turbo, que da toda su
+  potencia hasta 12.000 ft, cruza a 17.000 con oxígeno, como el de verdad.
+  El banco pide el tren (`pedirTren`), ya en el aire, y mira que va dentro
+  todo el camino. Volado otra vez con el JAZ 40, en el 5693 y con
+  la Intel: **19 de 19**, 181 nudos de media con 0,88 de gas —el de la
+  tabla—, el tren dentro y la GS y el trayecto escondidos en las 848
+  muestras sin GPS, y **el río a los 63,4 minutos de un plan de 64,1**, con
+  Concepción delante a 5,6 km y a 0,86 km de la recta. El banco pide que
+  salga a minuto y medio del reloj como mucho: el río queda unos cinco
+  kilómetros y medio antes del campo, un minuto a esa velocidad, y el medio
+  grado del redondeo y lo que se va el giróscopo ponen el resto.
+- **Sin GPS, ni la GS ni lo que la delata**: el cuadro no escribe la
+  velocidad sobre el suelo ni enseña la barra de rodar, ni el viento ni las
+  millas de la pantalla de navegación (`loQueDaElGps`), y la tarjeta de casa
+  esconde la barra del trayecto con su avioncito y calla las millas y los
+  minutos que quedan. Vale para las tres que esconden el GPS: esta, «Rumbo y
+  reloj» y el GPS de panel sin señal. Vuelve con el GPS.
+- **El tráfico de Concepción no era de la ruta nueva.** Sondeado en el mundo
+  de Estigarribia, la frecuencia de Concepción se monta al cambiar de campo,
+  con sus dos aviones, y en cuanto puede hablar dibuja a los suyos; desde
+  Asunción, la misión de la sangre lo oía y lo veía el 19-12 con el JAZ 20
+  (219 muestras). Lo que callaba era la llegada: con el avión cruzado a la
+  final de diez kilómetros la frecuencia calla en tu final (`CALLADAS`), el
+  que sale se retiene por ti y el que llega puede esperar detrás de tu
+  llegada (`noCabeTodavia`), y eso puede durar hasta aparcar. El banco solo
+  daba por no medido lo que crecía la retención más larga, y en la H317 no
+  creció: no se sabe si porque la retención fue en tierra, donde no corre, o
+  porque los dos esperaban sin que nadie los retuviera. Ahora apunta, muestra
+  a muestra, los dos de la frecuencia y quién los retiene, y una frecuencia
+  montada y callada por tu llegada se da por no medida, como la retención;
+  sigue siendo fallo la que no es la de allí o no tiene a quien le tocara
+  hablar. Volado otra vez, el vuelo entero de Estigarribia a Concepción con
+  la misión, en el 5693 y con la Intel: **76 de 76**, seis sin medir, la
+  misión cumplida en la segunda tras una frustrada por toma larga (firme a
+  1,25 m/s), y el tráfico de allí, sin medir por la retención de siempre: la
+  torre tuvo al que salía 200 s esperando por ti y nadie más habló.
 
