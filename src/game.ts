@@ -12088,8 +12088,8 @@ export class Game {
   private contarElPrincipio(): void {
     const mision = this.missions.active;
     if (!mision) return;
-    this.decirDeLaMision(mision.presenta);
-    this.decirDeLaMision(this.missions.current?.dice);
+    this.decirDeLaMision(mision.presenta, "", true);
+    this.decirDeLaMision(this.missions.current?.dice, "", true);
   }
 
   /**
@@ -12104,8 +12104,22 @@ export class Game {
    *
    * La tripulación sale por la boca de la torre, que es la que suena por los
    * auriculares; la voz la pone la clave. Ver `docs/voces/LEEME.md`.
+   *
+   * **`alEmpezar`, la tarjeta de la presentación, que no se pisa.** Al
+   * empezar, la misión se cuenta en el mismo momento en que el vuelo anuncia
+   * su fase, y la tarjeta de la fase en tierra —la llave, «arrancá el
+   * motor»— es de las que esperan a que se haga algo (`Infinity`). Con la
+   * misma prioridad, la llave entraba detrás y tapaba el dibujo de la misión
+   * en menos de medio segundo: medido con «Cruzar la cumbre», la tarjeta de
+   * los tres caminos no se llegaba a ver nunca en tierra, y es lo que la
+   * instructora pide mirar antes de despegar. Así que la de la presentación
+   * va como `IMPORTANTE` y dura lo que tarda en decirse su frase, a quince
+   * letras por segundo, la parte baja del ritmo de la instructora; la llave
+   * no se pierde, la señal la pone en cola y sale al acabar (`enEspera` en
+   * `ui/senal.ts`). Lo de arrancar sigue a mano mientras tanto: la tecla y el
+   * botón del motor no esperan a ninguna tarjeta.
    */
-  private decirDeLaMision(dicho: DichoDeLaMision | undefined, delante = ""): void {
+  private decirDeLaMision(dicho: DichoDeLaMision | undefined, delante = "", alEmpezar = false): void {
     if (!dicho) return;
     const enCabina = !laInstructoraLoExplica(this.tier.avisos);
     const clave = enCabina ? dicho.tripulacion : dicho.instructora;
@@ -12113,7 +12127,12 @@ export class Game {
       const rotulo = !enCabina && clave && dicho.corta ? this.rotulo(clave, dicho.corta) : "";
       // `delante`, lo que se escribe antes de la frase: «A 5,4 km», donde quedó el destino a estima.
       const texto = [delante, rotulo].filter(Boolean).join(". ");
-      this.hud.senal.mostrar(dicho.dibujo, texto, null, { segundos: delante ? 12 : 7 });
+      if (alEmpezar)
+        this.hud.senal.mostrar(dicho.dibujo, texto, null, {
+          segundos: Math.max(7, clave ? t(clave).length / 15 : 0),
+          prioridad: IMPORTANTE,
+        });
+      else this.hud.senal.mostrar(dicho.dibujo, texto, null, { segundos: delante ? 12 : 7 });
     }
     if (!clave) return;
     const texto = t(clave);
@@ -36973,6 +36992,8 @@ export class Game {
       const clave = conSusMotores(delRemolque ? delRemolque.clave : deLaFase.clave, this.aircraft.motoresA.length);
       const frase = t(clave as never);
       const letra = deLaFase.conLetra ? vista.letra : null;
+      // Pasada la fase de la llave, la llave que esperaba turno ya no es verdad. Ver `olvidarLaQueEspera`.
+      if (comoDibujo(delRemolque?.icono ?? deLaFase.icono) !== "llave") this.hud.senal.olvidarLaQueEspera("llave");
       if (!callada) this.hud.senal.mostrar(
         comoDibujo(delRemolque?.icono ?? deLaFase.icono),
         conLetras ? frase : "",

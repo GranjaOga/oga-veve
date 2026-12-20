@@ -3182,6 +3182,8 @@ export class Senal {
    * cola y vuelve sola en cuanto lo urgente se apaga.
    */
   private enEspera: (() => void) | null = null;
+  /** El dibujo de la que espera turno en `enEspera`, para poder quitarla de la cola. Ver `olvidarLaQueEspera`. */
+  private dibujoEnEspera = "";
   private accion: (() => void) | null = null;
 
   /**
@@ -3374,11 +3376,16 @@ export class Senal {
      * La orden no se pierde: se pone en cola. Ver `enEspera`.
      */
     if (prioridad < this.prioridad && this.queda > 0) {
-      if (espera)
+      if (espera) {
         this.enEspera = () => this.mostrar(dibujo, texto, letra, opciones);
+        this.dibujoEnEspera = dibujo;
+      }
       return;
     }
-    if (!espera) this.enEspera = null;
+    if (!espera) {
+      this.enEspera = null;
+      this.dibujoEnEspera = "";
+    }
     this.prioridad = prioridad;
     this.actual = dibujo;
     this.queda = opciones.segundos ?? 6;
@@ -3427,6 +3434,29 @@ export class Senal {
   }
 
   /**
+   * **Quita de la cola la que espera turno, si es esa**, sin tocar la que está
+   * puesta.
+   *
+   * La cola guarda una orden que llegó tapada por algo más importante, y la
+   * pone al apagarse lo de encima. Pero una orden que espera puede dejar de ser
+   * verdad mientras espera: la llave de «arrancá el motor», en cola detrás de
+   * la presentación de una misión, con el motor ya arrancado por la tecla.
+   * Saldría al acabar la presentación pidiendo arrancar un motor en marcha.
+   * Quien sabe que ya no vale —el anuncio de la fase siguiente— la quita de
+   * aquí. Ver `decirDeLaMision` en `game.ts`.
+   */
+  olvidarLaQueEspera(dibujo: string): void {
+    if (this.dibujoEnEspera !== dibujo) return;
+    this.enEspera = null;
+    this.dibujoEnEspera = "";
+  }
+
+  /** El dibujo de la que espera turno, o `""` si no hay ninguna. */
+  get enCola(): string {
+    return this.dibujoEnEspera;
+  }
+
+  /**
    * Quita lo que haya, sea lo que sea.
    *
    * Para cuando el vuelo se acaba de golpe: con un percance, la tarjeta que
@@ -3438,6 +3468,7 @@ export class Senal {
     this.queda = 0;
     this.prioridad = 0;
     this.enEspera = null;
+    this.dibujoEnEspera = "";
     if (this.caja) this.caja.hidden = true;
     this.actual = "";
     this.alCambiar();
@@ -3467,6 +3498,7 @@ export class Senal {
       // Y si algo se quedó esperando turno, ahora es su turno.
       const vuelve = this.enEspera;
       this.enEspera = null;
+      this.dibujoEnEspera = "";
       vuelve?.();
     }
   }
