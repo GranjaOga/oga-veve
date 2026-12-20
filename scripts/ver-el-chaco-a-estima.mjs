@@ -157,11 +157,15 @@ try {
    * sale apagado en su puesto, y colocado en el aire así planea hasta el
    * suelo y el juego vuelve a empezar. Lo vio la primera tirada.
    *
-   * **Y el tren, pedido**: `controles().tren` es la posición, no la orden, y
-   * la palanca seguía abajo desde el suelo. El tren volvía a salir en diez
-   * segundos y el JAZ 40 cruzaba el Chaco con las patas fuera: 168 nudos ni a
-   * fondo, donde la tabla dice 181, y el reloj a cero 4,5 minutos antes que el
-   * río (H317). Ver `pedirTren` en `dev/sondas.ts`.
+   * **Y el tren, pedido, y ya en el aire**: `controles().tren` es la
+   * posición, no la orden, y la palanca seguía abajo desde el suelo. El tren
+   * volvía a salir en diez segundos y el JAZ 40 cruzaba el Chaco con las
+   * patas fuera: 168 nudos ni a fondo, donde la tabla dice 181, y el reloj a
+   * cero 4,5 minutos antes que el río (H317). Y pedirlo antes de colocar no
+   * vale: con peso en las ruedas la palanca no sube (`alternarTren` en
+   * `flight/input.ts`), y el juego no se entera de que ya vuela hasta el
+   * fotograma siguiente. Se pide en cada vuelta del camino, que con el tren
+   * dentro no hace nada. Ver `pedirTren` en `dev/sondas.ts`.
    */
   await page.evaluate(([y, v, rumbo]) => {
     const o = globalThis.__oga;
@@ -169,7 +173,6 @@ try {
     c.engineOn = true;
     c.brakes = 0;
     c.flaps = 0;
-    o.pedirTren(false);
     c.tren = 0;
     c.throttle = 0.75;
     o.colocar(0, y, 0, v, rumbo);
@@ -210,6 +213,7 @@ try {
     gases.push(
       await page.evaluate((objetivo) => {
         const o = globalThis.__oga;
+        o.pedirTren(false);
         const c = o.controles();
         c.throttle = Math.max(0.2, Math.min(1, c.throttle + 0.004 * (objetivo - o.estado().airspeed)));
         return c.throttle;
@@ -217,7 +221,7 @@ try {
     );
     r = await leer(page);
     masApartado = Math.max(masApartado, Math.abs(deLado(r, plan)));
-    muestras.push({ v: r.verdadera, y: r.y, tren: r.tren, gs: r.gs, trayecto: r.trayecto, glosa: r.glosa });
+    muestras.push({ v: r.verdadera, y: r.y, tren: r.tren, gs: r.gs, trayecto: r.trayecto, glosa: r.glosa, sinGps: r.e.sinGps });
     if (!fotoMitad && r.e.transcurrido > plan.tiempo / 2) {
       fotoMitad = true;
       comprobar("a mitad, sin GPS y con el cronómetro bajando", r.e.sinGps && r.e.casaSinGps && r.e.cronometro !== null, `«${r.e.cronometro}», ${(deLado(r, plan) / 1000).toFixed(2)} km de la recta`);
@@ -246,15 +250,18 @@ try {
   console.log(
     `    al ver el río: Concepción ${v?.donde} a ${((v?.distancia ?? 0) / 1000).toFixed(2)} km; de la recta ${((v?.lateral ?? 0) / 1000).toFixed(2)} km; lo más apartado en el camino ${(masApartado / 1000).toFixed(2)} km`,
   );
-  const conPatas = muestras.filter((m) => m.tren > 0.01).length;
-  comprobar("el tren, dentro todo el camino", conPatas === 0, `${conPatas} de ${muestras.length} muestras con el tren fuera`);
-  const conGs = muestras.filter((m) => m.gs && (m.gs.texto !== "" || m.gs.visible)).length;
-  comprobar("la GS, escondida todo el camino", conGs === 0, `${conGs} de ${muestras.length} muestras con la GS`);
-  const conTrayecto = muestras.filter((m) => m.trayecto || /NM/.test(m.glosa)).length;
+  // Las diez primeras, lo que tarda en meterse: se pide ya volando.
+  const conPatas = muestras.slice(10).filter((m) => m.tren > 0.01).length;
+  comprobar("el tren, dentro todo el camino", conPatas === 0, `${conPatas} de ${muestras.length - 10} muestras con el tren fuera, pasadas las diez primeras`);
+  // Mientras dura la estima: la última es la del río, con el GPS ya de vuelta.
+  const sinGps = muestras.filter((m) => m.sinGps);
+  const conGs = sinGps.filter((m) => m.gs && (m.gs.texto !== "" || m.gs.visible)).length;
+  comprobar("la GS, escondida todo el camino", conGs === 0, `${conGs} de ${sinGps.length} muestras sin GPS con la GS`);
+  const conTrayecto = sinGps.filter((m) => m.trayecto || /NM/.test(m.glosa)).length;
   comprobar(
     "y la tarjeta de casa, sin el trayecto ni las millas que quedan",
     conTrayecto === 0,
-    `${conTrayecto} de ${muestras.length} muestras con la barra o las millas; dice «${muestras.at(-1)?.glosa ?? ""}»`,
+    `${conTrayecto} de ${sinGps.length} muestras con la barra o las millas; dice «${sinGps.at(-1)?.glosa ?? ""}»`,
   );
   const margen = 1.5 * 60;
   comprobar(
