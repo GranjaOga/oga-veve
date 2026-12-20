@@ -1980,7 +1980,7 @@ async function mirarLoQueSeLee(page, donde) {
       "un mando tapado, aunque sea a medias y deje pasar el toque, es un mando que no se encuentra",
     );
     comprobar(
-      `${aqui}: el aviso y la lámpara no esperan nunca, y el subtítulo solo y la radio se ven`,
+      `${aqui}: el aviso y la lámpara no esperan nunca, y el subtítulo solo, la radio y la tarjeta de la orden se ven`,
       perdidos.length === 0,
       perdidos.join(" · ") || "se ven",
       "esperar es para cuando no cabe todo, no para no tener que colocar nada",
@@ -2368,6 +2368,17 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
    */
   if (!sinLetras && estado === "el subtítulo solo" && radio && !seVe(radio))
     perdidos.push("la radio espera");
+  /*
+   * **Y la tarjeta de la orden, con el subtítulo solo, no espera** (H315): se
+   * lee o se recoge a su dibujo, que es lo que mira quien no lee. Con el
+   * subtítulo y la radio no tiene a nadie delante —manda más que los dos—, y
+   * aun así en 1280 × 800 con el dedo, con la bienvenida de la comandante en
+   * la radio, esperaba: la radio estiraba la barra, y el rincón bajaba hasta
+   * no tener fila encima del asa del cuadro. Nada de aquí lo miraba, que
+   * esperar es lo que hace la tarjeta cuando no cabe.
+   */
+  if (estado === "el subtítulo solo" && senal && !senal.hidden && senal.classList.contains("lee-espera"))
+    perdidos.push("la tarjeta de la orden espera");
   /*
    * **Y la columna de mandos, a la vista** (H309): cada pieza, contra el
    * cuadro que se ve —el dibujo o las losas, y su asa, que va por delante y
