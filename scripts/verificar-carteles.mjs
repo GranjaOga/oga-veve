@@ -1885,8 +1885,9 @@ const CALCOS = ["guyrami", "tuka", "taguato", "taguato-ruvicha"];
  * - **lo que se lee** es el aviso, la lámpara de la torre, la tarjeta de la
  *   orden, el subtítulo (y la altura en grande, que va en su caja), el tutor,
  *   la radio y el cronómetro de la estima, **con lo más largo que lleva cada
- *   uno**: la orden, la más larga del código; la radio, una frase de tráfico
- *   larga; el cronómetro, el tramo más largo;
+ *   uno**: la orden, la más larga del código; la radio, la bienvenida más
+ *   larga que monta el juego (ver `RADIO` en `medirLoQueSeLee`); el
+ *   cronómetro, el tramo más largo;
  * - en **las tres vistas** —fuera, cabina y, en el teléfono, la pantalla en
  *   grande— y en **las cuatro maneras** en que coinciden.
  *
@@ -2161,8 +2162,22 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
   const SUB =
     "Nos queda justo, así que avisamos a la torre: combustible mínimo. No es una emergencia: es avisarle que no podemos esperar.";
   const TORRE = "JAZ 9021, mantenga fuera de pista 12, número tres para la salida";
+  /*
+   * **La radio, con lo más largo que lleva: la bienvenida de la comandante**
+   * (ADR 0030, enmienda H315). Se medía con una frase de tráfico de 104
+   * letras, y lo que más ocupa la radio es la megafonía: la bienvenida sale
+   * en cada vuelo de pasaje, y la H314 la midió en el juego de 244 a 393
+   * letras. Ésta es la más larga que monta `laBienvenida`
+   * (`audio/bienvenidas.ts`) con sus piezas, en el idioma de este banco:
+   * la forma con gracia, a Gran Canaria —la frase del destino más larga—,
+   * hora y tres cuartos, 17.000 pies, tormenta allá y cinco bajo cero. 510
+   * letras; la más larga en castellano, la misma, 508. Con la de 104, en
+   * 1280 × 800 con el dedo la tarjeta de la orden esperaba lo que dura la
+   * bienvenida, y en 900 × 600 la columna de mandos se salía por abajo, y
+   * aquí no lo veía nadie.
+   */
   const RADIO =
-    "Iberia tres uno dos dos, autorizado a aterrizar pista dos tres, viento dos cuatro cero grados doce nudos";
+    "Ladies and gentlemen, this is Captain Jazlyn. I have the best job in the world, and today it's flying all of you. Welcome aboard: today we're flying you to Gran Canaria, an almost round island with its summit in the middle. The flight will take about an hour and forty-five minutes. We'll be flying at 17 thousand feet. There's a storm there, so it may get a little bumpy: keep your seatbelt fastened and relax. The temperature is 5 degrees below zero. Make yourselves comfortable: we'll be on our way shortly.";
   const SE_TOCA =
     'button:not(:disabled), [role="button"], a[href], input, select, textarea, ' +
     "[data-tocable], [data-touch], [data-tel-grande], [data-mcp-rueda], [data-mcp-alt], " +
