@@ -1585,7 +1585,18 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
               `${p.tagName.toLowerCase()} ${q?.dataset.hud ?? String(p.className?.baseVal ?? p.className).slice(0, 24)} ${Math.round(r.left)},${Math.round(r.top)} → ${Math.round(r.right)},${Math.round(r.bottom)}, ` +
               `la tarjeta en ${Math.round(c.left)},${Math.round(c.top)} → ${Math.round(c.right)},${Math.round(c.bottom)}, opacidad ${getComputedStyle(senal).opacity}, ` +
               `visibilidad ${getComputedStyle(senal).visibility}, clases «${senal.className}», ` +
-              `${hud?.classList.contains("hud--avisando") ? "avisando" : "sin aviso"}, en el rincón: ${enElRincon || "nada"}`
+              `${hud?.classList.contains("hud--avisando") ? "avisando" : "sin aviso"}, en el rincón: ${enElRincon || "nada"}` +
+              `, el rincón en ${rincon ? Math.round(rincon.getBoundingClientRect().top) : "?"}` +
+              `, a la derecha: ${[...(document.querySelector(".hud__derecha")?.children ?? [])]
+                .filter((h) => h.getBoundingClientRect().height > 2)
+                .map((h) => {
+                  const b = h.getBoundingClientRect();
+                  return `${h.dataset.hud ?? String(h.className).slice(0, 20)} ${Math.round(b.top)}–${Math.round(b.bottom)}`;
+                })
+                .join(", ")}` +
+              `, medidas: ${["--rincon-alto", "--rincon-alto-mandos", "--alto-de-la-barra", "--fila-del-aviso", "--columna-tope"]
+                .map((v) => `${v} ${getComputedStyle(hud ?? document.documentElement).getPropertyValue(v).trim() || "-"}`)
+                .join(" ")}`
             );
           })()
         : "";
@@ -1606,7 +1617,8 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
       .map((o) => o.dataset.hud ?? String(o.className).slice(0, 24));
     const texto = senal.querySelector('[data-hud="senal-texto"]')?.textContent ?? "";
     globalThis.__padFalso = null;
-    return { sale, dentro, delante, encima, dibujo, pisados, texto };
+    const donde = `${Math.round(c.left)},${Math.round(c.top)} → ${Math.round(c.right)},${Math.round(c.bottom)}`;
+    return { sale, dentro, delante, encima, dibujo, pisados, texto, donde };
   }, juego.avion !== "jaz-20");
   comprobar(
     `${donde}: al conectar un mando sale su dibujo, entero, por delante y sin pisar nada`,
@@ -1621,7 +1633,7 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
             ? `tapada por ${mando.encima || "nada que se encuentre"}`
             : mando.pisados.length
               ? `pisa ${mando.pisados.join(", ")}`
-              : `«${mando.texto || "solo el dibujo"}»`,
+              : `«${mando.texto || "solo el dibujo"}» en ${mando.donde}`,
     "«¿lo ha visto?»: el mando se reconoce por su nombre, y eso se enseña sin leer",
   );
 
