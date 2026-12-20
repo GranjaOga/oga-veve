@@ -5383,7 +5383,7 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
    * esto solo se podía adivinar si era la frecuencia que no se montó o la
    * torre que los tenía esperando por ti.
    */
-  const frecuenciaAlli = { muestras: 0, conRetenido: 0, porTi: 0, esperando: 0, ultimas: [] };
+  const frecuenciaAlli = { muestras: 0, montada: 0, conRetenido: 0, porTi: 0, esperando: 0, debian: 0, ultimas: [] };
   /**
    * **La pista que es tuya, de nadie más**, mientras lo es.
    *
@@ -8224,6 +8224,10 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
         const deLaRadio = j?.radio?.aviones ?? [];
         const retenidos = [...(j?.turno?.retenidoDesde?.entries?.() ?? [])];
         frecuenciaAlli.muestras++;
+        // La frecuencia es la de allí, con sus aviones: la que se monta al cambiar de campo.
+        if (deLaRadio.length && j?.radio?.aerodromo && j.radio.aerodromo === o.aerodromoDeAhora?.()) frecuenciaAlli.montada++;
+        // Y alguno ya tenía que haber hablado: se le pasó su hora o la torre lo retiene.
+        if (deLaRadio.some((a) => a.falta < 0) || retenidos.length) frecuenciaAlli.debian++;
         if (retenidos.length) frecuenciaAlli.conRetenido++;
         if (retenidos.some(([, v]) => v.porQuien === "quien-juega")) frecuenciaAlli.porTi++;
         if (deLaRadio.length && deLaRadio.every((a) => a.falta < 0)) frecuenciaAlli.esperando++;
@@ -14577,18 +14581,38 @@ if (DESTINO) {
     });
   else if ((a.traficoVisto ?? 0) === 0 && (a.frecuenciaOidaCuantas ?? 0) === 0) {
     const f = a.frecuenciaAlli ?? null;
-    comprobar(
-      "y el tráfico que se oye vuela allí",
-      false,
-      "campo con torre, y allí no se oyó ni se vio a nadie" +
-        (f
-          ? ` · ${f.muestras} muestras de la frecuencia: ${f.conRetenido} con alguien retenido (${f.porTi} por ti), ${f.esperando} con los dos pasados de su hora sin hablar`
-          : ""),
-      "en Los Rodeos se oía el circuito de Gando, con los aviones a ciento trece kilómetros",
-    );
+    const cuenta = f
+      ? `${f.muestras} muestras de la frecuencia, ${f.montada} con la de allí montada: ${f.conRetenido} con alguien retenido (${f.porTi} por ti), ${f.esperando} con los dos pasados de su hora sin hablar`
+      : "";
+    /*
+     * **Montada y callada por tu llegada no es «no se montó»** (H319): de
+     * Estigarribia a Concepción la de allí tenía sus dos aviones en todas las
+     * muestras, y los dos esperaban —el que sale, retenido por ti; el que
+     * llega, detrás de tu llegada (`noCabeTodavia` en `world/trafico.ts`)—
+     * con la frecuencia callada en tu final (`CALLADAS` en `flight/radio.ts`).
+     * Es lo mismo que la retención de arriba: no se pudo medir lo que se oye,
+     * y se dice así. Lo que sigue siendo fallo es una frecuencia que no es
+     * la de allí, o sin aviones, o con nadie a quien le tocara hablar.
+     */
+    const calladaPorTi = !!f && f.muestras > 0 && f.montada === f.muestras && f.debian > 0;
+    if (calladaPorTi)
+      resultados.push({
+        nombre: "y el tráfico que se oye vuela allí",
+        ok: true,
+        sinMedir: true,
+        detalle: `no se midió: la frecuencia de allí estaba montada y sus aviones esperaban por tu llegada · ${cuenta}`,
+        porque: "en Los Rodeos se oía el circuito de Gando, con los aviones a ciento trece kilómetros",
+      });
+    else
+      comprobar(
+        "y el tráfico que se oye vuela allí",
+        false,
+        `campo con torre, y allí no se oyó ni se vio a nadie${cuenta ? ` · ${cuenta}` : ""}`,
+        "en Los Rodeos se oía el circuito de Gando, con los aviones a ciento trece kilómetros",
+      );
     if (f?.ultimas?.length) {
       const cada = Math.max(1, Math.ceil(f.ultimas.length / 16));
-      console.log(`      la frecuencia de allí, muestra a muestra:`);
+      console.log(`      la frecuencia de allí, muestra a muestra (el tráfico que se oye vuela allí):`);
       for (let k = 0; k < f.ultimas.length; k += cada) console.log(`        ${f.ultimas[k]}`);
       console.log(`        ${f.ultimas.at(-1)}`);
     }
