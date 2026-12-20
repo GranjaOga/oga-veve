@@ -48964,7 +48964,9 @@ export class Game {
    * corregido por el viento que sopla y el tiempo hasta el destino, con la
    * cuenta de «Rumbo y reloj» (`colocacionDeLaEstima`) y la verdadera de la
    * tabla **a la altura de crucero del plan de vuelo**, que es a la que se
-   * cruza; sin plan todavía, a la de la estima. Sin el destino montado, nada.
+   * cruza: la del plan puesto o, si todavía no lo está, la que se le
+   * trazaría con las mismas funciones (`cruceroDe`). Sin ruta, a la de la
+   * estima. Sin el destino montado, nada.
    */
   private planDeLaEstimaDeLaMision(): ColocacionDeLaEstima | null {
     const m = this.missions.active;
@@ -48981,10 +48983,19 @@ export class Game {
       cotaDeLaPista: this.terrain.runwayElevation,
     };
     const alto = colocacionDeLaEstima({ ...plan, velocidad: this.aircraft.cruiseSpeed }).alto;
-    const crucero =
-      this.navegacion.cruceroPlaneado > 0 ? this.navegacion.cruceroPlaneado : this.terrain.runwayElevation + alto;
+    const crucero = this.cruceroDelTramoDeLaMision(m.destino) ?? this.terrain.runwayElevation + alto;
     this.cruceroDeLaEstimaDeLaMision = crucero;
     return colocacionDeLaEstima({ ...plan, velocidad: this.laDeLaTabla(crucero) });
+  }
+
+  /** El crucero del tramo hasta el destino de la misión, m sobre el mar, o nada sin ruta. Ver `planDelTramo`. */
+  private cruceroDelTramoDeLaMision(destino: string): number | null {
+    if (this.navegacion.plan && this.navegacion.cruceroPlaneado > 0) return this.navegacion.cruceroPlaneado;
+    const salida = this.elCampo(this.salidaId || this.scenario.id);
+    const llegada = this.elCampo(destino);
+    if (llegada.id !== destino) return null;
+    const ruta = this.trazarLaRuta(salida, llegada);
+    return ruta ? this.cruceroDe(ruta, salida) : null;
   }
 
   /**

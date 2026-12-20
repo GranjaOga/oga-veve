@@ -131,7 +131,21 @@ try {
 
   // **El despegue, colocado**: encima del campo, a la altura del plan y con el morro en el rumbo.
   const morro = SIN_CORREGIR ? plan.curso : plan.rumbo;
-  await page.evaluate(([y, v, rumbo]) => globalThis.__oga.colocar(0, y, 0, v, rumbo), [r.e.crucero, plan.velocidad, morro]);
+  /*
+   * **Con el motor en marcha, el tren dentro y los flaps arriba**: el avión
+   * sale apagado en su puesto, y colocado en el aire así planea hasta el
+   * suelo y el juego vuelve a empezar. Lo vio la primera tirada.
+   */
+  await page.evaluate(([y, v, rumbo]) => {
+    const o = globalThis.__oga;
+    const c = o.controles();
+    c.engineOn = true;
+    c.brakes = 0;
+    c.flaps = 0;
+    c.tren = 0;
+    c.throttle = 0.75;
+    o.colocar(0, y, 0, v, rumbo);
+  }, [r.e.crucero, plan.velocidad, morro]);
   await page.evaluate(() => globalThis.__oga.pilotoAutomatico(true));
   const alAutomatico = (rumbo) =>
     page.evaluate((h) => {
@@ -142,10 +156,16 @@ try {
   await pausa(1500);
   r = await leer(page);
   comprobar("al despegar arranca el reloj y sigue sin GPS", r.e.fase === "volando" && r.e.sinGps && r.e.casaSinGps && r.e.sitio === null, `${r.e.fase}, queda ${(r.e.queda / 60).toFixed(1)} min`);
+  comprobar(
+    "y vuela con el motor, a la verdadera del plan",
+    !r.enElSuelo && Math.abs(r.verdadera - plan.velocidad) < 0.1 * plan.velocidad,
+    `${(r.verdadera / NUDO).toFixed(0)} kt (el plan ${(plan.velocidad / NUDO).toFixed(0)}), a ${Math.round(r.y)} m`,
+  );
   const puestas = await page.evaluate((v) => globalThis.__oga.acelerar(v), VECES);
   console.log(`    reloj por ${puestas}`);
 
   let masApartado = 0;
+  const muestras = [];
   let fotoMitad = false;
   const fin = Date.now() + 30 * 60000;
   while (Date.now() < fin && r.e.fase === "volando") {
@@ -153,6 +173,7 @@ try {
     await alAutomatico(morro);
     r = await leer(page);
     masApartado = Math.max(masApartado, Math.abs(deLado(r, plan)));
+    muestras.push({ v: r.verdadera, y: r.y });
     if (!fotoMitad && r.e.transcurrido > plan.tiempo / 2) {
       fotoMitad = true;
       comprobar("a mitad, sin GPS y con el cronómetro bajando", r.e.sinGps && r.e.casaSinGps && r.e.cronometro !== null, `«${r.e.cronometro}», ${(deLado(r, plan) / 1000).toFixed(2)} km de la recta`);
@@ -168,6 +189,8 @@ try {
     `    viento en el modelo: ${kt.toFixed(1)} kt hacia ${grados(Math.atan2(r.viento.x, -r.viento.z)).toFixed(0)}°; verdadera ${(r.verdadera / NUDO).toFixed(0)} kt; a ${Math.round(r.y)} m`,
   );
   comprobar("se ve el río y el GPS vuelve", r.e.fase === "vista" && !r.e.sinGps && !r.e.casaSinGps && r.e.sitio !== null && r.e.cronometro === null, `${r.e.fase}, a los ${(r.e.transcurrido / 60).toFixed(1)} min (el plan ${(plan.tiempo / 60).toFixed(1)}), quedaban ${(r.e.queda / 60).toFixed(1)} min`);
+  const media = (f) => muestras.reduce((a, m) => a + f(m), 0) / Math.max(1, muestras.length);
+  console.log(`    en el camino: verdadera media ${(media((m) => m.v) / NUDO).toFixed(0)} kt, altura media ${Math.round(media((m) => m.y))} m`);
   console.log(
     `    al ver el río: Concepción ${v?.donde} a ${((v?.distancia ?? 0) / 1000).toFixed(2)} km; de la recta ${((v?.lateral ?? 0) / 1000).toFixed(2)} km; lo más apartado en el camino ${(masApartado / 1000).toFixed(2)} km`,
   );
@@ -192,8 +215,10 @@ try {
   await page.evaluate(([x, z]) => {
     const o = globalThis.__oga;
     const j = o.juegoParaTrazas();
-    const y = j.terrain.sampleHeight(x, z);
-    o.colocar(x, y + 1.2, z, 0);
+    // El suelo del modelo de vuelo, y unos centímetros encima: posado, no dejado caer.
+    const y = j.terrain.sampleSurface(x, z);
+    // Con el morro por la pista: la 03 de Concepción corre a 16° verdaderos.
+    o.colocar(x, y + 0.1, z, 0, (16 * Math.PI) / 180);
     o.pilotoAutomatico(false);
   }, [plan.destino.x, plan.destino.z]);
   const hasta = Date.now() + 30000;
