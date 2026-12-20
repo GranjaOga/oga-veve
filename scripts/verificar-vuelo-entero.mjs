@@ -5376,6 +5376,15 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
   let traficoVistoAlli = 0;
   let traficoMasLejosAlli = 0;
   /**
+   * **Y por qué callaba la frecuencia de allí, si callaba** (H319): cada
+   * muestra, los dos de la frecuencia —su guion, su paso, lo que le falta
+   * para hablar y si la torre lo retiene— y por quién se retiene a cada uno.
+   * Llegando de Estigarribia a Concepción no se oyó ni se vio a nadie, y sin
+   * esto solo se podía adivinar si era la frecuencia que no se montó o la
+   * torre que los tenía esperando por ti.
+   */
+  const frecuenciaAlli = { muestras: 0, conRetenido: 0, porTi: 0, esperando: 0, ultimas: [] };
+  /**
    * **La pista que es tuya, de nadie más**, mientras lo es.
    *
    * Dos cosas: que ningún avión de la frecuencia la **tenga** —alineado o
@@ -8210,6 +8219,21 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
 
     if (enElDestino && i % 20 === 0) {
       const p = pistaAhora();
+      {
+        const j = o.juegoParaTrazas?.();
+        const deLaRadio = j?.radio?.aviones ?? [];
+        const retenidos = [...(j?.turno?.retenidoDesde?.entries?.() ?? [])];
+        frecuenciaAlli.muestras++;
+        if (retenidos.length) frecuenciaAlli.conRetenido++;
+        if (retenidos.some(([, v]) => v.porQuien === "quien-juega")) frecuenciaAlli.porTi++;
+        if (deLaRadio.length && deLaRadio.every((a) => a.falta < 0)) frecuenciaAlli.esperando++;
+        frecuenciaAlli.ultimas.push(
+          `${Math.round(t)}s ${o.fase?.() ?? "?"}: ` +
+            deLaRadio.map((a) => `${a.indicativo.matricula} ${a.guion}·${a.paso} ${Math.round(a.falta)}s${a.retenido ? ` ${a.retenido}` : ""}`).join(", ") +
+            (retenidos.length ? ` | retenidos ${retenidos.map(([m, v]) => `${m} por ${v.porQuien}`).join(", ")}` : ""),
+        );
+        if (frecuenciaAlli.ultimas.length > 400) frecuenciaAlli.ultimas.splice(0, 200);
+      }
       for (const a of o.trafico?.() ?? []) {
         traficoVistoAlli++;
         traficoMasLejosAlli = Math.max(
@@ -10948,6 +10972,7 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
       conFrecuencia: o.conFrecuencia?.(destino) ?? true,
       frecuenciaOida: frecuenciaOidaAlli.slice(0, 6),
       frecuenciaOidaCuantas: frecuenciaOidaAlli.length,
+      frecuenciaAlli,
     };
   })();
 
@@ -14550,13 +14575,24 @@ if (DESTINO) {
       detalle: `no se midió: la torre retuvo allí a quien iba a salir (${Math.round(vuelo.retencionMasLarga ?? 0)} s) y nadie más habló`,
       porque: "en Los Rodeos se oía el circuito de Gando, con los aviones a ciento trece kilómetros",
     });
-  else if ((a.traficoVisto ?? 0) === 0 && (a.frecuenciaOidaCuantas ?? 0) === 0)
+  else if ((a.traficoVisto ?? 0) === 0 && (a.frecuenciaOidaCuantas ?? 0) === 0) {
+    const f = a.frecuenciaAlli ?? null;
     comprobar(
       "y el tráfico que se oye vuela allí",
       false,
-      "campo con torre, y allí no se oyó ni se vio a nadie",
+      "campo con torre, y allí no se oyó ni se vio a nadie" +
+        (f
+          ? ` · ${f.muestras} muestras de la frecuencia: ${f.conRetenido} con alguien retenido (${f.porTi} por ti), ${f.esperando} con los dos pasados de su hora sin hablar`
+          : ""),
       "en Los Rodeos se oía el circuito de Gando, con los aviones a ciento trece kilómetros",
     );
+    if (f?.ultimas?.length) {
+      const cada = Math.max(1, Math.ceil(f.ultimas.length / 16));
+      console.log(`      la frecuencia de allí, muestra a muestra:`);
+      for (let k = 0; k < f.ultimas.length; k += cada) console.log(`        ${f.ultimas[k]}`);
+      console.log(`        ${f.ultimas.at(-1)}`);
+    }
+  }
   else
     comprobar(
       "y el tráfico que se oye vuela allí",
