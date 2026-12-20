@@ -276,7 +276,10 @@ describe("la cascada de seracs baja rota, y no como el muro de una presa", () =>
         deLado += Math.abs(claridadPintada(x - fz * 12, z + fx * 12) - aqui);
       }
     }
-    expect(aLoLargo / deLado).toBeGreaterThan(2);
+    // Con las filas desfasadas a lo ancho hasta media fila, los bloques también
+    // cambian de lado: medido, 1,7 veces más a lo largo; con el ruido redondo,
+    // 0,38.
+    expect(aLoLargo / deLado).toBeGreaterThan(1.5);
   });
 
   it("las ojivas se curvan aguas abajo: el centro, que corre más, va por delante de los bordes", () => {
@@ -462,4 +465,4 @@ describe("la pista, en el sandur y con la final despejada", () => {
 
 /** Ver «la semilla da la misma cordillera». */
 const HUELLA = [0, 684, 16, 995];
-const HUELLA_DE_LA_CASCADA = [673, 661, 621, 606, 590, 572, 526, 513, 475, 464, 450];
+const HUELLA_DE_LA_CASCADA = [695, 655, 639, 620, 579, 567, 524, 517, 485, 475, 435];

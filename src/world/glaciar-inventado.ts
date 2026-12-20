@@ -235,11 +235,13 @@ export function enLaCascada(cascada: readonly [number, number], s: number): numb
  * través al flujo y se curva: el centro corre más que los bordes, así que la
  * fila va por delante en el centro y los bordes se quedan atrás —convexa
  * aguas abajo, como las grietas transversales de Nye (1952)—. Y se mella a lo
- * ancho cada ciento y pico metros: los bloques de al lado no caen a la vez.
+ * ancho cada noventa metros, hasta media fila: los bloques de al lado no caen
+ * a la vez. Con la mitad, desde el fiordo las filas se leían todavía como
+ * los escalones de un aliviadero.
  */
 export function faseDeLaCascada(p: Preparado, s: number, lado: number, ancho: number): number {
   const r = lado / ancho;
-  return (s + 55 * r * r + (p.ruido.fbm(lado / 130 + 7.1, s / 300 - 2.2, 2) - 0.5) * 90) / FILA_DE_SERACS;
+  return (s + 55 * r * r + (p.ruido.fbm(lado / 90 + 7.1, s / 250 - 2.2, 2) - 0.5) * 150) / FILA_DE_SERACS;
 }
 
 /**
@@ -404,7 +406,7 @@ export function piezasDelGlaciar(
       const f = fila - Math.floor(fila);
       encima += cascada * (ALTO_DE_SERAC * (f - 0.5) +
         // Y cada bloque con su alto: ninguno es igual al de al lado.
-        (ruido.fbm(lado / 70 + 2.3, Math.floor(fila) * 0.71 + 4.4, 1) - 0.5) * 16);
+        (ruido.fbm(lado / 70 + 2.3, Math.floor(fila) * 0.71 + 4.4, 1) - 0.5) * 24);
     }
     // **Las ojivas de onda**, al pie: el hielo que pasó la cascada en verano y
     // el que la pasó en invierno salen distintos, y la compresión del pie los
