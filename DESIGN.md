@@ -463,8 +463,9 @@ mismo. Lo miran `npm run acceso` y `npm run carteles` (`OGA_SOLO=ejes`) con mand
   que ella mide (`LO_QUE_CEDE`), como le cede una fila al aviso. **La radio, que vive en la barra, no se estrecha ni
   deja su hueco**: si pisa, se lleva entera a donde quepa (`translate`), y si espera, su reloj no corre; y cuelga de
   la barra sin estirarla (H315), que lo que la estiraba bajaba la tarjeta de la orden y la columna de mandos antes de
-  que el reparto colocara nada. Si entera no cabe en ningún sitio, **se recoge a su primera línea**, con sus puntos
-  suspensivos, y se lleva así; cuando hay sitio, se despliega. Corre solo
+  que el reparto colocara nada. Si del ancho de la barra no cabe en ningún sitio, se prueba entera en los 18 em de los
+  que partía; si tampoco, **se recoge a su primera línea**, con sus puntos suspensivos, y se lleva así; cuando hay
+  sitio, se despliega. Corre solo
   cuando cambia algo de lo que se lee o de lo que se toca, no en cada fotograma, y lo que mira en cada uno no obliga a
   maquetar (ni `innerWidth`). **Un solape nuevo se arregla ahí, no con otra variable**:
   una variable de la hoja dice dónde prefiere ir una pieza, nunca de qué se aparta. Y lo que se añada que se toque y no
