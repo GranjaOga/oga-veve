@@ -1560,6 +1560,16 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
     const p = document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2);
     senal.style.pointerEvents = antes;
     const delante = !!p && (p === senal || senal.contains(p));
+    // Y si está tapada, por qué: el nombre de lo que hay encima y su caja,
+    // que «tapada» a secas no dice qué arreglar.
+    const encima =
+      !delante && p
+        ? (() => {
+            const r = p.getBoundingClientRect();
+            const q = p.closest("[data-hud]");
+            return `${q?.dataset.hud ?? String(p.className?.baseVal ?? p.className).slice(0, 24)} ${Math.round(r.left)},${Math.round(r.top)} → ${Math.round(r.right)},${Math.round(r.bottom)}, la tarjeta en ${Math.round(c.left)},${Math.round(c.top)} → ${Math.round(c.right)},${Math.round(c.bottom)}, opacidad ${getComputedStyle(senal).opacity}`;
+          })()
+        : "";
     const dibujo = !!senal.querySelector('[data-hud="senal-dibujo"] svg');
     const losas = document.querySelector('[data-hud="cuadro-tel"]');
     const cuadro =
@@ -1577,7 +1587,7 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
       .map((o) => o.dataset.hud ?? String(o.className).slice(0, 24));
     const texto = senal.querySelector('[data-hud="senal-texto"]')?.textContent ?? "";
     globalThis.__padFalso = null;
-    return { sale, dentro, delante, dibujo, pisados, texto };
+    return { sale, dentro, delante, encima, dibujo, pisados, texto };
   }, juego.avion !== "jaz-20");
   comprobar(
     `${donde}: al conectar un mando sale su dibujo, entero, por delante y sin pisar nada`,
@@ -1589,7 +1599,7 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
         : !mando.dentro
           ? "se sale de la pantalla"
           : !mando.delante
-            ? "tapada"
+            ? `tapada por ${mando.encima || "nada que se encuentre"}`
             : mando.pisados.length
               ? `pisa ${mando.pisados.join(", ")}`
               : `«${mando.texto || "solo el dibujo"}»`,
