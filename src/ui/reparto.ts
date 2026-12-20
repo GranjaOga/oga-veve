@@ -105,6 +105,10 @@ export interface PiezaQueSeLee {
       se queda con su dibujo y deja la frase, que el dibujo es lo esencial
       (regla 2) y la frase la dice también la instructora. */
   readonly recoge?: string;
+  /** Lo que se prueba antes de recogerse, en lo que se traslada: la radio
+      en los 18 em de los que partía en la barra, con la frase entera, que
+      una de tráfico cabe así al lado de la tarjeta de la orden (H315). */
+  readonly antesDeRecoger?: string;
   /** Si vive en el hilo de una caja de la hoja —la radio, en la barra— y,
       cuando pisa, se lleva entera a donde quepa con `translate`, sin dejar su
       hueco: lo que va a su lado en la barra se toca y no se mueve por ella. */
@@ -160,6 +164,9 @@ export const LO_QUE_CEDE: readonly LoQueCede[] = [
 
 /** La clase de lo que se ha recogido para caber. */
 export const RECOGIDA = "lee-recogida";
+
+/** La de lo que se ha estrechado para caber sin recogerse: ver `antesDeRecoger`. */
+export const ESTRECHADA = "lee-estrechada";
 
 /** Por prioridad, la primera la que más manda. */
 export const LO_QUE_SE_LEE: readonly PiezaQueSeLee[] = [
@@ -220,8 +227,11 @@ export const LO_QUE_SE_LEE: readonly PiezaQueSeLee[] = [
    * barra, una frase larga ya no empuja nada, y tiene que caber entera debajo
    * de lo que manda más: la bienvenida de la comandante, de hasta 510 letras,
    * con el subtítulo y la tarjeta de la orden no tenía sitio en 900 × 600 ni
-   * en 1280 × 800 con el dedo, y esperaba. Recogida a su primera línea se lee
-   * que habla la megafonía, y se lleva así a donde quepa.
+   * en 1280 × 800 con el dedo, y esperaba. Primero se prueba en los 18 em de
+   * los que partía en la barra, entera: una frase de tráfico cabe así al lado
+   * de la tarjeta de la orden, y en 900 × 600, con la orden larga, recogida
+   * perdía todo menos su principio. Y si tampoco, recogida a su primera línea
+   * se lee que habla la megafonía, y se lleva así a donde quepa.
    */
   {
     que: "radio",
@@ -229,6 +239,7 @@ export const LO_QUE_SE_LEE: readonly PiezaQueSeLee[] = [
     mueve: false,
     espera: true,
     traslada: true,
+    antesDeRecoger: ESTRECHADA,
     recoge: RECOGIDA,
   },
 ];
@@ -642,7 +653,7 @@ export function repartirLoQueSeLee(
   })).filter((x): x is { d: PiezaQueSeLee; el: HTMLElement } => !!x.el);
   // La hoja manda primero: fuera lo que se escribió la vez anterior.
   for (const { el } of piezas) {
-    el.classList.remove(ESPERA, RECOGIDA);
+    el.classList.remove(ESPERA, RECOGIDA, ESTRECHADA);
     if (el.dataset.reparto) {
       for (const p of PROPIEDADES) el.style.removeProperty(p);
       delete el.dataset.reparto;
@@ -805,7 +816,33 @@ export function repartirLoQueSeLee(
       hecho[d.que] = "corrida";
       return;
     }
-    if (d.recoge) {
+    /*
+     * **Y lo que se traslada, estrechado y recogido se traslada igual** (H315):
+     * la radio en sus 18 em con la frase entera y, si así tampoco, en su
+     * primera línea, entera a donde quepa.
+     */
+    if (d.recoge && d.traslada) {
+      for (const [clase, como] of [
+        [d.antesDeRecoger, "estrechada"],
+        [d.recoge, "recogida"],
+      ] as const) {
+        if (!clase) continue;
+        el.classList.add(clase);
+        const caja = cajaDe(el.getBoundingClientRect());
+        const libre = !ocupado.some((o) => pisa(caja, o));
+        const llevada = libre ? caja : trasladar(caja, ancla, sitios, ocupado, limites);
+        if (llevada) {
+          if (llevada !== caja) {
+            el.dataset.reparto = "1";
+            el.style.translate = `${(llevada.izq - caja.izq) / escala}px ${(llevada.arr - caja.arr) / escala}px`;
+          }
+          ocupado.push(llevada);
+          hecho[d.que] = llevada === caja ? como : `${como} y trasladada`;
+          return;
+        }
+        el.classList.remove(clase);
+      }
+    } else if (d.recoge) {
       /*
        * Recogida, se vuelve a buscar sitio con lo que mide así: la lámpara sin
        * la frase de la orden es la luz y la fila de aviones, una línea, y cabe
@@ -813,39 +850,20 @@ export function repartirLoQueSeLee(
        */
       el.classList.add(d.recoge);
       const recogida = cajaDe(el.getBoundingClientRect());
-      /*
-       * Y lo que se traslada, recogido se traslada igual: la radio en su
-       * primera línea, entera a donde quepa (H315).
-       */
-      if (d.traslada) {
-        const libre = !ocupado.some((o) => pisa(recogida, o));
-        const llevada = libre ? recogida : trasladar(recogida, ancla, sitios, ocupado, limites);
-        if (llevada) {
-          if (llevada !== recogida) {
-            el.dataset.reparto = "1";
-            el.style.translate = `${(llevada.izq - recogida.izq) / escala}px ${(llevada.arr - recogida.arr) / escala}px`;
-          }
-          ocupado.push(llevada);
-          hecho[d.que] = llevada === recogida ? "recogida" : "recogida y trasladada";
-          return;
-        }
-      }
-      const sitioRecogida = d.traslada
-        ? null
-        : colocar(
-            {
-              natural: recogida,
-              hueco,
-              ancla,
-              sitios,
-              mueve: d.mueve,
-              alOtroLado: d.pideSitio || d.alOtroLado,
-              huecoAlOtroLado: d.alOtroLado ? huecoAlOtroLado(hueco, limites) : undefined,
-            },
-            ocupado,
-            limites,
-            probar,
-          );
+      const sitioRecogida = colocar(
+        {
+          natural: recogida,
+          hueco,
+          ancla,
+          sitios,
+          mueve: d.mueve,
+          alOtroLado: d.pideSitio || d.alOtroLado,
+          huecoAlOtroLado: d.alOtroLado ? huecoAlOtroLado(hueco, limites) : undefined,
+        },
+        ocupado,
+        limites,
+        probar,
+      );
       if (sitioRecogida) {
         if (sitioRecogida === recogida && el.dataset.reparto) {
           for (const p of PROPIEDADES) el.style.removeProperty(p);
@@ -1025,7 +1043,7 @@ export class Repartidor {
     for (const d of LO_QUE_SE_LEE) {
       const el = this.raiz.querySelector<HTMLElement>(d.sel);
       if (!el) continue;
-      const cls = el.className.replace(ESPERA, "").replace(RECOGIDA, "");
+      const cls = el.className.replace(ESPERA, "").replace(RECOGIDA, "").replace(ESTRECHADA, "");
       partes.push(`${el.hidden ? 0 : 1}${cls}${d.cuentaSola ? "" : (el.textContent ?? "")}`);
     }
     for (const el of this.raiz.querySelectorAll<HTMLElement>(LO_QUE_NO_SE_TAPA)) partes.push(el.hidden ? "0" : "1");

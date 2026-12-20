@@ -25788,7 +25788,16 @@ path.kit-hueco__forma {
 }
 
 /*
- * Y la radio, a una línea (H315): fuera del hilo de la barra ya no empuja
+ * Y la radio, primero en los 18 em de los que partía en la barra (H315), con
+ * la frase entera: una de tráfico cabe así al lado de la tarjeta de la orden
+ * larga en 900 × 600, donde del ancho de la barra no tenía fila.
+ */
+.radio.lee-estrechada {
+  max-width: 18em;
+}
+
+/*
+ * Y si así tampoco, a una línea (H315): fuera del hilo de la barra ya no empuja
  * nada, y lo que no cabe entero en ningún sitio —la bienvenida de la
  * comandante, de hasta 510 letras, con el subtítulo, la tarjeta de la orden
  * y el cronómetro de la estima de pie en 680 × 960— se queda en su primera
