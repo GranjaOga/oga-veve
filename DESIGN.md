@@ -461,7 +461,11 @@ mismo. Lo miran `npm run acceso` y `npm run carteles` (`OGA_SOLO=ejes`) con mand
   seguridad (H28g): si hacia donde crece no cabe, busca fila al otro lado; si aun así no, se recoge a su dibujo —la luz
   y la fila de aviones—, como la tarjeta de la orden; y con la pantalla en grande del teléfono, la pantalla le cede lo
   que ella mide (`LO_QUE_CEDE`), como le cede una fila al aviso. **La radio, que vive en la barra, no se estrecha ni
-  deja su hueco**: si pisa, se lleva entera a donde quepa (`translate`), y si espera, su reloj no corre. Corre solo
+  deja su hueco**: si pisa, se lleva entera a donde quepa (`translate`), y si espera, su reloj no corre; y cuelga de
+  la barra sin estirarla (H315), que lo que la estiraba bajaba la tarjeta de la orden y la columna de mandos antes de
+  que el reparto colocara nada. Si del ancho de la barra no cabe en ningún sitio, se prueba entera en los 18 em de los
+  que partía; si tampoco, **se recoge a su primera línea**, con sus puntos suspensivos, y se lleva así; cuando hay
+  sitio, se despliega. Corre solo
   cuando cambia algo de lo que se lee o de lo que se toca, no en cada fotograma, y lo que mira en cada uno no obliga a
   maquetar (ni `innerWidth`). **Un solape nuevo se arregla ahí, no con otra variable**:
   una variable de la hoja dice dónde prefiere ir una pieza, nunca de qué se aparta. Y lo que se añada que se toque y no
@@ -490,11 +494,11 @@ mismo. Lo miran `npm run acceso` y `npm run carteles` (`OGA_SOLO=ejes`) con mand
   pastillas y 50 % para lo redondo.
 - **El texto ocupa su caja**: nunca `max-width` en `ch` ni en px para un párrafo. Si una frase no puede crecer, se
   acota la caja y la frase ocupa lo que ella deje: el tutor en pantalla baja no pasa de un tercio de la pantalla
-  (`34vw`); la radio va **detrás de todos los botones de la barra** (`order`, H314), parte de 18 em en la última fila
-  —o abre una suya—, crece hasta llenar el hueco y se para donde acaba la frase (`max-width: max-content`), así que
-  ningún botón cambia de fila por ella (los de su fila, que va centrada, se corren lo que ella ocupa) y una frase
-  larga va en pocas líneas anchas y no en una columna de doce (en el teléfono, en una línea y en su sitio, delante de
-  los cuatro puntos); y los porqués del parte van al ancho de la tarjeta, como los partes de arriba.
+  (`34vw`); la radio **cuelga de la barra sin estirarla** (H315): fuera de su hilo, debajo de sus botones y del ancho
+  de ellos, que mide el HUD (`--barra-izquierda`, `--barra-ancho`), centrada y parada donde acaba la frase
+  (`max-width: max-content`), así que una frase larga va en pocas líneas anchas y lo que dice no mueve ni un botón, ni
+  el rincón, ni la columna de mandos (en el teléfono, en una línea y en su sitio, delante de los cuatro puntos); y los
+  porqués del parte van al ancho de la tarjeta, como los partes de arriba.
 - **Lo que lleva texto no se centra con `left: 50%` y `translate`**: así el navegador le da para maquetar el ancho
   que queda a la derecha de `left`, media pantalla, y la frase se parte a medio ancho aunque sobre sitio. Se ponen los
   dos bordes, `width: fit-content` y `margin-inline: auto`, que lo centran entre ellos sin quitarle ancho; y los
@@ -657,8 +661,8 @@ nada.
   encima del cuadro a la izquierda**, con el tutor una fila por encima; **el aviso, arriba, en el sitio de la tarjeta
   de la orden**, que espera mientras dura; y **la columna de mandos en filas** —arriba el gas y el destino, debajo el
   freno y los botones redondos—, que en una de fondo bajaba hasta detrás de las esferas. **Y la columna sabe dónde
-  empieza el cuadro** (H309): cuelga de lo que tiene encima, que crece con lo que se lee —la radio parte la barra, el
-  cronómetro de la estima alarga el rincón—, y baja como mucho hasta acabar encima del asa y dentro de la pantalla
+  empieza el cuadro** (H309): cuelga de lo que tiene encima, que crece con lo que se lee —el cronómetro de la estima
+  alarga el rincón; la radio partía la barra hasta que pasó a colgar de ella sin estirarla (H315)—, y baja como mucho hasta acabar encima del asa y dentro de la pantalla
   (`--columna-tope`, que mide `escribirRincon`); lo que ya no cabe encima lo aparta el reparto. Desde el asiento, con la
   brújula del parabrisas, la columna va del ancho de su tarjeta más ancha para no llegar al centro, que es donde
   cuelga.

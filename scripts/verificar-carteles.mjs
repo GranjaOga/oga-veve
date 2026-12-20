@@ -1885,8 +1885,9 @@ const CALCOS = ["guyrami", "tuka", "taguato", "taguato-ruvicha"];
  * - **lo que se lee** es el aviso, la lámpara de la torre, la tarjeta de la
  *   orden, el subtítulo (y la altura en grande, que va en su caja), el tutor,
  *   la radio y el cronómetro de la estima, **con lo más largo que lleva cada
- *   uno**: la orden, la más larga del código; la radio, una frase de tráfico
- *   larga; el cronómetro, el tramo más largo;
+ *   uno**: la orden, la más larga del código; la radio, la bienvenida más
+ *   larga que monta el juego (ver `RADIO` en `medirLoQueSeLee`); el
+ *   cronómetro, el tramo más largo;
  * - en **las tres vistas** —fuera, cabina y, en el teléfono, la pantalla en
  *   grande— y en **las cuatro maneras** en que coinciden.
  *
@@ -1979,7 +1980,7 @@ async function mirarLoQueSeLee(page, donde) {
       "un mando tapado, aunque sea a medias y deje pasar el toque, es un mando que no se encuentra",
     );
     comprobar(
-      `${aqui}: el aviso y la lámpara no esperan nunca, y el subtítulo solo y la radio se ven`,
+      `${aqui}: el aviso y la lámpara no esperan nunca, y el subtítulo solo, la radio y la tarjeta de la orden se ven`,
       perdidos.length === 0,
       perdidos.join(" · ") || "se ven",
       "esperar es para cuando no cabe todo, no para no tener que colocar nada",
@@ -2161,8 +2162,22 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
   const SUB =
     "Nos queda justo, así que avisamos a la torre: combustible mínimo. No es una emergencia: es avisarle que no podemos esperar.";
   const TORRE = "JAZ 9021, mantenga fuera de pista 12, número tres para la salida";
+  /*
+   * **La radio, con lo más largo que lleva: la bienvenida de la comandante**
+   * (ADR 0030, enmienda H315). Se medía con una frase de tráfico de 104
+   * letras, y lo que más ocupa la radio es la megafonía: la bienvenida sale
+   * en cada vuelo de pasaje, y la H314 la midió en el juego de 244 a 393
+   * letras. Ésta es la más larga que monta `laBienvenida`
+   * (`audio/bienvenidas.ts`) con sus piezas, en el idioma de este banco:
+   * la forma con gracia, a Gran Canaria —la frase del destino más larga—,
+   * hora y tres cuartos, 17.000 pies, tormenta allá y cinco bajo cero. 510
+   * letras; la más larga en castellano, la misma, 508. Con la de 104, en
+   * 1280 × 800 con el dedo la tarjeta de la orden esperaba lo que dura la
+   * bienvenida, y en 900 × 600 la columna de mandos se salía por abajo, y
+   * aquí no lo veía nadie.
+   */
   const RADIO =
-    "Iberia tres uno dos dos, autorizado a aterrizar pista dos tres, viento dos cuatro cero grados doce nudos";
+    "Ladies and gentlemen, this is Captain Jazlyn. I have the best job in the world, and today it's flying all of you. Welcome aboard: today we're flying you to Gran Canaria, an almost round island with its summit in the middle. The flight will take about an hour and forty-five minutes. We'll be flying at 17 thousand feet. There's a storm there, so it may get a little bumpy: keep your seatbelt fastened and relax. The temperature is 5 degrees below zero. Make yourselves comfortable: we'll be on our way shortly.";
   const SE_TOCA =
     'button:not(:disabled), [role="button"], a[href], input, select, textarea, ' +
     "[data-tocable], [data-touch], [data-tel-grande], [data-mcp-rueda], [data-mcp-alt], " +
@@ -2354,11 +2369,22 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
   if (!sinLetras && estado === "el subtítulo solo" && radio && !seVe(radio))
     perdidos.push("la radio espera");
   /*
+   * **Y la tarjeta de la orden, con el subtítulo solo, no espera** (H315): se
+   * lee o se recoge a su dibujo, que es lo que mira quien no lee. Con el
+   * subtítulo y la radio no tiene a nadie delante —manda más que los dos—, y
+   * aun así en 1280 × 800 con el dedo, con la bienvenida de la comandante en
+   * la radio, esperaba: la radio estiraba la barra, y el rincón bajaba hasta
+   * no tener fila encima del asa del cuadro. Nada de aquí lo miraba, que
+   * esperar es lo que hace la tarjeta cuando no cabe.
+   */
+  if (estado === "el subtítulo solo" && senal && !senal.hidden && senal.classList.contains("lee-espera"))
+    perdidos.push("la tarjeta de la orden espera");
+  /*
    * **Y la columna de mandos, a la vista** (H309): cada pieza, contra el
    * cuadro que se ve —el dibujo o las losas, y su asa, que va por delante y
    * se lleva el toque— y contra los bordes de la pantalla. Con lo encendido
-   * aquí, que es lo que la empuja: la radio alarga la barra y el cronómetro,
-   * el rincón.
+   * aquí, que es lo que la empuja: el cronómetro alarga el rincón, y la
+   * radio, que alargaba la barra hasta H315, se mira por si vuelve a hacerlo.
    */
   const cuadro = ['[data-hud="tablero"]', '[data-hud="cuadro-tel"]', '[data-hud="cuadro-tirador"]']
     .map((s) => document.querySelector(s))

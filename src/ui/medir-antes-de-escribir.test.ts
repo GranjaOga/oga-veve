@@ -38,6 +38,8 @@ describe("medir la barra", () => {
   it("y nada de lo que se mide lee lo que se escribe", () => {
     const escritas = [
       "--alto-de-la-barra",
+      "--barra-izquierda",
+      "--barra-ancho",
       "--columna-ancho",
       "--columna-izquierda",
       "--columna-abajo",

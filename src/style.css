@@ -14157,31 +14157,52 @@ button.motor__tecla::after {
   line-height: 1.3;
 }
 
+/*
+ * **La radio cuelga de la barra sin estirarla** (ADR 0030, enmienda H315).
+ *
+ * Vivía en el hilo de la barra, y todo lo que cuelga de la barra —el rincón
+ * con la tarjeta de la orden, la columna de mandos, la fila de la rejilla—
+ * bajaba con cada frase. H314 la llevó detrás de todos los botones para que
+ * creciera en líneas anchas, y aun así la bienvenida de la comandante dejaba
+ * la barra de 1280 × 800 con el dedo en 259: la tarjeta de la orden esperaba
+ * lo que dura el anuncio, sin fila encima del asa del cuadro, y en 900 × 600
+ * la columna de mandos acababa 14 píxeles por debajo de la pantalla. Lo que se
+ * lee movía lo que se toca, y el reparto no lo podía arreglar: la radio es lo
+ * último que coloca, y lo que empujaba lo empujaba antes de que se colocara
+ * nada.
+ *
+ * Así que sale del hilo: va debajo de los botones, del ancho de ellos —lo
+ * mide el HUD, `--barra-izquierda` y `--barra-ancho`, que la hoja no sabe
+ * dónde empieza la barra en cada pantalla— y con el hueco entre filas de la
+ * barra por encima, como si fuera una fila más. La barra acaba donde acaban
+ * sus botones diga lo que diga la radio, y nada de lo que cuelga de ella se
+ * mueve. Y la radio pasa a ser una más de lo que se lee debajo de la barra:
+ * si pisa la tarjeta, el subtítulo o un mando, el reparto la lleva entera a
+ * donde quepa, y si no cabe, espera (`ui/reparto.ts`). En una fila de cero
+ * de alto dentro de la barra no bastaba: la barra pone su hueco de 10 entre
+ * filas aunque la de debajo no mida nada. En el teléfono no sale de su sitio:
+ * ver «La radio, en una línea».
+ */
+.radio-fila {
+  position: absolute;
+  top: calc(var(--alto-de-la-barra, 58px) + 16px);
+  left: var(--barra-izquierda, 16px);
+  width: var(--barra-ancho, calc(100% - 32px));
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
 .radio {
   /*
-   * **Lo que deje la barra, y no más que su frase.** Tenía un tope de 320 px
-   * para no estirar la barra; ahora es la barra la que manda: parte de 18 em
-   * —si no le quedan, baja de fila, como cualquier botón—, crece hasta llenar
-   * el hueco de su fila y se para donde acaba la frase, sin fondo vacío.
-   *
-   * **Y detrás de todos los botones** (ADR 0030, enmienda H314). En el
-   * marcado va entre la baliza y el teclado, y ahí se quedaba en sus 18 em
-   * en la primera fila y echaba a la segunda los botones de detrás: con cada
-   * frase de la radio se movían de 8 a 11 de los 11 botones de la barra, y
-   * la fila crecía lo que la frase. La bienvenida de la comandante, de 244 a
-   * 393 letras, la ponía en 310 píxeles de ancho y doce líneas: en 1280 × 800
-   * con ratón la barra bajaba de 64 a 345, el rincón con ella hasta encima de
-   * la columna de mandos —que ya no puede bajar más (H309) y se salía por
-   * abajo— y la tarjeta de la orden esperaba lo que durase el anuncio. Al
-   * final, la radio llena el hueco de la última fila o abre una suya, ningún
-   * botón cambia de fila por ella —los de su fila, que va centrada, se corren
-   * lo que ella ocupa—, y la misma bienvenida deja la barra en 172. Lo que se
-   * toca no se mueve por lo que se lee.
+   * **Del ancho de la barra, y no más que su frase**: centrada en su fila,
+   * se para donde acaba la frase, sin fondo vacío, y una frase larga va en
+   * pocas líneas anchas.
    */
-  order: 1;
-  flex: 1 1 18em;
+  flex: 0 1 auto;
   min-width: 0;
   max-width: max-content;
+  margin-top: 10px;
   padding: 5px 10px;
   border-radius: var(--r-s);
   /* Al 62 % se quedaba en 4,27:1 sobre un cielo claro. Al 75 %, en 6,52.
@@ -19375,10 +19396,18 @@ oksigenia-access-panel::part(trigger):focus-visible {
    * Y en su sitio del marcado, delante del altavoz y los cuatro puntos, y no
    * detrás de todo como en las demás pantallas (H314): aquí la barra es una
    * fila sola y la radio no la parte, y los cuatro puntos se quedan en la
-   * esquina, que es donde se buscan.
+   * esquina, que es donde se buscan. Y sin salir del hilo como en las demás
+   * (H315): en una línea no estira la barra, y su caja deja pasar a la radio
+   * como un botón más de la fila.
    */
+  .hud .radio-fila {
+    display: contents;
+  }
+
   .hud .radio {
     order: 0;
+    flex: 1 1 18em;
+    margin-top: 0;
     max-width: calc(36vw / var(--escala, 1));
     white-space: nowrap;
     overflow: hidden;
@@ -25756,6 +25785,47 @@ path.kit-hueco__forma {
  */
 .torre.lee-recogida .torre__texto {
   display: none !important;
+}
+
+/*
+ * Y la radio, primero en los 18 em de los que partía en la barra (H315), con
+ * la frase entera: una de tráfico cabe así al lado de la tarjeta de la orden
+ * larga en 900 × 600, donde del ancho de la barra no tenía fila.
+ */
+.radio.lee-estrechada {
+  max-width: 18em;
+}
+
+/*
+ * Y si así tampoco, a una línea (H315): fuera del hilo de la barra ya no empuja
+ * nada, y lo que no cabe entero en ningún sitio —la bienvenida de la
+ * comandante, de hasta 510 letras, con el subtítulo, la tarjeta de la orden
+ * y el cronómetro de la estima de pie en 680 × 960— se queda en su primera
+ * línea con sus puntos suspensivos, como en el teléfono; la megafonía la
+ * dice entera. Cuando hay sitio se despliega: el reparto la prueba entera
+ * antes cada vez.
+ *
+ * Y en los 18 em de los que partía en la barra, no del ancho de la barra:
+ * una línea de lado a lado no tenía hueco en ninguna fila de esa pantalla,
+ * entre el cronómetro, el freno y las palancas, y esperaba igual.
+ */
+.radio.lee-recogida,
+.radio.lee-recogida :is(.radio__texto, .radio__grupos) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.radio.lee-recogida {
+  max-width: 18em;
+}
+
+.radio.lee-recogida .radio__texto {
+  min-width: 0;
+}
+
+.radio.lee-recogida .radio__grupos {
+  display: inline;
 }
 
 /*

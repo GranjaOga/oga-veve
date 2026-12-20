@@ -110,8 +110,9 @@ const ENCIMA_DEL_CUADRO = 8;
  *
  * La columna cuelga de lo que tiene encima —la barra, el rincón con la tarjeta
  * en su dibujo, la fila del aviso de pie— **sin saber dónde empieza el
- * cuadro**, y todo eso crece con lo que se lee: la radio alarga la barra y el
- * cronómetro de la estima, el rincón. De pie con el reactor, en 600 × 900 la
+ * cuadro**, y todo eso crece con lo que se lee: el cronómetro de la estima
+ * alarga el rincón, y la radio alargaba la barra hasta que pasó a colgar de
+ * ella sin estirarla (H315). De pie con el reactor, en 600 × 900 la
  * radio sola llevaba el freno, el tren, los aerofrenos y los flaps detrás del
  * asa; con el cronómetro y la orden más larga, en 500 × 800 el freno caía
  * debajo del asa, y en una de 1280 × 800 tumbada la tarjeta del destino salía
