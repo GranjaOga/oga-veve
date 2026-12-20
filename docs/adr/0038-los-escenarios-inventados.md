@@ -497,9 +497,9 @@ orilla del lago se cuentan al cargar.
 **Las pruebas**, sin navegador: `glaciar-inventado.test.ts` (veintiuna) y
 veintisiete ficheros de lo que toca un escenario nuevo —el terreno, la
 vegetación, las aves, el hangar, los sellos, `cabe`, el cielo de cada
-hemisferio, el circuito sobre el terreno, el desierto, la isla, la carta, el
-transpondedor, el rumbo de noche y los demás de la lista—, 640 pruebas, sin
-cambiar un umbral.
+hemisferio, el circuito sobre el terreno, el desierto, la isla, las lagunas,
+la carta, el transpondedor, el rumbo de noche y los demás de la lista—, 653
+pruebas, sin cambiar un umbral. No el vitest entero.
 
 ### Lo que no hace
 
