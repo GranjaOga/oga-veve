@@ -559,7 +559,7 @@ diecisiete, de 0,4 a 1,2, y la salida por Santa Cruz a mil metros, 0,1.
   tras una frustrada. Sin `gentle`, sin carga frágil, y nada castiga: el meneo
   es la consecuencia, y se ve y se siente.
 
-En el peldaño de cabina lo dice la voz de tierra, con su registro corto
+En el peldaño de cabina lo dice la voz de tierra de Canarias, con su registro corto
 («Turbulencia a sotavento, debajo de la inversión. Nos apartamos de la
 ladera.»). En Tukã, la palabra de la tarjeta.
 
@@ -583,8 +583,12 @@ Doce, grabadas y al final del guion sin renumerar (`DE_CRUZAR_LA_CUMBRE` en
 `scripts/frases-para-grabar.mjs`): seis de la instructora —la presentación,
 por arriba, por el lado, el meneo, salir y el cierre—, de 15,6 a 17,5
 caracteres por segundo, y seis de la voz de tierra para el peldaño de cabina,
-de 13,5 a 15,7. Ninguna se salió de su franja y no hubo que regrabar. En
-castellano paraguayo y en inglés; el guaraní, como las demás.
+**la de Canarias**, como en Teno: es Tenerife. Con su velocidad de siempre
+salían a 16-21 caracteres por segundo, por encima de sus 13 a 16; se
+apartaron y se regrabaron más despacio (0,75), con los ajustes que tiene
+guardados la voz, y quedaron de 13,3 a 15,8. Las de la instructora, a 0,9,
+cayeron dentro a la primera. En castellano paraguayo y en inglés; el
+guaraní, como las demás.
 
 ### Lo que se prueba sin navegador
 
