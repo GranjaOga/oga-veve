@@ -793,8 +793,9 @@ export const DESIERTO_YVYKUITY: Scenario = {
  * - **El viento que baja por el valle.** Los oestes de Tierra del Fuego, que
  *   el valle encauza, y el que baja del hielo, que va al mismo sitio: la
  *   pista corre a lo largo del valle, de cara a los dos.
- * - **La montaña de verdad**: aristas de mil quinientos a dos mil metros y
- *   horns de dos mil trescientos a tres y pico kilómetros de la pista.
+ * - **La montaña de verdad**: aristas de mil quinientos a dos mil metros,
+ *   paredes de mil a dos kilómetros y medio de la pista y horns de dos mil
+ *   trescientos a seis y ocho kilómetros.
  *
  * Sin indicativo OACI, como los otros inventados: inventarse uno es
  * inventarse el de alguien. Y sin aves: las de Paraguay no viven aquí, y las

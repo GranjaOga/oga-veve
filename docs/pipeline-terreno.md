@@ -201,8 +201,17 @@ alimenta. Lo que añadió:
 - **Un horn tiene que levantarse sobre sus aristas**, trescientos metros o más.
   Con las aristas a su altura se lee como un bulto de la cresta.
 - **El hielo se queda en su cuenca**: con el hombro bajo, el hielo de arriba
-  se derramaba por encima y salía un campo de hielo de cinco kilómetros en vez
-  de un circo.
+  se derramaba por encima y acababa en un cantil. Y la cuenca sube hacia las
+  paredes: plana, se lee como un lago helado.
+- **El agua no sube, tampoco aquí.** Un lago de montaña no está a la cota del
+  mar: el primero compartía la lámina del mar y el río subía cuarenta metros
+  para salir por el portillo de la morrena. Ahora es una `Laguna` propia, a
+  la cota del portillo, con la orilla sacada del relieve generado
+  (`lagoDelGlaciar`).
+- **El circuito también mira el valle.** Con la pista cerca de la morrena,
+  donde el valle se estrecha, el circuito subía a casi quinientos metros para
+  librar las paredes en el viraje de después del despegue; la pista va donde
+  el valle ya es ancho.
 - **La nieve no es blanca, y no es la misma en todas las caras**: la paleta
   la deja por debajo del blanco para que se lea la forma, y la línea de nieve
   baja en las caras que no ven el sol, que en este hemisferio son las del sur.

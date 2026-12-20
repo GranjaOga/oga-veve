@@ -304,8 +304,11 @@ Con el sitio va lo que el sitio trae, y no solo el dibujo:
   Ushuaia, a 1.130 de media entre 1960 y 2006 (Buttstädt y otros, *Advances
   in Geosciences* 22, 2009). Este está en el lado húmedo, el del oeste.
 - **La lengua**: de 1.080 m en la cuenca de neviza a una cascada de seracs
-  sobre un escalón del lecho, de 660 a 440 m, y el frente a cincuenta metros
-  sobre el lago, a 3,3 km de la cabecera. Abombada abajo, cóncava arriba.
+  sobre un escalón del lecho, de 620 a 390 m, y el frente a cuarenta metros
+  sobre el lago, a 3,3 km de la cabecera. Abombada abajo y cóncava arriba,
+  donde la cuenca sube hacia las paredes.
+- **El lago, a 44 m**, la cota del portillo de la morrena por donde se vacía,
+  y el sandur, que empieza a 42 y baja hasta el fiordo.
 - **La línea de nieve en la roca no es una**: la cara que no ve el sol la
   guarda unos doscientos metros más abajo y la que le da de lleno, más
   arriba. En la cordillera Darwin los glaciares con cuenca orientada al sur y
@@ -346,29 +349,39 @@ glaciar de valle son siete formas, y se dibujan a propósito:
 - **Los circos**: una butaca de fondo casi llano y pared que sube novecientos
   metros, abierta hacia su boca, recortada en la montaña. Los de la pared
   norte, con su hielo.
-- **El valle en U**: un fondo llano de 760 a 3.800 m de ancho con paredes
-  que suben 1.100 m en 1.150 m de través, y cerrado por detrás del circo de
-  cabecera, que si no el valle seguía recto y cortaba la arista. Y el hombro,
-  la repisa entre la pared y la arista, más alto hacia la cabecera: a la
-  primera, el hielo de arriba se derramaba por encima de él y salía un campo
-  de hielo de cinco kilómetros de ancho en vez de una cuenca.
+- **El valle en U**: un fondo llano de 760 m de ancho bajo la lengua y de
+  cuatro kilómetros y medio junto a la pista, con paredes que suben 1.100 m en
+  1.150 m de través, cerrado por detrás del circo de cabecera —si no, el valle
+  seguía recto y cortaba la arista— y torcido con un ruido de dos kilómetros:
+  a tramos rectos, desde arriba la lengua y el lago se leían como
+  rectángulos. Y el hombro, la repisa entre la pared y la arista, más alto
+  hacia la cabecera: a la primera, el hielo de arriba se derramaba por encima
+  y acababa en un cantil.
 - **La lengua**: el hielo llena el valle hasta donde su superficie corta la
-  pared, que es como sale su borde, y no sale del valle.
+  pared, que es como sale su borde, y no sale del valle. Arriba, una cuenca
+  que sube hacia las paredes: plana, en la primera tanda de fotos se leía como
+  un lago helado. Abajo, abombada, de un kilómetro de ancho, con el frente
+  abombado en el centro, que es lo que más corre, y mellado.
 - **Las morrenas**: las laterales, a la cota que tuvo el hielo en su máximo,
-  que abajo es hasta noventa metros más alta que la de hoy —el glaciar ha
+  de ochenta a ciento quince metros por encima del hielo de hoy —el glaciar ha
   adelgazado—, y la frontal, un arco que abomba aguas abajo, de treinta y dos
   metros, con un portillo por donde sale el río. Entre las laterales y el
   hielo, el suelo recién descubierto.
-- **El lago y el sandur**: la cubeta excavada bajo el nivel del mar entre el
-  frente y la morrena, y la llanura de grava, que baja siempre, con el río
-  trenzado por el lado norte, hasta el fiordo, que es el mismo valle
-  inundado.
+- **El lago y el sandur**: la cubeta, excavada treinta metros bajo la lámina
+  entre el frente y la morrena, y la llanura de grava, que baja siempre, con
+  el río trenzado por el lado norte, hasta el fiordo, que es el mismo valle
+  inundado. **El agua no sube**: el primer lago compartía la lámina del mar, a
+  dos metros, y el sandur empezaba a cuarenta, así que el río subía cuarenta
+  metros para salir por el portillo. Ahora el lago es una lámina propia
+  (`lagoDelGlaciar`, con la `Laguna` de `lagunas.ts`) a la cota del portillo,
+  y su orilla sale del relieve generado.
 
 Todo sale de la semilla y pesa cero kilobytes. `glaciar-inventado.test.ts`
-(veinte pruebas) comprueba la huella de cotas, el mar alrededor, que los
+(veintiuna pruebas) comprueba la huella de cotas, el mar alrededor, que los
 horns tienen caras de pared, que el hielo baja siempre y acaba en el lago, que
 las morrenas laterales quedan más de treinta metros por encima del hielo, que
-la frontal cierra el lago con su portillo, que el valle tiene fondo llano y
+la frontal cierra el lago con su portillo a ras de la lámina, que el lago
+está a su cota y se dibuja, que el valle tiene fondo llano y
 paredes de más de treinta grados, que el sandur baja al fiordo, que la lenga
 no crece por encima de su límite ni en el hielo, y la final despejada.
 
@@ -382,7 +395,7 @@ piezas de la misma cuenta que da la cota:
   mediodía un blanco puro quema la foto y no deja leer la forma, y la nieve de
   verano lleva polvo. A la sombra, más azul.
 - **El hielo desnudo** por debajo de la línea de equilibrio, gris azulado
-  (`#8ea4ae`), sucio hacia los bordes y el frente (`#737573`); azul en las
+  (`#8399a3`), sucio hacia los bordes y el frente (`#6b6c6a`); azul en las
   grietas de la cascada (`#5d8ba3`); con las ojivas debajo de ella, un arco
   claro y uno oscuro cada ciento cuarenta metros, curvados aguas abajo; y dos
   morrenas centrales, rayas de piedra a lo largo.
@@ -395,14 +408,17 @@ piezas de la misma cuenta que da la cota:
 - **El sandur**, grava gris (`#8d8b85`) con los brazos del río más oscuros.
 - **El bosque de lenga**, verde oscuro (`#2f3f27`), y los árboles plantados con
   la misma cuenta (`bosqueEn`); la estepa de altura, parda y oliva; y en la
-  vega, el turbal pardo rojizo.
+  vega, la pradera húmeda (`#5c6342`) con bosquetes y manchas de turbal pardo
+  (`#6b5640`). En la primera tanda el turbal cubría la vega entera, y desde el
+  aire el valle salía naranja.
 - **El sol**, como en la isla y el desierto, tiñendo y no mezclando, con algo
   más de contraste: a cincuenta y cinco grados el sol de mediodía ya no está
   en la vertical y una ladera a la sombra se lee como tal.
 
 ### La pista, y qué aviones van
 
-**La 25/07**, en el sandur, a treinta metros: 260° verdaderos y 12° este,
+**La 25/07**, en el sandur, a veintinueve metros y a tres kilómetros del
+lago: 260° verdaderos y 12° este,
 248° magnéticos. Mil cien por treinta, con el firme oscuro en su franja clara,
 sin indicativo, sin aeródromo y sin radio. Va donde la pondría cualquiera: es
 lo único llano en kilómetros, lo único que no se inunda, y corre a lo largo
@@ -421,10 +437,69 @@ Otter (661), que es el avión de las pistas cortas de montaña; no caben el JAZ
 un capricho del juego; con 1.100 queda fuera por cien. Lo prueba la prueba.
 
 Lo que pide esta pista no es potencia sino montaña: paredes de mil metros a
-kilómetro y medio de la pista y horns de dos mil trescientos a seis
-kilómetros. Una cordillera alta, con el campo a dos o tres mil metros, habría
+dos kilómetros y medio de la pista y horns de dos mil trescientos a ocho. Una cordillera alta, con el campo a dos o tres mil metros, habría
 enseñado la densidad, pero no habría sido un glaciar de valle que se ve desde
 la pista: los de la cordillera Darwin bajan al mar.
+
+### Lo medido
+
+**Las fotos**, con la Intel (`ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics
+(RPL-P))`), en 1280 × 800 y en 915 × 412, con `scripts/ver-el-glaciar.mjs`:
+valle arriba desde el fiordo, la lengua de lado, el circo y el horn, el lago
+y las morrenas, la cordillera de lejos desde el sudeste, y la final de la 25 a
+dos y a un kilómetro, de fuera y desde la cabina. Dos tandas:
+
+- **La primera** ya se leía como un glaciar de valle desde el lago: la lengua
+  bajando con sus ojivas y sus morrenas centrales, las laterales claras a los
+  dos lados hasta la frontal, el lago, el sandur trenzado y la pista. Pero la
+  cuenca de arriba era una mesa blanca con un cantil en sierra por un lado; la
+  lengua, una lámina ancha y plana de bordes rectos; el turbal pintaba la vega
+  de naranja; los brazos del río salían a cuadros; y desde el sitio de la
+  lengua de lado, a 1.500 m, la arista sur tapaba la vista.
+- **La segunda**, con la cuenca en cuenco, la lengua de un kilómetro, el
+  valle torcido, el lago a su cota, la vega verde con bosquetes, los brazos
+  del río más anchos y la lengua de lado mirada desde 2.300 m: valle arriba
+  se lee el fiordo, el sandur con la pista, la morrena, el lago, la lengua
+  gris con sus rayas y la cuenca blanca subiendo hasta los horns; desde el
+  lago, el frente entrando en el agua entre las dos morrenas y el portillo
+  por donde sale el río al sandur. La nieve no llega al blanco: en la foto
+  del circo, lo más claro es (242, 241, 236) y no hay un píxel por encima de
+  250; la nieve al sol, hacia (205, 205, 197). En final se ve una pista,
+  clara con el firme oscuro dentro: el umbral de la 25 cae en el píxel 149
+  de alto a dos kilómetros y en el 159 a uno, con la cámara de fuera en
+  1280 × 800; desde la cabina, en el 235 y el 223, debajo de la brújula del
+  parabrisas y sin que la tape. En 915 × 412, en el 93 y el 97 de fuera y en
+  el 119 y el 110 desde la cabina.
+
+**El circuito**, `verificar-circuito.mjs glaciar-royrupa`, con el JAZ 20:
+la primera vez, con la pista a dos kilómetros del lago, el terreno subió el
+circuito a **496 m** sobre la pista para librar las paredes —el valle se
+estrechaba junto a la morrena, justo donde se vira después del despegue—.
+Con la pista a tres kilómetros del lago y el valle abierto aguas abajo de la
+morrena, a **250 m**, los de costumbre, por la izquierda de la 25: lo peor,
+134 m sobre el terreno en la base, y los tramos llanos a 241. Las cuatro
+comprobaciones en verde.
+
+**El rendimiento**, `OGA_GPU=1 OGA_APRIETES=4 verificar-rendimiento.mjs` con
+la Intel y la CPU estrangulada a ×4, con el desierto en la misma tirada:
+
+| | puesto | aire | crucero | triángulos | tarjeta | arranque |
+|---|---|---|---|---|---|---|
+| desierto Yvyku'ity | 5,2 ms | 8,7 ms | 5,4 ms | 250 mil | 1,4 a 1,9 ms | 1,7 s |
+| glaciar Ro'yrupa | 5,2 ms | 8,8 ms | 5,2 ms | 360 mil | 1,7 a 2,3 ms | 2,9 s |
+
+Medianas a ×4, todas dentro de los 33,3 ms, sin un ✗. Ciento diez mil
+triángulos más que el desierto, porque tiene más tierra que mallar y menos
+mar alrededor, y la tarjeta tarda unas décimas más por cuadro; el tiempo de
+cuadro, el mismo. El arranque, 1,2 s más: la cordillera, sus piezas y la
+orilla del lago se cuentan al cargar.
+
+**Las pruebas**, sin navegador: `glaciar-inventado.test.ts` (veintiuna) y
+veintisiete ficheros de lo que toca un escenario nuevo —el terreno, la
+vegetación, las aves, el hangar, los sellos, `cabe`, el cielo de cada
+hemisferio, el circuito sobre el terreno, el desierto, la isla, la carta, el
+transpondedor, el rumbo de noche y los demás de la lista—, 640 pruebas, sin
+cambiar un umbral.
 
 ### Lo que no hace
 
@@ -433,8 +508,6 @@ la pista: los de la cordillera Darwin bajan al mar.
   grietas y la cascada son color.
 - **Las cascadas de los valles colgados**, ni el agua del río trenzado: el
   agua del juego es una lámina, y el río es grava más oscura.
-- **El lago a su cota**: comparte la lámina del mar, a dos metros. Los lagos
-  proglaciares detrás de una morrena suelen quedar unos metros más altos.
 - **El viento que baja del hielo** como viento propio: el modelo de viento no
   sabe de glaciares, y no se ha tocado; lo que hay es el del parte, que va al
   mismo sitio.
