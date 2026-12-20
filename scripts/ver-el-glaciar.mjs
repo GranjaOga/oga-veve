@@ -68,7 +68,7 @@ async function unaPantalla(ancho, alto) {
   console.log(`  ${tam} — tarjeta: ${tarjeta}`);
 
   const pista = await page.evaluate(() => globalThis.__oga.pista?.() ?? null);
-  const p = pista ?? { x: 2450, z: 100, heading: 260, length: 1100 };
+  const p = pista ?? { x: 3400, z: -350, heading: 260, length: 1100 };
   console.log(`  pista: ${JSON.stringify(p)}`);
   const rad = (g) => (g * Math.PI) / 180;
   /** Un punto a `m` metros de `o` hacia el rumbo `g`. */
@@ -130,7 +130,7 @@ async function unaPantalla(ancho, alto) {
   console.log(`  coste valle arriba: ${JSON.stringify(await medir())}`);
   // La lengua de lado, desde el sur: la nieve arriba, el hielo gris abajo, la
   // cascada y las morrenas laterales más altas que el hielo.
-  await ponerEn({ x: -1200, z: 4300 }, 1500, lengua, 2500);
+  await ponerEn({ x: -900, z: 3000 }, 2300, lengua, 2500);
   await foto("lengua-de-lado");
   // El circo de la cabecera y el horn, desde encima de la lengua.
   await ponerEn({ x: -500, z: 300 }, 1700, horn, 2500);

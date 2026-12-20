@@ -79,6 +79,7 @@ import {
   type Piezas,
 } from "./desierto-inventado";
 import {
+  lagoDelGlaciar,
   piezasDelGlaciar,
   piezasVacias as piezasVaciasDelGlaciar,
   pintarGlaciar,
@@ -100,7 +101,7 @@ import {
   crearLago,
   materialDelLago,
 } from "./lagos";
-import { AguaDeLasLagunas, crearLagunas } from "./lagunas";
+import { AguaDeLasLagunas, crearLagunas, type Laguna } from "./lagunas";
 import { vecesLejosDe, type Scenario } from "./scenarios";
 import { cabeceraEnUso } from "./cabecera-en-uso";
 import { cotaEnElPerfil, nudosDelPerfil, type NudoDelPerfil } from "./perfil-de-la-pista";
@@ -518,6 +519,14 @@ export class Terrain {
     this.lagunas = scenario.lagunas?.length ? new AguaDeLasLagunas(scenario.lagunas) : null;
 
     this.heights = buildHeightfield(scenario);
+    // Y el lago del glaciar inventado, que no está escrito en el escenario: su
+    // orilla sale del relieve que se acaba de generar. Ver `lagoDelGlaciar`.
+    this.lagoDelHielo = scenario.glaciar
+      ? lagoDelGlaciar(prepararGlaciar(scenario.glaciar, scenario.seed), (x, z) =>
+          this.sampleHeight(x, z),
+        )
+      : null;
+    if (this.lagoDelHielo) this.lagunas = new AguaDeLasLagunas([this.lagoDelHielo]);
 
     if (scenario.aerodrome) {
       // Se aplana primero y **se mide después**. La cota del aeródromo es la
@@ -603,6 +612,7 @@ export class Terrain {
         this.group.add(crearLago(lago, (lat, lon) => this.aMetros(lat, lon), scenario.water));
     // Y las lagunas del mapa fino, todas en una malla. Ver `world/lagunas.ts`.
     if (scenario.lagunas?.length) this.group.add(crearLagunas(scenario.lagunas, scenario.water));
+    if (this.lagoDelHielo) this.group.add(crearLagunas([this.lagoDelHielo], scenario.water));
     // Con aeródromo real no se dibuja la pista de juguete: la pone él.
     if (scenario.aerodrome) {
       this.group.add(
@@ -963,6 +973,8 @@ export class Terrain {
 
   /** Y de laguna, en el mapa fino. Ver `world/lagunas.ts`. */
   private readonly lagunas: AguaDeLasLagunas | null;
+  /** El lago proglaciar del glaciar inventado, si lo es. Ver `lagoDelGlaciar`. */
+  readonly lagoDelHielo: Laguna | null;
 
   /**
    * **De metros de este mundo a grados, y de vuelta**, con la proyección con

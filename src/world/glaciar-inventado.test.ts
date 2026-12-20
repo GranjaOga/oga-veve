@@ -141,15 +141,16 @@ describe("la lengua, como se lee desde el aire", () => {
     expect(cota(abajo.x, abajo.z)).toBeLessThan(lineaDeEquilibrio - 400);
   });
 
-  it("el hielo baja siempre, y el frente se acaba en el lago", () => {
+  it("el hielo baja siempre, y el frente se acaba en el lago, que está a su cota y no a la del mar", () => {
     let antes = Infinity;
     for (let s = 0; s <= lengua.frente; s += 100) {
       const ahora = tabla(lengua.superficie, s);
       expect(ahora).toBeLessThan(antes);
       antes = ahora;
     }
-    const lago = enElEje(lengua.frente + 300);
-    expect(cota(lago.x, lago.z)).toBeLessThan(G.waterLevel);
+    const lago = enElEje(lengua.frente + 450);
+    expect(cota(lago.x, lago.z)).toBeLessThan(GLACIAR.lago - 10);
+    expect(GLACIAR.lago).toBeGreaterThan(G.waterLevel + 20);
   });
 
   it("las morrenas laterales quedan por encima del hielo de hoy: el glaciar ha adelgazado", () => {
@@ -174,16 +175,27 @@ describe("la lengua, como se lee desde el aire", () => {
 
   it("la morrena frontal cierra el lago, con un portillo por donde sale el río", () => {
     const { frontal, altoDeLaFrontal } = GLACIAR.morrenas;
-    let cresta = -Infinity;
-    for (let s = frontal - 200; s <= frontal + 600; s += 20) {
-      const { x, z } = enElEje(s);
-      cresta = Math.max(cresta, cota(x, z));
-    }
-    expect(cresta).toBeGreaterThan(tabla(GLACIAR.fondo, frontal) + altoDeLaFrontal * 0.6);
-    // Por el portillo, el río pasa sin subir más que el sandur de debajo.
-    const rio = tabla(GLACIAR.rio, frontal + 200);
-    const { x, z, tx, tz } = enElEje(frontal + 200);
-    expect(cota(x + tx * rio, z + tz * rio)).toBeLessThan(tabla(GLACIAR.fondo, frontal) + 12);
+    const base = tabla(GLACIAR.fondo, frontal);
+    // De través al valle, cada cuarenta metros, lo más alto que hay al cruzar
+    // la morrena: eso es su cresta en ese punto. El valle se tuerce con un
+    // ruido, así que se cuenta por las piezas —metros de eje y de través— y
+    // no por la línea del eje escrita.
+    const cresta = new Map<number, number>();
+    for (let x = -1500; x <= 2500; x += 20)
+      for (let z = -2000; z <= 2000; z += 20) {
+        const q = piezasDelGlaciar(P, x, z);
+        if (Math.abs(q.eje - (frontal + 150)) > 450 || Math.abs(q.lado) > 600) continue;
+        const k = Math.round(q.lado / 40);
+        cresta.set(k, Math.max(cresta.get(k) ?? -Infinity, q.altura));
+      }
+    const crestas = [...cresta.values()];
+    // Cierra el lago: casi toda la cresta queda por encima de su lámina.
+    expect(Math.max(...crestas)).toBeGreaterThan(base + altoDeLaFrontal * 0.6);
+    expect(crestas.filter((h) => h > GLACIAR.lago + 10).length).toBeGreaterThan(crestas.length * 0.7);
+    // Y el portillo, a ras del agua o por debajo: por ahí se vacía el lago, y
+    // el río no sube para salir. El sandur de después, más bajo todavía.
+    expect(Math.min(...crestas)).toBeLessThanOrEqual(GLACIAR.lago);
+    expect(tabla(GLACIAR.fondo, frontal + 400)).toBeLessThan(GLACIAR.lago);
   });
 });
 
@@ -243,7 +255,8 @@ describe("es un glaciar, y el mismo en cada partida", () => {
     expect(buildHeightfield(G)).toEqual(alturas);
     // Y la de hoy, no otra: si cambia el generador, cambia la cordillera que
     // todos conocen, y eso tiene que ser a propósito. El mar al norte, la
-    // ladera norte, el lago y la arista del sur, por el meridiano del centro.
+    // ladera norte, el fondo del lago y la arista del sur, por el meridiano
+    // del centro.
     const huella = [0, 0.25, 0.5, 0.75].map((f) =>
       Math.round(alturas[Math.floor(f * n) * n + Math.floor(n / 2)]!),
     );
@@ -275,6 +288,22 @@ describe("la pista, en el sandur y con la final despejada", () => {
     }
   });
 
+  it("con el lago dibujado a su cota, entre el frente y la morrena", () => {
+    expect(terreno.lagoDelHielo?.cota).toBe(GLACIAR.lago);
+    expect(terreno.group.getObjectByName("lago:lagunas")).toBeDefined();
+    // Y dentro de su orilla el fondo queda bajo la lámina.
+    const { exterior } = terreno.lagoDelHielo!;
+    let cx = 0;
+    let cz = 0;
+    for (let i = 0; i < exterior.length; i += 2) {
+      cx += exterior[i]!;
+      cz += exterior[i + 1]!;
+    }
+    cx /= exterior.length / 2;
+    cz /= exterior.length / 2;
+    expect(terreno.sampleHeight(cx, cz)).toBeLessThan(GLACIAR.lago);
+  });
+
   it("la final de la 25, de tres kilómetros al umbral, por encima del sandur y del fiordo", () => {
     // La 25 se aterriza hacia el 260: se llega desde el 080, del lado del mar.
     const [ax, az] = delante(heading + 180);
@@ -288,4 +317,4 @@ describe("la pista, en el sandur y con la final despejada", () => {
 });
 
 /** Ver «la semilla da la misma cordillera». */
-const HUELLA = [0, 684, -25, 995];
+const HUELLA = [0, 684, 16, 995];

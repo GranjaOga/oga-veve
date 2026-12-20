@@ -842,8 +842,8 @@ export const GLACIAR_ROYRUPA: Scenario = {
       [7600, -1160],
     ],
     // El fondo de roca: el escalón bajo la cascada, la cubeta del lago,
-    // excavada bajo el nivel del mar, la morrena y el sandur, que baja al
-    // fiordo.
+    // excavada treinta metros bajo su lámina, la morrena y el sandur, que baja
+    // al fiordo.
     fondo: [
       [0, 900],
       [600, 860],
@@ -852,16 +852,16 @@ export const GLACIAR_ROYRUPA: Scenario = {
       [2000, 500],
       [2300, 280],
       [2700, 130],
-      [3100, 20],
-      [3300, -25],
-      [4150, -25],
-      [4400, 22],
-      [4750, 40],
-      [5500, 34],
-      [6500, 27],
-      [7500, 19],
-      [8400, 9],
-      [8900, 2],
+      [3100, 45],
+      [3300, 16],
+      [4150, 16],
+      [4400, 40],
+      [4750, 42],
+      [5500, 38],
+      [6500, 33],
+      [7500, 27],
+      [8400, 15],
+      [8900, 3],
       [9300, -8],
       [10500, -40],
       [12000, -60],
@@ -872,37 +872,43 @@ export const GLACIAR_ROYRUPA: Scenario = {
       [1300, 450],
       [2300, 380],
       [3300, 450],
-      [4300, 650],
-      [4800, 1100],
-      [5600, 1600],
-      [6500, 1900],
-      [8000, 2050],
-      [9100, 2200],
-      [11800, 2500],
+      // Y aguas abajo de la morrena se abre deprisa: con el valle estrecho
+      // junto al lago, el circuito de la avioneta pedía quinientos metros
+      // para librar las paredes en el viraje de después del despegue.
+      [4300, 700],
+      [4800, 1400],
+      [5400, 1950],
+      [6500, 2250],
+      [8000, 2350],
+      [9100, 2450],
+      [11800, 2700],
     ],
     lengua: {
       // La lengua en el eje: de la cuenca de neviza a mil ochenta metros a la
-      // cascada de seracs sobre el escalón, y el frente a cincuenta metros
+      // cascada de seracs sobre el escalón, y el frente a cuarenta metros
       // sobre el lago, donde se parte en témpanos.
       superficie: [
+        [-600, 1260],
         [0, 1080],
         [600, 1000],
         [1200, 900],
-        [1700, 770],
-        [2000, 660],
-        [2300, 440],
-        [2700, 310],
-        [3100, 170],
-        [3300, 50],
+        [1700, 750],
+        [2000, 620],
+        [2300, 390],
+        [2700, 240],
+        [3100, 125],
+        [3300, 85],
       ],
       frente: 3300,
-      // Cóncava arriba, donde se acumula la nieve, y abombada abajo, donde se
-      // funde más por los bordes que por el centro.
+      // Cóncava arriba, donde se acumula la nieve y la cuenca sube hacia las
+      // paredes —plana, se leía como un lago helado—, y abombada abajo, donde
+      // se funde más por los bordes que por el centro.
       abombado: [
-        [0, -15],
-        [1500, 0],
-        [2400, 30],
-        [3300, 40],
+        [0, -120],
+        [1200, -50],
+        [1800, 0],
+        [2400, 55],
+        [3300, 60],
       ],
       cascada: [2000, 2300],
     },
@@ -912,9 +918,9 @@ export const GLACIAR_ROYRUPA: Scenario = {
       // orillas del lago hasta la frontal.
       laterales: [
         [1800, 760],
-        [2400, 480],
-        [3000, 290],
-        [3300, 170],
+        [2400, 450],
+        [3000, 270],
+        [3300, 150],
         [3800, 115],
         [4300, 80],
         [4450, 72],
@@ -922,6 +928,9 @@ export const GLACIAR_ROYRUPA: Scenario = {
       frontal: 4450,
       altoDeLaFrontal: 32,
     },
+    // El lago, a la cota del portillo de la morrena, por donde se vacía: el
+    // sandur empieza a cuarenta y dos metros y baja hasta el fiordo.
+    lago: 44,
     // El río sale del lago por el portillo de la morrena y corre por el lado
     // norte del sandur, lejos de la pista.
     rio: [
@@ -997,13 +1006,15 @@ export const GLACIAR_ROYRUPA: Scenario = {
   // Cielo húmedo y frío, de un azul más pálido que el del desierto.
   sky: { horizon: 0xcfd8de, zenith: 0x4b7db4 },
   fog: { colour: 0xc8d1d7, density: 0.00004 },
-  // En el sandur, a treinta metros, a lo largo del valle y de cara al viento:
-  // donde la pondría cualquiera, porque es lo único llano en kilómetros y lo
+  // En el sandur, a veintitantos metros, a lo largo del valle y de cara al
+  // viento, y a tres kilómetros del lago, donde el valle ya es ancho: con la
+  // pista más cerca de la morrena, el circuito no cabía a su altura.
+  // Donde la pondría cualquiera, porque es lo único llano en kilómetros y lo
   // único que no se inunda. Mil cien por treinta: caben la avioneta, el
   // biplano, el bimotor de pistón y el Twin Otter, que es el avión de las
   // pistas cortas de montaña; el JAZ 60 pide 1.203 m y no cabe. Y el firme
   // oscuro en su franja clara, como la isla y el desierto.
-  runway: { x: 2450, z: 100, heading: 260, length: 1100, width: 30, firme: 0x4a4744 },
+  runway: { x: 3400, z: -350, heading: 260, length: 1100, width: 30, firme: 0x4a4744 },
   // La de la cordillera Darwin: doce grados y un tercio al este en diciembre de
   // 2026 (WMM2025, NOAA). Este, así que se resta: 260° verdaderos son 248°
   // magnéticos, la 25 y la 07.

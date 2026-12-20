@@ -43,6 +43,7 @@
 
 import { Color } from "three";
 import { ValueNoise2D } from "./noise";
+import type { Laguna } from "./lagunas";
 
 /** Un punto `[x, z]` del mundo, m. */
 type Punto = readonly [number, number];
@@ -92,6 +93,12 @@ export interface GlaciarInventado {
     readonly frontal: number;
     readonly altoDeLaFrontal: number;
   };
+  /**
+   * **La cota del lago proglaciar**, m: la de su lámina, que es la del portillo
+   * por donde se vacía. No es la del mar: el agua tiene que poder bajar del
+   * lago al sandur y del sandur al fiordo. Ver `lagoDelGlaciar`.
+   */
+  readonly lago: number;
   /** Por dónde va el río trenzado: su separación del eje, m (negativo, al norte), por metros de eje. */
   readonly rio: Perfil;
   /** Las aristas, como líneas de cresta `[x, z, cota]`. */
@@ -235,7 +242,9 @@ export function piezasDelGlaciar(
   // repisa que el glaciar no llegó a cortar. Más bajo hacia la costa.
   // Hacia la cabecera el hombro sube: ahí la cordillera es más alta y el
   // hielo tiene que quedarse en su cuenca, no derramarse por encima.
-  const cabecera = 650 * (1 - suave(1500, 4200, s)) * (1 - suave(2600, 3600, d));
+  // Con seiscientos cincuenta, donde el ruido lo bajaba, el hielo de la
+  // cuenca pasaba por encima del hombro y acababa en un cantil.
+  const cabecera = 900 * (1 - suave(1800, 4200, s)) * (1 - suave(2600, 3600, d));
   let monte = (520 + (ruido.fbm(x / 1800 + 2.2, z / 1800 - 6.6, 3) - 0.5) * 380) *
     suave(200, 2600, costa) + cabecera;
   for (const arista of g.aristas) monte = Math.max(monte, cresta(arista, rx, rz));
@@ -296,19 +305,28 @@ export function piezasDelGlaciar(
   // ── La lengua ──
   const { lengua } = g;
   let hielo = 0;
-  if (s <= lengua.frente) {
+  // El frente no es una recta: abomba en el centro, que es lo que más corre,
+  // y se mella donde se parten los témpanos.
+  const ancho0 = Math.max(b, 300);
+  const frente = lengua.frente + 160 * (1 - Math.min(1, (d / ancho0) * (d / ancho0))) +
+    (ruido.fbm(x / 180 - 3.7, z / 180 + 6.2, 2) - 0.5) * 140;
+  if (s <= frente) {
     const abombado = tabla(lengua.abombado, s);
     const ancho = Math.max(b, 300);
     const encima = tabla(lengua.superficie, s) - abombado * (d / ancho) * (d / ancho) +
       // Y no es un plato: ondula algo a lo ancho y a lo largo.
       (ruido.fbm(x / 260 + 5.5, z / 260 - 2.5, 2) - 0.5) * 8;
-    // El hielo llena la cuenca de arriba hasta las aristas, pero no se sale
-    // del valle: más allá, lo que hay es otra vertiente.
-    // Y por detrás de la cabecera tampoco: la pared del circo lo cierra.
-    const dentro = (1 - suave(b + 1100, b + 1500, d)) * suave(-700, -200, s);
+    // El hielo llena la cuenca de arriba, pero no se sale del valle: más allá
+    // del hombro lo que hay es otra vertiente. A la primera, con el límite a
+    // kilómetro y medio, la cuenca salía como un rectángulo de hielo de dos
+    // kilómetros y medio de ancho. Y por detrás de la cabecera tampoco: la
+    // pared del circo lo cierra.
+    const dentro = (1 - suave(b + 450, b + 850, d)) * suave(-800, -400, s);
     if (encima > roca && dentro > 0) {
       h = roca + (encima - roca) * dentro;
-      hielo = Math.min(1, (h - roca) / 6);
+      // Y el borde del hielo, fundido en veinticinco metros: con seis, el
+      // color saltaba de un nudo al siguiente y el borde salía en sierra.
+      hielo = Math.min(1, (h - roca) / 25);
     }
   }
   if (conHieloDeCirco && hielo === 0) hielo = Math.min(1, hieloDeCirco / 6);
@@ -369,8 +387,9 @@ export function piezasDelGlaciar(
     const anchoDelRio = 200 + 0.06 * (s - morrenas.frontal);
     sandur = llano * (1 - suave(anchoDelRio * 0.8, anchoDelRio * 1.25, Math.abs(lado - rio)));
     // Los brazos: rayas de agua que se abren y se juntan, a lo largo del valle.
-    const brazos = ruido.fbm((lado - rio) / 70 + 3.3, s / 600 - 1.7, 3);
-    cauce = sandur * (1 - suave(0.03, 0.08, Math.abs(brazos - 0.5)));
+    // Más anchos que la malla: con setenta metros salían a cuadros.
+    const brazos = ruido.fbm((lado - rio) / 150 + 3.3, s / 900 - 1.7, 3);
+    cauce = sandur * (1 - suave(0.035, 0.09, Math.abs(brazos - 0.5)));
     h -= 1.6 * cauce;
     vega = llano * (1 - sandur);
   }
@@ -414,7 +433,12 @@ function cresta(
  * distancia al eje, con signo —negativa a la izquierda bajando, que con el
  * valle de oeste a este es el norte—.
  */
-function ejeDelValle(p: Preparado, x: number, z: number): { s: number; lado: number } {
+function ejeDelValle(p: Preparado, x0: number, z0: number): { s: number; lado: number } {
+  // El valle no va a tramos rectos: se tuerce con un ruido de dos kilómetros,
+  // y con él todo lo que va por el valle —la lengua, las morrenas, el río—,
+  // que si no se leían como un rectángulo visto desde arriba.
+  const x = x0 + (p.ruido.fbm(x0 / 2200 - 13.1, z0 / 2200 + 5.3, 2) - 0.5) * 440;
+  const z = z0 + (p.ruido.fbm(x0 / 2200 + 8.4, z0 / 2200 - 11.9, 2) - 0.5) * 440;
   const puntos = p.glaciar.eje;
   let mejor = Infinity;
   let s = 0;
@@ -440,6 +464,63 @@ function ejeDelValle(p: Preparado, x: number, z: number): { s: number; lado: num
     }
   }
   return { s, lado };
+}
+
+/**
+ * **El lago proglaciar**, como una lámina a su cota: la que queda entre el
+ * frente de la lengua y la morrena frontal.
+ *
+ * El primer lago compartía la lámina del mar, a dos metros, y el sandur que
+ * sale de él empezaba a cuarenta: el río subía cuarenta metros para salir por
+ * el portillo. El agua no sube. Así que el lago tiene su cota, la del
+ * portillo, y su orilla sale del relieve: desde el centro de la cubeta se
+ * camina en cada dirección hasta que el suelo —o el frente del hielo— asoma
+ * por encima del agua, y un paso más, para que el borde de la lámina quede
+ * debajo del terreno y no se vea. Hacia el sandur se para en la morrena: por
+ * el portillo el suelo está a ras del agua, y es por donde se vacía.
+ */
+export function lagoDelGlaciar(
+  p: Preparado,
+  /** La cota del terreno que se dibuja, m: la de la malla, no la de la cuenta. */
+  suelo: (x: number, z: number) => number,
+): Laguna | null {
+  const g = p.glaciar;
+  const nivel = g.lago;
+  const piezas = piezasVacias();
+  // El centro de la cubeta: donde el fondo queda bajo el agua entre el frente
+  // y la morrena.
+  let sx = 0;
+  let sz = 0;
+  let n = 0;
+  for (let x = -6000; x <= 6000; x += 100)
+    for (let z = -6000; z <= 6000; z += 100) {
+      piezasDelGlaciar(p, x, z, piezas);
+      if (piezas.eje < g.lengua.frente + 150 || piezas.eje > g.morrenas.frontal) continue;
+      if (piezas.hielo > 0 || suelo(x, z) >= nivel - 2) continue;
+      sx += x;
+      sz += z;
+      n++;
+    }
+  if (n === 0) return null;
+  const cx = sx / n;
+  const cz = sz / n;
+  const exterior: number[] = [];
+  const RAYOS = 160;
+  for (let i = 0; i < RAYOS; i++) {
+    const a = (i / RAYOS) * Math.PI * 2;
+    const ux = Math.sin(a);
+    const uz = -Math.cos(a);
+    let r = 0;
+    for (; r < 3000; r += 15) {
+      const x = cx + ux * r;
+      const z = cz + uz * r;
+      if (suelo(x, z) > nivel) break;
+      piezasDelGlaciar(p, x, z, piezas);
+      if (piezas.hielo > 0.5 || piezas.eje > g.morrenas.frontal + 220) break;
+    }
+    exterior.push(cx + ux * (r + 15), cz + uz * (r + 15));
+  }
+  return { de: "glaciar", cota: nivel, exterior, islas: [] };
 }
 
 /** Interpola en una tabla `[s, valor]`, recta entre nudos y quieta fuera. */
@@ -471,8 +552,8 @@ export function bosqueEn(p: Preparado, piezas: Piezas, x: number, z: number): nu
     (1 - piezas.morrena) *
     (1 - piezas.recorte) *
     (1 - piezas.sandur) *
-    // La vega se encharca: turbal más que bosque.
-    (1 - 0.7 * piezas.vega * suave(0.45, 0.7, ruido.fbm(x / 700 - 4.4, z / 700 + 8.8, 2)))
+    // La vega se encharca: bosquetes sueltos entre la pradera y el turbal.
+    (1 - piezas.vega * (1 - suave(0.5, 0.62, ruido.fbm(x / 900 + 2.7, z / 900 - 5.1, 2))))
   );
 }
 
@@ -541,8 +622,12 @@ export function pintarGlaciar(
   }
   // El turbal de la vega, a manchas.
   if (piezas.vega > 0) {
-    const turba = piezas.vega * suave(0.42, 0.6, ruido.fbm(x / 700 - 4.4, z / 700 + 8.8, 2)) * (1 - explanada);
-    out.lerp(TURBA, turba * 0.85);
+    // Y la pradera húmeda alrededor, verde oliva, que es lo que más hay en
+    // el fondo de un valle así: con el turbal de manta, desde arriba el valle
+    // entero salía naranja.
+    out.lerp(PRADERA, piezas.vega * 0.8 * (1 - bosque));
+    const turba = piezas.vega * suave(0.52, 0.66, ruido.fbm(x / 700 - 4.4, z / 700 + 8.8, 2)) * (1 - explanada);
+    out.lerp(TURBA, turba * 0.75);
   }
 
   // El suelo recién descubierto y las morrenas.
@@ -552,7 +637,7 @@ export function pintarGlaciar(
   // El sandur, con sus brazos.
   if (piezas.sandur > 0) {
     out.lerp(GRAVA, piezas.sandur);
-    if (piezas.cauce > 0) out.lerp(CAUCE, piezas.cauce * (1 - explanada) * 0.85);
+    if (piezas.cauce > 0) out.lerp(CAUCE, piezas.cauce * (1 - explanada) * 0.6);
   }
 
   // La nieve sobre la roca, por encima de la línea de nieve de esa cara. La
@@ -630,15 +715,16 @@ const ROCA_CLARA = new Color(0x67645f);
 const ESTEPA = new Color(0x5f6141);
 const ESTEPA_PARDA = new Color(0x70664b);
 const BOSQUE = new Color(0x2f3f27);
-const TURBA = new Color(0x7a5a3a);
+const TURBA = new Color(0x6b5640);
+const PRADERA = new Color(0x5c6342);
 const RECORTE = new Color(0x8b877e);
 const MORRENA = new Color(0x938a7c);
 const GRAVA = new Color(0x8d8b85);
 const CAUCE = new Color(0x5f6b6e);
 const NIEVE = new Color(0xc9d0d6);
 const NEVIZA = new Color(0xc4ccd3);
-const HIELO = new Color(0x8ea4ae);
-const HIELO_SUCIO = new Color(0x737573);
+const HIELO = new Color(0x8399a3);
+const HIELO_SUCIO = new Color(0x6b6c6a);
 const HIELO_OSCURO = new Color(0x6b7a80);
 const HIELO_AZUL = new Color(0x5d8ba3);
 const MORRENA_CENTRAL = new Color(0x4f4c48);
