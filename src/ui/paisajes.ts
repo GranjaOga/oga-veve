@@ -98,6 +98,17 @@ export const PAISAJES = {
     <path d="M2 31 Q15 25 24 15 L31 31 M27 31 Q32 26 35 23 L38 31 M2 31 H38
              M3 11 H13 M6 15 H14 M4 19 H10
              M33 8 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0" />`,
+  /*
+   * El glaciar inventado: un horn con sus aristas y, bajando de su circo, la lengua entre sus dos morrenas laterales,
+   * con las ojivas y el frente en el lago. No es ningún sitio: es cómo está hecho un glaciar de valle.
+   */
+  glaciar: `
+    <path class="estampa__tinte" d="M13 18 Q15 26 17 33 Q20 35 23 33 Q25 26 27 18 Z" />
+    <path d="M2 21 L9 11 L13 15 L20 3 L27 14 L31 10 L38 20 M20 3 L17 18 M20 3 L23 18
+             M13 18 Q15 26 17 33 Q20 35 23 33 Q25 26 27 18
+             M10 20 Q12.5 27 14.5 34 M30 20 Q27.5 27 25.5 34
+             M16 25 Q20 27 24 25 M16.8 29 Q20 31 23.2 29
+             M4 37 Q8 35 12 37 Q16 35 20 37 Q24 35 28 37 Q32 35 36 37" />`,
   /* Tenerife Norte: el Teide con el Pilón y el hombro de Pico Viejo al oeste, sobre el mar de nubes de Los Rodeos. */
   teide: `
     <path class="estampa__tinte" d="M3 27 Q9 19 12.5 10.5 L14 10 L15.6 6 H17.4 L19 10 L20.5 10.6 Q22 14 25 15 H31 Q34 18 38 27 Z" />

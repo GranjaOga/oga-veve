@@ -4157,3 +4157,201 @@ lleva la radio, con sus letras: es lo que habría dicho la causa a la primera.
 - **Firefox 98**, que entiende `order` desde siempre, pero no se ha abierto.
 - **En vuelo**: la sonda y `carteles` miden en el puesto. La radio habla sobre
   todo volando, y ahí la columna de la izquierda lleva tarjetas.
+
+## Enmienda H315 (20-12-2026): la radio cuelga de la barra sin estirarla
+
+H314 dejó tres cosas sin arreglar, las tres por lo mismo: `carteles` medía la
+radio con una frase de tráfico de 104 letras, y lo más largo que lleva es la
+bienvenida de la comandante; con ella, en 1280 × 800 con el dedo la tarjeta
+de la orden esperaba, y en 900 × 600 con ratón la columna de mandos acababa
+14 píxeles por debajo de la pantalla.
+
+### La frase más larga de la radio
+
+A la radio va todo lo que dice la megafonía (`loQueDiceLaMegafonia`, con su
+tira), la frecuencia y la torre. Lo más largo es la bienvenida, y no es una
+frase escrita: `laBienvenida` (`audio/bienvenidas.ts`) la monta con piezas
+—el saludo, la frase del destino, cuánto dura, a qué nivel, el cielo y los
+grados de allá y el cierre— en cinco formas. Montadas con las funciones del
+juego todas las combinaciones de forma, destino, hora, saludo, duración,
+nivel, cielo y grados, 97.920 por idioma, la más larga es la forma con
+gracia a Gran Canaria, que es la frase del destino más larga: **510 letras
+en inglés, 508 en castellano**. Por forma: con gracia 510 y 508, la de los
+chicos 449 y 463, la de los pasajeros 414 y 423, la clásica 362 y 365. Lo
+demás de la megafonía se queda por debajo: la llegada de la tripulación, con
+el «bienvenidos a» delante, unas 360; la turbulencia moderada, 314. Las
+explicaciones de los instrumentos llegan a 555, pero no van a la radio.
+
+Las 510 son la cota de lo que monta: hora y tres cuartos a 17.000 pies,
+tormenta allá y cinco grados bajo cero. Todas sus piezas están grabadas y
+todas salen en algún vuelo, pero no todas juntas en uno. Se mide con la
+cota, que lo que cabe con ella cabe con cualquiera; las que salieron jugando
+fueron de 244 a 393 (H314).
+
+`carteles` la pone ahora en `medirLoQueSeLee` (la de inglés, que es el
+idioma del banco), en todas las pantallas y en las cuatro maneras.
+
+### Lo decidido: la radio sale del hilo de la barra
+
+Las dos cosas en rojo son la misma: la radio vive en la barra, y de la barra
+cuelgan el rincón con la tarjeta de la orden (`--alto-de-la-barra`) y la
+columna de mandos (la fila de la rejilla). H314 hizo que creciera en líneas
+anchas, y aun así cada línea de la radio bajaba todo eso. Y el reparto no lo
+puede arreglar: coloca por prioridad —la tarjeta antes que la radio—, pero
+lo que la radio empujaba ya estaba empujado cuando se ponía a colocar. Lo
+que se lee movía lo que se toca por un camino que no pasaba por quien decide
+dónde va lo que se lee.
+
+Se miraron las formas que proponía el encargo:
+
+- **Más ancha**: ya iba del ancho de la barra desde H314; en 1280 × 800 con el
+  dedo la barra va entre las franjas de los pulgares, y la bienvenida larga
+  son siete líneas igual.
+- **En menos líneas siempre**, o **recogida a una línea que se despliega**
+  al tocarla: la radio es lo único que ve de la megafonía quien no oye, y
+  cortarla siempre la corta también donde cabe entera; y un toque en la
+  barra es un botón más que no está en la barra de un avión.
+- **Fuera del hilo**: la barra acaba donde acaban sus botones, diga lo que
+  diga la radio, y la radio pasa a ser una más de lo que se lee debajo de la
+  barra, con su prioridad, la última.
+
+Va lo último, y la línea queda para cuando entera no cabe (más abajo). La
+radio cuelga debajo de los botones, del ancho de ellos y
+con el hueco de 10 entre filas de la barra por encima (`.radio-fila`,
+`position: absolute`). La hoja no sabe dónde empieza la barra en cada
+pantalla —en su columna, de lado a lado, corrida antes de arrancar— y el
+HUD sí: `medirLaBarra` escribe `--barra-izquierda` y `--barra-ancho`, sin el
+relleno que guarda la esquina, y solo en `.radio-fila`. Primero se escribió
+como una fila de cero de alto dentro de la barra, que no necesitaba medir
+nada, y no basta: una fila de flex mide como poco cero, y la barra pone su
+hueco de 10 entre filas igual, así que habría crecido 10 píxeles también
+callada. Se cambió antes de medirlo.
+
+Y lo que pasa debajo lo decide el reparto, como con todo lo demás, y la
+radio va la última: si entera pisa la tarjeta, el subtítulo o un mando, se
+lleva entera a donde quepa; si del ancho de la barra no cabe en ninguna
+fila, se prueba entera en los 18 em de los que partía en la barra
+(`antesDeRecoger`, `lee-estrechada`); si tampoco, **se recoge a su primera
+línea**, con sus puntos suspensivos y en esos 18 em (`recoge`), y se lleva
+así; y si ni así, espera. Cada reparto la prueba entera primero, así que se
+despliega en cuanto hay sitio. La línea es lo que ya hacía en el teléfono, y
+la megafonía la dice entera.
+
+Los dos pasos salieron de lo medido. Recogida del ancho de la barra, de pie
+en 680 × 960 con el reactor una línea de lado a lado no tenía hueco en
+ninguna fila, entre el cronómetro de la estima, el freno y las palancas, y
+la bienvenida esperaba con el subtítulo solo; en 18 em cabe. Y sin el paso
+de los 18 em enteros, en 900 × 600 con la orden larga del juego en la
+tarjeta —203 de alto, de 105 a 308— una frase de tráfico de 104 letras, en
+dos líneas del ancho de la barra, no tenía fila ni al lado ni debajo de la
+tarjeta, que debajo está el asa, y salía recogida a su principio; en 18 em
+va entera al lado de la tarjeta.
+
+En el teléfono no cambia: ahí la radio va en una línea y en su sitio, y su
+fila es `display: contents`.
+
+Lo que se mueve con esto: la cámara encuadra el avión debajo de la barra
+(`altoDeArriba`), y ya no lo baja cuando habla la radio. Con el subtítulo
+más largo y la bienvenida entera debajo, en 1280 × 800 con el dedo los dos
+pasan por delante del avión los segundos que dura la radio; antes pasaba
+el subtítulo.
+
+### Lo medido
+
+Con la sonda de H314 en el puesto de Tenerife Norte con el JAZ 90, sin
+arrancar, con la tarjeta y el subtítulo que pone el juego, escribiendo en la
+radio la bienvenida de 510 letras: dónde acaba la barra, dónde va la columna
+de mandos y qué hace la tarjeta de la orden, antes y después. Sin radio, las
+dos copias miden lo mismo en las ocho pantallas, píxel a píxel: callada, la
+radio no cambia nada.
+
+| Con la bienvenida | Barra, antes | Después (sin radio, igual) | Columna, antes | Después | Tarjeta, antes | Después | Radio, después |
+|---|---|---|---|---|---|---|---|
+| 1280 × 800 | 194 | **64** | 285–776 | **216–707** | corrida | **en su sitio** | entera, llevada debajo |
+| 1280 × 800 con el dedo | 324 | **122** | 366–780 | **274–780** | **espera** | **en su sitio** | entera, llevada debajo |
+| 1024 × 600 con el dedo | 278 | **110** | 288–626, fuera de 600 | **121–580** | recogida y corrida | **en su sitio** | recogida a una línea |
+| 900 × 600 | 241 | **105** | 252–651, fuera de 600 | **115–514** | recogida y corrida a la otra punta | **en su sitio** | recogida a una línea; la de tráfico, entera en 18 em al lado de la tarjeta (242–489 × 154–239) |
+| 600 × 900 | 441 | **167** | 452–667, detrás del asa (592) | **287–501** | **espera** | **en su sitio** | recogida a una línea |
+| 500 × 800 | 331 | **141** | 349–531 | **242–423** | corrida | recogida, como sin radio | recogida a una línea |
+| 680 × 960 | 297 | **112** | 327–610 | **232–515** | corrida | **en su sitio** | recogida a una línea |
+| 915 × 412 con el dedo | una fila | igual | | | | | en una línea, en su sitio |
+
+Y ni un botón de la barra se mueve ya por la radio, con la frase corta ni
+con la bienvenida: antes se corrían los de la fila de la radio, 5 de 12 en
+1280 × 800 con el dedo, 4 en 900 × 600 y 2 en 600 × 900 (lo que H314 dejó
+apuntado como no comprobado). En el teléfono, 3 de 5 como antes: ahí la
+radio va en la fila, a propósito.
+
+La frase de tráfico de 104 letras sale entera en todas menos en el teléfono,
+que la lleva en su línea como siempre: debajo de la barra, del ancho de ella,
+en seis, y en 18 em al lado de la tarjeta en 900 × 600.
+
+### `npm run carteles`
+
+Sobre una copia fija sin el arreglo y con la bienvenida en el banco, solo
+las pantallas (`OGA_SOLO=pantallas`), **1.081 de 1.088**. Las siete en rojo:
+
+- 900 × 600: la radio espera con el subtítulo solo, y la columna de mandos
+  sale de la pantalla en las cuatro maneras (el destino en 550–651);
+- 1024 × 600 con el dedo: la columna fuera de la pantalla, de fuera (el
+  destino en 525–626) y en cabina (los flaps en 573–617);
+- 600 × 900: el freno, el tren, los aerofrenos y los flaps detrás del cuadro
+  y del asa, en las cuatro maneras;
+- 500 × 800 y 680 × 960: la radio espera con el subtítulo solo.
+
+Y en 1280 × 800 con el dedo la tarjeta de la orden esperaba, que es lo que
+vio H314, y no salía en rojo: esperar es lo que hace la tarjeta cuando no
+cabe, y nada lo miraba. Ahora `medirLoQueSeLee` mira también que, **con el
+subtítulo solo, la tarjeta de la orden no espere** —se lee o se recoge a su
+dibujo—: con el subtítulo y la radio no tiene a nadie delante. Sin el
+arreglo, en esa pantalla, 44 de 45, con ese rojo.
+
+Con el arreglo, entero, con `OGA_FOTOS`, la GPU y en el puerto 5694 sobre
+una copia fija del último commit de código: **1.821 de 1.823**. Los dos en
+rojo son la comprobación nueva en el teléfono de 800 × 360 con el reactor,
+de fuera y con la pantalla en grande: con el subtítulo solo, la tarjeta de
+la orden espera. No viene de esto: en el teléfono la radio no ha cambiado de
+sitio, las fotos de antes y de después son la misma, y la copia sin el
+arreglo da los mismos dos rojos en esa pantalla, 58 de 60. Lo que se sabe:
+en el teléfono la radio va en la fila de arriba, donde vive también el
+rincón, y la barra va de 471 a 740 callada y de 177 a 740 con ella; con la tarjeta y el subtítulo
+que pone el juego, sin el cronómetro de la estima, la sonda encuentra la
+tarjeta en su dibujo en 62–109. Por qué espera con la orden más larga y el
+cronómetro no se ha medido. Se queda en rojo, que es lo que es: aquí no se
+ha tocado.
+
+`npm run firefox-98-de-pie`, sobre la misma copia: **15 de 15**.
+
+**Arreglado en H316.** Medido con una copia de la comprobación que dice dónde
+queda la tarjeta y qué pisa: en el teléfono el rincón cuelga de la izquierda
+y heredaba la fila al revés del rincón de la derecha, así que el cronómetro
+de la estima se quedaba la esquina (62–217 × 10–93) y empujaba la tarjeta a
+223–270, encima del cinturón de la barra (227–271), que con la radio empieza
+en 177. Ya en su dibujo no se podía recoger más, y para correrse tenía el
+piloto automático a un lado y la baliza al otro: esperaba con la esquina
+vacía, que el cronómetro también esperaba sin dejar su sitio. Ahora el
+rincón colgado de la izquierda —el del teléfono y el de cabina por debajo de
+640 de alto— va en fila desde la tarjeta, los dibujos a su lado como antes y
+el cronómetro detrás: la tarjeta queda en 62–109, y si alguien espera, es el
+cronómetro. En los cuatro teléfonos, con los dos juegos, **468 de 468**. Y
+`carteles` entero, con `OGA_FOTOS`, la GPU y en el puerto 5694 sobre una
+copia fija: **1.822 de 1.823**; el rojo, «sin errores» en 864 × 330, un
+módulo que no bajó al cargar (`game.ts`), con las otras de esa pantalla en
+verde, y repetida, 60 de 60.
+
+### Las pruebas
+
+`reparto.test.ts`, `medidas-del-hud.test.ts` (que saca de la hoja quién lee
+`--barra-izquierda` y `--barra-ancho`), `medir-antes-de-escribir.test.ts`
+(con las dos medidas nuevas en la lista de lo que se escribe) y
+`navegador-viejo.test.ts`: 57 de 57.
+
+### Lo que no se ha comprobado
+
+- **En vuelo**: la sonda y `carteles` miden en el puesto, como en H314. La
+  radio habla sobre todo volando, y ahí la columna de la izquierda lleva
+  tarjetas, que son lo que se toca y la radio esquiva.
+- **La pizarra**: no se ha mirado con la bienvenida.
+- **Con la voz**: la tira de la megafonía dura sus seis segundos de siempre,
+  recogida o entera; no se ha medido si la bienvenida recogida se despliega
+  dentro de ellos al irse el subtítulo.

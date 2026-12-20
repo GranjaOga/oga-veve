@@ -28,7 +28,9 @@ const AVISO = ".hud__abajo > .aviso-hud";
  * del HUD, solo reciben la suya.
  */
 export const LECTORES = {
-  "--alto-de-la-barra": [".rincon", ".tutor", ".torre", SUBTITULO, AVISO, ".mapa"],
+  "--alto-de-la-barra": [".rincon", ".tutor", ".torre", SUBTITULO, AVISO, ".mapa", ".radio-fila"],
+  "--barra-izquierda": [".radio-fila"],
+  "--barra-ancho": [".radio-fila"],
   "--columna-ancho": [".rincon", ".cuadro"],
   "--columna-izquierda": [".torre", SUBTITULO, AVISO, ".tutor"],
   "--columna-abajo": [".rincon", ".tutor", ".torre", SUBTITULO, AVISO],

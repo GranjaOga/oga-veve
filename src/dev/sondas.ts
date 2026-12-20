@@ -321,6 +321,14 @@ export function abrirLaVentanaDePruebas(juego: Game): void {
      */
     umbria: () => juego.umbriaParaBanco,
     /**
+     * **Lo que cuenta del glaciar** (#14): si lo hay, qué se ha contado en
+     * este vuelo y cuántas veces en el perfil. Ver
+     * `world/lo-que-cuenta-el-glaciar.ts`.
+     */
+    glaciar: () => juego.glaciarParaBanco,
+    /** Y vuelta a empezar, como en un vuelo nuevo, para fotografiar la tarjeta saliendo. */
+    glaciarDeNuevo: () => juego.glaciarDeNuevoParaBanco(),
+    /**
      * **La ilustración de la historia**: con un sitio la pone, con `null` la quita y
      * sin nada dice cuál hay y dónde quedó —placa o esquina, y su caja en
      * píxeles de pantalla—. Los bancos la ponen a mano para medirla sin

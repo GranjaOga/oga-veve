@@ -1104,3 +1104,5 @@ Esta es la temperatura del escape, el aire caliente que sale de la turbina, en c
 Este es el N1: lo rápido que gira el generador de gas, la parte de la turbina que traga el aire, lo aprieta y lo quema. En marcha y sin pedirle nada anda por el setenta por ciento; cuanta más fuerza le pide el rotor, más sube, hasta su raya roja. Las vueltas del rotor no cambian: lo que cambia es cuánto trabaja el motor.
 Mirá esas lomas: de un lado tienen bosque y del otro, casi nada. El lado que mira al sol se calienta y se seca; el que le da la espalda queda más a la sombra, guarda el agua y ahí crece el bosque.
 Ahí está otra vez: el lado de la sombra, verde, y el del sol, seco. ¿Te acordás? El sol seca la ladera que lo mira.
+Mirá adelante: ese río blanco entre las montañas es un glaciar. Arriba es nieve de todo el año; abajo, donde se ve gris, es hielo viejo que se derrite en verano.
+¿Ves esas lomas de piedra a los costados del hielo? Las dejó el glaciar cuando era más grande. Hasta ahí llegaba.

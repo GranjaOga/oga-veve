@@ -41,6 +41,7 @@ import { enEjesDePista } from "./rumbo";
 import { ValueNoise2D, mulberry32 } from "./noise";
 import { ladoDelViento } from "./isla-inventada";
 import { cauceYHoya, prepararDesierto } from "./desierto-inventado";
+import { bosqueEn, piezasDelGlaciar, piezasVacias, prepararGlaciar } from "./glaciar-inventado";
 import type { Scenario } from "./scenarios";
 import type { Aerodrome, Punto } from "./aerodrome";
 import { techoSobreLaPista } from "./superficie-de-aproximacion";
@@ -223,6 +224,23 @@ const ACACIA_DE_CAMELLO: Species = {
   scale: [0.7, 1.4],
 };
 
+/**
+ * Lenga (*Nothofagus pumilio*): el haya del sur, el árbol del bosque de
+ * Tierra del Fuego desde la costa hasta su límite, hacia los seiscientos
+ * metros (Barrera y otros, *Journal of Vegetation Science* 11, 2000). Copa
+ * redonda y apretada, de un verde oscuro en verano. Cerca del límite se queda
+ * achaparrada, y aquí eso lo hace la escala.
+ */
+const LENGA: Species = {
+  name: "lenga",
+  trunk: { colour: 0x55473d, height: 5, radiusTop: 0.45, radiusBottom: 0.8 },
+  crown: { colour: 0x34502c, radius: 4.6, height: 1.05, detail: 0, lift: 4.6 },
+  weight: 1,
+  bandFrom: 0,
+  bandTo: 1,
+  scale: [0.6, 1.3],
+};
+
 /** Lo que crece en cada sitio. Ver el bloque de arriba. */
 const FLORA: Record<string, readonly Species[]> = {
   "tenerife-norte": [LAURISILVA, PINO_CANARIO, PALMERA_CANARIA],
@@ -236,6 +254,9 @@ const FLORA: Record<string, readonly Species[]> = {
   "isla-yvyty": [LAURISILVA, PINO_CANARIO, PALMERA_CANARIA],
   // Y el desierto, la acacia de los cauces secos, y solo ahí. Ver `createVegetation`.
   "desierto-yvykuity": [ACACIA_DE_CAMELLO],
+  // Y el glaciar, la lenga, por debajo de su límite y fuera de lo que el hielo
+  // acaba de dejar. Ver `createVegetation`.
+  "glaciar-royrupa": [LENGA],
 };
 
 /**
@@ -362,6 +383,8 @@ export function createVegetation(
     ? prepararDesierto(scenario.desierto, scenario.seed)
     : null;
   const piezas = { uadi: 0, vlei: 0 };
+  const glaciar = scenario.glaciar ? prepararGlaciar(scenario.glaciar, scenario.seed) : null;
+  const delHielo = piezasVacias();
 
   for (let i = 0; i < CANDIDATES; i++) {
     const x = (random() - 0.5) * scenario.size * 0.98;
@@ -436,8 +459,22 @@ export function createVegetation(
       orilla = Math.max(piezas.uadi > 0.1 ? 1 : 0, bordeDeLaHoya);
       if (orilla === 0) continue;
     }
+    /*
+     * **En el glaciar, la lenga hasta su límite**, y no en el hielo, ni en las
+     * morrenas, ni en el suelo que el hielo acaba de dejar, ni en el lecho del
+     * río: la línea de recorte entre el bosque y la roca pelada es lo que dice
+     * desde lejos hasta dónde llegó el hielo.
+     */
+    let lenga = 0;
+    if (glaciar) {
+      piezasDelGlaciar(glaciar, x, z, delHielo);
+      lenga = bosqueEn(glaciar, delHielo, x, z);
+      if (lenga < 0.2) continue;
+    }
     const monte = desierto
       ? 0.55 * orilla
+      : glaciar
+        ? lenga * (0.35 + Math.pow(density, 1.5) * 2)
       : scenario.isla && lado > 0.15 && height > 90 && height < 1000
         ? Math.pow(density, 1.5) * 3
         : Math.pow(density, 4) * 5.5;

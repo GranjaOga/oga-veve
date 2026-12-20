@@ -357,6 +357,7 @@ export const ES_PY = {
   "scenario.chaco.name": "Llanura del Chaco",
   "scenario.islaYvyty.name": "Isla Yvyty",
   "scenario.desiertoYvykuity.name": "Desierto Yvyku'ity",
+  "scenario.glaciarRoyrupa.name": "Glaciar Ro'yrupa",
   "scenario.tenerife.name": "Tenerife Norte",
   "scenario.laPalma.name": "La Palma",
   "scenario.tenerifeSur.name": "Tenerife Sur",
@@ -2371,6 +2372,20 @@ export const ES_PY = {
     "Ahí está otra vez: el lado de la sombra, verde, y el del sol, seco. ¿Te acordás? El sol seca la ladera que lo mira.",
   "palabra.umbria": "Sol y sombra",
   "hud.umbria": "El lado del sol y el lado de la sombra",
+  /*
+   * **Lo que cuenta la instructora del glaciar** (#14): qué es ese río
+   * blanco —la nieve de todo el año arriba y el hielo viejo abajo— y,
+   * después, qué son las morrenas. Las dos primeras veces del perfil, en voz;
+   * luego, solo la tarjeta. Ver `world/lo-que-cuenta-el-glaciar.ts`.
+   */
+  "vuelo.glaciar.queEs":
+    "Mirá adelante: ese río blanco entre las montañas es un glaciar. Arriba es nieve de todo el año; abajo, donde se ve gris, es hielo viejo que se derrite en verano.",
+  "vuelo.glaciar.morrenas":
+    "¿Ves esas lomas de piedra a los costados del hielo? Las dejó el glaciar cuando era más grande. Hasta ahí llegaba.",
+  "palabra.glaciar": "Glaciar",
+  "hud.glaciar": "El glaciar: nieve arriba, hielo abajo",
+  "palabra.morrenas": "Morrenas",
+  "hud.morrenas": "Las morrenas: hasta ahí llegaba el hielo",
   "hud.volverAlCampo": "Volver al campo",
   "vuelo.final": "Bajá suavecito",
   /*
