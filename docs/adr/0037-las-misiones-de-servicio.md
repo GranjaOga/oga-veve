@@ -691,7 +691,11 @@ No se decía, porque bajo no se dice, pero por encima del mar habría
 felicitado por la costa a quien no la había volado. Ahora, entre dos pasos,
 más de dos kilómetros (`SALTO`) es aparecer en otro sitio y no cuenta como
 cruzar: ni a ×16 se anda tanto en un fotograma. Lo prueba
-`cruzar-la-cumbre.test.ts`, que falla sin el cambio.
+`cruzar-la-cumbre.test.ts`, que falla sin el cambio. Volado otra vez con el
+arreglo: **75 de 75**, las mismas seis sin medir, la misión **cumplida, 2 de
+2**, con la presentación y el cierre de la instructora y ningún cruce
+apuntado al saltar a la final; esta vez la toma fue firme, a 1,58 m/s, con un
+bote de 0,3 s, 307 m pasado el umbral.
 
 ### Lo que no hace
 
