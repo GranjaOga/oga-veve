@@ -1433,12 +1433,16 @@ import {
   colorDeLaCuna,
   flechasDelAvion,
   aireQueBajaDelPaso,
+  lecturaDeLasSemialas,
+  lecturaEnReposo,
   PESO_EN_ENVERGADURAS,
   torbellinosDelAvion,
   umbralesDeLaCuna,
+  type UmbralesDeLaCuna,
 } from "./flight/gafas-de-fisica";
 import { AireDeLasGafas } from "./world/aire-de-las-gafas";
 import { FlechasDeFisica } from "./world/flechas-de-fisica";
+import { plantaDeLaFicha, plantaDelModelo, SemialasDeLasGafas } from "./world/semialas-de-las-gafas";
 import {
   alturaDelTramo,
   curvaDePotencia,
@@ -7324,6 +7328,12 @@ export class Game {
   /** Y el aire de las gafas: los torbellinos de punta y el que baja. Ver `world/aire-de-las-gafas.ts`. */
   private readonly aireDeLasGafas = new AireDeLasGafas();
   /**
+   * Y las dos semialas: cada una con su color cerca de la pérdida y el par que
+   * sale de la diferencia. Ver `world/semialas-de-las-gafas.ts` y `ponerLasSemialas`.
+   */
+  private readonly semialasDeLasGafas = new SemialasDeLasGafas();
+  private readonly lecturaDeLasSemialas = lecturaEnReposo();
+  /**
    * La tarjeta se cayó y hay que volver a ponerla, **sin volver a decir nada**.
    *
    * Una tarjeta de las que se quedan puestas —«esperá la luz», «luz verde,
@@ -9466,6 +9476,7 @@ export class Game {
     // Las flechas de las gafas de física, escondidas hasta que se pongan.
     this.scene.add(this.flechasDeFisica.grupo);
     this.scene.add(this.aireDeLasGafas.grupo);
+    this.scene.add(this.semialasDeLasGafas.grupo);
     // Y si hay un modelo de verdad, se cambia por él cuando termine de cargar.
     // Las cajas se ponen primero a propósito: nadie espera mirando un cielo
     // vacío a que llegue un fichero.
@@ -26489,11 +26500,14 @@ export class Game {
     if (!hay || !this.fisicaPuesta || !VISTAS_CON_FISICA.has(this.cameraMode) || fuerzas === null) {
       this.flechasDeFisica.esconder();
       this.aireDeLasGafas.esconder();
+      this.semialasDeLasGafas.esconder();
       this.hud.ponerCuna(null);
       return;
     }
     const s = this.flight.state;
-    this.hud.ponerCuna(s.alpha, colorDeLaCuna(s.alpha, umbralesDeLaCuna(this.aircraft, fuerzas.flaps)));
+    const umbrales = umbralesDeLaCuna(this.aircraft, fuerzas.flaps);
+    this.hud.ponerCuna(s.alpha, colorDeLaCuna(s.alpha, umbrales));
+    this.ponerLasSemialas(fuerzas, umbrales);
     this.ponerLaCurvaDePotencia(fuerzas);
     const cuantas = fuerzasALaVista(this.tier.avisos);
     const envergadura = this.aircraft.wingSpan;
@@ -26526,6 +26540,32 @@ export class Game {
       torbellinosALaVista(this.tier.avisos)
         ? torbellinosDelAvion(fuerzas.peso / GRAVITY, s.airspeed, envergadura, s.heightAboveGround)
         : null,
+    );
+  }
+
+  /**
+   * **Las dos semialas en las gafas** (#40; ADR 0039, enmienda H306): cada una
+   * con los colores de la cuña sobre su propio ángulo, la que ha pasado su
+   * pérdida rayada y el par de alabeo de esa pérdida, todo leído del último
+   * paso (`lecturaDeLasSemialas`). En todos los peldaños con gafas, que es
+   * dibujo y color; la cifra de cada una, desde el de las cifras, como la de la
+   * cuña. La planta se mide una vez por modelo: la de las cajas, con la ficha,
+   * y la del modelo de verdad cuando llega.
+   */
+  private ponerLasSemialas(fuerzas: Readonly<Fuerzas>, umbrales: UmbralesDeLaCuna): void {
+    const grupo = this.aircraftMesh.group;
+    if (!this.semialasDeLasGafas.medidaDe(grupo))
+      this.semialasDeLasGafas.medir(
+        grupo,
+        plantaDelModelo(grupo) ?? plantaDeLaFicha(this.aircraft),
+        this.aircraft.wingSpan,
+      );
+    this.semialasDeLasGafas.poner(
+      grupo.position,
+      this.flight.state.orientation,
+      lecturaDeLasSemialas(this.lecturaDeLasSemialas, fuerzas, umbrales, this.aircraft.wingSpan),
+      canalesDe(this.tier.avisos).cifra,
+      this.clock.elapsedTime,
     );
   }
 

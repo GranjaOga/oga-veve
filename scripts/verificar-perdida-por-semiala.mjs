@@ -15,8 +15,14 @@
  * hay que verlo en más de una muestra).
  *
  * Uso: `OGA_PUERTO=5694 node scripts/verificar-perdida-por-semiala.mjs [escenario] [avión] [tramo]`
+ *
+ * **Y mirándolo con las gafas de física** (H306): con `OGA_CAPTURAS=<carpeta>`
+ * se pone las gafas, mira desde detrás y saca tres capturas —cerca de la
+ * pérdida, en cuanto pasa la primera semiala y medio segundo después—, en la
+ * pantalla de `OGA_PANTALLA` (`1280x800`, o `915x412-dedo` para el teléfono
+ * apaisado con el dedo; sin decir nada, la de siempre).
  */
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { baseDe } from "./servidor.mjs";
@@ -26,6 +32,10 @@ const AVION = process.argv[3] ?? "jaz-20";
 const TRAMO = process.argv[4] ?? "taguato";
 const PUERTO = Number(process.env.OGA_PUERTO ?? 5694);
 const SALIDA = process.env.OGA_SALIDA ?? null;
+const CAPTURAS = process.env.OGA_CAPTURAS ?? null;
+const PANTALLA = /^(\d+)x(\d+)(-dedo)?$/.exec(process.env.OGA_PANTALLA ?? "1024x600");
+if (!PANTALLA) throw new Error(`OGA_PANTALLA no se entiende: ${process.env.OGA_PANTALLA}`);
+const [ANCHO, ALTO, DEDO] = [Number(PANTALLA[1]), Number(PANTALLA[2]), !!PANTALLA[3]];
 
 const server = await createServer({
   root: process.cwd(),
@@ -41,7 +51,11 @@ const navegador = await chromium.launch({
 
 let salida = 0;
 try {
-  const page = await navegador.newPage({ viewport: { width: 1024, height: 600 } });
+  const page = await navegador.newPage({
+    viewport: { width: ANCHO, height: ALTO },
+    hasTouch: DEDO,
+    isMobile: DEDO,
+  });
   const errores = [];
   page.on("pageerror", (e) => errores.push(e.message.slice(0, 160)));
   await page.addInitScript(() => localStorage.setItem("oga-veve:teclas-vistas", "1"));
@@ -69,6 +83,7 @@ try {
     const m = {
       muestras: [],
       t0: null,
+      tCerca: null,
       tPrimera: null,
       primera: null,
       alerón: 0,
@@ -100,6 +115,8 @@ try {
         c.rudder = t1 < 0.5 ? 0 : 0.5;
         c.aileron = m.alerón;
         c.elevator = Math.min(1, t1 / 8);
+        // Cerca: la de barlovento a dos grados de la pérdida de la ficha, para la primera captura.
+        if (m.tCerca === null && sa && sa.izquierda.alpha > sa.perdidaDeLaFicha - 2 * GRADO) m.tCerca = dt;
         if (sa && sa.izquierda.enPerdida !== sa.derecha.enPerdida) {
           m.tPrimera = dt;
           m.primera = sa.izquierda.enPerdida ? "izquierda" : "derecha";
@@ -124,6 +141,8 @@ try {
       }
       m.muestras.push({
         t: +dt.toFixed(3),
+        // El reloj de pared, para lo que tarda cada imagen: con las semialas pintadas y sin ellas.
+        pared: performance.now(),
         fase: m.fase,
         alabeo: +(b / GRADO).toFixed(2),
         p: +(s.rollRate / GRADO).toFixed(2),
@@ -145,6 +164,41 @@ try {
     });
     o.colocar(x, o.suelo(x, z) + 1500, z, lenta * 1.3);
   });
+
+  /*
+   * Las capturas, con las gafas puestas y desde detrás, que es la vista desde
+   * la que se ve de frente el plano de las alas y la flecha curva del alabeo.
+   * Se piden desde aquí cuando la página dice que ha llegado el momento: el
+   * juego sigue volando mientras se saca, unas décimas.
+   */
+  const capturas = [];
+  if (CAPTURAS) {
+    mkdirSync(CAPTURAS, { recursive: true });
+    const hay = await page.evaluate(() => {
+      globalThis.__oga.ponerVista("chase");
+      return globalThis.__oga.gafasDeFisica(true);
+    });
+    if (!hay) throw new Error("no hay gafas de física con este avión");
+    const nombre = `${AVION}-${TRAMO}-${ANCHO}x${ALTO}${DEDO ? "-dedo" : ""}`;
+    for (const [momento, cuando] of [
+      ["cerca", "m.tCerca !== null"],
+      ["primera", "m.tPrimera !== null"],
+      ["despues", "m.tPrimera !== null && (m.muestras.at(-1)?.t ?? 0) >= m.tPrimera + 0.5"],
+    ]) {
+      const llego = await page
+        .waitForFunction(`(() => { const m = globalThis.__semialasDelBanco; return ${cuando}; })()`, null, {
+          timeout: 60000,
+          polling: "raf",
+        })
+        .then(() => true)
+        .catch(() => false);
+      if (!llego) continue;
+      const ruta = `${CAPTURAS}/${nombre}-${momento}.png`;
+      await page.screenshot({ path: ruta });
+      const u = await page.evaluate(() => globalThis.__semialasDelBanco.muestras.at(-1));
+      capturas.push({ momento, ruta, t: u?.t, izq: u?.izq, der: u?.der, alabeo: u?.alabeo, izqEnPerdida: u?.izqEnPerdida, derEnPerdida: u?.derEnPerdida });
+    }
+  }
 
   // Hasta que lleve quince segundos volando otra vez, o dos minutos como mucho.
   await page
@@ -169,6 +223,10 @@ try {
   });
 
   const ms = m.muestras;
+  const medianaDeImagen = (xs) => {
+    const d = xs.slice(1).map((x, i) => x.pared - xs[i].pared).sort((a, b) => a - b);
+    return d.length ? +d[Math.floor(d.length / 2)].toFixed(2) : null;
+  };
   const en = (d) => ms.find((x) => m.tPrimera !== null && x.t >= m.tPrimera + d);
   const primera = ms.find((x) => m.tPrimera !== null && x.t >= m.tPrimera);
   const tras = ms.filter((x) => m.tPrimera !== null && x.t >= m.tPrimera && x.t <= m.tPrimera + 1.5);
@@ -189,6 +247,12 @@ try {
     banderaDePerdida: ms.some((x) => x.perdida),
     tVolando: m.tVolando,
     alturaPerdida: m.tPrimera !== null ? +((primera?.y ?? 0) - Math.min(...ms.filter((x) => x.t >= m.tPrimera).map((x) => x.y))).toFixed(0) : null,
+    capturas,
+    imagen: {
+      // La mediana de lo que tarda una imagen, ms: nivelado y lejos de la pérdida, y con una semiala pasada.
+      asentando: medianaDeImagen(ms.filter((x) => x.fase === "asentando")),
+      quieto: medianaDeImagen(ms.filter((x) => x.fase === "quieto")),
+    },
     alFinal: cola.length
       ? {
           cuenta: cola.filter((x) => x.cuenta).length,

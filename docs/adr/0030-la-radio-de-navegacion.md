@@ -3634,3 +3634,526 @@ ADR (`sin-puntos-medios`, `panel-de-acceso`). `npx tsc --noEmit` limpio.
   como el resto de la hoja).
 - **El ajuste de tamaño de los botones** (`--escala-hud`): el tope de la
   columna va en `--tacto`, que crece con él, pero las tarjetas no crecen igual.
+
+## Enmienda H307 (19-12-2026): de pie, lo que no cabe en una ventana estrecha
+
+H301 dejó dos cosas vistas y sin arreglar. **En 500 × 800 con ratón y el
+reactor, lo de abajo no cabía**: el tren, los aerofrenos y los flaps dentro de
+la franja de toque del asa del cuadro, el freno encima del cuadro y la lámpara
+de la torre encima del altavoz. Y **de pie con el dedo, desde el asiento de la
+avioneta, la brújula del parabrisas quedaba debajo de la baliza (565 × 641) o
+del rótulo del destino (400 × 780)**, detrás del cartel de girar. `carteles`
+no miraba ninguna de las dos: 500 × 800 no estaba en su lista, y de pie con el
+dedo el bucle se acababa en el cartel.
+
+### 500 × 800: lo que falta es ancho, no una pieza
+
+El criterio para decidir qué se queda cuando no cabe todo es el de H28d: lo que
+hace falta para volar se queda, y lo que se puede hacer de otra forma se
+aparta. Lo primero fue mirar qué se podía apartar, con la sonda de cajas en el
+puesto y sin arrancar (en píxeles de pantalla, de fuera, con el JAZ 90):
+
+| 500 × 800, antes | |
+|---|---|
+| La barra, con la vuelta y el tiempo a la izquierda | 16–244 |
+| El rincón (la tarjeta de la orden) | 244–348 |
+| La columna de mandos | 372–599, desde x = 194 |
+| La franja de toque del asa del cuadro | 533–567 |
+| El volumen | 459–509, de x = 16 a 198 |
+
+Y con eso, lo que se podía apartar no alcanza:
+
+- **La barra, detrás de los cuatro puntos**, como en el teléfono y en la
+  pizarra: los paneles, la tarjeta del avión y el hangar no son volar. La
+  barra se quedaría en el rótulo y una fila, y lo de debajo subiría lo
+  bastante para que la columna saliera de la franja del asa. Pero eso es alto,
+  y lo que falta en 500 es **ancho**.
+- **Al lado de la columna de mandos**, que en filas mide lo que miden el gas y
+  el destino lado a lado (de x = 194 al borde), a lo que se lee le quedan 162
+  píxeles. Ahí la orden de la torre iba en ocho líneas y bajaba hasta el
+  altavoz, y el tutor se cruzaba con la tarjeta de la orden. Con la barra más
+  corta seguirían igual de estrechos; con las dos tarjetas una encima de otra,
+  la columna crece lo que mide una (117 píxeles) y vuelve hacia el asa.
+- **El aviso más largo** no cabe en una línea ni de borde a borde (468
+  píxeles). No hay sitio que apartar: o letra más pequeña o dos líneas, y las
+  dos cosas rompen la fila fija del aviso (H28d).
+
+Y no eran tres: `carteles` en 500 × 800 con el reactor daba **13 fallos**, del
+volumen sobre el freno al botón de seguir del panel del final fuera de la
+pantalla. Cada uno pedía su apaño, y juntos eran un tercer reparto para una
+sola ventana. Lo que no cabe no es una pieza: es el reparto de 600 × 900, que
+cabe entero desde H301, con cien píxeles menos de ancho. Para eso la casa ya
+tiene respuesta, la de las pantallas bajas (DESIGN.md §8): **el mismo reparto,
+dibujado más pequeño**. Así que no se aparta nada, porque no hace falta:
+
+- **De pie, con ratón y por debajo de 600 de ancho, el HUD a 0,8** (`zoom`,
+  como el corte de alto). Para el HUD, una ventana de 500 × 800 es una de
+  625 × 1.000, entre las de 600 y 700 de ancho, que caben; y la de 599, una de
+  749. A 600 justos no cambia nada.
+- **Sin dedo no hay yema que guardar**: un botón de 48 se dibuja en 38 y se
+  acierta con el ratón. La yema de 44 es del dedo (DESIGN.md §8), y por eso la
+  regla es solo de `pointer: fine`; de pie con el dedo sale el cartel.
+- **Solo de 641 de alto para arriba**: por debajo manda el corte de alto, con
+  su escala y sus reglas.
+- **El cuadro, de lado a lado igual.** De pie su ancho lo manda el de la
+  pantalla, `100vw - 16px`, y dentro del HUD a escala eso se dibuja en ocho
+  décimas de la pantalla. En la regla nueva se divide por la escala, como ya lo
+  hace el volumen tumbado. La regla de siempre no se toca: tumbado manda el
+  alto por la proporción, que se queda antes.
+- **Donde no hay `zoom` no se escala** (`@supports`): Firefox 98 no lo
+  entiende, y con la escala puesta y sin zoom lo que se divide por ella se
+  saldría de la pantalla. Ahí 500 × 800 se queda como estaba.
+
+| 500 × 800, Taguató, de fuera | Antes | Después |
+|---|---|---|
+| La barra | 16–244 | **13–141**, en tres pisos |
+| El rincón | 244–348 | **141–223** |
+| La columna de mandos | 372–599 | **242–423**, desde x = 255 |
+| La franja del asa | 533–567 | 538–565 |
+| El volumen | 459–509, de x = 16 a 198 | **478–518, de x = 13 a 159** |
+| El cuadro | de x = 8 a 492 | de x = 6 a 494 |
+
+En 600 × 900 no se mueve ninguna de las cajas que mide la sonda, y en
+500 × 800 desde el asiento de la
+avioneta la brújula sigue libre (de 197–261 a 152–223 de alto).
+
+### De pie con el dedo: lo de arriba no asoma por debajo del cartel
+
+Con el dedo el HUD deja a los lados las franjas de los pulgares, y de pie la
+columna del medio que le queda a la barra es tan estrecha que **la barra baja
+en columna por el medio de la pantalla**, un botón por piso: de 16 a 702 de
+alto en una pantalla de 641, y de x = 202 a 299. Desde el asiento el medio de
+la pantalla es el parabrisas, y ahí cuelga la brújula de la avioneta. En
+400 × 780, además, el botón del tiempo, al lado de la columna de la pausa,
+llega hasta x = 180, y la brújula empieza en 168.
+
+| Cabina, JAZ 20, Guyrami | La brújula, antes | Encima |
+|---|---|---|
+| 565 × 641 con el dedo | 260–305 × 193–238 | la baliza |
+| 400 × 780 con el dedo | 168–232 × 46–118 | el rótulo del destino y el tiempo |
+
+La cámara baja la brújula hasta debajo de la fila de arriba (H26q), pero solo
+cuenta los botones que empiezan en la cuarta parte de arriba de la pantalla, y
+el rótulo es una tarjeta. **Contar la barra entera no lo arregla**: llega más
+abajo que la pantalla, y la cámara no baja la brújula de la mitad
+(`loQueTapaLaFilaDeArriba` topa en 0,5), así que quedaría debajo de otro botón.
+
+Lo que se decidió es lo que ya se hacía con los mandos de pulgar: **debajo del
+cartel de girar, lo de arriba que se toca no asoma** —la barra, la columna de
+la pausa y la vuelta y el tiempo, con `visibility: hidden`—, salvo de pasaje,
+que no saca el cartel y tiene su fila. El cartel se lleva todos los toques, así
+que nada de eso se puede tocar; tapado al 94 %, solo asomaba. Ocupa su sitio
+igual, y al tumbar el teléfono vuelve con su reparto. La cámara no cuenta lo
+que no se ve, y la brújula se queda arriba y entera. Se probó primero
+escondiendo solo la barra, y en 400 × 780 la brújula seguía debajo del tiempo.
+
+| Cabina, JAZ 20, Guyrami | La brújula, después | Encima |
+|---|---|---|
+| 565 × 641 con el dedo | 248–317 × 11–85, arriba | nada |
+| 400 × 780 con el dedo | 168–232 × 45–117 | nada |
+
+En 565 × 641 la cámara ya no la baja, y en la foto el panel se ve entero.
+Tumbado la regla no aplica, y con el dedo la brújula sigue libre en las seis
+pantallas en que se mira.
+
+### `npm run carteles`
+
+- **500 × 800 entra en la lista**, con ratón y en los dos juegos: con 600 × 900
+  son las dos ventanas de pie sin dedo, y lo que se arregló ahí se mira en cada
+  tanda.
+- **Y de pie con el dedo, desde el asiento de la avioneta, la brújula**, con
+  la misma comprobación que el resto de pantallas (H301), que pasa a una
+  función: nada de lo que se toca encima de ella, con el cartel delante. Mira
+  565 × 641 y 400 × 780.
+
+Con el `carteles` nuevo sobre una copia fija de antes (fc6917c2), con
+`OGA_SOLO=pantallas` en 500 × 800, 565 × 641 y 400 × 780 con el dedo: **70 de
+85**. Los 13 de Taguató en 500 × 800 y la brújula en las dos de pie con el
+dedo (la baliza en 565 × 641; el tiempo y el rótulo en 400 × 780).
+
+`carteles` entero, desde una copia fija de la primera versión (escondida solo
+la barra), en el puerto 5694 y con la GPU, de 19:59 a 20:20: **1.618 de
+1.620**. En 500 × 800, 102 de 103 (antes 13 fallos con el reactor); en
+600 × 900, 125 de 125, como antes. Los dos que fallan:
+
+- **La brújula en 400 × 780 con el dedo, debajo del tiempo**: es lo que llevó
+  a esconder también la columna de la pausa y la vuelta y el tiempo. Con eso,
+  desde otra copia fija y solo esas dos pantallas, **6 de 6**.
+- **«Los tres: la lámpara espera»**, en Taguató, 500 × 800 de fuera: con el
+  aviso, la lámpara y el subtítulo encendidos a la vez y la orden más larga, el
+  reparto deja esperando a la lámpara, que es lo que no puede hacer. Fallaba
+  igual antes del cambio, y es el único de los 13 que la escala no arregla: en
+  600 × 900 pasa, y no se ha mirado qué la deja sin sitio en 625 × 1.000. No
+  hubo otra vez el navegador para mirarlo: queda abierto. **Ya no espera
+  (H308)**: la hoja la ponía debajo del rincón, que con el aviso guarda el
+  sitio de la orden más larga (731 píxeles del HUD), y caía en 806–954 en una
+  ventana de 800, entera fuera de la pantalla; el reparto solo colocaba lo que
+  se veía, y en 600 × 900 empezaba dentro. Ahora cuenta lo encendido aunque
+  caiga fuera, y la lámpara va entera debajo del aviso (274–381), con la orden
+  debajo de los aviones, en tres líneas.
+
+**Y la columna de mandos ya no baja detrás del cuadro (H309).** Colgaba de lo
+que tiene encima, que crece con lo que se lee: con la orden y el cronómetro,
+en 500 × 800 el freno caía en 469–543 con el asa en 538; en 600 × 900 la radio
+sola, que parte la barra, llevaba la fila del freno a 556–648 con el asa en
+590; tumbada, en 1280 × 800, el destino salía por debajo de la pantalla. Ahora
+baja como mucho hasta acabar encima del asa y dentro de la pantalla
+(`--columna-tope`, en `escribirRincon`), y lo que no cabe encima lo aparta el
+reparto. En 600 × 900 eso no bastaba —del aviso, que acaba en 389, al asa
+quedaban 201 píxeles para 227 de columna, y el reparto llevaba el aviso encima
+de las esferas—, así que de 600 a 699 de ancho el HUD va a 0,95 (de 0,92
+para abajo la tarjeta de la orden más larga se corría entera al lado de la
+columna y el subtítulo se quedaba sin fila). Con el dedo, el freno de pulgar, que va fijo,
+no cuenta en el alto de la columna. `carteles` lo mira ya con lo que se lee
+encendido.
+
+**Y el cartel del cinturón no lo tapa lo que se lee, y Firefox 98 también va a
+0,95 (H311).** De pie con ratón, en 600 × 900 con el JAZ 90, el subtítulo solo
+y la lámpara se ponían encima de la mitad de abajo del cartel, (15, 180)–(56,
+222): el reparto solo contaba lo que se toca, y el cartel no se toca. Ahora
+lleva `data-no-se-tapa` y cuenta como ocupado (`LO_QUE_NO_SE_TAPA`), y
+`carteles` lo enciende donde el avión lo lleva y mira, en las cuatro maneras,
+que nada de lo que se lee le pise un borde: con el código de antes (ef5944f7)
+falla en 600 × 900 y en 680 × 960, la ventana del tramo de 650 a 699, que
+entra en la lista y sale en verde. Contado el cartel, el subtítulo solo
+esperaba: la hoja lo acaba en la columna de mandos, y en la fila de debajo de
+la barra, donde la columna no llega, le quedaban 233 píxeles, cinco líneas que
+llegaban al cronómetro. Al otro lado, y solo si con su hueco no cabe en
+ninguna fila, llega hasta el borde (`huecoAlOtroLado`), y va en (62, 201)–(410,
+268). Y Firefox 98, que no entiende `zoom`, se quedaba a 1: en 600 × 900 el
+aviso caía en (288, 663)–(584, 758), encima de las esferas, que empiezan en
+616. De 600 a 699 va ahora a 0,95 con `transform`, cuya escala lee
+`escalaDe`, y el aviso queda en (87, 202)–(568, 263). Lo mira `npm run
+firefox-98-de-pie`, con el Firefox 98 de verdad, en 600 × 900 y 680 × 960 y
+con la misma `medirLoQueSeLee` de `carteles`: con el código de antes, 8 de 15
+(la escala a 1, el aviso encima del cuadro en dos maneras, el subtítulo
+esperando y, en 680 × 960, encima del cartel); ahora, 15 de 15. `carteles`
+entero sobre una copia fija del último cambio del juego (7d6ce2a8), en el
+puerto 5694 y con la GPU, de 23:58 a 0:20: **1.823 de 1.823**.
+
+### Las pruebas
+
+`style.test.ts`, `medidas-del-hud.test.ts`, `medir-antes-de-escribir.test.ts`
+y las demás que leen la hoja, `DESIGN.md`, los ADR o `carteles`
+(`navegador-viejo`, `telefono`, `pizarra`, `ejes-del-mando`,
+`ventana-de-historia`, `rotulos`, `rotulos-del-plano`, `sin-puntos-medios`,
+`panel-de-acceso`) y las de la cámara (`camaras`): 196 de 196. `npx tsc
+--noEmit` limpio.
+
+### Lo que no se ha comprobado
+
+- **La lámpara que espera en 500 × 800 con el reactor**, con los tres a la vez
+  (ver arriba).
+- **En vuelo**: `carteles` y la sonda miden en el puesto, como en H298 y H301.
+- **Ventanas más estrechas que 500**: a 0,8 una de 400 × 700 es para el HUD
+  una de 500 × 875, que es justo la que no cabía. El corte es uno, como los de
+  alto; si hace falta otro, se mide ahí.
+- **Una ventana de escritorio de verdad**, con su barra de título, y Firefox
+  98 por debajo de 600 de ancho, que sin `zoom` se queda con lo de antes (de
+  600 a 699 lo mira `firefox-98-de-pie`, H311).
+- **El ajuste de tamaño de los botones** (`--escala-hud`), que se multiplica
+  con la escala nueva igual que con las de alto.
+
+
+## Enmienda H310 (19-12-2026): lo que sale después de la foto de la historia no se queda debajo de ella
+
+Dos rondas seguidas, la de la t142 y la de la t144, dieron el mismo fallo en
+el mismo sitio, a 1024 × 600 con el dedo en Taguató:
+
+> la foto de la historia no pisa nada — esquina 110,224 → 302,356 · pisa
+> senal, senal-dibujo, senal-texto, la tarjeta «Joystick connected: you can
+> fly with it.», opacidad 1
+
+La foto de la esquina (`ui/ventana-de-historia.ts`) se coloca midiendo lo que
+hay en ese momento —el cuadro, el volumen, la columna de mandos, los
+pulgares, la tarjeta— y no vuelve a mirar. Lo que sale después le cae
+encima. Hasta ahora eso se daba por bueno: la foto va por debajo de todo el
+HUD (`z-index: -1`) y deja pasar el dedo, así que lo nuevo sale por encima y
+se toca. Y así sale en la foto de antes: la tarjeta del mando, entera y
+encima, y debajo media foto del río cortada por ella, dos cosas en el mismo
+sitio y la foto partida.
+
+### Por qué pasaba
+
+Desde el asiento, en esa pantalla, la tarjeta de la orden no va en el rincón
+de la derecha: va **arriba a la izquierda** (DESIGN.md §5), de (50, 167) a
+(308, 287) con la del mando, y la foto se coloca justo debajo, al lado del
+cuadro, de (110, 224) a (302, 356). Se tocan si la tarjeta está cuando sale la
+foto, y no si no está: la foto la esquiva. Y la tarjeta va y viene. La de la
+baliza, que espera a que la enciendas, vuelve sola cuando no hay otra; medido
+hoy con la comprobación nueva, quitada la tarjeta, la foto se colocó en
+su sitio y la baliza volvió a salir encima después. La del mando sale cuando se
+conecta uno, cinco segundos. Lo que pisaba la foto en las rondas era lo que
+salió después, y por eso el fallo dependía del orden de los pasos: la
+comprobación de siempre, que pone la foto con la tarjeta ya puesta, pasó en
+las tres tiradas de hoy sobre el código de antes y falló en las dos rondas.
+
+La raíz no era la tarjeta del mando ni ese orden: la foto se colocaba una vez,
+con lo que había, y no volvía a mirar. Lo mismo le pasaría con la lámpara de
+la torre, el aviso o el subtítulo, si salieran encima.
+
+### Lo decidido: se aparta, no se recoloca
+
+El criterio es el de `DESIGN.md`: lo que se lee manda —el aviso, la lámpara,
+la tarjeta de la orden, el subtítulo, por ese orden— y la foto acompaña. Era
+elegir entre llevarla a otro sitio libre o quitarla de en medio mientras
+tanto, y se quita:
+
+- **Lo que acaba de salir es lo que hay que leer.** Una foto que cruza al otro
+  lado del cuadro en ese mismo momento es otra cosa que se mueve en la
+  pantalla y se lleva la mirada; una que se quita la deja donde tiene que ir.
+  Es la calma de la escalera: un suceso, una cosa que cambia.
+- **El sitio de la foto es uno**: «en la esquina de abajo, al lado del
+  cuadro» (punto 252). El otro hueco que queda libre cuando sale una tarjeta
+  suele estar más arriba o al otro lado del avión, que no es donde se pidió.
+- **Es lo que ya hace lo que se lee cuando no cabe**: espera escondido y
+  vuelve, uno a la vez y por orden (H28f). La foto es lo último de ese orden.
+
+Así que, mientras está en la esquina:
+
+- **se aparta** en cuanto algo la pisa, **en el acto y sin fundido**: lo que
+  acaba de salir sale de golpe y se lee ya, y con el fundido de siempre se
+  quedaba más de medio segundo encima de una foto que se iba. Lo vio la
+  comprobación nueva con la tarjeta de la orden más larga: a los 900 ms de
+  salir, la foto seguía en su sitio a medio fundir (opacidad 0,09). Es lo que
+  hace la lámina cuando su
+  camino pisa lo que no se tapa (H31a): se apaga de golpe;
+- **y vuelve a su sitio** cuando ese sitio queda libre con el hueco de
+  siempre alrededor, el mismo que pide al colocarse, si la historia sigue
+  sonando, y con su fundido. Se aparta con solo pisarla y vuelve con el hueco
+  entero a propósito: algo que se queda a seis píxeles no la echa, y lo que la
+  echó tiene que irse del todo para que vuelva, sin parpadear en el borde. Si
+  la historia acaba antes, ya no vuelve; la historia se oye igual.
+
+La placa de las avionetas y la lámina grande del pasaje no cambian: la placa
+va dentro del cuadro, que nada pisa, y la lámina ya se vigila a sí misma
+(`vigilar`, H31a).
+
+### Lo hecho
+
+Todo en `ui/ventana-de-historia.ts`; la hoja no se toca.
+
+- **`queHaceLaFoto`**, puro y con su prueba: con el sitio de la foto, si está
+  apartada y lo que hay ahora, dice si se queda, se aparta, vuelve o espera.
+  También se aparta si cambia la pantalla y su sitio queda fuera.
+- **`vigilarLaEsquina`**: mientras está en la esquina, puesta o apartada, se
+  mira otra vez en el fotograma siguiente a cada cambio de lo que puede caerle
+  encima, y nada más. Lo que se lee (`LO_QUE_SE_LEE` de `reparto.ts`, que no
+  se toca): encenderse, apagarse, cambiar de texto o moverlo el reparto; lo que
+  el HUD esconde o enseña y las clases de su raíz y del cuadro; lo que acaba de
+  entrar con su fundido; y el tamaño de la pantalla. Lo que se escribe igual
+  que estaba no cuenta, ni un texto reescrito igual (la firma de lo que se lee,
+  como la del reparto): el juego reescribe cosas en cada fotograma y medir
+  obliga a maquetar. Lo de dentro del cuadro —agujas, luces— no puede caerle
+  encima y no se mira.
+- **Al colocarla, lo que se lee cuenta aunque aún sea transparente**
+  (`loQueSeLeeEncendido`): lo que entra con un fundido —el aviso aparece en
+  160 ms— es transparente un momento, y una foto colocada en ese momento no lo
+  veía. El aviso, que está siempre en la página, cuenta solo encendido; lo que
+  espera, no.
+- **Se aparta en el acto**: sin fundido, escondida en el mismo fotograma; vuelve
+  con el de siempre.
+- **`estado`** dice además a qué sitio vuelve la apartada y cuántas veces se
+  ha mirado alrededor (`vistazos`), para los bancos.
+
+### `npm run carteles`
+
+**Una comprobación nueva**, «lo que sale después de la foto de la historia no
+queda debajo de ella», detrás de la de siempre, que no se toca. Pone la foto
+con la tarjeta de la orden escondida y con la prioridad más alta —sin eso, la
+baliza volvía a salir cuando quería y la comprobación miraba una cosa distinta
+en cada tirada— y después saca, de una en una, la tarjeta del mando con su
+frase, la de la orden más larga (las dos por `Senal.mostrar`) y el subtítulo
+más largo (`Hud.flash`). Con lo nuevo encendido, la foto no puede estar
+encima: o no le cae encima, o se ha apartado. Y dice en cada pantalla cuál de
+las dos ha pasado, si la foto vuelve al irse lo nuevo y, si no sale, qué hay.
+Un «no pisa» donde no cae nada encima no prueba nada.
+
+A 1024 × 600 con el dedo en Taguató (`OGA_SOLO=pantallas`), desde el asiento:
+
+| | Antes (9808f891) | Después (e40e50e3) |
+|---|---|---|
+| La tarjeta del mando | (50, 167)–(308, 287), en el sitio de la foto y la foto puesta | le cae encima, se aparta y al irse vuelve |
+| La de la orden más larga | (189, 278)–(308, 386), en el sitio de la foto y la foto puesta | le cae encima y se aparta; al irse no vuelve, porque la radio, que creció con su frase, ocupa ya su sitio |
+| El subtítulo | (no se escribe: con fallos, solo salen los fallos) | no le cae encima |
+| Esa pantalla entera | 40 de 41 | 41 de 41 |
+
+Con el fundido de siempre al apartarse (8d480aa7), a los 900 ms de salir la
+de la orden más larga la foto seguía en su sitio con opacidad 0,09: de ahí el
+apartado en el acto. Las fotos, de antes y de después, con la tarjeta del mando
+saliendo después de la foto y al irse: antes, la tarjeta encima y la foto
+partida debajo; después, la tarjeta sola y, al irse, la foto entera en su
+sitio.
+
+`carteles` entero sobre una copia fija de e40e50e3, en el puerto 5693 y con la
+GPU, de 23:05 a 23:26: **1.640 de 1.640**. La foto sale en la esquina en
+cuatro pantallas (Taguató en 1280 × 800 con ratón y con el dedo y en
+1024 × 600 con el dedo, y Guyrami en 1024 × 600 con el dedo), y solo en la de
+la ronda le cae algo encima; en las otras tres no le cae nada, y la
+comprobación lo dice. Donde sale en la placa o no cabe, sale igual que antes:
+en Taguató 900 × 600 tampoco salía. El último commit, con esta enmienda, solo
+cambia comentarios.
+
+### Las pruebas
+
+`ventana-de-historia.test.ts` lleva seis más (H310): colocada con la palanca
+de pulgar debajo y el cuadro a la derecha, sale justo en el sitio de la ronda,
+(110, 224)–(302, 356), y una tarjeta que sale después la pisa y la aparta;
+puesta y sin nada encima, se queda; apartada, espera mientras la tarjeta siga
+y vuelve cuando se va; algo a seis píxeles no la echa, pero para volver pide
+el hueco entero; y si la pantalla cambia y su sitio se queda fuera, se aparta
+y no vuelve ahí. Con el código de antes (9808f891) fallan las seis. Con las
+que leen este módulo, la hoja o `carteles` (`ventana-de-historia`, `rotulos`,
+`rotulos-del-plano`, `navegador-viejo`, `sin-puntos-medios`,
+`medir-antes-de-escribir`, `reparto`): 151 de 151. `npx tsc --noEmit`
+limpio.
+
+### Lo que no se ha comprobado
+
+- **La lámpara de la torre y el aviso que salen después, en el navegador.** En
+  el puesto el juego los apaga en cada fotograma, y encendidos a mano no se
+  quedan lo bastante para mirar el fundido de la foto. Los cubre la prueba
+  pura, y el vigilante es el mismo para todo lo que se lee.
+- **En vuelo y con una historia de verdad**: la foto se pone con la sonda,
+  en el puesto, como en la comprobación de siempre.
+- **Lo que cuesta en la tablet de gama media.** En el portátil, con la foto
+  puesta y nada más, se mira alrededor de una a cuatro veces en tres segundos y
+  medio (`vistazos`); con la CPU frenada no se ha medido.
+- **Firefox 98**, que tiene todo lo que usa (`MutationObserver`, los fundidos
+  de la hoja), pero no se ha abierto.
+- **Una foto apartada cuando cambia la pantalla**: no vuelve a otro sitio, se
+  queda fuera hasta que acaba la historia. Girar la tablet a mitad de una
+  historia es raro, y una foto que salta de sitio es lo que se quería evitar.
+
+## Enmienda H314 (20-12-2026): la radio, detrás de todos los botones de la barra
+
+La ronda de la t145 dio en rojo, en las tres tiradas enteras con `OGA_FOTOS`,
+una comprobación que en la t144 pasaba:
+
+> taguato 1280×800: al conectar un mando sale su dibujo, entero, por delante
+> y sin pisar nada — la tarjeta en 844,280 → 1264,408, visibilidad hidden,
+> clases «senal lee-espera», sin aviso, en el rincón: nada, el rincón en 280
+
+Sin fotos, en cinco tiradas, verde. No la tapaba nada: el reparto la dejaba
+esperando porque caía encima de la tarjeta del gas, y caía ahí porque el
+rincón entero empezaba en 280, cuando en esa pantalla empieza en 64.
+
+### Lo que no era
+
+La sospecha era el banco: con fotos, `medirLoQueSeLee` deja puesto lo que
+enciende mientras se saca la foto y lo devuelve a mano en la medida
+siguiente, y algo medido con la radio larga puesta podía no rehacerse al
+devolverlo. Se midió con una sonda en `carteles`, en 1280 × 800 con el JAZ
+90: la barra, el rincón y su `--alto-de-la-barra`, la columna de mandos con
+su margen y su tope, la radio y la tarjeta, después de cada foto, después de
+cada devolución y justo antes del mando. **Todo vuelve a su sitio**: al acabar
+`mirarLoQueSeLee`, y medio segundo después, la barra acaba en 64, el rincón
+empieza en 64 y la radio está apagada. Lo que deja el rincón en 280 llega
+seis segundos más tarde.
+
+### Lo que era: la bienvenida de la comandante, en la radio
+
+Con un registro de cada frase que se escribe en la radio, en las dos tiradas:
+a los 13 s de cargar la página la tripulación dice «armar toboganes y
+verificación cruzada», y a los 16,9 s, la comandante da la bienvenida por
+megafonía. Esa frase sale con su texto de cada vez: en las cinco tiradas
+medidas, de 244 a 393 letras, en castellano o en inglés. Y la radio vive en
+la barra: en su sitio del marcado, entre la baliza y el teclado, se quedaba en
+sus 18 em en la primera fila —310 píxeles— y echaba a la segunda los botones
+de detrás. Con 393 letras, doce líneas: la barra bajaba de 64 a 345, el rincón
+con ella, y la columna de mandos, que desde H309 ya no puede bajar más
+(`--columna-tope` a 0), se quedaba debajo de la barra y se salía por abajo
+(el destino en 731–848 de una pantalla de 800). La tarjeta, en su sitio,
+pisaba el gas; corrida a la izquierda, el asa del cuadro; y esperaba lo que
+dura el anuncio.
+
+**Por qué solo con fotos**: las ocho fotos de `mirarLoQueSeLee` retrasan la
+comprobación del mando 1,6 s, de 17,5 a 19,2 s desde la carga, y la
+bienvenida empieza a los 16,9. En la tirada sin fotos medida caía también
+dentro, pero con la frase corta, la de 244 letras: la barra acababa en 237, y
+la tarjeta cabía corrida (706,237 → 1126,365) por encima del asa, que está en
+385. Con 300 letras o más ya no cabe. No es el banco: **le pasa a quien juega**
+en cada salida del JAZ 90 en esa pantalla, mientras dura la bienvenida, con la
+tarjeta de la orden del puesto —la de la baliza—, que es la que esperaba
+detrás.
+
+Y no solo con la bienvenida: con cualquier frase de la radio se movían de 8 a
+11 de los 11 botones de la barra, en todas las pantallas que no son el
+teléfono. La hoja ya lo decía de la radio —«lo que va a su lado en la barra
+se toca y no se mueve por ella»—, y era al revés.
+
+### Lo hecho
+
+**La radio va detrás de todos los botones de la barra** (`order: 1` en
+`.radio`). Parte de 18 em en la última fila, o abre una suya si no le
+quedan; crece hasta llenar el hueco y se para donde acaba la frase, como
+antes. Así los botones de delante no se mueven por ella, y una frase larga va
+en pocas líneas anchas en vez de en una columna estrecha. En el teléfono
+apaisado no cambia (`order: 0`): ahí la barra es una fila sola, la radio va en
+una línea y los cuatro puntos se quedan en la esquina.
+
+El reparto, el rincón y la columna no se tocan: lo que estaba mal no era
+dónde se ponía lo que cuelga de la barra, sino lo que la barra crecía.
+
+### Lo medido
+
+Con una sonda en el puesto de Tenerife Norte con el JAZ 90, sin arrancar,
+escribiendo en la radio la frase del banco (104 letras) y una bienvenida de
+377 letras, con la hoja de antes y con esta. Dónde acaba la barra, cuántos
+de sus 11 botones se mueven al salir la radio, dónde queda la columna de
+mandos y qué hace la tarjeta de la orden:
+
+| Con la bienvenida | Barra, antes | Después | Botones que se mueven, antes y después | Columna, antes | Después | Tarjeta, antes | Después |
+|---|---|---|---|---|---|---|---|
+| 1280 × 800 | 324 | **172** | 11, **0** | 336–827 | **284–775** | espera | **corrida, a la vista** |
+| 1280 × 800 con el dedo | 399 | **259** | 11, **5** | 411–821 | **366–780** | recogida y corrida, encima del cuadro | **espera** |
+| 1024 × 600 con el dedo | 334 | **241** | 11, **0** | 344–681 | **251–588** | espera | **recogida y corrida** |
+| 900 × 600 | 325 | **204** | 11, **4** | 335–734 | **215–614** | recogida y corrida | recogida |
+| 600 × 900 | 359 | 359 | 9, **2** | 370–585 | 370–585 | recogida y corrida | igual |
+| 500 × 800 | 349 | **297** | 10, **0** | 358–540 | **349–531** | recogida y corrida | **corrida** |
+| 680 × 960 | 338 | **277** | 8, **0** | 350–633 | **327–610** | corrida | corrida |
+| 915 × 412 con el dedo | una fila | igual | 3 de 4, igual | | | | |
+
+Con la frase del banco, la barra acaba antes o igual en todas: en 1280 × 800,
+en 108 y no en 151; en 900 × 600, en 111 y no en 176; en 600 × 900, igual,
+en 195. Los botones que se mueven son los de la última fila cuando la radio
+cabe a su lado: la fila va centrada, y la frase la ensancha.
+
+En `carteles`, sobre una copia con esto y la sonda, solo 1280 × 800 con
+ratón y con el dedo y con fotos, dos tiradas: **90 de 90** las dos. En las dos
+la bienvenida, de 391 letras, estaba en la radio al conectar el mando: la
+barra acababa en 172 y la tarjeta salía corrida, en 706,172 → 1126,300.
+
+### Lo que no se arregla aquí
+
+- **En 1280 × 800 con el dedo, con la bienvenida, la tarjeta espera.** La
+  barra lleva dos filas de botones, y con la radio acaba en 259; con el dedo el
+  cuadro va despegado, con el asa en 342–376 y la columna de mandos desde 366:
+  a una tarjeta de 128 de alto no le queda fila. Antes se recogía y se corría a
+  890–1030 × 399–527, encima del borde derecho del cuadro, que va de 264 a 1016.
+  Esperar es lo que dice el reparto cuando no cabe, y vuelve al callarse la
+  radio.
+- **En 900 × 600 con ratón, con la bienvenida, la columna de mandos acaba en
+  614**, 14 píxeles por debajo de la pantalla (antes, en 734): la barra acaba
+  en 204 y la columna mide 399, y con el tope a 0 ya no sube más.
+- **`carteles` mide la radio con una frase de 104 letras**, y lo más largo que
+  lleva es la bienvenida, cuatro veces más. Con la bienvenida en el banco, las
+  dos de arriba saldrían en rojo, y 600 × 900, con la barra en 359, no se ha
+  mirado con lo demás encendido.
+
+### Y el banco
+
+`carteles`, cuando la tarjeta del mando no recibe el toque, decía las medidas
+del rincón leídas en la raíz del HUD, y el HUD las escribe solo en quien las
+lee (H297): en las tres tiradas de la ronda salieron todas en «-». Ahora las
+lee de `.rincon` y `.hud__derecha`, y dice además dónde acaba la barra y qué
+lleva la radio, con sus letras: es lo que habría dicho la causa a la primera.
+
+### Lo que no se ha comprobado
+
+- **Con una frase muy corta en la radio**, que cabe en la última fila al lado
+  de los botones: los de esa fila se corren lo que mide la mitad de la frase.
+  Antes se movían todos.
+- **Firefox 98**, que entiende `order` desde siempre, pero no se ha abierto.
+- **En vuelo**: la sonda y `carteles` miden en el puesto. La radio habla sobre
+  todo volando, y ahí la columna de la izquierda lleva tarjetas.

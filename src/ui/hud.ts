@@ -1861,9 +1861,10 @@ export class Hud {
           que llevan gente. Lo enciende «atenderAlCinturon», en game.ts.
 
           Es un dibujo y nada más, como en un avión de verdad: lo que enseña no
-          es el pictograma, es **cuándo** se enciende.
+          es el pictograma, es **cuándo** se enciende. Y no lo tapa nada de lo
+          que se lee: ver LO_QUE_NO_SE_TAPA en ui/reparto.ts (H311).
         -->
-        <div class="cinturon" data-hud="cinturon" hidden role="status">
+        <div class="cinturon" data-hud="cinturon" data-no-se-tapa hidden role="status">
           <svg viewBox="0 0 24 24" aria-hidden="true">${CINTURON}</svg>
         </div>
         <!--
@@ -1872,7 +1873,7 @@ export class Hud {
           nota aguda y se apaga cuando la tripulación llega. La enciende
           «atenderAlPasaje», en game.ts. Ver audio/tonos-de-cabina.ts.
         -->
-        <div class="cinturon llamada-de-pasaje" data-hud="llamada-de-pasaje" hidden role="status">
+        <div class="cinturon llamada-de-pasaje" data-hud="llamada-de-pasaje" data-no-se-tapa hidden role="status">
           <svg viewBox="0 0 24 24" aria-hidden="true">${LLAMADA_DE_PASAJE}</svg>
         </div>
       </div>
@@ -4836,6 +4837,13 @@ export class Hud {
      */
     const tutor = this.root.querySelector('[data-hud="tutor"]');
     if (tutor) this.barraObservada.observe(tutor);
+    /*
+     * Y el cuadro, que es el suelo de la columna de mandos (`--columna-tope`,
+     * en `escribirRincon`): crece y encoge con la ventana aunque la barra, la
+     * columna y el rincón se queden igual, y desde el asiento no sale (H309).
+     */
+    const cuadro = this.root.querySelector('[data-hud="cuadro"]');
+    if (cuadro) this.barraObservada.observe(cuadro);
   }
 
   /**

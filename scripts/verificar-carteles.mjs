@@ -169,8 +169,8 @@ const PANTALLAS = [
   [780, 360, "dedo"],
   [864, 330, "dedo"],
   /*
-   * **Y una ventana de pie con ratón** (H298), la única de la lista sin dedo
-   * y por debajo de 850 de ancho. De pie con el dedo sale el cartel de
+   * **Y una ventana de pie con ratón** (H298), la primera de la lista sin
+   * dedo y por debajo de 850 de ancho. De pie con el dedo sale el cartel de
    * girar, y con el dedo la franja de la palanca aparta la barra de la
    * esquina; sin dedo no hay ni lo uno ni lo otro, y la barra caía debajo de
    * la columna de la cámara sin que nada lo mirase. Hasta H298 se miraba
@@ -178,6 +178,23 @@ const PANTALLAS = [
    * el reactor: ahora pasa por todo, y en los dos juegos.
    */
   [600, 900],
+  /*
+   * **Y la más estrecha de pie con ratón** (H307). En 600 × 900 cabía todo
+   * desde H301, y en 500 × 800, con el reactor, no: la barra en seis pisos,
+   * el tren, los aerofrenos y los flaps dentro de la franja del asa del
+   * cuadro, el freno sobre el cuadro y la lámpara sobre el altavoz. Se miraba
+   * solo pidiéndola con `OGA_PANTALLA`, y así se quedó sin arreglar.
+   */
+  [500, 800],
+  /*
+   * **Y una del tramo de 650 a 699** (H311). De 600 a 699 el HUD va a 0,95
+   * (H309), y eso se eligió mirando 600 × 900: más pequeño, la tarjeta de la
+   * orden más larga cabía corrida entera al lado de la columna de mandos y el
+   * subtítulo se quedaba sin fila. En lo alto del tramo, la misma escala deja
+   * más ancho al lado de la columna, que es justo lo que la dejaba correrse, y
+   * nadie lo miraba.
+   */
+  [680, 960],
 ];
 
 /*
@@ -203,8 +220,8 @@ const JUEGOS = [
  * `OGA_TRAMO=taguato` si se quiere uno solo de los dos juegos. Con
  * `OGA_FOTOS`, una foto de cada manera en que coincide lo que se lee. Una
  * pedida que no está en la lista se mira igual (H301): las ventanas de pie
- * de 500 × 800, 700 × 1000 y 820 × 1100 no van en cada tanda, pero se miran
- * así cuando se toca lo de abajo.
+ * de 700 × 1000 y 820 × 1100 no van en cada tanda, pero se miran así cuando
+ * se toca lo de abajo.
  */
 const SOLO_PANTALLAS = process.env.OGA_SOLO === "pantallas";
 /*
@@ -798,6 +815,18 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
       gira ? `tapa ${gira.tapa ? "todo" : "a medias"}, ${gira.delante ? "por delante" : "por detrás"}` : "no está",
       "de pie no cabe la palanca, el motor y el cuadro: se pide girarla con un dibujo",
     );
+    /*
+     * **Y detrás del cartel, desde el asiento de la avioneta, la brújula
+     * libre** (H307). De pie con el dedo la barra, encajonada entre las
+     * franjas de los pulgares, bajaba en columna por el medio de la pantalla,
+     * y la brújula quedaba debajo de la baliza en 565 × 641 y del rótulo en
+     * 400 × 780. Lo tapaba el cartel, y este bucle no llegaba ahí.
+     */
+    if (juego.avion === "jaz-20") {
+      await page.evaluate(() => globalThis.__oga?.ponerVista?.("cockpit"));
+      await page.waitForTimeout(500);
+      await mirarLaBrujulaDelParabrisas(page, donde0);
+    }
     await page.close();
     continue;
   }
@@ -1251,50 +1280,7 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
      * flaps (H298). En cada pantalla: nada de lo que se toca —la columna, la
      * barra, la esquina, el volumen y la tarjeta de la orden— encima de ella.
      */
-    if (vista === "cockpit" && juego.avion === "jaz-20") {
-      // La brújula sale con el modelo de Blender, que llega después del juego.
-      const conBrujula = await page
-        .waitForFunction(() => !!globalThis.__oga?.juegoParaTrazas?.()?.hud?.cajaDeLaBrujula, null, {
-          timeout: 30000,
-        })
-        .then(() => true)
-        .catch(() => false);
-      // Su caja se mide dos veces por segundo, y la columna se recoloca al saberla.
-      await page.waitForTimeout(1200);
-      const brujula = await page.evaluate(() => {
-        const b = globalThis.__oga?.juegoParaTrazas?.()?.hud?.cajaDeLaBrujula;
-        if (!b) return null;
-        const r = { left: b.izq, top: b.arr, right: b.der, bottom: b.aba };
-        const pisa = (x, y) =>
-          Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 &&
-          Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 1;
-        const seVe = (e) => {
-          if (e.closest("[hidden]")) return false;
-          const cs = getComputedStyle(e);
-          if (cs.display === "none" || cs.visibility === "hidden") return false;
-          const c = e.getBoundingClientRect();
-          return c.width > 2 && c.height > 2;
-        };
-        const nombre = (e) => e.dataset?.hud ?? String(e.className).split(" ")[0];
-        const encima = [
-          ...document.querySelectorAll(
-            ".hud__derecha > *, .hud__arriba button, .hud__arriba .tarjeta, .hud__vistas button, .antes button, [data-hud='volumen-caja'], [data-hud='senal']",
-          ),
-        ]
-          .filter(seVe)
-          .filter((e) => pisa(e.getBoundingClientRect(), r))
-          .map(nombre);
-        return { caja: [b.izq, b.arr, b.der, b.aba].map(Math.round), encima: [...new Set(encima)] };
-      });
-      comprobar(
-        `${donde} en cabina: nada de lo que se toca pisa la brújula del parabrisas`,
-        conBrujula && !!brujula && brujula.encima.length === 0,
-        !brujula
-          ? "no se midió la brújula"
-          : `${brujula.encima.join(" · ") || "libre"} (brújula en ${brujula.caja.join(",")})`,
-        "la brújula se lee desde el asiento, y un botón encima la tapa justo donde se mira",
-      );
-    }
+    if (vista === "cockpit" && juego.avion === "jaz-20") await mirarLaBrujulaDelParabrisas(page, donde);
   }
 
   /*
@@ -1574,6 +1560,70 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
     const p = document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2);
     senal.style.pointerEvents = antes;
     const delante = !!p && (p === senal || senal.contains(p));
+    // Y si está tapada, por qué: el nombre de lo que hay encima y su caja,
+    // que «tapada» a secas no dice qué arreglar.
+    const encima =
+      !delante && p
+        ? (() => {
+            const r = p.getBoundingClientRect();
+            const q = p.closest("[data-hud]");
+            // Y si no hay nada encima es que la tarjeta no recibe el toque
+            // porque espera escondida: con qué clase, si el HUD está avisando
+            // y qué hay en el rincón por encima de ella.
+            const hud = document.querySelector(".hud");
+            const rincon = senal.closest(".rincon");
+            const enElRincon = rincon
+              ? [...rincon.children]
+                  .filter((h) => h !== senal && !h.contains(senal) && h.getBoundingClientRect().height > 2)
+                  .map((h) => {
+                    const b = h.getBoundingClientRect();
+                    return `${h.dataset.hud ?? String(h.className).slice(0, 20)} ${Math.round(b.top)}–${Math.round(b.bottom)}`;
+                  })
+                  .join(", ")
+              : "sin rincón";
+            return (
+              `${p.tagName.toLowerCase()} ${q?.dataset.hud ?? String(p.className?.baseVal ?? p.className).slice(0, 24)} ${Math.round(r.left)},${Math.round(r.top)} → ${Math.round(r.right)},${Math.round(r.bottom)}, ` +
+              `la tarjeta en ${Math.round(c.left)},${Math.round(c.top)} → ${Math.round(c.right)},${Math.round(c.bottom)}, opacidad ${getComputedStyle(senal).opacity}, ` +
+              `visibilidad ${getComputedStyle(senal).visibility}, clases «${senal.className}», ` +
+              `${hud?.classList.contains("hud--avisando") ? "avisando" : "sin aviso"}, en el rincón: ${enElRincon || "nada"}` +
+              `, el rincón en ${rincon ? Math.round(rincon.getBoundingClientRect().top) : "?"}` +
+              `, a la derecha: ${[...(document.querySelector(".hud__derecha")?.children ?? [])]
+                .filter((h) => h.getBoundingClientRect().height > 2)
+                .map((h) => {
+                  const b = h.getBoundingClientRect();
+                  return `${h.dataset.hud ?? String(h.className).slice(0, 20)} ${Math.round(b.top)}–${Math.round(b.bottom)}`;
+                })
+                .join(", ")}` +
+              /*
+               * Las medidas, de quien las lee y no de la raíz: el HUD las
+               * escribe solo en sus lectores (`ui/medidas-del-hud.ts`), y
+               * leídas en `.hud` salían todas en «-» —tres tiradas sin una
+               * cifra—. Y la barra con la radio, que es de donde cuelga el
+               * rincón: lo que lo dejaba en 280 era la megafonía de la
+               * comandante en la radio, de trescientas letras, que estiraba
+               * la barra hasta 264 (H314).
+               */
+              `, medidas: ${[
+                [".rincon", "--alto-de-la-barra"],
+                [".hud__derecha", "--rincon-alto-mandos"],
+                [".hud__derecha", "--columna-tope"],
+                [".hud", "--fila-del-aviso"],
+              ]
+                .map(([s, v]) => `${v} ${getComputedStyle(document.querySelector(s) ?? document.documentElement).getPropertyValue(v).trim() || "-"}`)
+                .join(" ")}` +
+              `, la barra ${(() => {
+                const b = document.querySelector(".hud__arriba")?.getBoundingClientRect();
+                return b ? `${Math.round(b.top)}–${Math.round(b.bottom)}` : "?";
+              })()}` +
+              `, la radio ${(() => {
+                const r = document.querySelector('[data-hud="radio"]');
+                if (!r || r.hidden) return "apagada";
+                const b = r.getBoundingClientRect();
+                return `${Math.round(b.left)},${Math.round(b.top)} → ${Math.round(b.right)},${Math.round(b.bottom)}, ${r.textContent.length} letras «${r.textContent.slice(0, 40)}…»`;
+              })()}`
+            );
+          })()
+        : "";
     const dibujo = !!senal.querySelector('[data-hud="senal-dibujo"] svg');
     const losas = document.querySelector('[data-hud="cuadro-tel"]');
     const cuadro =
@@ -1591,7 +1641,8 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
       .map((o) => o.dataset.hud ?? String(o.className).slice(0, 24));
     const texto = senal.querySelector('[data-hud="senal-texto"]')?.textContent ?? "";
     globalThis.__padFalso = null;
-    return { sale, dentro, delante, dibujo, pisados, texto };
+    const donde = `${Math.round(c.left)},${Math.round(c.top)} → ${Math.round(c.right)},${Math.round(c.bottom)}`;
+    return { sale, dentro, delante, encima, dibujo, pisados, texto, donde };
   }, juego.avion !== "jaz-20");
   comprobar(
     `${donde}: al conectar un mando sale su dibujo, entero, por delante y sin pisar nada`,
@@ -1603,10 +1654,10 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
         : !mando.dentro
           ? "se sale de la pantalla"
           : !mando.delante
-            ? "tapada"
+            ? `tapada por ${mando.encima || "nada que se encuentre"}`
             : mando.pisados.length
               ? `pisa ${mando.pisados.join(", ")}`
-              : `«${mando.texto || "solo el dibujo"}»`,
+              : `«${mando.texto || "solo el dibujo"}» en ${mando.donde}`,
     "«¿lo ha visto?»: el mando se reconoce por su nombre, y eso se enseña sin leer",
   );
 
@@ -1680,6 +1731,27 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
           (historia.dentro ? "" : " · se sale") +
           (historia.abajo === false ? " · demasiado arriba" : ""),
     "«en la esquina de abajo, al lado del cuadro»; si no cabe sin tapar, no sale",
+  );
+
+  /*
+   * **Y lo que sale después de la foto no se queda debajo de ella** (H310).
+   * La comprobación de arriba coloca la foto con lo que ya hay; en la ronda de
+   * la t142 y en la de la t144, a 1024 × 600 con el dedo en Taguató, la
+   * tarjeta del mando recién conectado salió encima de la foto ya puesta, y
+   * eso solo se veía cuando el orden de los pasos lo dejaba ver. Aquí se pone
+   * primero la foto y después, de una en una, la tarjeta del mando, la de la
+   * orden más larga —por su camino de verdad, `Senal.mostrar`— y el subtítulo
+   * —`Hud.flash`—. Con lo nuevo encendido, la foto no puede quedar encima: o
+   * no le cae encima, o se ha apartado. Se dice en cada pantalla cuál de las
+   * dos cosas ha pasado, y si al irse lo nuevo la foto vuelve, que un «no
+   * pisa» donde no cae nada encima no prueba nada.
+   */
+  const despues = await page.evaluate(fotoYLoQueSaleDespues, LA_ORDEN_MAS_LARGA);
+  comprobar(
+    `${donde}: lo que sale después de la foto de la historia no queda debajo de ella`,
+    despues.malos.length === 0,
+    despues.malos.join(" · ") || despues.vistos.join(" · "),
+    "la tarjeta es lo que se tiene que leer y la foto acompaña: si le sale encima, se aparta",
   );
 
   /*
@@ -1871,6 +1943,9 @@ async function mirarLoQueSeLee(page, donde) {
     const aqui = `${donde} ${{ chase: "de fuera", cockpit: "en cabina", grande: "con la pantalla en grande" }[vista]}`;
     const malos = [];
     const perdidos = [];
+    const hundidos = [];
+    const cinturon = [];
+    let cinturonMirado = 0;
     for (const estado of [
       "los tres",
       "el aviso y el subtítulo",
@@ -1891,6 +1966,11 @@ async function mirarLoQueSeLee(page, donde) {
       const m = await page.evaluate(medirLoQueSeLee, [estado, LA_ORDEN_MAS_LARGA, vista]);
       malos.push(...m.malos.map((x) => `${estado}: ${x}`));
       perdidos.push(...m.perdidos.map((x) => `${estado}: ${x}`));
+      hundidos.push(...m.hundidos.map((x) => `${estado}: ${x}`));
+      if (m.cinturon) {
+        cinturonMirado++;
+        cinturon.push(...m.cinturon.filter((x) => !x.startsWith("libre")).map((x) => `${estado}: ${x}`));
+      }
     }
     comprobar(
       `${aqui}: con lo más largo que llevan, nada de lo que se lee pisa lo que se toca ni se pisan entre sí`,
@@ -1904,6 +1984,33 @@ async function mirarLoQueSeLee(page, donde) {
       perdidos.join(" · ") || "se ven",
       "esperar es para cuando no cabe todo, no para no tener que colocar nada",
     );
+    /*
+     * **Y la columna de mandos, con todo eso encendido, ni detrás del cuadro
+     * ni fuera de la pantalla** (H309). La columna se miraba contra el cuadro
+     * en el puesto, sin nada que leer (`abajo`, más arriba), y de pie cuelga
+     * de lo que tiene encima: con el cronómetro de la estima debajo de la
+     * tarjeta de la orden y la radio en la barra, en 500 × 800 el freno caía
+     * debajo del asa y en 600 × 900 el gas y el freno detrás de las esferas.
+     * Pasaba en cada tanda sin que nada lo viera.
+     */
+    comprobar(
+      `${aqui}: con lo más largo que llevan, la columna de mandos no baja detrás del cuadro ni se sale de la pantalla`,
+      hundidos.length === 0,
+      hundidos.join(" · ") || "a la vista en las cuatro maneras",
+      "lo que se toca para volar no se va detrás del cuadro porque se encienda algo que se lee",
+    );
+    /*
+     * **Y el cartel del cinturón, sin nada encima** (H311), en las cuatro
+     * maneras, donde el avión lo lleva. Más arriba se mira quién está pintado
+     * en su centro; aquí, que nada de lo que se lee le pise ni un borde.
+     */
+    if (cinturonMirado)
+      comprobar(
+        `${aqui}: con lo más largo que llevan, nada de lo que se lee pisa el cartel del cinturón`,
+        cinturon.length === 0,
+        cinturon.join(" · ") || `encendido y libre en las ${cinturonMirado} maneras`,
+        "un cartel que se puede tapar no es un cartel: suena el timbre y no se ve de qué",
+      );
     if (vista === "grande")
       await page.evaluate(async (estaba) => {
         globalThis.__oga?.juegoParaTrazas?.()?.hud?.ponerGrande?.(null);
@@ -1924,6 +2031,131 @@ async function mirarLoQueSeLee(page, donde) {
  * lleva cada cosa, durante unos fotogramas —el juego apaga y borra lo suyo en
  * cada uno, y el reparto coloca en el siguiente—, y mide.
  */
+/**
+ * Corre en la página: la foto de la historia primero y, con ella puesta, lo
+ * que sale después, de uno en uno (H310). Ver «lo que sale después de la foto
+ * de la historia no queda debajo de ella».
+ *
+ * Antes de poner la foto, la tarjeta de la orden se queda **escondida y con la
+ * prioridad más alta**: así el juego no saca la suya mientras tanto. Medido el
+ * 19-12-2026, sin eso la baliza que espera a que la enciendas volvía a salir
+ * cuando quería, a veces antes de colocar la foto y a veces después, y la
+ * comprobación miraba una cosa distinta cada vez. Después, con la foto puesta:
+ *
+ * - **la tarjeta del mando**, con su frase, la que salió encima en la t142 y
+ *   en la t144, por su camino de verdad (`Senal.mostrar`);
+ * - **la tarjeta con la orden más larga**, la más grande que hay;
+ * - **el subtítulo**, con la frase más larga del banco (`Hud.flash`).
+ *
+ * Desde el asiento, que es como queda la página después de mirar lo que se lee
+ * y donde la tarjeta va arriba a la izquierda, encima del sitio de la foto.
+ */
+async function fotoYLoQueSaleDespues(ORDEN_LARGA) {
+  const SUB =
+    "Nos queda justo, así que avisamos a la torre: combustible mínimo. No es una emergencia: es avisarle que no podemos esperar.";
+  const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+  const o = globalThis.__oga;
+  const juego = o?.juegoParaTrazas?.();
+  const hud = juego?.hud;
+  const senal = document.querySelector('[data-hud="senal"]');
+  if (!hud?.senal?.mostrar || !hud.senal.limpiar || !hud.flash || !senal)
+    return { malos: ["no hay con qué encender la tarjeta ni el subtítulo"], vistos: [] };
+  const sinLetras = !!document.querySelector(".hud")?.classList.contains("hud--sin-letras");
+  const delMando = sinLetras ? "" : (juego.avisoCon?.("tutor.joystickConectado", "palabra.joystick")?.rotulo ?? ORDEN_LARGA);
+  const pisa = (a, b) =>
+    Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+    Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+  const r = (c) => `${Math.round(c.left)},${Math.round(c.top)} → ${Math.round(c.right)},${Math.round(c.bottom)}`;
+  const seVe = (el) => {
+    if (!el || el.closest("[hidden]")) return false;
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) <= 0.05) return false;
+    const b = el.getBoundingClientRect();
+    return b.width > 2 && b.height > 2;
+  };
+  /** La tarjeta, puesta con la prioridad más alta y escondida: el juego no puede poner la suya. */
+  const tarjetaQuieta = () => {
+    hud.senal.mostrar("mando-joystick", "", null, { segundos: 600, prioridad: 999 });
+    senal.hidden = true;
+  };
+  // Y por qué, cuando la foto no sale: un «no sale» no prueba nada.
+  const queHay = () =>
+    [
+      ["warning", "el aviso"],
+      ["torre", "la lámpara"],
+      ["senal", "la tarjeta"],
+      ["cronometro", "el cronómetro"],
+      ["hint", "el subtítulo"],
+      ["tutor", "el tutor"],
+      ["radio", "la radio"],
+    ]
+      .flatMap(([h, nombre]) => {
+        const el = document.querySelector(`[data-hud="${h}"]`);
+        return seVe(el) ? [`${nombre} ${r(el.getBoundingClientRect())}`] : [];
+      })
+      .join(", ") || "nada de lo que se lee";
+  const ventana = document.querySelector('[data-hud="historia"]');
+  const malos = [];
+  const vistos = [];
+  o.historia(null);
+  hud.flash("", 0);
+  tarjetaQuieta();
+  await esperar(700);
+  o.historia("rio-paraguay");
+  await esperar(1500);
+  const puesta = o.historia();
+  if (puesta.donde !== "esquina") {
+    vistos.push(`la foto no sale en la esquina (${puesta.donde ?? "no cabe"}; ${puesta.ultimo}; hay ${queHay()})`);
+    hud.senal.limpiar();
+    o.historia(null);
+    return { malos, vistos };
+  }
+  const nuevos = [
+    [
+      "la tarjeta del mando",
+      senal,
+      () => hud.senal.mostrar("mando-joystick", delMando, null, { segundos: 600, prioridad: 999 }),
+      tarjetaQuieta,
+    ],
+    [
+      "la tarjeta de la orden más larga",
+      senal,
+      () => hud.senal.mostrar("llave", sinLetras ? "" : ORDEN_LARGA, null, { segundos: 600, prioridad: 999 }),
+      tarjetaQuieta,
+    ],
+    ["el subtítulo", document.querySelector('[data-hud="hint"]'), () => hud.flash(SUB, 600), () => hud.flash("", 0)],
+  ];
+  for (const [que, el, encender, apagar] of nuevos) {
+    encender();
+    // El fotograma en que se mira y el fundido de la foto al irse, 600 ms.
+    await esperar(900);
+    if (!seVe(el)) {
+      vistos.push(`${que}: no sale (espera)`);
+      apagar();
+      await esperar(900);
+      continue;
+    }
+    const nuevo = el.getBoundingClientRect();
+    const foto = ventana.getBoundingClientRect();
+    const opacidad = Number(getComputedStyle(ventana).opacity);
+    const leCae = pisa(puesta.caja, nuevo);
+    if (!ventana.hidden && opacidad > 0.05 && pisa(foto, nuevo))
+      malos.push(`${que} ${r(nuevo)} queda debajo de la foto ${r(foto)}, opacidad ${opacidad}`);
+    apagar();
+    await esperar(900);
+    const vuelta = o.historia();
+    if (!leCae) vistos.push(`${que} ${r(nuevo)}: no le cae encima`);
+    else if (!malos.length)
+      vistos.push(
+        `${que} ${r(nuevo)}: le cae encima, se aparta y al irse ` +
+          (vuelta.donde === "esquina" ? "vuelve" : `no vuelve (${vuelta.ultimo}; hay ${queHay()})`),
+      );
+  }
+  hud.senal.limpiar();
+  o.historia(null);
+  return { malos, vistos: [`foto en ${r(puesta.caja)}`, ...vistos] };
+}
+
 async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
   const AVISO = "Se rompió algo. Volvemos al helipuerto…";
   const SUB =
@@ -1951,8 +2183,18 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
    * avioneta de motor radial, veinte minutos y pico.
    */
   const crono = document.querySelector('[data-hud="cronometro"]');
+  /*
+   * **Y el cartel del cinturón** (H311), encendido en los aviones que lo
+   * llevan, que son los que llevan su interruptor. No se mueve ni espera: lo
+   * que se lee se aparta de él. En tierra ya está encendido; se enciende igual
+   * por si la lección empieza en el aire. De pie con ratón, en 600 × 900 con
+   * el reactor, el subtítulo solo se ponía encima de su mitad de abajo, y la
+   * comprobación de «quién le cae encima», que mira el centro, no lo veía.
+   */
+  const cinturon = document.querySelector('[data-hud="cinturon"]');
+  const cinturonMando = document.querySelector('[data-hud="cinturon-mando"]');
   if (!hud || !aviso || !torre || !hint)
-    return { malos: ["no se encontraron las piezas"], perdidos: [] };
+    return { malos: ["no se encontraron las piezas"], perdidos: [], hundidos: [], cinturon: null };
   const sinLetras = hud.classList.contains("hud--sin-letras");
   const fila = torre.querySelector('[data-hud="torre-fila"]');
   const avion = torre.querySelector(".torre__quien svg");
@@ -1964,8 +2206,11 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
     senal: senal?.hidden,
     radio: radio ? [radio.hidden, radio.innerHTML] : null,
     crono: crono ? crono.hidden : null,
+    cinturon: cinturon ? cinturon.hidden : null,
   };
   globalThis.__antesDeLaFoto = dejarPuesto ? antes : undefined;
+  const llevaCinturon =
+    !!cinturon && (antes.cinturon === false || (!!cinturonMando && !cinturonMando.hidden));
   const poner = () => {
     hud.classList.toggle("hud--avisando", conAviso);
     aviso.classList.toggle("aviso-hud--visible", conAviso);
@@ -2011,6 +2256,7 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
       if (t && t.textContent !== "20:58") t.textContent = "20:58";
       if (d && d.textContent !== "Filadelfia") d.textContent = "Filadelfia";
     }
+    if (llevaCinturon && cinturon.hidden) cinturon.hidden = false;
   };
   for (let i = 0; i < 5; i++) {
     poner();
@@ -2108,10 +2354,57 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
   if (!sinLetras && estado === "el subtítulo solo" && radio && !seVe(radio))
     perdidos.push("la radio espera");
   /*
+   * **Y la columna de mandos, a la vista** (H309): cada pieza, contra el
+   * cuadro que se ve —el dibujo o las losas, y su asa, que va por delante y
+   * se lleva el toque— y contra los bordes de la pantalla. Con lo encendido
+   * aquí, que es lo que la empuja: la radio alarga la barra y el cronómetro,
+   * el rincón.
+   */
+  const cuadro = ['[data-hud="tablero"]', '[data-hud="cuadro-tel"]', '[data-hud="cuadro-tirador"]']
+    .map((s) => document.querySelector(s))
+    .filter((el) => seVe(el));
+  const hundidos = [...document.querySelectorAll(".hud__derecha > *")]
+    .filter((el) => !el.closest("[hidden]") && getComputedStyle(el).visibility !== "hidden")
+    .map((el) => ({ el, c: el.getBoundingClientRect() }))
+    .filter(({ c }) => c.width > 2 && c.height > 2)
+    .flatMap(({ el, c }) => {
+      const tras = cuadro.filter((q) => pisa(c, q.getBoundingClientRect())).map(nombre);
+      const fuera = c.top < -1 || c.left < -1 || c.bottom > innerHeight + 1 || c.right > innerWidth + 1;
+      const donde = `${Math.round(c.top)}–${Math.round(c.bottom)}`;
+      return [
+        ...(tras.length ? [`${nombre(el)} (${donde}) detrás de ${tras.join(" y ")}`] : []),
+        ...(fuera ? [`${nombre(el)} (${donde}) fuera de la pantalla`] : []),
+      ];
+    });
+  /*
+   * El cartel del cinturón: que se vea, y que no tenga encima nada de lo que
+   * se lee, aunque sea un borde. `null` si el avión no lo lleva: un «no lo
+   * tapa nada» sin cartel encendido no prueba nada.
+   */
+  let tapanElCinturon = null;
+  if (llevaCinturon) {
+    tapanElCinturon = [];
+    if (!seVe(cinturon)) tapanElCinturon.push("no se ve");
+    else {
+      const c = cinturon.getBoundingClientRect();
+      for (const [que, el] of leidos) {
+        const r = el.getBoundingClientRect();
+        if (pisa(c, r))
+          tapanElCinturon.push(
+            `${que} encima, en (${Math.round(r.left)},${Math.round(r.top)})–(${Math.round(r.right)},${Math.round(r.bottom)})`,
+          );
+      }
+      if (!tapanElCinturon.length)
+        tapanElCinturon.push(
+          `libre en (${Math.round(c.left)},${Math.round(c.top)})–(${Math.round(c.right)},${Math.round(c.bottom)})`,
+        );
+    }
+  }
+  /*
    * Con `dejarPuesto`, sin quitar, para sacar la foto de cómo quedó; la
    * medida siguiente vuelve a ponerlo y lo deja como estaba antes de la foto.
    */
-  if (dejarPuesto) return { malos, perdidos };
+  if (dejarPuesto) return { malos, perdidos, hundidos, cinturon: tapanElCinturon };
   // Y todo como estaba, para la vista siguiente.
   hud.classList.remove("hud--avisando");
   aviso.classList.remove("aviso-hud--visible");
@@ -2123,7 +2416,8 @@ async function medirLoQueSeLee([estado, ORDEN_LARGA, vista, dejarPuesto]) {
   if (senal) senal.hidden = antes.senal;
   if (radio && antes.radio) [radio.hidden, radio.innerHTML] = antes.radio;
   if (crono && antes.crono !== null) crono.hidden = antes.crono;
-  return { malos, perdidos };
+  if (cinturon && antes.cinturon !== null) cinturon.hidden = antes.cinturon;
+  return { malos, perdidos, hundidos, cinturon: tapanElCinturon };
 }
 
 async function medirAvisoYLampara() {
@@ -2512,6 +2806,58 @@ async function medirAvisoYLampara() {
   } finally {
     await page.close();
   }
+}
+
+/**
+ * **Desde el asiento de la avioneta, nada de lo que se toca encima de la
+ * brújula del parabrisas** (H301): la columna, la barra, la esquina, el
+ * volumen y la tarjeta de la orden. Con la página ya en cabina. De pie con el
+ * dedo también (H307), con el cartel de girar delante: el cartel no cuenta,
+ * que la brújula que hay detrás es la que se ve al tumbar el teléfono.
+ */
+async function mirarLaBrujulaDelParabrisas(page, donde) {
+  // La brújula sale con el modelo de Blender, que llega después del juego.
+  const conBrujula = await page
+    .waitForFunction(() => !!globalThis.__oga?.juegoParaTrazas?.()?.hud?.cajaDeLaBrujula, null, {
+      timeout: 30000,
+    })
+    .then(() => true)
+    .catch(() => false);
+  // Su caja se mide dos veces por segundo, y la columna se recoloca al saberla.
+  await page.waitForTimeout(1200);
+  const brujula = await page.evaluate(() => {
+    const b = globalThis.__oga?.juegoParaTrazas?.()?.hud?.cajaDeLaBrujula;
+    if (!b) return null;
+    const r = { left: b.izq, top: b.arr, right: b.der, bottom: b.aba };
+    const pisa = (x, y) =>
+      Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 &&
+      Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 1;
+    const seVe = (e) => {
+      if (e.closest("[hidden]")) return false;
+      const cs = getComputedStyle(e);
+      if (cs.display === "none" || cs.visibility === "hidden") return false;
+      const c = e.getBoundingClientRect();
+      return c.width > 2 && c.height > 2;
+    };
+    const nombre = (e) => e.dataset?.hud ?? String(e.className).split(" ")[0];
+    const encima = [
+      ...document.querySelectorAll(
+        ".hud__derecha > *, .hud__arriba button, .hud__arriba .tarjeta, .hud__vistas button, .antes button, [data-hud='volumen-caja'], [data-hud='senal']",
+      ),
+    ]
+      .filter(seVe)
+      .filter((e) => pisa(e.getBoundingClientRect(), r))
+      .map(nombre);
+    return { caja: [b.izq, b.arr, b.der, b.aba].map(Math.round), encima: [...new Set(encima)] };
+  });
+  comprobar(
+    `${donde} en cabina: nada de lo que se toca pisa la brújula del parabrisas`,
+    conBrujula && !!brujula && brujula.encima.length === 0,
+    !brujula
+      ? "no se midió la brújula"
+      : `${brujula.encima.join(" · ") || "libre"} (brújula en ${brujula.caja.join(",")})`,
+    "la brújula se lee desde el asiento, y un botón encima la tapa justo donde se mira",
+  );
 }
 
 /** Corre en la página: lo que se lee desde el asiento contra la brújula, y el cuadro. */

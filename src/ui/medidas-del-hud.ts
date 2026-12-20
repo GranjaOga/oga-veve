@@ -37,6 +37,7 @@ export const LECTORES = {
   "--arriba-alto": [".rincon", ".tutor", ".torre", SUBTITULO, AVISO, ".llamada"],
   "--rincon-alto": [".hud__derecha", ".tutor", ".torre", SUBTITULO],
   "--rincon-alto-mandos": [".hud__derecha"],
+  "--columna-tope": [".hud__derecha"],
   "--rincon-izquierda": [".torre", SUBTITULO],
   "--rincon-derecha": [".torre", SUBTITULO],
   "--subtitulo-alto": [".tutor", ".torre", AVISO],

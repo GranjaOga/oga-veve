@@ -35,6 +35,8 @@
  *   aparta es lo que se lee: la tarjeta de la orden y el cronómetro, que no
  *   dejan su rincón por un botón, **se corren en su fila** hasta el lado del
  *   plano (`correrEnSuFila`) antes de recogerse o esperar.
+ * - **Y los carteles tampoco** (H311): el del cinturón no se toca, pero se lee
+ *   y no se mueve, así que cuenta como lo que se toca (`LO_QUE_NO_SE_TAPA`).
  *
  * Por qué midiendo y no con más CSS: lo que hay que esquivar depende de lo que
  * esté encendido en cada momento —el freno sale al tocar suelo, la barra se
@@ -43,6 +45,8 @@
  * solo cuando cambia algo de lo que se lee o de lo que se toca, y entonces
  * son unas decenas de cajas y una o dos maquetaciones.
  */
+
+import { escalaDe } from "./escala";
 
 /** Una caja en píxeles de pantalla. */
 export interface Caja {
@@ -66,6 +70,24 @@ export const LO_QUE_SE_TOCA =
   'button:not(:disabled), [role="button"], a[href], input, select, textarea, ' +
   "[data-tocable], [data-touch], [data-tel-grande], [data-mcp-rueda], [data-mcp-alt], [data-radio-mando], " +
   "[data-explica]:not([data-explica-fondo])";
+
+/**
+ * **Lo que se lee y no se mueve ni se tapa: los carteles** (ADR 0030, enmienda
+ * H307, la línea de H311). El del cinturón —y la luz de llamada del pasaje,
+ * que es la misma pieza— vive en la columna de la izquierda, debajo de la
+ * cámara y la pausa, y no se toca: no es un botón ni lleva `data-tocable`, y
+ * por eso el reparto no lo veía. De pie con ratón, en 600 × 900 con el
+ * reactor, el subtítulo buscaba fila al otro lado del rincón y se ponía
+ * encima de su mitad de abajo: el cartel que se enciende con el *ding* y que
+ * ya se escondió dos veces detrás de las tarjetas (DESIGN.md §7).
+ *
+ * No va en `LO_QUE_SE_LEE` porque no tiene nada que decidir: no se estrecha,
+ * no cambia de fila y no espera, que un cartel que espera es un timbre sin
+ * cartel. Así que cuenta como lo que se toca —lo demás se aparta de él— y
+ * lleva su marca, `data-no-se-tapa`: lo que se añada mañana con ella entra
+ * solo en la cuenta, como con `data-tocable`.
+ */
+export const LO_QUE_NO_SE_TAPA = "[data-no-se-tapa]";
 
 /** Cómo se comporta cada cosa que se lee cuando choca. */
 export interface PiezaQueSeLee {
@@ -251,6 +273,28 @@ export interface Colocable {
   /** Si, cuando hacia donde crece no cabe, se busca también al otro lado:
       lo que no puede esperar (la lámpara). Ver `colocar`. */
   readonly alOtroLado?: boolean;
+  /** Hasta dónde llegan sus bordes **en las filas del otro lado**, si no es
+      su hueco: el subtítulo de pie, que la hoja acota en la columna de
+      mandos y al otro lado no la tiene al lado (H311). Ver
+      `huecoAlOtroLado`. */
+  readonly huecoAlOtroLado?: readonly [number, number];
+}
+
+/**
+ * **El hueco del subtítulo al otro lado** (ADR 0030, enmienda H307, la línea
+ * de H311): por la derecha, hasta el borde de la pantalla con el margen que
+ * la hoja le deja por la izquierda, y nunca menos que su hueco. De pie con
+ * ratón la hoja lo acaba donde empieza la columna de mandos, que es lo que
+ * tiene al lado en su fila, debajo del rincón; y cuando no cabe y sube a la
+ * fila de debajo de la barra, la columna ya no está ahí, pero el borde sí. En
+ * 600 × 900, con el cartel del cinturón contado, le quedaban 233 píxeles entre
+ * el cartel y ese borde, cinco líneas que no cabían encima del cronómetro, y
+ * esperaba con 115 libres más a la derecha, hasta la tarjeta de la orden. Lo
+ * que hay en esa fila ya lo mide el reparto: el borde de la hoja no hace
+ * falta. Y solo cuando con su hueco no cabe en ninguna fila: ver `colocar`.
+ */
+export function huecoAlOtroLado(hueco: readonly [number, number], limites: Caja): [number, number] {
+  return [hueco[0], Math.max(hueco[1], limites.der - (hueco[0] - limites.izq))];
 }
 
 /** Una prueba: los dos bordes y la fila (el borde de arriba o el de abajo). */
@@ -320,13 +364,13 @@ export function colocar(
   const filas: number[] = [];
   for (const f of [filaNatural, ...orden(p.sitios), ...orden(haciaDondeCrece), ...alOtroLado])
     if (!filas.some((g) => Math.abs(g - f) <= 1)) filas.push(f);
-  for (const fila of filas) {
+  const enLaFila = (fila: number, hueco: readonly [number, number]): Caja | null => {
     let alto = p.natural.aba - p.natural.arr;
     // La altura depende del ancho y el ancho de lo que hay en la banda: dos
     // vueltas bastan, porque estrechar solo hace crecer.
     for (let vuelta = 0; vuelta < 3; vuelta++) {
       const [arr, aba] = arriba ? [fila, fila + alto] : [fila - alto, fila];
-      const tramos = tramosLibres(p.hueco[0], p.hueco[1], arr, aba, ocupado).filter(
+      const tramos = tramosLibres(hueco[0], hueco[1], arr, aba, ocupado).filter(
         ([i, d]) => d - i >= minimo,
       );
       const tramo =
@@ -339,7 +383,23 @@ export function colocar(
       if (nuevo <= alto + 1) break;
       alto = nuevo;
     }
+    return null;
+  };
+  for (const fila of filas) {
+    const caja = enLaFila(fila, p.hueco);
+    if (caja) return caja;
   }
+  /*
+   * Y con el hueco del otro lado, solo si con el suyo no cabe en ninguna
+   * fila (H311): es para no esperar, no para cambiar de sitio lo que ya
+   * cabía. Con él antes que el suyo, en 680 × 960 con el aviso el subtítulo
+   * bajaba de 444 a 547, al lado del freno, con 444 libre.
+   */
+  if (p.huecoAlOtroLado)
+    for (const fila of alOtroLado) {
+      const caja = enLaFila(fila, p.huecoAlOtroLado);
+      if (caja) return caja;
+    }
   return null;
 }
 
@@ -488,10 +548,25 @@ export function cajaQueSeVe(el: Element, svgs?: Map<Element, DOMRect>): Caja | n
 
 /** Si se ve, sin contar la opacidad: el aviso que sale aún está en cero. */
 function seVe(el: Element): boolean {
+  if (!estaPuesta(el)) return false;
+  const r = el.getBoundingClientRect();
+  return !(r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight);
+}
+
+/**
+ * **Si está puesta, caiga dentro o fuera de la pantalla**: maquetada, con
+ * tamaño y sin esconder. Es lo que cuenta para saber qué se lee y hay que
+ * colocar (ADR 0030, enmienda H308). Lo que la hoja deja fuera de la pantalla
+ * está encendido igual y no se lee, que es justo lo que el reparto arregla;
+ * contado con `seVe`, se quedaba fuera sin que nadie lo moviera. Así se
+ * perdía la lámpara de pie en 500 × 800 con el aviso: la hoja la pone debajo
+ * del rincón, que durante el aviso guarda el sitio de la orden más larga, y
+ * caía seis píxeles por debajo del borde.
+ */
+function estaPuesta(el: Element): boolean {
   if (el.closest("[hidden]")) return false;
   const r = el.getBoundingClientRect();
   if (r.width <= 2 || r.height <= 2) return false;
-  if (r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return false;
   const cs = getComputedStyle(el);
   return cs.display !== "none" && cs.visibility !== "hidden";
 }
@@ -544,7 +619,8 @@ export function repartirLoQueSeLee(
   raiz: HTMLElement,
   delAvion: readonly Caja[] = [],
 ): Record<string, string> {
-  const escala = Number.parseFloat(getComputedStyle(raiz).zoom) || 1;
+  // Con `zoom` o, en Firefox 98, con `transform` (H311): ver `escalaDe`.
+  const escala = escalaDe(raiz);
   const piezas = LO_QUE_SE_LEE.map((d) => ({
     d,
     el: raiz.querySelector<HTMLElement>(d.sel) ?? document.querySelector<HTMLElement>(d.sel),
@@ -557,7 +633,12 @@ export function repartirLoQueSeLee(
       delete el.dataset.reparto;
     }
   }
-  const vivas = piezas.filter(({ d, el }) => seVe(el) && (d.encendida?.(el) ?? true));
+  /*
+   * Encendidas aunque la hoja las deje fuera de la pantalla: fuera no se
+   * leen, y `colocar` ya trata la pantalla como un sitio donde no caben
+   * (`limites`). Lo que no se mueve y queda fuera, espera (H308).
+   */
+  const vivas = piezas.filter(({ d, el }) => estaPuesta(el) && (d.encendida?.(el) ?? true));
   cederAlto(raiz, vivas, escala);
   const leidas = vivas.map(({ el }) => el);
   /*
@@ -571,7 +652,8 @@ export function repartirLoQueSeLee(
    */
   const svgs = new Map<Element, DOMRect>();
   const tocables: Caja[] = [];
-  for (const el of document.querySelectorAll<HTMLElement>(LO_QUE_SE_TOCA)) {
+  // Y los carteles, que no se tocan y tampoco se tapan: ver `LO_QUE_NO_SE_TAPA`.
+  for (const el of document.querySelectorAll<HTMLElement>(`${LO_QUE_SE_TOCA}, ${LO_QUE_NO_SE_TAPA}`)) {
     if (el.closest("[hidden]")) continue;
     if (leidas.some((l) => l.contains(el) || el.contains(l))) continue;
     // Firefox 98 no lo tiene: ahí, la cuenta a mano.
@@ -654,7 +736,15 @@ export function repartirLoQueSeLee(
     const sitio = d.traslada
       ? null
       : colocar(
-          { natural, hueco, ancla, sitios, mueve: d.mueve, alOtroLado: d.pideSitio || d.alOtroLado },
+          {
+            natural,
+            hueco,
+            ancla,
+            sitios,
+            mueve: d.mueve,
+            alOtroLado: d.pideSitio || d.alOtroLado,
+            huecoAlOtroLado: d.alOtroLado ? huecoAlOtroLado(hueco, limites) : undefined,
+          },
           ocupado,
           limites,
           probar,
@@ -709,7 +799,15 @@ export function repartirLoQueSeLee(
       el.classList.add(d.recoge);
       const recogida = cajaDe(el.getBoundingClientRect());
       const sitioRecogida = colocar(
-        { natural: recogida, hueco, ancla, sitios, mueve: d.mueve, alOtroLado: d.pideSitio || d.alOtroLado },
+        {
+          natural: recogida,
+          hueco,
+          ancla,
+          sitios,
+          mueve: d.mueve,
+          alOtroLado: d.pideSitio || d.alOtroLado,
+          huecoAlOtroLado: d.alOtroLado ? huecoAlOtroLado(hueco, limites) : undefined,
+        },
         ocupado,
         limites,
         probar,
@@ -811,6 +909,12 @@ export class Repartidor {
           subtree: true,
         });
     }
+    /*
+     * Y los carteles al encenderse y apagarse: el del cinturón se enciende al
+     * despegar y al bajar, con el subtítulo ya puesto donde caerá.
+     */
+    for (const el of this.raiz.querySelectorAll(LO_QUE_NO_SE_TAPA))
+      this.observador.observe(el, { attributes: true, attributeFilter: ["hidden"] });
     addEventListener("resize", this.alCambiarDeTamano);
     document.addEventListener("animationend", this.alEntrar);
     this.pedir(true);
@@ -890,6 +994,7 @@ export class Repartidor {
       const cls = el.className.replace(ESPERA, "").replace(RECOGIDA, "");
       partes.push(`${el.hidden ? 0 : 1}${cls}${d.cuentaSola ? "" : (el.textContent ?? "")}`);
     }
+    for (const el of this.raiz.querySelectorAll<HTMLElement>(LO_QUE_NO_SE_TAPA)) partes.push(el.hidden ? "0" : "1");
     return partes.join("|");
   }
 }

@@ -290,6 +290,13 @@ par, con la vuelta que da el aire en el borde del núcleo (`torbellinosDelAvion`
 Por las dos corren rayitas, que son aire: se van hacia atrás a la velocidad del avión y, en el torbellino, giran lo
 que gira el aire. Las dos mallas están hechas una vez y las dobla el sombreador; cuatro dibujos.
 
+Y **las dos semialas** (`src/world/semialas-de-las-gafas.ts`; ADR 0039, enmienda H306), en todos los peldaños con
+gafas: cada semiala pintada encima del ala, siguiendo la planta del modelo, con los colores de la cuña sobre su propio
+ángulo —ámbar `#ffb02e`, rojo `#ff3b30`, los de la cabina—, translúcida para que se vea qué ala es; verde no se pinta,
+así que lejos de la pérdida no hay nada. La que ha pasado su pérdida, rayada con franjas de tinta de la raíz a la punta.
+El par de alabeo de esa pérdida, una flecha curva celeste alrededor del fuselaje, de frente desde detrás, que baja hacia
+el ala que cae. Desde Taguató, el ángulo de cada semiala encima de ella, en su color y con el contorno de tinta.
+
 **El panel: la concha** (`src/ui/concha.ts`). Todos los paneles tienen la misma anatomía, para que aprender uno sea
 aprenderlos todos: cabecera con **el mismo dibujo del botón que la abre** (28 px, en `--ocre-tinta`) y el título (19
 px); cuerpo, que es lo único que rueda; y la fila de acciones abajo a la derecha, con la principal la última, que es
@@ -447,7 +454,10 @@ mismo. Lo miran `npm run acceso` y `npm run carteles` (`OGA_SOLO=ejes`) con mand
   prioridad —el aviso, la lámpara, la tarjeta de la orden, el subtítulo, el tutor y la radio—**: primero la estrecha en
   el tramo libre de su fila, sin bajar de la mitad de su hueco; luego la prueba en el sitio de una que va detrás o
   debajo de lo ya puesto; y si no cabe en ninguno, **espera** (`.lee-espera`, escondida sin dejar su sitio), como en un
-  avión: uno a la vez y por orden, y lo que espera no se pierde. El aviso no espera nunca, **ni la lámpara**, que es
+  avión: uno a la vez y por orden, y lo que espera no se pierde. **Lo que está encendido cuenta aunque la hoja lo deje
+  fuera de la pantalla** (H308): fuera no se lee, y la pantalla es un sitio más donde no cabe; contado solo lo que se
+  veía, la lámpara de pie en 500 × 800 caía debajo del borde y nadie la movía. El aviso no espera nunca, **ni la
+  lámpara**, que es
   seguridad (H28g): si hacia donde crece no cabe, busca fila al otro lado; si aun así no, se recoge a su dibujo —la luz
   y la fila de aviones—, como la tarjeta de la orden; y con la pantalla en grande del teléfono, la pantalla le cede lo
   que ella mide (`LO_QUE_CEDE`), como le cede una fila al aviso. **La radio, que vive en la barra, no se estrecha ni
@@ -455,7 +465,9 @@ mismo. Lo miran `npm run acceso` y `npm run carteles` (`OGA_SOLO=ejes`) con mand
   cuando cambia algo de lo que se lee o de lo que se toca, no en cada fotograma, y lo que mira en cada uno no obliga a
   maquetar (ni `innerWidth`). **Un solape nuevo se arregla ahí, no con otra variable**:
   una variable de la hoja dice dónde prefiere ir una pieza, nunca de qué se aparta. Y lo que se añada que se toque y no
-  sea un botón lleva `data-tocable`, y entra solo en la cuenta. **Desde el asiento, lo que el avión enseña cuenta como
+  sea un botón lleva `data-tocable`, y entra solo en la cuenta. **Un cartel tampoco se tapa** (H311): el del cinturón no
+  se toca, pero se lee y no se mueve ni espera, así que lleva `data-no-se-tapa` y cuenta como lo que se toca
+  (`LO_QUE_NO_SE_TAPA`); sin eso, de pie en 600 × 900 el subtítulo se le ponía encima de media. **Desde el asiento, lo que el avión enseña cuenta como
   lo que se toca** (H31a): la brújula del parabrisas cuelga en lo más alto, que es donde va lo que se lee del HUD, y el
   juego dice dos veces por segundo dónde cae su caja en la pantalla, vista con la cámara de ahora y con la cabeza
   girada si lo está (`Game.dondeCaeLaBrujula`, `Hud.ponerLaBrujula`). Y **la tarjeta de la orden, antes de recogerse a
@@ -478,8 +490,11 @@ mismo. Lo miran `npm run acceso` y `npm run carteles` (`OGA_SOLO=ejes`) con mand
   pastillas y 50 % para lo redondo.
 - **El texto ocupa su caja**: nunca `max-width` en `ch` ni en px para un párrafo. Si una frase no puede crecer, se
   acota la caja y la frase ocupa lo que ella deje: el tutor en pantalla baja no pasa de un tercio de la pantalla
-  (`34vw`); la radio parte de 18 em en la fila de la barra, crece hasta llenar el hueco y se para donde acaba la frase
-  (`max-width: max-content`); y los porqués del parte van al ancho de la tarjeta, como los partes de arriba.
+  (`34vw`); la radio va **detrás de todos los botones de la barra** (`order`, H314), parte de 18 em en la última fila
+  —o abre una suya—, crece hasta llenar el hueco y se para donde acaba la frase (`max-width: max-content`), así que
+  ningún botón cambia de fila por ella (los de su fila, que va centrada, se corren lo que ella ocupa) y una frase
+  larga va en pocas líneas anchas y no en una columna de doce (en el teléfono, en una línea y en su sitio, delante de
+  los cuatro puntos); y los porqués del parte van al ancho de la tarjeta, como los partes de arriba.
 - **Lo que lleva texto no se centra con `left: 50%` y `translate`**: así el navegador le da para maquetar el ancho
   que queda a la derecha de `left`, media pantalla, y la frase se parte a medio ancho aunque sobre sitio. Se ponen los
   dos bordes, `width: fit-content` y `margin-inline: auto`, que lo centran entre ellos sin quitarle ancho; y los
@@ -593,9 +608,9 @@ nada.
 - **El tacto mide 48 px** (`--tacto`, por la escala del ajuste de tamaño). **Con el dedo, nada que se toque por debajo
   de 44 × 44 px de pantalla**: en pantallas bajas el HUD se dibuja reducido, y ahí el tacto se divide por la escala
   (`--yema: calc(44px / var(--escala))`), porque el dedo no encoge con la pantalla. Lo mide `npm run carteles`
-  (`scripts/verificar-carteles.mjs`) en once pantallas —565 × 641, 900 × 600, 400 × 780, 1280 × 800 (con y sin
-  dedo), 1024 × 600, 915 × 412, 800 × 360, 780 × 360, 864 × 330 y la ventana de pie de 600 × 900 con ratón, que es la
-  única sin dedo por debajo de 850 de ancho (H298)— y dos juegos: un reactor en Tenerife Norte en
+  (`scripts/verificar-carteles.mjs`) en trece pantallas —565 × 641, 900 × 600, 400 × 780, 1280 × 800 (con y sin
+  dedo), 1024 × 600, 915 × 412, 800 × 360, 780 × 360, 864 × 330 y las ventanas de pie de 680 × 960, 600 × 900 y
+  500 × 800 con ratón, las únicas sin dedo por debajo de 850 de ancho (H298, H307, H311)— y dos juegos: un reactor en Tenerife Norte en
   Taguato, que lleva la columna de mandos más larga, y la avioneta en Pettirossi en Guyrami, que lleva el rincón más
   alto. El peor caso real es el teléfono pequeño que llega a Paraguay: 780 × 360 con la pantalla completa, 330 de alto
   con la barra del navegador.
@@ -604,6 +619,11 @@ nada.
   va abajo en el centro.
 - **Los cortes son de alto**, que es lo que falta en un teléfono tumbado: a 640, 560, 460 y 400 px el HUD entero se
   dibuja a 0,86, 0,78, 0,70 y 0,60. Un solo reparto a escala y no un segundo diseño. Los mandos de pulgar no escalan.
+  **Y uno de ancho, de pie y con ratón**: por debajo de 600 de ancho, a 0,8 (ADR 0030, H307), y de 600 a 699, a 0,95
+  (H309). De pie lo que falta es ancho, y una ventana de 500 × 800 es así para el HUD una de 625 × 1.000. Con la radio
+  partiendo la barra y el aviso debajo, en 600 × 900 la columna de mandos ya no cabía encima del cuadro: a 0,95 es una
+  de 632 × 947. Sin dedo no hay yema que guardar. Donde no hay `zoom` (Firefox 98), de 600 a 699 se dibuja igual de
+  pequeño con `transform` (H311), y lo mira `npm run firefox-98-de-pie`; por debajo de 600 se queda a 1.
 - **El teléfono apaisado** es `(pointer: coarse) and (orientation: landscape) and (max-height: 500px)`
   (`src/ui/telefono.ts`): el cuadro pasa a cuatro losas y los botones de la barra de arriba se recogen en un menú que
   se abre con un botón y sale en rejilla encima del vuelo, con botones más grandes.
@@ -636,10 +656,16 @@ nada.
   alto por su proporción siempre pasa del ancho. Lo que vivía a su lado sube (ADR 0030, H301): **el volumen, tumbado
   encima del cuadro a la izquierda**, con el tutor una fila por encima; **el aviso, arriba, en el sitio de la tarjeta
   de la orden**, que espera mientras dura; y **la columna de mandos en filas** —arriba el gas y el destino, debajo el
-  freno y los botones redondos—, que en una de fondo bajaba hasta detrás de las esferas. Desde el asiento, con la
+  freno y los botones redondos—, que en una de fondo bajaba hasta detrás de las esferas. **Y la columna sabe dónde
+  empieza el cuadro** (H309): cuelga de lo que tiene encima, que crece con lo que se lee —la radio parte la barra, el
+  cronómetro de la estima alarga el rincón—, y baja como mucho hasta acabar encima del asa y dentro de la pantalla
+  (`--columna-tope`, que mide `escribirRincon`); lo que ya no cabe encima lo aparta el reparto. Desde el asiento, con la
   brújula del parabrisas, la columna va del ancho de su tarjeta más ancha para no llegar al centro, que es donde
   cuelga.
-- **De pie, con el dedo, no se vuela**: los mandos se esconden y el juego pide girar el teléfono con un dibujo.
+- **De pie, con el dedo, no se vuela**: los mandos se esconden y el juego pide girar el teléfono con un dibujo. La
+  barra de arriba, la columna de la pausa y la vuelta y el tiempo tampoco asoman por debajo del cartel (H307):
+  encajonada entre las franjas de los pulgares, la barra bajaba en columna por el medio de la pantalla, que desde el
+  asiento es el parabrisas, y con el tiempo tapaba la brújula de la avioneta.
   **Salvo de pasaje**, que no se pilota: ahí de pie sale todo lo de tumbado, colocado para una pantalla alta
   («El pasaje, de pie» en `src/style.css`). Arriba la columna de la pausa a la izquierda y los cuatro puntos con el
   volumen a la derecha; debajo, la tarjeta de quien habla de lado a lado; la lámina, en el tercio de abajo, de todo
