@@ -10,7 +10,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { huecosDeAviso, placaDeMatricula, Tablero } from "./tablero";
+import { huecosDeAviso, loQueDaElGps, placaDeMatricula, Tablero } from "./tablero";
 import { retratoDe } from "./retratos";
 import { matriculaDe } from "../flight/matricula";
 import { hayQueMoverElTrozo, marcasDeAltitud, POR_PIE } from "./cristal";
@@ -406,5 +406,36 @@ describe("la cinta de altitud, grabada a trozos", () => {
     expect(marcasDeAltitud(20000, ALTO).match(/<line/g)!.length).toBeLessThan(
       40,
     );
+  });
+});
+
+/*
+ * **Sin GPS, sin velocidad sobre el suelo** (ADR 0037, enmienda H319). «Rumbo
+ * y reloj» y «El Chaco a estima» escondían el plano y la aguja de casa, y el
+ * cuadro seguía escribiendo «GS 168»: velocidad por minutos es lo andado, y
+ * con eso la estima no es estima. Un avión de esferas sin GPS ni DME no la
+ * tiene. Vuelve con el GPS.
+ */
+describe("lo que el cuadro sabe por el GPS", () => {
+  const volando = {
+    sobreElSuelo: 168.4,
+    viento: { desde: 10, nudos: 8 },
+    objetivo: { distancia: 9260, rumbo: 0 },
+    rodaje: null,
+  };
+  const rodando = { ...volando, sobreElSuelo: 12, rodaje: { nudos: 12, escala: 30, toca: 15, rapido: false } };
+
+  it("con GPS, la GS, el viento y las millas; y rodando, su barra", () => {
+    expect(loQueDaElGps(volando)).toEqual({ gs: "GS 168", viento: "010/8", distancia: "5.0 NM", rodaje: null });
+    expect(loQueDaElGps(rodando).rodaje).toEqual(rodando.rodaje);
+  });
+
+  it("sin GPS, nada de eso: ni volando ni rodando", () => {
+    for (const d of [volando, rodando])
+      expect(loQueDaElGps({ ...d, sinGps: true })).toEqual({ gs: "", viento: "", distancia: "", rodaje: null });
+  });
+
+  it("y vuelve con el GPS", () => {
+    expect(loQueDaElGps({ ...volando, sinGps: false }).gs).toBe("GS 168");
   });
 });
