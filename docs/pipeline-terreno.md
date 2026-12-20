@@ -181,3 +181,36 @@ pista oscura en su franja clara. Lo que el desierto añadió:
   y se leían como cinco pistas.
 - **Los árboles, solo donde hay agua debajo**: en el uadi y en el borde de la
   hoya, en fila.
+
+### El glaciar Ro'yrupa, el tercero
+
+Por la misma puerta (`src/world/glaciar-inventado.ts`), y con la cordillera
+seria dentro, porque un glaciar de valle no existe sin la cordillera que lo
+alimenta. Lo que añadió:
+
+- **Un inventado puede necesitar otro cielo.** A veinticinco grados sur no hay
+  glaciares de valle, así que este vive a cincuenta y cuatro y medio, bajo el
+  cielo de la cordillera Darwin: `cielo` en el escenario, que `sitioDelCielo`
+  lee antes que el de Asunción, y con él la declinación del sitio, que allí es
+  este y se resta. Ver el ADR 0038, enmienda H312.
+- **Las piezas se recortan unas a otras.** La cordillera —aristas, horns y el
+  hombro entre ellas— se dibuja primero; los circos y el valle en U la
+  recortan con un mínimo; el hielo, las morrenas y el sandur se ponen encima
+  con un máximo. Así el borde de la lengua sale donde su superficie corta la
+  pared, que es donde está en uno de verdad.
+- **Un horn tiene que levantarse sobre sus aristas**, trescientos metros o más.
+  Con las aristas a su altura se lee como un bulto de la cresta.
+- **El hielo se queda en su cuenca**: con el hombro bajo, el hielo de arriba
+  se derramaba por encima y salía un campo de hielo de cinco kilómetros en vez
+  de un circo.
+- **La nieve no es blanca, y no es la misma en todas las caras**: la paleta
+  la deja por debajo del blanco para que se lea la forma, y la línea de nieve
+  baja en las caras que no ven el sol, que en este hemisferio son las del sur.
+- **La cuesta sin tope.** La del terreno se satura a los treinta y dos grados,
+  que en una llanura basta; en una cordillera hay que distinguir la ladera que
+  sujeta la nieve de la pared que no, y el glaciar la pide sin tope.
+- **Los árboles con la misma cuenta que el color**: la lenga, por debajo de su
+  límite y fuera del hielo, de las morrenas y del suelo que el hielo acaba de
+  dejar. La línea de recorte entre el bosque y la roca pelada es lo que dice
+  desde lejos hasta dónde llegó el glaciar.
+

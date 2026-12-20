@@ -45,6 +45,8 @@ const TODOS = [
   ["isla-yvyty", "jaz-20"],
   // Y el desierto: la pista en el reg con el escarpe de la meseta a dos kilómetros y pico.
   ["desierto-yvykuity", "jaz-20"],
+  // Y el glaciar: la pista en el sandur de un valle en U, con paredes de mil metros a kilómetro y medio.
+  ["glaciar-royrupa", "jaz-20"],
 ];
 
 /**
