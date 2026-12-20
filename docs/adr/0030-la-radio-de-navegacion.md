@@ -4322,6 +4322,23 @@ ha tocado.
 
 `npm run firefox-98-de-pie`, sobre la misma copia: **15 de 15**.
 
+**Arreglado en H316.** Medido con una copia de la comprobación que dice dónde
+queda la tarjeta y qué pisa: en el teléfono el rincón cuelga de la izquierda
+y heredaba la fila al revés del rincón de la derecha, así que el cronómetro
+de la estima se quedaba la esquina (62–217 × 10–93) y empujaba la tarjeta a
+223–270, encima del cinturón de la barra (227–271), que con la radio empieza
+en 177. Ya en su dibujo no se podía recoger más, y para correrse tenía el
+piloto automático a un lado y la baliza al otro: esperaba con la esquina
+vacía, que el cronómetro también esperaba sin dejar su sitio. Ahora el
+rincón colgado de la izquierda —el del teléfono y el de cabina por debajo de
+640 de alto— va en fila desde la tarjeta, los dibujos a su lado como antes y
+el cronómetro detrás: la tarjeta queda en 62–109, y si alguien espera, es el
+cronómetro. En los cuatro teléfonos, con los dos juegos, **468 de 468**. Y
+`carteles` entero, con `OGA_FOTOS`, la GPU y en el puerto 5694 sobre una
+copia fija: **1.822 de 1.823**; el rojo, «sin errores» en 864 × 330, un
+módulo que no bajó al cargar (`game.ts`), con las otras de esa pantalla en
+verde, y repetida, 60 de 60.
+
 ### Las pruebas
 
 `reparto.test.ts`, `medidas-del-hud.test.ts` (que saca de la hoja quién lee

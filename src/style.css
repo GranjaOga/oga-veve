@@ -5097,6 +5097,26 @@ button.motor__tecla::after {
   }
 
   /*
+   * **Y colgado de la izquierda, la fila empieza en la tarjeta** (ADR 0030,
+   * enmienda H315, la línea de H316). Al revés es para el rincón de la
+   * derecha: la fila sale de su esquina hacia el centro, y lo de detrás de la
+   * tarjeta —el cronómetro de la estima— queda más adentro. En cabina el rincón cuelga de la
+   * izquierda, y al revés el cronómetro se quedaba la esquina y empujaba la
+   * tarjeta hacia el centro lo que él mide; esperando, también, que espera
+   * sin dejar su sitio. Así que aquí la fila va al derecho, con la tarjeta la
+   * primera y los dibujos a su lado, como antes, y el cronómetro el último. En
+   * el teléfono, lo mismo para el rincón de la fila de arriba: ver «Los
+   * pictogramas, en una tira».
+   */
+  .hud.hud--cabina .rincon {
+    flex-direction: row;
+  }
+
+  .hud.hud--cabina .rincon .senal {
+    order: -1;
+  }
+
+  /*
    * Y el tutor, un poco a la izquierda del centro. A la derecha van el rincón
    * y la columna de mandos, y en esta altura la tarjeta de aviso ancha le
    * llega hasta la mitad de la pantalla: medido en 915 × 412, cuarenta
@@ -19203,6 +19223,24 @@ oksigenia-access-panel::part(trigger):focus-visible {
     top: var(--borde-arriba);
     left: calc(var(--borde-izq) + var(--tacto) + 14px);
     right: auto;
+    /*
+     * **Y en fila desde la izquierda, con la tarjeta la primera** (ADR 0030,
+     * enmienda H315, la línea de H316). Heredaba la fila al revés del rincón de la derecha, que
+     * ponía la orden delante de los dibujos, y también ponía delante de la
+     * orden el cronómetro de la estima: se quedaba la esquina y empujaba la
+     * tarjeta 161 píxeles hacia el centro, encima de los botones de la barra.
+     * Con la radio hablando, la barra empieza en 177 y la tarjeta, ya en su
+     * dibujo, caía sobre el cinturón; no tenía al lado sitio donde correrse
+     * y esperaba, aunque el cronómetro también esperaba y la esquina estaba
+     * vacía. La tarjeta manda más que el cronómetro (`ui/reparto.ts`), y la
+     * fila no lo puede decir al revés: el cronómetro va detrás, y si no le
+     * queda sitio, espera él.
+     */
+    flex-direction: row;
+  }
+
+  .hud .rincon .senal {
+    order: -1;
   }
 
   .hud .pictos {
