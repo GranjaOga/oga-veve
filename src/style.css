@@ -12053,6 +12053,15 @@ button.motor__tecla::after {
 }
 
 /* A cero, el disco vacío y el aro en ocre: mirá abajo. */
+/*
+ * Por debajo de Taguató, el disco solo: los números entran en la escalera en
+ * el tercer peldaño (`flight/escalera.ts`), y el disco que se vacía se lee
+ * sin leer. El rumbo, abajo, lo lleva la marca de la brújula.
+ */
+.cronometro--sin-cifras .cronometro__cifras {
+  display: none;
+}
+
 .cronometro--cero .cronometro__aro {
   stroke: var(--ocre);
   stroke-width: 3;

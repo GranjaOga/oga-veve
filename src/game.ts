@@ -1334,6 +1334,7 @@ import {
   type ResultadoDeLaEstima,
   type SucesoDeLaEstima,
 } from "./flight/estima";
+import { EstimaDeLaMision, type SucesoDeLaEstimaDeLaMision } from "./missions/a-estima";
 import { Brujula } from "./flight/brujula";
 import {
   ALTURA_DE_LA_BRUJULA,
@@ -6397,6 +6398,13 @@ export class Game {
   private frio: FrioDeLaNevera | null = null;
   /** Cuándo empezó la misión de la nevera, en el reloj del juego: su frío corre desde ahí. */
   private neveraDesde = 0;
+  /**
+   * **La estima de una misión a estima**, con su plan, cuando el destino ya
+   * está montado: sin él no hay recta ni tiempo. Ver `llevarLaEstimaDeLaMision`.
+   */
+  private estimaDeLaMision: EstimaDeLaMision | null = null;
+  /** Si la estima de la misión tiene el GPS escondido: lo que se apagó, se devuelve. */
+  private gpsDeLaMisionApagado = false;
   /**
    * **Quien dibuja la gente que sube y baja** en las esperas de una misión.
    * Las figuras, desde el constructor; sin ellas, la espera funciona igual.
@@ -12038,6 +12046,7 @@ export class Game {
     this.missions.start(mision);
     this.empezarLaCarga();
     this.ponerLaNiebla();
+    this.empezarLaEstimaDeLaMision();
     this.ponerALaGente();
     this.hud.setMissionProgress(this.missions.progress);
     this.contarLaMision();
@@ -12089,13 +12098,15 @@ export class Game {
    * La tripulación sale por la boca de la torre, que es la que suena por los
    * auriculares; la voz la pone la clave. Ver `docs/voces/LEEME.md`.
    */
-  private decirDeLaMision(dicho: DichoDeLaMision | undefined): void {
+  private decirDeLaMision(dicho: DichoDeLaMision | undefined, delante = ""): void {
     if (!dicho) return;
     const enCabina = !laInstructoraLoExplica(this.tier.avisos);
     const clave = enCabina ? dicho.tripulacion : dicho.instructora;
     if (dicho.dibujo) {
       const rotulo = !enCabina && clave && dicho.corta ? this.rotulo(clave, dicho.corta) : "";
-      this.hud.senal.mostrar(dicho.dibujo, rotulo, null, { segundos: 7 });
+      // `delante`, lo que se escribe antes de la frase: «A 5,4 km», donde quedó el destino a estima.
+      const texto = [delante, rotulo].filter(Boolean).join(". ");
+      this.hud.senal.mostrar(dicho.dibujo, texto, null, { segundos: delante ? 12 : 7 });
     }
     if (!clave) return;
     const texto = t(clave);
@@ -17170,6 +17181,7 @@ export class Game {
       this.missions.start(this.missions.active);
       this.empezarLaCarga();
       this.ponerLaNiebla();
+      this.empezarLaEstimaDeLaMision();
       this.hud.setMissionProgress(this.missions.progress);
       this.contarLaMision();
       this.updateMissionMarker();
@@ -46568,6 +46580,13 @@ export class Game {
         distancia: 20000,
       };
     }
+    /*
+     * **Y a estima, el rumbo del plan**: la marca de la brújula se va al
+     * número del cronómetro, que es lo que un piloto pone en el direccional.
+     * Lejos, como el norte: sin GPS no hay distancia que enseñar.
+     */
+    const plan = this.estimaDeLaMision?.sinGps ? this.estimaDeLaMision.plan : null;
+    if (plan) return { rumbo: plan.rumbo, distancia: 20000 };
     const donde = this.sitioDeLaMision;
     if (!donde) return null;
     const p = this.flight.state.position;
@@ -48740,6 +48759,7 @@ export class Game {
       this.missions.abandon();
       this.empezarLaCarga();
       this.ponerLaNiebla();
+      this.empezarLaEstimaDeLaMision();
       this.ponerALaGente();
       this.hud.setMissionProgress(null);
       this.hud.flash(t("mission.none"), 3);
@@ -48748,6 +48768,7 @@ export class Game {
       this.missions.start(mission);
       this.empezarLaCarga();
       this.ponerLaNiebla();
+      this.empezarLaEstimaDeLaMision();
       this.ponerALaGente();
       this.hud.setMissionProgress(this.missions.progress);
       this.hud.flash(t("mission.started", { name: t(mission.nameKey) }), 4);
@@ -48787,6 +48808,7 @@ export class Game {
   private advanceMission(dt: number): void {
     if (!this.missions.active) return;
     this.llevarLaCarga(dt);
+    this.llevarLaEstimaDeLaMision(dt);
     // El que había antes de mirar: si era un mirador y se cumple, es la foto.
     const antes = this.missions.current;
     const event = this.missions.update(this.flight.state, {
@@ -48918,6 +48940,141 @@ export class Game {
     this.apuntarCanto(`misión: ${m.destino ?? "destino"} cerrado, a ${m.alterno}`);
     const parte = m.niebla ? leerMetar(m.niebla.metar) : null;
     if (parte && m.destino) this.ponerTiempoDe(m.destino, parte);
+  }
+
+  /**
+   * **La estima de la misión, como sale**: ninguna hasta que su destino esté
+   * montado, que es cuando hay plan. Y si la de antes tenía el GPS escondido,
+   * se devuelve: dejar una misión a estima no deja el plano a ciegas. Se
+   * llama donde empieza la carga.
+   */
+  private empezarLaEstimaDeLaMision(): void {
+    this.estimaDeLaMision = null;
+    if (!this.gpsDeLaMisionApagado) return;
+    this.gpsDeLaMisionApagado = false;
+    this.hud.mapa.ponerSinGps(null);
+    this.hud.ponerSinGps(false);
+    this.hud.mapa.ponerEstela(() => this.libreta.traza);
+    this.hud.cronometro.poner(null);
+    this.updateMissionMarker();
+  }
+
+  /**
+   * **El plan de la estima de la misión**: encima del campo, el rumbo
+   * corregido por el viento que sopla y el tiempo hasta el destino, con la
+   * cuenta de «Rumbo y reloj» (`colocacionDeLaEstima`) y la verdadera de la
+   * tabla **a la altura de crucero del plan de vuelo**, que es a la que se
+   * cruza; sin plan todavía, a la de la estima. Sin el destino montado, nada.
+   */
+  private planDeLaEstimaDeLaMision(): ColocacionDeLaEstima | null {
+    const m = this.missions.active;
+    if (!m?.destino) return null;
+    const campo = this.campoPorId(m.destino);
+    if (!campo) return null;
+    const agua = this.scenario.waterLevel ?? 0;
+    const plan = {
+      destino: { x: campo.x, z: campo.z },
+      campo: { x: 0, z: 0 },
+      viento: vientoComoVector(this.scenario.meteo ?? TIEMPO_DE_CASA),
+      declinacion: this.scenario.magneticVariation ?? 0,
+      suelo: (x: number, z: number) => Math.max(agua, this.terrain.sampleHeight(x, z)),
+      cotaDeLaPista: this.terrain.runwayElevation,
+    };
+    const alto = colocacionDeLaEstima({ ...plan, velocidad: this.aircraft.cruiseSpeed }).alto;
+    const crucero =
+      this.navegacion.cruceroPlaneado > 0 ? this.navegacion.cruceroPlaneado : this.terrain.runwayElevation + alto;
+    return colocacionDeLaEstima({ ...plan, velocidad: this.laDeLaTabla(crucero) });
+  }
+
+  /**
+   * **Un paso de la misión a estima**: el cronómetro, el plano sin el avión,
+   * la tarjeta de casa sin aguja y la marca de la brújula en el rumbo del
+   * plan, hasta que se ve la referencia; entonces, dónde quedó el destino, y
+   * el GPS de vuelta. Ver `missions/a-estima.ts`.
+   */
+  private llevarLaEstimaDeLaMision(dt: number): void {
+    const mision = this.missions.active;
+    const a = mision?.aEstima;
+    if (!mision || !a) return;
+    if (!this.estimaDeLaMision) {
+      const plan = this.planDeLaEstimaDeLaMision();
+      if (!plan) return;
+      this.estimaDeLaMision = new EstimaDeLaMision(plan, a);
+      if (import.meta.env.DEV)
+        this.apuntarCanto(
+          `estima de la misión: HDG ${plan.rumboMagnetico}, ${(plan.tiempo / 60).toFixed(1)} min, ${(plan.lejos / 1000).toFixed(1)} km`,
+        );
+    }
+    const e = this.estimaDeLaMision;
+    const s = this.flight.state;
+    const sucesos = e.paso(
+      {
+        x: s.position.x,
+        z: s.position.z,
+        rumbo: vuelta((s.heading * 180) / Math.PI),
+        enElAire: !s.onGround && s.heightAboveGround > 15,
+      },
+      dt,
+      this.missions.finished,
+    );
+    const sin = e.sinGps;
+    if (sin || this.gpsDeLaMisionApagado) {
+      this.hud.mapa.ponerSinGps(sin ? { x: e.plan.x, z: e.plan.z } : null);
+      this.hud.ponerSinGps(sin);
+      this.hud.mapa.ponerEstela(sin ? null : () => this.libreta.traza);
+    }
+    if (sin !== this.gpsDeLaMisionApagado) {
+      this.gpsDeLaMisionApagado = sin;
+      this.updateMissionMarker();
+    }
+    // El cronómetro, mientras dura la estima: con el río a la vista ya no hace falta.
+    this.hud.cronometro.poner(
+      sin
+        ? {
+            rumbo: e.plan.rumboMagnetico,
+            queda: e.queda,
+            total: e.plan.tiempo,
+            destino: this.nombreDelDestinoDeLaMision(mision.destino),
+            sinCifras: !canalesDe(this.tier.avisos).cifra,
+          }
+        : null,
+    );
+    for (const suceso of sucesos) this.atenderALaEstimaDeLaMision(suceso);
+  }
+
+  /** El nombre corto del campo donde acaba la misión: «Concepción». */
+  private nombreDelDestinoDeLaMision(id: string | undefined): string {
+    const campo = id ? this.campoPorId(id) : null;
+    return campo ? nombreCorto(t(campo.escenario.nameKey as never)) || campo.id : "";
+  }
+
+  private atenderALaEstimaDeLaMision(suceso: SucesoDeLaEstimaDeLaMision): void {
+    if (import.meta.env.DEV)
+      this.loDeLaMision.push({
+        que: `estima:${suceso.que}${suceso.que === "referencia" ? `:${suceso.donde}:${Math.round(suceso.distancia)}:${Math.round(suceso.lateral)}` : ""}`,
+        quien: "estima",
+        cuando: Math.round(this.relojDelJuego * 10) / 10,
+      });
+    // Arrancar lo dice el objetivo de aterrizar, al despegar; el cero lo dicen el disco y el aro.
+    if (suceso.que !== "referencia") return;
+    const dice = this.missions.active?.aEstima?.dice;
+    if (!dice) return;
+    const dibujo: DibujoDeSenal =
+      suceso.donde === "debajo"
+        ? "estima-debajo"
+        : suceso.donde === "derecha"
+          ? "estima-a-la-derecha"
+          : suceso.donde === "izquierda"
+            ? "estima-a-la-izquierda"
+            : suceso.donde === "delante"
+              ? "estima-delante"
+              : "estima-detras";
+    // Lo lejos que quedó, escrito desde Taguató, como al acabar «Rumbo y reloj».
+    const lejos =
+      suceso.donde !== "debajo" && canalesDe(this.tier.avisos).cifra
+        ? t("ejercicio.estima.lejos", this.distanciaDeLaEstima(suceso.distancia))
+        : "";
+    this.decirDeLaMision({ ...dice, dibujo }, lejos);
   }
 
   /**
@@ -49131,6 +49288,8 @@ export class Game {
     const mision = this.missions.active;
     const objetivo = this.missions.current;
     if (!mision || !objetivo) return null;
+    // A estima no hay señal del objetivo, ni aguja, ni distancia: es la lección. Ver `llevarLaEstimaDeLaMision`.
+    if (mision.aEstima && (this.estimaDeLaMision?.sinGps ?? true)) return null;
     return this.aircraft.helicoptero
       ? sitioPorDelante(mision.objectives, this.missions.progress.done)
       : objectiveTarget(objetivo);

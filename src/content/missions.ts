@@ -783,6 +783,146 @@ export const SANGRE_A_CONCEPCION: Mission = {
 };
 
 /*
+ * ## El Chaco a estima: de Mariscal Estigarribia a Concepción
+ *
+ * La cuarta del issue #29, «sin referencias: solo rumbo y cronómetro», y la
+ * estima de «Rumbo y reloj» (ADR 0031, enmienda H26n) llevada de un pueblo a
+ * setenta kilómetros a un vuelo de verdad: **trescientos sesenta kilómetros
+ * de Chaco con un rumbo y un reloj**, hasta que el río Paraguay dice dónde se
+ * está.
+ *
+ * **Por qué a Concepción y no a Bahía Negra.** El issue la ponía de Mariscal
+ * Estigarribia a Bahía Negra, y Bahía Negra no es un campo del juego. Lo que
+ * hace la misión es cruzar el Chaco sin nada que reconocer y acabar en el río,
+ * y eso lo cumple Concepción igual: Bahía Negra está a 322 km al estenordeste,
+ * en la orilla del Paraguay; Concepción, a **362 km a 115° verdaderos**, en la
+ * otra orilla del mismo río, que la recta cruza a dos kilómetros y medio de
+ * la pista. Es un campo del juego desde el que vuela el transporte militar al
+ * norte (ver `CONCEPCION` en `world/scenarios.ts`).
+ *
+ * **Lo que se ve por el camino**, medido sobre los datos del juego: la recta
+ * pasa a 4,3 km de Filadelfia a los 69 km —la colonia que la ortofoto pinta
+ * en cuadrícula, sin modelo ni ciudad— y después, doscientos ochenta
+ * kilómetros de espinal y palmar sin un río, una loma ni una carretera que
+ * lleve: la ruta de Pozo Colorado a Concepción corre setenta kilómetros al
+ * sur de la recta y solo se le junta al llegar. El relieve no ayuda: el lejano
+ * del Chaco es una mesa. **El río Paraguay es lo primero de verdad.**
+ *
+ * **Sin GPS a la vista mientras dura**: el plano no pinta el avión, la tarjeta
+ * de casa va sin aguja ni distancia y no hay señal del objetivo, como en el
+ * ejercicio. El cronómetro lleva el plan —el rumbo corregido por el viento que
+ * sopla, con la misma cuenta, y el tiempo— y la brújula, la marca en ese
+ * rumbo. El reloj arranca al despegar, encima del campo, el único punto que
+ * se sabe dónde está. Al ver el río —a tres kilómetros de su orilla— se dice
+ * dónde quedó Concepción mirada desde el morro, con el dibujo de la estima, y
+ * el plano vuelve a saber dónde está el avión. Ver `missions/a-estima.ts`.
+ *
+ * **El río es la línea de Natural Earth que dibuja el plano** (`ui/rios.ts`),
+ * del 22,9 al 23,9 sur, llevada al mundo de Estigarribia con la proyección de
+ * `world/entre-aerodromos.ts`: ciento quince kilómetros de orilla, que con el
+ * viento del sitio sin corregir —veinticuatro kilómetros de deriva con la
+ * avioneta— se cruza igual. Lo comprueba `el-chaco-a-estima.test.ts`.
+ *
+ * **Los aviones, por su alcance y su sitio**: los de esferas, que son los de
+ * la estima, que caben en los 1.862 m de Concepción y llevan el plan entero
+ * en el depósito —el tramo, los 200 km del alternativo a Asunción, la
+ * maniobra y la reserva—: el JAZ 20 y el JAZ 40. El JAZ 25 no: el plan le pide
+ * más de lo que le cabe. Los demás no caben en Concepción.
+ *
+ * Se cumple aterrizando en Concepción, también tras una frustrada: el reloj
+ * no se vuelve a poner por irse al aire. Sin `gentle`: lo que se aprende es a
+ * llegar.
+ */
+
+/** El centro de la pista de Concepción, en el mundo de Mariscal Estigarribia. */
+export const CONCEPCION_DESDE_ESTIGARRIBIA: Sitio = { x: 327602, z: 155145, radius: 1100 };
+
+/**
+ * **El río Paraguay frente a Concepción**, en el mundo de Mariscal
+ * Estigarribia: los vértices de la línea de Natural Earth del plano entre el
+ * 22,9 y el 23,9 sur, de norte a sur.
+ */
+export const RIO_PARAGUAY_DESDE_ESTIGARRIBIA: readonly { readonly x: number; readonly z: number }[] = [
+  { x: 287768, z: 95572 },
+  { x: 287860, z: 96684 },
+  { x: 292641, z: 101688 },
+  { x: 293133, z: 104023 },
+  { x: 290832, z: 108360 },
+  { x: 296958, z: 112140 },
+  { x: 298568, z: 115476 },
+  { x: 306151, z: 117033 },
+  { x: 306959, z: 118367 },
+  { x: 307618, z: 124372 },
+  { x: 315775, z: 129709 },
+  { x: 322368, z: 137048 },
+  { x: 322132, z: 140050 },
+  { x: 319830, z: 144276 },
+  { x: 320725, z: 146944 },
+  { x: 324882, z: 151503 },
+  { x: 326046, z: 157730 },
+  { x: 324141, z: 163290 },
+  { x: 324993, z: 169851 },
+  { x: 327503, z: 174743 },
+  { x: 330338, z: 177857 },
+  { x: 337670, z: 181971 },
+  { x: 342731, z: 187419 },
+  { x: 342195, z: 189532 },
+  { x: 339924, z: 191089 },
+  { x: 342142, z: 194202 },
+  { x: 341031, z: 201875 },
+  { x: 336681, z: 206323 },
+  { x: 335529, z: 208658 },
+  { x: 336031, z: 209547 },
+  { x: 339712, z: 209881 },
+];
+
+export const EL_CHACO_A_ESTIMA: Mission = {
+  id: "el-chaco-a-estima",
+  nameKey: "mission.chaco.name",
+  scenario: "estigarribia",
+  destino: "concepcion",
+  aeronaves: ["jaz-20", "jaz-40"],
+  aEstima: {
+    referencia: RIO_PARAGUAY_DESDE_ESTIGARRIBIA,
+    // A tres kilómetros de la orilla el río está debajo y delante: no se confunde con nada.
+    alVerla: 3000,
+    dice: {
+      // El de siempre es Concepción delante; el juego pone el de dónde quedó de verdad.
+      dibujo: "estima-delante",
+      instructora: "mission.chaco.rio",
+      corta: "mission.chaco.rio.corta",
+      tripulacion: "mission.chaco.tripulacion.rio",
+    },
+  },
+  presenta: {
+    dibujo: "estima-rumbo",
+    instructora: "mission.chaco.presenta",
+    corta: "mission.chaco.presenta.corta",
+    tripulacion: "mission.chaco.tripulacion.presenta",
+  },
+  cierra: {
+    dibujo: "pista-de-hoy",
+    instructora: "mission.chaco.cierre",
+    corta: "mission.chaco.cierre.corta",
+    tripulacion: "mission.chaco.tripulacion.cierre",
+  },
+  objectives: [
+    { kind: "takeoff" },
+    {
+      kind: "land",
+      sitio: CONCEPCION_DESDE_ESTIGARRIBIA,
+      rotulo: "mision.chaco.concepcion",
+      dice: {
+        dibujo: "estima-rumbo",
+        instructora: "mission.chaco.rumbo",
+        corta: "mission.chaco.rumbo.corta",
+        tripulacion: "mission.chaco.tripulacion.rumbo",
+      },
+    },
+  ],
+};
+
+/*
  * ## Las misiones de mirador: los gigantes de agua y las misiones jesuíticas
  *
  * Dos del issue #29 que no tenían servicio, hechas con la mitad que pedía el
@@ -984,6 +1124,7 @@ export const MISSIONS: readonly Mission[] = [
   LA_NIEBLA,
   TRASLADO_A_ASUNCION,
   SANGRE_A_CONCEPCION,
+  EL_CHACO_A_ESTIMA,
   GIGANTES_DE_AGUA,
   MISIONES_JESUITICAS,
   SALIR_AL_MAR,
@@ -995,12 +1136,14 @@ export const MISSIONS: readonly Mission[] = [
 /**
  * Las misiones de un escenario que se pueden volar con esta aeronave: las que
  * no piden ninguna y las que piden esta. Sin aeronave, solo las primeras: el
- * hangar no ofrece la de Teno a una avioneta.
+ * hangar no ofrece la de Teno a una avioneta. Y las que dicen con qué aviones
+ * se vuelan, solo con ésos: «El Chaco a estima» no se ofrece a quien no llega.
  */
 export function missionsFor(scenarioId: string, aeronave?: string): readonly Mission[] {
   return MISSIONS.filter(
     (mission) =>
       mission.scenario === scenarioId &&
-      (mission.aeronave === undefined || mission.aeronave === aeronave),
+      (mission.aeronave === undefined || mission.aeronave === aeronave) &&
+      (mission.aeronaves === undefined || (aeronave !== undefined && mission.aeronaves.includes(aeronave))),
   );
 }
