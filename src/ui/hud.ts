@@ -2053,8 +2053,14 @@ export class Hud {
           pantalla de una voz —cada aviso hablado tiene el suyo, ver
           audio/voz.ts— y está por quien no oye o juega en silencio, que si no
           se perdería entero que hay alguien más ahí fuera.
+
+          En su fila, que no mide nada: cuelga debajo de los botones y no
+          estira la barra, de la que cuelgan el rincón y la columna de mandos
+          (ADR 0030, enmienda H315). Ver «.radio-fila» en la hoja.
         -->
-        <div class="radio" data-hud="radio" hidden role="status"></div>
+        <div class="radio-fila">
+          <div class="radio" data-hud="radio" hidden role="status"></div>
+        </div>
         <!--
           Botón de sonido. Es un botón de verdad y no un adorno: se pulsa con
           el dedo, se enfoca con el tabulador y dice su estado. Existe porque
