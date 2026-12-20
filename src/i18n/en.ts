@@ -306,22 +306,22 @@ export const EN: Dictionary = {
   "mision.cruzar.sur": "Land at Tenerife South",
   "mission.cruzar.presenta":
     "Today we cross to Tenerife South with a strong trade wind, and the island is in the way. There are three ways: over the top, along the coast over the sea, or low down the slope on the downwind side. Look at the picture and choose before takeoff.",
-  "mission.cruzar.presenta.corta": "Three ways",
+  "mission.cruzar.presenta.corta": "Choose",
   "mission.cruzar.arriba":
     "We're above the ridge and the trade-wind layer. Watch the vertical speed: the air rises and sinks gently, smoothly. That's the mountain wave. Good choice.",
-  "mission.cruzar.arriba.corta": "Over the top",
+  "mission.cruzar.arriba.corta": "Over",
   "mission.cruzar.lado":
     "Along the coast, over the sea. It's longer, but away from the slope the air is calm. Well thought out.",
-  "mission.cruzar.lado.corta": "Along the coast",
+  "mission.cruzar.lado.corta": "Coast",
   "mission.cruzar.meneo":
     "This shaking is the trade wind tumbling down the slope and churning below, on the downwind side. Stay calm: tighten your seat belt and head out to sea, or climb above the layer.",
   "mission.cruzar.meneo.corta": "Bumps",
   "mission.cruzar.salio":
     "Well done! You're out of the bumps: away from the slope the air settles. Turning away or turning back is a win too.",
-  "mission.cruzar.salio.corta": "You're out!",
+  "mission.cruzar.salio.corta": "Out!",
   "mission.cruzar.cierre":
     "We made it to Tenerife South! The wind was the same on all three ways; what changes is the air you meet on each. Choosing the way is part of flying.",
-  "mission.cruzar.cierre.corta": "We made it!",
+  "mission.cruzar.cierre.corta": "Landed!",
   "mission.cruzar.tripulacion.presenta":
     "Trade wind zero three zero, seventeen knots. Inversion at five thousand feet. Cross above, along the coast or along the lee slope.",
   "mission.cruzar.tripulacion.arriba": "Above the inversion. Smooth air, in the wave.",
