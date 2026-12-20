@@ -55,20 +55,24 @@
 export const GRADO = Math.PI / 180;
 
 /**
- * El cielo de los escenarios sin aeródromo extraído: los dos inventados están
- * en Paraguay de nombre, y se les pone el de Asunción.
+ * El cielo de los escenarios sin aeródromo extraído: los inventados están en
+ * Paraguay de nombre, y se les pone el de Asunción. Menos el que no puede
+ * vivir ahí, que lleva el suyo: ver `cielo` en `Scenario`.
  */
 export const CIELO_DE_ASUNCION = { lat: -25.2637, lon: -57.5759 } as const;
 
 /**
  * **Desde dónde se mira el cielo** de un escenario: el punto de referencia de
- * su aeródromo, o Asunción. Uno para el sol, la noche y la luz del relieve,
- * para que no puedan mirar desde sitios distintos.
+ * su aeródromo, el cielo que lleva escrito si es un inventado que no vive en
+ * Asunción —el glaciar, a cincuenta y cuatro grados y medio sur—, o Asunción.
+ * Uno para el sol, la noche y la luz del relieve, para que no puedan mirar
+ * desde sitios distintos.
  */
 export function sitioDelCielo(escenario: {
   readonly aerodrome?: { readonly origin: { readonly lat: number; readonly lon: number } } | null;
+  readonly cielo?: { readonly lat: number; readonly lon: number };
 }): { lat: number; lon: number } {
-  const o = escenario.aerodrome?.origin ?? CIELO_DE_ASUNCION;
+  const o = escenario.aerodrome?.origin ?? escenario.cielo ?? CIELO_DE_ASUNCION;
   return { lat: o.lat, lon: o.lon };
 }
 

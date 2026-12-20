@@ -325,6 +325,7 @@ export const EN: Dictionary = {
   "scenario.chaco.name": "Chaco Plain",
   "scenario.islaYvyty.name": "Yvyty Island",
   "scenario.desiertoYvykuity.name": "Yvyku'ity Desert",
+  "scenario.glaciarRoyrupa.name": "Ro'yrupa Glacier",
   "scenario.tenerife.name": "Tenerife North",
   "scenario.laPalma.name": "La Palma",
   "scenario.tenerifeSur.name": "Tenerife South",
