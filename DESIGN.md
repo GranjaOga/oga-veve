@@ -619,7 +619,8 @@ nada.
   **Y uno de ancho, de pie y con ratón**: por debajo de 600 de ancho, a 0,8 (ADR 0030, H307), y de 600 a 699, a 0,95
   (H309). De pie lo que falta es ancho, y una ventana de 500 × 800 es así para el HUD una de 625 × 1.000. Con la radio
   partiendo la barra y el aviso debajo, en 600 × 900 la columna de mandos ya no cabía encima del cuadro: a 0,95 es una
-  de 632 × 947. Sin dedo no hay yema que guardar.
+  de 632 × 947. Sin dedo no hay yema que guardar. Donde no hay `zoom` (Firefox 98), de 600 a 699 se dibuja igual de
+  pequeño con `transform` (H311), y lo mira `npm run firefox-98-de-pie`; por debajo de 600 se queda a 1.
 - **El teléfono apaisado** es `(pointer: coarse) and (orientation: landscape) and (max-height: 500px)`
   (`src/ui/telefono.ts`): el cuadro pasa a cuatro losas y los botones de la barra de arriba se recogen en un menú que
   se abre con un botón y sale en rejilla encima del vuelo, con botones más grandes.
