@@ -335,3 +335,48 @@ la voz.
   `world/cobertura-de-teselas.test.ts`, `flight/hoja-de-carga.test.ts` y las
   demás que recorren las rutas, en verde.
 
+### Lo medido en el juego
+
+`scripts/ver-el-chaco-a-estima.mjs`, en el puerto 5693, con la Intel por
+ANGLE (`OGA_GPU=1`), el JAZ 40 en Taguató y el reloj por dieciséis. El banco
+mira lo escondido en tierra, coloca el avión encima del campo a la altura
+del plan con el morro en el rumbo, pone el automático y deja correr el reloj
+hasta el río; después lo posa en la pista de Concepción, parado.
+
+El plan que sale en el juego: **HDG 125**, 113,0° verdaderos para un curso de
+115,3° (corrección −2,4° con el 010 a ocho nudos), 362,5 km, **64,1 min** a
+181 nudos de la tabla, que es la verdadera de crucero a los 5.182 m del plan
+de vuelo de ese tramo. El viento del modelo, el del plan: ocho nudos hacia el
+200.
+
+| Tirada | Verdadera media | A los 64 min (cero) | Lo más apartado de la recta | El río |
+| --- | --- | --- | --- | --- |
+| Con el rumbo del plan y el gas sosteniendo la del plan (a fondo) | 168 kt | sin río todavía | **2,1 km** | a los **68,6 min**, con Concepción **delante a 5,1 km**; 12 de 12 |
+| Con el rumbo del plan y tres cuartos de gas | 146 kt | sin río | 4,3 km | no salió: a los 74,1 min, el GPS de vuelta sin verlo |
+| **Sin corregir**, el morro en la recta, tres cuartos de gas | 146 kt | sin río | **17,9 km**, al sur | no salió |
+
+Lo que dice:
+
+- **Lo que se esconde, escondido**: en tierra y volando, la tarjeta de casa
+  sin aguja ni distancia (`casa--sin-gps`), sin señal del objetivo y la marca
+  de la brújula en el rumbo del plan (113,0° verdaderos); el cronómetro con
+  «HDG 125° · 1:04:04 · Concepción» y el disco lleno, y a mitad, medio disco
+  y «32:01». Al ver el río, la tarjeta de casa vuelve con «SGCO · 4,8 km», el
+  cronómetro se recoge y la tarjeta enseña el dibujo de Concepción delante
+  con «A 5,1 km» escrito delante de la frase. Las capturas lo enseñan.
+- **Lo que se separa de la recta**: sin corregir, el viento lo apartó 17,9 km
+  en 74 minutos, que es su costado —7,97 nudos— por el tiempo: 18,2 km. Con
+  el rumbo del plan, 2,1 km en 362: el medio grado del redondeo y lo que se
+  fue el giróscopo, que el juego hace precesar (H26r): en las tiradas de tres
+  cuartos de gas la tarjeta pidió ponerlo en hora («3° apart»), y el
+  automático, que vuela por él, se llevó el error.
+- **Si llega**: llega, y con el río a la vista ya se sabe dónde se está. Y
+  posado en Concepción la misión se cumple y la instructora dice el cierre.
+  En las tres tiradas, sin errores en la página.
+- **Y una cosa que no es de la misión, pero que la misión destapa**: la
+  verdadera de la tabla a 5.182 m (181 nudos) es más de lo que el JAZ 40 da
+  ahí ni a fondo (168). Así el reloj llegó a cero 4,5 minutos antes que el
+  río. Con la avioneta y a mil quinientos pies, la tabla y el vuelo casaban
+  (H26n). Es `velocidadDeCrucero` en altura, no la estima; con la del vuelo,
+  el plan habría salido en 69 minutos.
+
