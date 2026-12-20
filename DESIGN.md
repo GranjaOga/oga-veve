@@ -490,8 +490,11 @@ mismo. Lo miran `npm run acceso` y `npm run carteles` (`OGA_SOLO=ejes`) con mand
   pastillas y 50 % para lo redondo.
 - **El texto ocupa su caja**: nunca `max-width` en `ch` ni en px para un párrafo. Si una frase no puede crecer, se
   acota la caja y la frase ocupa lo que ella deje: el tutor en pantalla baja no pasa de un tercio de la pantalla
-  (`34vw`); la radio parte de 18 em en la fila de la barra, crece hasta llenar el hueco y se para donde acaba la frase
-  (`max-width: max-content`); y los porqués del parte van al ancho de la tarjeta, como los partes de arriba.
+  (`34vw`); la radio va **detrás de todos los botones de la barra** (`order`, H314), parte de 18 em en la última fila
+  —o abre una suya—, crece hasta llenar el hueco y se para donde acaba la frase (`max-width: max-content`), así que
+  ningún botón cambia de fila por ella (los de su fila, que va centrada, se corren lo que ella ocupa) y una frase
+  larga va en pocas líneas anchas y no en una columna de doce (en el teléfono, en una línea y en su sitio, delante de
+  los cuatro puntos); y los porqués del parte van al ancho de la tarjeta, como los partes de arriba.
 - **Lo que lleva texto no se centra con `left: 50%` y `translate`**: así el navegador le da para maquetar el ancho
   que queda a la derecha de `left`, media pantalla, y la frase se parte a medio ancho aunque sobre sitio. Se ponen los
   dos bordes, `width: fit-content` y `margin-inline: auto`, que lo centran entre ellos sin quitarle ancho; y los

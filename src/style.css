@@ -14137,12 +14137,13 @@ button.motor__tecla::after {
    * frase de la radio se movían de 8 a 11 de los 11 botones de la barra, y
    * la fila crecía lo que la frase. La bienvenida de la comandante, de 244 a
    * 393 letras, la ponía en 310 píxeles de ancho y doce líneas: en 1280 × 800
-   * con ratón la barra bajaba de 64 a 324, el rincón con ella hasta encima de
+   * con ratón la barra bajaba de 64 a 345, el rincón con ella hasta encima de
    * la columna de mandos —que ya no puede bajar más (H309) y se salía por
    * abajo— y la tarjeta de la orden esperaba lo que durase el anuncio. Al
-   * final, la radio llena el hueco de la última fila o abre una suya, los
-   * botones de delante no se mueven por ella, y la misma bienvenida deja la
-   * barra en 172. Lo que se toca no se mueve por lo que se lee.
+   * final, la radio llena el hueco de la última fila o abre una suya, ningún
+   * botón cambia de fila por ella —los de su fila, que va centrada, se corren
+   * lo que ella ocupa—, y la misma bienvenida deja la barra en 172. Lo que se
+   * toca no se mueve por lo que se lee.
    */
   order: 1;
   flex: 1 1 18em;
