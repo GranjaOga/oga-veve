@@ -19,6 +19,9 @@
  *   lo más alto de su suelo; y al acabar, sube a 6500 pies, que es lo que se
  *   hace para salir del meneo.
  *
+ * Las ges, sin los diez primeros segundos de cada tramo: colocar el avión da
+ * un tirón que el automático recoge, y no es del aire.
+ *
  * Uso:
  *     OGA_PUERTO=5693 OGA_GPU=1 node scripts/ver-cruzar-la-cumbre.mjs [carpeta]
  *
@@ -187,6 +190,8 @@ try {
               g: e.loadFactor,
               ias: e.airspeed,
               enElSuelo: e.onGround,
+              // Los diez primeros segundos de cada tramo, el automático recogiendo el avión recién colocado.
+              asentado: k * 0.25 * veces >= 10,
             });
             if (s >= L || e.onGround) break;
           }
@@ -232,6 +237,8 @@ try {
       const max = (k) => Math.max(...t.map((m) => m[k]));
       const min = (k) => Math.min(...t.map((m) => m[k]));
       const media = (k) => t.reduce((x, m) => x + m[k], 0) / t.length;
+      // Las ges, sin los arranques de cada tramo: colocar el avión da un tirón que no es del aire.
+      const g = t.filter((m) => m.asentado).map((m) => m.g);
       filas.push({
         km: a,
         y: Math.round(media("y")),
@@ -243,8 +250,8 @@ try {
         ondaMax: +max("onda").toFixed(2),
         laderaMin: +min("ladera").toFixed(2),
         laderaMax: +max("ladera").toFixed(2),
-        gMin: +min("g").toFixed(2),
-        gMax: +max("g").toFixed(2),
+        gMin: g.length ? +Math.min(...g).toFixed(2) : null,
+        gMax: g.length ? +Math.max(...g).toFixed(2) : null,
       });
     }
     for (const f of filas)
@@ -260,8 +267,8 @@ try {
       meneoMax: +Math.max(...muestras.map((m) => m.meneo)).toFixed(2),
       ondaMin: +Math.min(...muestras.map((m) => m.onda)).toFixed(2),
       ondaMax: +Math.max(...muestras.map((m) => m.onda)).toFixed(2),
-      gMin: +Math.min(...muestras.map((m) => m.g)).toFixed(2),
-      gMax: +Math.max(...muestras.map((m) => m.g)).toFixed(2),
+      gMin: +Math.min(...muestras.filter((m) => m.asentado).map((m) => m.g)).toFixed(2),
+      gMax: +Math.max(...muestras.filter((m) => m.asentado).map((m) => m.g)).toFixed(2),
       conSalto: muestras.filter((m) => m.salto >= 0.4).length,
       dondeSalto: [...new Set(muestras.filter((m) => m.salto >= 0.4).map((m) => Math.floor(m.km)))],
       cruce: fin.cruce,
