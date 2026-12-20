@@ -7137,7 +7137,7 @@ Del registro entero de esa tirada:
 1. **El «go around» de esa radio no era para ti.** A los 1686 s EC-QML, del tráfico del circuito con el guion
    `frustrada` de `flight/radio.ts`, canta final, y a los 1691 s el AFIS le dice «runway zero nine occupied», que es
    como dice un AFIS ese «go around» (`EN_UN_AFIS`). Es el `torre.goAround` que cuenta el banco entre lo que nombró
-   la radio. A ti no se te mandó al aire: «órdenes de irse al aire: 0».
+   la radio. A ti nadie te ordenó irte al aire: «órdenes de irse al aire: 0».
 2. **La torre te ve en su final hacia los 1715 s**, por el tramo final del plan, a casi diez kilómetros y unos 538 m
    sobre la pista, y pide tu pista libre. A los 1713 s, la información de tráfico; a los 1722 s, «pista libre» en
    castellano, en su final.
@@ -7215,3 +7215,20 @@ No se toca ningún listón del banco.
 - Las once de la final, el permiso y la frustrada (`final-de-la-torre`, `permiso-de-una-aproximacion`,
   `la-final-tras-irse`, `final-recien-despegado`, `lo-que-calla-el-ejercicio`, `fallo-de-radio`, `final-de-persona`,
   `turno-de-pista`, `final-en-la-frustrada`, `frustrada` y `vuelo`): 293 en verde. El vitest entero no se ha corrido.
+
+### Los vuelos enteros
+
+Con 01bc5ba9 en una copia fija, en el puerto 5694, con `OGA_GPU=1` y `OGA_TRAZA_FINAL=1`:
+`verificar-vuelo-entero.mjs tenerife-norte taguato <reloj> jaz-60 la-gomera`. Estas dos van **sin `OGA_RUTA=1`**, que
+es como la corre la ronda: el banco vuela derecho, 462 s de vuelo en vez de los 1.952 de c186, y llega a la final de
+La Gomera igual, por el tramo final del plan a unos diez kilómetros.
+
+| tirada | comprobaciones | pista libre (castellano · fraseología) | salidas de la final de la torre · permisos al cruzar → al tocar | órdenes de irse | la puerta | la toma |
+|---|---|---|---|---|---|---|
+| reloj ×3 (×1,26 de verdad) | 82 de 82, 4 sin medir | 249 s a 464 m (1.522 ft) · 253 s a 451 m (1.480 ft), las dos en la final de la torre | 0 · 1 → 1 | 0 | 1.000 ft, 112 kt (Vref 107) | 363 m pasado el umbral, 0,0 m del eje |
+| reloj ×1 | 82 de 82, 4 sin medir | 254 s a 463 m (1.519 ft) · 259 s a 450 m (1.476 ft), las dos en la final de la torre | 0 · 1 → 1 | 0 | 1.000 ft, 112 kt (Vref 107) | 436 m pasado el umbral, 0,2 m del eje |
+
+En la primera, al entrar en la final de la torre a 9.969 m del umbral y 536 m sobre la pista, el banco llevaba otra
+vez el gas a fondo, bajando a 2,3 m/s: sin subida no hay salida, ni con el código de antes. El tirón de c186 no se ha
+repetido en ninguna de las dos, que es lo esperado en una secuencia rara; lo que la ve es la prueba de
+`final-de-la-torre.test.ts`.
