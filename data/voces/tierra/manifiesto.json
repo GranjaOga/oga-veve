@@ -3,6 +3,22 @@
   "voz": "tierra",
   "idioma": "es-PY",
   "piezas": {
+    "mission.chaco.tripulacion.cierre": {
+      "ms": 3807,
+      "h": "56a8749a11"
+    },
+    "mission.chaco.tripulacion.presenta": {
+      "ms": 6707,
+      "h": "17e9eef813"
+    },
+    "mission.chaco.tripulacion.rio": {
+      "ms": 3607,
+      "h": "80debacc75"
+    },
+    "mission.chaco.tripulacion.rumbo": {
+      "ms": 2849,
+      "h": "23dd58167c"
+    },
     "mission.creciente.tripulacion.cierre": {
       "ms": 1471,
       "h": "0ee22b1dd5"
@@ -97,6 +113,18 @@
     }
   },
   "recetas": {
+    "mission.chaco.tripulacion.cierre": [
+      "mission.chaco.tripulacion.cierre"
+    ],
+    "mission.chaco.tripulacion.presenta": [
+      "mission.chaco.tripulacion.presenta"
+    ],
+    "mission.chaco.tripulacion.rio": [
+      "mission.chaco.tripulacion.rio"
+    ],
+    "mission.chaco.tripulacion.rumbo": [
+      "mission.chaco.tripulacion.rumbo"
+    ],
     "mission.creciente.tripulacion.cierre": [
       "mission.creciente.tripulacion.cierre"
     ],

@@ -315,6 +315,31 @@ export const ES_PY = {
   "mission.sangre.tripulacion.concepcion": "Directo a Concepción. Toma suave: carga frágil.",
   "mission.sangre.tripulacion.cierre": "En Concepción. Sangre entregada a la ambulancia.",
 
+  /*
+   * El Chaco a estima (#29): de Mariscal Estigarribia a Concepción con un
+   * rumbo y un reloj, sin GPS hasta que el río Paraguay dice dónde se está.
+   * Ver `EL_CHACO_A_ESTIMA` en `content/missions.ts`.
+   */
+  "mission.chaco.name": "El Chaco a estima",
+  "mision.chaco.concepcion": "Aterrizar en Concepción",
+  "mission.chaco.presenta":
+    "Hoy cruzamos el Chaco hasta Concepción como antes del GPS: con rumbo y reloj. El reloj arranca al despegar, encima del campo, que es el único lugar que conocemos seguro.",
+  "mission.chaco.presenta.corta": "Rumbo y reloj",
+  "mission.chaco.rumbo":
+    "Ya corre el reloj. Seguí el rumbo que marca la brújula: apunta un poquito al viento, para que el viento no nos saque del camino.",
+  "mission.chaco.rumbo.corta": "Rumbo",
+  "mission.chaco.rio":
+    "¡El río Paraguay! Es lo primero que reconocemos desde Estigarribia, y ahora sabemos dónde estamos. Concepción está en la otra orilla: buscá la pista.",
+  "mission.chaco.rio.corta": "¡El río!",
+  "mission.chaco.cierre":
+    "¡Llegamos a Concepción! Cruzamos el Chaco con un rumbo y un reloj, hasta que el río nos dijo dónde estábamos. Así se navegaba antes de la radio.",
+  "mission.chaco.cierre.corta": "¡Llegamos!",
+  "mission.chaco.tripulacion.presenta":
+    "Navegación a estima a Concepción, sin GPS. Rumbo y tiempo en el cronómetro; el reloj arranca al despegar.",
+  "mission.chaco.tripulacion.rumbo": "Reloj en marcha. Mantener el rumbo del plan.",
+  "mission.chaco.tripulacion.rio": "Río Paraguay a la vista. Concepción, en la otra orilla.",
+  "mission.chaco.tripulacion.cierre": "En Concepción. Cruce del Chaco a estima, completado.",
+
   "mission.gigantes.name": "Gigantes de agua",
   "mision.gigantes.itaipu": "La foto de Itaipú, desde el río",
   "mision.gigantes.monday": "La foto de los saltos, desde el cañón",

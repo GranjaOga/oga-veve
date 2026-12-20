@@ -283,6 +283,26 @@ export const EN: Dictionary = {
   "mission.sangre.tripulacion.concepcion": "Direct to Concepción. Gentle landing: fragile cargo.",
   "mission.sangre.tripulacion.cierre": "In Concepción. Blood handed over to the ambulance.",
 
+  "mission.chaco.name": "The Chaco by dead reckoning",
+  "mision.chaco.concepcion": "Land at Concepción",
+  "mission.chaco.presenta":
+    "Today we cross the Chaco to Concepción the way it was done before GPS: with a heading and a clock. The clock starts when we take off, over the field, the only place we know for sure.",
+  "mission.chaco.presenta.corta": "Heading and clock",
+  "mission.chaco.rumbo":
+    "The clock is running. Follow the heading marked on the compass: it points a little into the wind, so the wind doesn't push us off our way.",
+  "mission.chaco.rumbo.corta": "Heading",
+  "mission.chaco.rio":
+    "The Paraguay River! It's the first thing we recognise since Estigarribia, and now we know where we are. Concepción is on the far bank: look for the runway.",
+  "mission.chaco.rio.corta": "The river!",
+  "mission.chaco.cierre":
+    "We made it to Concepción! We crossed the Chaco with a heading and a clock, until the river told us where we were. That's how people navigated before radio.",
+  "mission.chaco.cierre.corta": "We made it!",
+  "mission.chaco.tripulacion.presenta":
+    "Dead reckoning to Concepción, no GPS. Heading and time on the stopwatch; the clock starts at takeoff.",
+  "mission.chaco.tripulacion.rumbo": "Clock running. Maintain the planned heading.",
+  "mission.chaco.tripulacion.rio": "Paraguay River in sight. Concepción on the far bank.",
+  "mission.chaco.tripulacion.cierre": "In Concepción. Chaco crossing by dead reckoning, complete.",
+
   "mission.gigantes.name": "Water giants",
   "mision.gigantes.itaipu": "Photo of Itaipú, from the river",
   "mision.gigantes.monday": "Photo of the falls, from the gorge",

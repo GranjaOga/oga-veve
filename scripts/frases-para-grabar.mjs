@@ -149,7 +149,7 @@ const HABLADOS = [
     /^ejercicio\.(?:tormenta|autorrotacion|estacionario|par|efecto-suelo|carga|morro|tren-de-morro|radio|fallo-de-radio|reventon|reventon-al-tomar|rueda|ave|parabrisas|amerizaje|cortante)\.|^ejercicio\.gps\.integOk$|^ejercicio\.simulador\.(?:conTiempo|bienDos)$/,
   ],
   // Menos la de Teno, que es nueva y va al final: ver `DE_LA_MISION_DE_TENO`.
-  ["mission", "instructor", "las misiones", /^mission\.(?:teno|creciente|niebla|traslado|gigantes|jesuiticas|sangre)\.|^mission\.foto$/],
+  ["mission", "instructor", "las misiones", /^mission\.(?:teno|creciente|niebla|traslado|gigantes|jesuiticas|sangre|chaco)\.|^mission\.foto$/],
   /*
    * Aquí estaba «la cuenta de la toma, en casa»: la instructora contando en
    * metros en los aviones sin radioaltímetro. Esa cuenta no existe en ninguna
@@ -4880,6 +4880,48 @@ for (const [id, para, speed] of DEL_GLACIAR) {
     ajustes: { ...AJUSTES_EN_CALMA, speed },
   });
   total += texto.length;
+}
+
+/*
+ * **Y «El Chaco a estima»** (20-12-2026, #29): de Mariscal Estigarribia a
+ * Concepción con rumbo y reloj, sin GPS hasta el río Paraguay. Como las demás
+ * de servicio: la instructora en los tres peldaños de abajo y la voz de tierra
+ * en el de cabina. Al final, por lo mismo que todo lo de después: lo grabado
+ * no se renumera. Ver `EL_CHACO_A_ESTIMA` en `src/content/missions.ts` y la
+ * enmienda H317 del ADR 0037.
+ */
+const DEL_CHACO_A_ESTIMA = [
+  ["presenta", "al empezar en Estigarribia: cruzar el Chaco a Concepción con rumbo y reloj; el reloj arranca al despegar, encima del campo", { instructor: 0.9 }],
+  ["rumbo", "al despegar: el reloj corre; seguir el rumbo de la marca de la brújula, que apunta un poco al viento", { instructor: 0.9, tierra: 0.88 }],
+  ["rio", "al llegar al río Paraguay, la primera referencia de verdad: ya se sabe dónde se está; Concepción en la otra orilla", { instructor: 0.95, tierra: 0.93 }],
+  ["cierre", "en Concepción: se cruzó el Chaco con rumbo y reloj hasta que el río dijo dónde se estaba", { instructor: 0.9, tierra: 0.8 }],
+];
+/*
+ * **Con los ajustes que tienen guardados las dos voces, y más despacio**: son
+ * con los que se grabó todo lo suyo, y solo cambia la velocidad. Con la de
+ * siempre, las cuatro de la instructora salían a 18,1-18,8 caracteres por
+ * segundo, por encima de sus 15 a 18, y tres de la voz de tierra a 16-18, por
+ * encima de sus 13 a 16; se apartaron y se regrabaron.
+ */
+const AJUSTES_DE_LA_VOZ = { stability: 0.5, similarity_boost: 0.75, style: 0, use_speaker_boost: true };
+for (const [paso, para, despacio] of DEL_CHACO_A_ESTIMA) {
+  for (const [id, voz, quien] of [
+    [`mission.chaco.${paso}`, "instructor", "la instructora"],
+    [`mission.chaco.tripulacion.${paso}`, "tierra", "la voz de tierra, en el peldaño de cabina"],
+  ]) {
+    const texto = es.get(id);
+    if (!texto || filas.some((f) => f.id === id)) continue;
+    const speed = despacio[voz];
+    filas.push({
+      id,
+      voz,
+      idioma: "es-PY",
+      texto,
+      para: `misión El Chaco a estima, ${quien}: ${para}`,
+      ...(speed ? { ajustes: { ...AJUSTES_DE_LA_VOZ, speed } } : {}),
+    });
+    total += texto.length;
+  }
 }
 
 /*

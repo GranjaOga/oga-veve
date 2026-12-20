@@ -181,7 +181,33 @@ export interface Mission {
    * irse. Ver `world/banco-de-niebla.ts`.
    */
   niebla?: { readonly metar: string; readonly radio: number; readonly techo: number };
+  /**
+   * **Con qué aviones, si no son todos**: los que llegan con su depósito y
+   * caben en sus pistas. Lo que no dice la ficha de un campo lo dice el plan:
+   * «El Chaco a estima» pide el tramo, el alternativo y la reserva, y el de
+   * motor radial no los lleva. Ver `missionsFor`.
+   */
+  aeronaves?: readonly string[];
+  /**
+   * **A estima**: sin GPS a la vista mientras dura —ni el avión en el plano,
+   * ni la aguja de la tarjeta de casa, ni la señal del objetivo—, con el
+   * cronómetro del plan de «Rumbo y reloj» y la marca de la brújula en su
+   * rumbo. Dura hasta que se ve la primera referencia de verdad, que es lo
+   * que dice dónde se está. Ver `missions/a-estima.ts`.
+   */
+  aEstima?: AEstima;
   objectives: readonly Objective[];
+}
+
+/**
+ * **Lo que cierra la estima de una misión**: la primera referencia de verdad
+ * del camino, una orilla que se reconoce, dada como una línea en el mundo de
+ * salida; a cuántos metros de ella se da por vista, y lo que se dice al verla.
+ */
+export interface AEstima {
+  readonly referencia: readonly { readonly x: number; readonly z: number }[];
+  readonly alVerla: number;
+  readonly dice: DichoDeLaMision;
 }
 
 /** Dónde está el objetivo, si es un sitio. Lo usa la aguja del HUD. */

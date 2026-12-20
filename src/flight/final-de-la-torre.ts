@@ -113,12 +113,33 @@ export const SUBIDA_QUE_SACA = 100;
  * **Y con el gas de despegue, bastante menos**, m: quince. El gas a fondo y
  * el avión subiendo es la frustrada de manual —«TOGA», potencia de despegue,
  * y el morro arriba—, y ahí no hace falta esperar a los cien metros para
- * saber que uno se va.
+ * saber que uno se va. Por debajo de la puerta de la final: ver
+ * `PUERTA_DEL_GAS`.
  */
 export const SUBIDA_CON_GAS = 15;
 
 /** El gas de despegue, de cero a uno. Ver `SUBIDA_CON_GAS`. */
 export const GAS_DE_DESPEGUE = 0.95;
+
+/**
+ * **Y el gas a fondo solo dice «me voy» por debajo de la puerta de la
+ * final**, m sobre la pista: mil pies, los de la aproximación estabilizada
+ * (Flight Safety Foundation, ALAR, nota 7.1: estabilizado a mil pies en
+ * instrumentos y a quinientos a la vista). Por debajo, una final que no está
+ * estabilizada se frustra, y gas a fondo y subir es eso. Por encima la final
+ * todavía se está poniendo: se mete gas para recuperar la velocidad o nivelar
+ * a la altura del punto de final, y subir unos metros con él no es irse.
+ *
+ * Se mira desde dónde se empezó a subir —lo más bajo de esa final—, no desde
+ * dónde se está: quien se va a 280 m se va, aunque pase de los mil pies
+ * subiendo. Por encima de la puerta siguen valiendo los cien metros y la
+ * orden de irse. Medido en La Gomera con el JAZ 60 (H318): el banco, lento a
+ * 518 m sobre la pista y a casi diez kilómetros, metió gas a fondo, subió
+ * dieciséis metros y siguió bajando por la misma final; la torre lo tomó por
+ * una frustrada, retiró la pista libre a medio decir y no volvió a verle en
+ * final hasta los 489 ft.
+ */
+export const PUERTA_DEL_GAS = 1000 * PIE;
 
 /** Lo que se sube sin estar subiendo, m/s: un bache, no una subida. */
 export const SIN_SUBIR = 1;
@@ -175,19 +196,21 @@ export interface LoQueVeLaTorre {
 /**
  * **Si con esto uno se está yendo al aire de verdad**, y no corrigiendo la
  * senda: subir cien metros sobre lo más bajo de la final, subir con el gas de
- * despegue, o subir con una orden de irse al aire puesta. Ver
- * `SUBIDA_QUE_SACA`. Es también lo que saca de la fase «final» del plan y no
+ * despegue habiendo empezado por debajo de la puerta —`PUERTA_DEL_GAS`—, o
+ * subir con una orden de irse al aire puesta. Ver `SUBIDA_QUE_SACA`. Es también lo que saca de la fase «final» del plan y no
  * la deja volver en la frustrada: ver `trasIrse` en `flight/vuelo.ts`.
  *
  * @param subido lo que se ha subido sobre lo más bajo de esta final, m
  */
 export function seVaDeVerdad(
-  v: Pick<LoQueVeLaTorre, "vertical" | "gas" | "ordenDeIrse">,
+  v: Pick<LoQueVeLaTorre, "vertical" | "gas" | "ordenDeIrse"> & { readonly sobreLaPista?: number },
   subido: number,
 ): boolean {
   if (subido > SUBIDA_QUE_SACA) return true;
   if (v.vertical <= SIN_SUBIR) return false;
-  if ((v.gas ?? 0) >= GAS_DE_DESPEGUE && subido > SUBIDA_CON_GAS) return true;
+  // Sin la altura —la fase del plan, que ya es la final de abajo—, como siempre.
+  const bajoLaPuerta = v.sobreLaPista === undefined || v.sobreLaPista - subido < PUERTA_DEL_GAS;
+  if (bajoLaPuerta && (v.gas ?? 0) >= GAS_DE_DESPEGUE && subido > SUBIDA_CON_GAS) return true;
   return !!v.ordenDeIrse && subido > SUBIDA_CON_GAS;
 }
 
@@ -213,6 +236,13 @@ export class FinalDeLaTorre {
   private salida: SalidaDeLaFinal | null = null;
   /** Si se fue al aire y todavía no se ha dado la vuelta. Ver `paso`. */
   private trasIrse = false;
+  /**
+   * Lo más bajo de la final que se dejó yéndose al aire, m sobre la pista:
+   * por debajo de esto, por delante del umbral, se vuelve a estar en final.
+   * `-Infinity` si no se viene de una final —recién despegado—: entonces solo
+   * se vuelve dándose la vuelta. Ver `paso`.
+   */
+  private dondeSeFue = -Infinity;
 
   /** Si ahora se está en la final de la torre. */
   get enFinal(): boolean {
@@ -239,6 +269,20 @@ export class FinalDeLaTorre {
        * viento en cola del circuito, o el viraje de vuelta de la frustrada.
        */
       if (this.trasIrse && Math.abs(v.torcido) > TORCIDO_PARA_SALIR) this.trasIrse = false;
+      /*
+       * **O volviendo a bajar por la misma final por debajo de donde se fue**
+       * (H318): por delante del umbral, viniendo a la pista y más bajo que lo
+       * más bajo de la final que se dejó, no se está en ninguna frustrada, se
+       * está otra vez en final. Quien se va al aire no vuelve a pasar por
+       * debajo de donde se fue hasta la pista de nuevo; quien deja la
+       * frustrada a medias y sigue bajando, o se fue sin irse, sí. En La
+       * Gomera, sin esto, la segunda final no se vio hasta la fase del plan
+       * sobre el acantilado, a 489 ft, y la pista libre llegó ahí. La
+       * frustrada que nivela sobre la pista no entra: ni está por delante del
+       * umbral ni baja de donde se fue.
+       */
+      if (this.trasIrse && v.alUmbral !== null && v.sobreLaPista <= this.dondeSeFue && entra(v))
+        this.trasIrse = false;
       if (!this.trasIrse && !v.recienDespegado && (v.faseDelPlan === "final" || entra(v))) {
         this.dentro = true;
         this.loMasBajo = v.sobreLaPista;
@@ -287,6 +331,8 @@ export class FinalDeLaTorre {
   }
 
   private salir(porque: SalidaDeLaFinal | null): false {
+    // Desde dónde se fue, solo si se estaba en una final: ver `dondeSeFue`.
+    if (porque === "seVa") this.dondeSeFue = this.dentro ? this.loMasBajo : -Infinity;
     this.dentro = false;
     this.loMasBajo = Infinity;
     this.salida = porque;

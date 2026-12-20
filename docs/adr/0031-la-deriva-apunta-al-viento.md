@@ -801,6 +801,12 @@ Es la lección, así que mientras el reloj corre:
   peldaño»), que el juego escribe al montarse y que el banco vio salir
   también a los tres segundos, ya volando: ahora solo sale si se arranca en
   la pista. En un ejercicio que empieza en el aire habla el ejercicio.
+- **Y la velocidad sobre el suelo del cuadro** («GS 108»), que se quedó a la
+  vista hasta la H319: con ella y el reloj, lo andado sale solo. Un avión de
+  esferas sin GPS ni DME no la tiene, y sin GPS el cuadro no la escribe, ni
+  la barra de rodar, ni el viento ni las millas de la pantalla de navegación
+  (`loQueDaElGps` en `ui/tablero.ts`). Vuelve con el GPS. Ver la enmienda
+  H317 del ADR 0037.
 
 ### El cronómetro, una pieza nueva del HUD
 
@@ -3284,6 +3290,14 @@ debajo del tope y con gas de sobra, y no se tocan.
 tabla pasa de `topeConMargen`; que el JAZ 50 a tres mil pies va a 156
 indicados o menos y la sostiene; y que un reactor abajo se queda en su Vmo
 menos diez.
+
+**H319 (20-12-2026)**: y que la tabla dice lo que vuela el modelo en toda la
+flota y en cada nivel que puede elegir el plan, de tres mil pies (mil
+quinientos a la vista) al techo de su ficha: con el gas de la tabla el avión
+va a la de la tabla a menos de un 1 % en los ocho, y el peor es el JAZ 50 a
+10.000 ft, un 0,5 %. Los 168 nudos que el Chaco midió con el JAZ 40 a 17.000
+ft, donde la tabla dice 182, eran el tren fuera: ver la enmienda H317 del ADR
+0037.
 
 ### Volado
 

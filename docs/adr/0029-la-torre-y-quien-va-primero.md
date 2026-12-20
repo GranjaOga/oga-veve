@@ -7113,3 +7113,131 @@ salida tapada al tocar ni paso a tu lado más.
   algún caso, otra salida al dejar la pista que la misma vuelta sin traza. No se ha buscado de dónde.
 - **Solo cuenta una salida prevista**, la de cualquiera que frena donde frena tu avión. Quien toma tierra largo y deja
   la pista por una que no es ni esa ni la de su raya provisional no está mirado.
+
+## Enmienda H318 (20-12-2026): en La Gomera, la pista libre en su final y a su hora, también tras irse al aire
+
+### El caso
+
+El vuelo entero de Tenerife Norte a La Gomera con el JAZ 60, en Taguató y a tiempo real
+(`verificar-vuelo-entero.mjs tenerife-norte taguato 1 jaz-60 la-gomera`), dio 82 de 84 en una ronda de bancos
+(c186), con dos rojas del AFIS:
+
+- «y tu «pista libre» suena, y en final»: la fraseología, «runway zero nine free» con el viento, sonó a los 1726 s
+  con el avión en «en-vuelo» y fuera de la final de la torre. El castellano, a los 1722 s y a 518 m, sí estaba en
+  ella.
+- «el permiso de aterrizar se oye antes de los 500 ft»: hubo una segunda pista libre, a los 1851 s a 149 m (489 ft),
+  y su fraseología a los 1855 s a 138 m (453 ft), con la pista libre desde hacía 232 s.
+
+Las dos rondas anteriores dieron 84 de 84 con el mismo vuelo.
+
+### La secuencia
+
+Del registro entero de esa tirada:
+
+1. **El «go around» de esa radio no era para ti.** A los 1686 s EC-QML, del tráfico del circuito con el guion
+   `frustrada` de `flight/radio.ts`, canta final, y a los 1691 s el AFIS le dice «runway zero nine occupied», que es
+   como dice un AFIS ese «go around» (`EN_UN_AFIS`). Es el `torre.goAround` que cuenta el banco entre lo que nombró
+   la radio. A ti nadie te ordenó irte al aire: «órdenes de irse al aire: 0».
+2. **La torre te ve en su final hacia los 1715 s**, por el tramo final del plan, a casi diez kilómetros y unos 538 m
+   sobre la pista, y pide tu pista libre. A los 1713 s, la información de tráfico; a los 1722 s, «pista libre» en
+   castellano, en su final.
+3. **El piloto del banco mete gas a fondo.** Con el automático desconectado a los 1714 s y la velocidad en 55–57
+   m/s (107–111 kt, Vref 105), sube el morro a 11° y sube a 5 m/s de los 1723 a los 1728 s. A los 1726,4 s va a
+   533 m, dieciséis metros sobre lo más bajo de esa final. Sin orden de irse y sin los cien metros, lo único que saca
+   de la final con eso es el gas de despegue (`SUBIDA_CON_GAS`): la torre lo toma por una frustrada, te saca de su
+   final por `seVa` y retira el permiso («permiso retirado: seVa»). La fraseología acababa de empezar detrás del
+   castellano, y el banco la apunta ya fuera.
+4. **Y sigue bajando por la misma final**, sin darse la vuelta: a 4–5 m/s desde los 1729 s. Tras irse, la final de
+   la torre solo volvía a entrar con más de 120° de vuelta, así que no le vio en final hasta la fase del plan, a los
+   1849 s. Allí la fase empieza a trescientos metros **del suelo de debajo**, que es el acantilado: 151 m sobre la
+   pista, a 2,7 km del umbral. Ahí se pidió la pista libre otra vez, por debajo de los quinientos pies.
+
+Es lo que la H73 dejó escrito en su tabla como el modo de tener un permiso «dado con la final del plan sola»: «a
+cuatro millas, gas a fondo y veinte metros arriba es irse para la torre, que no vuelve a entrar hasta la media
+vuelta; se sigue bajando, y a trescientos metros la fase del plan es "final"». La H73 arregló que ese permiso se
+retirara; lo que no se tocó es que eso fuera irse, ni que la final siguiente empezara tan abajo.
+
+### Lo real
+
+- **La puerta de la final.** Flight Safety Foundation, *ALAR Tool Kit*, nota 7.1, «Stabilized Approach»: «All flights
+  must be stabilized by 1,000 feet above airport elevation in instrument meteorological conditions (IMC) and by 500
+  feet above airport elevation in visual meteorological conditions (VMC)», y la que se desestabiliza por debajo de eso
+  «requires an immediate go-around». Por debajo de los mil pies, gas a fondo y subir es la frustrada de manual. Por
+  encima, la aproximación todavía se está poniendo: se mete gas para recuperar la velocidad, o para nivelar a la
+  altura del punto de final, y nadie llama a eso irse al aire.
+- **Un AFIS informa a quien está en final**, y el que se fue y vuelve a final recibe otra vez la información de la
+  pista: «RUNWAY (number) FREE» a quien va en final (la guía de la IFISA de 2016, ya citada en `DICE_UN_AFIS`). Quien
+  sube unos metros y sigue bajando por la misma final no ha salido de ella para quien mira desde la torre.
+
+### Decisión
+
+En `flight/final-de-la-torre.ts`:
+
+- **`PUERTA_DEL_GAS`, mil pies sobre la pista.** `seVaDeVerdad` solo cuenta el gas de despegue con los quince metros
+  si se empezó a subir por debajo de ella, mirado desde lo más bajo de esa final, no desde donde se está: quien se va
+  a 280 m se va aunque pase de los mil pies subiendo. Por encima siguen valiendo los cien metros (`SUBIDA_QUE_SACA`) y
+  la orden de irse. La mira también `aproximacion-del-permiso.ts`, que le pasa la altura; `flight/vuelo.ts` no se la
+  pasa y sigue como estaba, que su «final» empieza a trescientos metros del suelo, por debajo de la puerta.
+- **`dondeSeFue`.** Tras irse, la final de la torre vuelve a entrar dándose la vuelta, como antes, **o bajando por
+  delante del umbral por debajo de lo más bajo de la final que se dejó**, con lo que pide entrar en ella (sin subir,
+  dentro del cono o del tramo final del plan, por debajo del techo y sin ir de través). Quien se va al aire no vuelve
+  a pasar por debajo de donde se fue antes de la pista: la frustrada que nivela encima de la pista, el caso de Gran
+  Canaria de la H68, sigue fuera, que ni está por delante del umbral ni baja de ahí. Recién despegado no hay final de
+  la que se fuera, y se vuelve solo dándose la vuelta.
+
+Con lo primero, la final de c186 no se deja: su pista libre se dice una vez, a 1.700 ft, y la fraseología suena en
+ella. Con lo segundo, si de verdad se fue y vuelve a bajar por la misma final, la torre le ve en final al pasar por
+donde se fue, y la pista libre le llega ahí y no en la fase del plan.
+
+No se toca ningún listón del banco.
+
+### Las pruebas
+
+- **Nuevas**, en `final-de-la-torre.test.ts`, «y la final que sigue tras un tirón de gas, o tras irse y volver a
+  bajar (H318)». La final de c186 con las alturas del registro segundo a segundo, la distancia de su velocidad sobre
+  el suelo, el gas a fondo de 1722,5 a 1728,5 s, la fase del plan en «final» a los 1849 s y el turno de pista como en
+  el juego (`faseQueVeLaTorre` y `pedirAterrizaje` al entrar):
+  - «el gas a fondo a 1.700 ft y diez kilómetros, subiendo dieciséis metros, no es irse»: ninguna salida y una sola
+    pista libre, a los 1715 s a 538 m. **Vista fallar sin el cambio**: sale de la final a los 1726,6 s a 533 m por
+    `seVa`, lo mismo que midió el banco (1726,4 s, 533 m).
+  - «y tras irse de verdad y volver a bajar por delante del umbral, la segunda final recibe la suya antes de los 500
+    ft»: la misma final 270 m más abajo, de modo que el gas a fondo saca, y la fase del plan a 151 m. **Vista fallar
+    sin el cambio**: la segunda a 151 m.
+  - «pero nivelado o subiendo por encima de donde se fue no hay final nueva»: **vista fallar sin el cambio** en lo que
+    pide, volver a entrar por debajo de donde se fue. Lo demás —encima de la pista nunca— ya pasaba.
+  - «y recién despegado no se entra bajando un poco».
+- **`permiso-de-una-aproximacion.test.ts`** montaba «dado con la final del plan sola» con ese mismo tirón de gas a
+  cuatro millas, que ya no es irse. Ahora se monta con `conLaFinalDelPlanSola`: la torre te ve en su final de lado,
+  a 450 m del eje, te vas desde 240 m con el gas a fondo y vuelves al eje sin bajar de ahí, y la fase del plan dice
+  «final» antes que la torre. Lo que comprueban los dos casos y la regla de antes, igual. La de tocar cambia en la
+  regla de antes: lo gasta también ella, porque bajando hasta la pista se pasa por debajo de donde se fue y la torre
+  le vuelve a ver en su final.
+- Las once de la final, el permiso y la frustrada (`final-de-la-torre`, `permiso-de-una-aproximacion`,
+  `la-final-tras-irse`, `final-recien-despegado`, `lo-que-calla-el-ejercicio`, `fallo-de-radio`, `final-de-persona`,
+  `turno-de-pista`, `final-en-la-frustrada`, `frustrada` y `vuelo`): 293 en verde. El vitest entero no se ha corrido.
+
+### Los vuelos enteros
+
+Con 01bc5ba9 en una copia fija, en el puerto 5694, con `OGA_GPU=1` y `OGA_TRAZA_FINAL=1`:
+`verificar-vuelo-entero.mjs tenerife-norte taguato <reloj> jaz-60 la-gomera`. Estas dos van **sin `OGA_RUTA=1`**, que
+es como la corre la ronda: el banco vuela derecho, 462 s de vuelo en vez de los 1.952 de c186, y llega a la final de
+La Gomera igual, por el tramo final del plan a unos diez kilómetros.
+
+| tirada | comprobaciones | pista libre (castellano · fraseología) | salidas de la final de la torre · permisos al cruzar → al tocar | órdenes de irse | la puerta | la toma |
+|---|---|---|---|---|---|---|
+| reloj ×3 (×1,26 de verdad) | 82 de 82, 4 sin medir | 249 s a 464 m (1.522 ft) · 253 s a 451 m (1.480 ft), las dos en la final de la torre | 0 · 1 → 1 | 0 | 1.000 ft, 112 kt (Vref 107) | 363 m pasado el umbral, 0,0 m del eje |
+| reloj ×1 | 82 de 82, 4 sin medir | 254 s a 463 m (1.519 ft) · 259 s a 450 m (1.476 ft), las dos en la final de la torre | 0 · 1 → 1 | 0 | 1.000 ft, 112 kt (Vref 107) | 436 m pasado el umbral, 0,2 m del eje |
+
+Y una tercera **con la ruta del plan**, `OGA_RUTA=1`, como la ronda, a reloj ×3 (×2,07 de verdad) para que cupiera
+antes de la entrega: **84 de 84, 3 sin medir**, 1.957 s de vuelo. Pista libre a los 1719 s a 539 m (1.768 ft) y su
+fraseología a los 1723 s a 531 m (1.742 ft), las dos en la final de la torre y con la pista libre desde hacía más de
+cinco minutos; ninguna salida de la final de la torre, un permiso (1 → 1), ninguna orden de irse, la puerta a 1.000 ft
+y 111 kt (Vref 107), y la toma a 340 m del umbral y 0,6 m del eje.
+
+En la primera, al entrar en la final de la torre a 9.969 m del umbral y 536 m sobre la pista, el banco llevaba otra
+vez el gas a fondo, bajando a 2,3 m/s: sin subida no hay salida, ni con el código de antes. El tirón de c186 no se ha
+repetido en ninguna de las tres, que es lo esperado en una secuencia rara; lo que la ve es la prueba de
+`final-de-la-torre.test.ts`.
+
+La de c186 tal cual —con la ruta y a reloj ×1, media hora larga de navegador— no se ha corrido con el arreglo: no
+cabía detrás de las otras rondas de navegador antes de la entrega.

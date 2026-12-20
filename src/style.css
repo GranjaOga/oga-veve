@@ -4186,9 +4186,15 @@ button.motor__tecla::after {
  * **Sin GPS** (ADR 0031, H26n): mientras corre el reloj de la estima, la
  * tarjeta de casa no dice dónde está el campo. Se esconde sin dejar su sitio,
  * que lo de alrededor no se mueve. Ver `Hud.ponerSinGps`.
+ *
+ * Y tampoco cuánto se ha volado (ADR 0037, enmienda H319): la barra del
+ * trayecto con su avioncito es la posición del GPS sobre la ruta, y con el
+ * reloj al lado da la velocidad sobre el suelo. Las millas y los minutos que
+ * quedan, los calla `Hud.ponerTrayecto`.
  */
 .casa--sin-gps .casa__aguja,
-.casa--sin-gps .casa__distancia {
+.casa--sin-gps .casa__distancia,
+.casa--sin-gps .casa__trayecto {
   visibility: hidden;
 }
 
@@ -12053,6 +12059,15 @@ button.motor__tecla::after {
 }
 
 /* A cero, el disco vacío y el aro en ocre: mirá abajo. */
+/*
+ * Por debajo de Taguató, el disco solo: los números entran en la escalera en
+ * el tercer peldaño (`flight/escalera.ts`), y el disco que se vacía se lee
+ * sin leer. El rumbo, abajo, lo lleva la marca de la brújula.
+ */
+.cronometro--sin-cifras .cronometro__cifras {
+  display: none;
+}
+
 .cronometro--cero .cronometro__aro {
   stroke: var(--ocre);
   stroke-width: 3;
