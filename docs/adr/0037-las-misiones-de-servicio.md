@@ -668,3 +668,39 @@ Lo que dice:
 - **El día llega**: el alisio del 030 a 17,0 kt y la inversión de diciembre
   en las tres páginas, sin parte a mano.
 
+Y **el vuelo entero, aterrizando de verdad**:
+`OGA_MISION=cruzar-la-cumbre node scripts/verificar-vuelo-entero.mjs
+tenerife-norte taguato 12 jaz-40 tenerife-sur`, en el mismo puerto y la misma
+tarjeta, sin parte a mano: el viento del vuelo es el de la misión, del 030 a
+17 kt, con 15 °C. El banco arranca, rueda, despega de Los Rodeos con ese
+viento de través y pasa a la final de Tenerife Sur, así que los caminos no
+los vuela: lo de arriba es lo que los mide. **75 de 75** comprobaciones y seis
+sin medir, las de siempre de un vuelo sin historia ni frustrada y las dos de
+la aguja, que con una misión lleva a su objetivo. La presentación al
+empezar, una toma suave a 0,24 m/s, 366 m pasado el umbral de la 07, y la
+misión **cumplida, 2 de 2**, con el cierre de la instructora a los 564 s.
+
+El vuelo entero destapó una cosa: **al saltar a la final, el banco cruzaba la
+raya**, y la misión lo daba por cruzada bajo (a 594 m, sobre 34 m de suelo).
+No se decía, porque bajo no se dice, pero por encima del mar habría
+felicitado por la costa a quien no la había volado. Ahora, entre dos pasos,
+más de dos kilómetros (`SALTO`) es aparecer en otro sitio y no cuenta como
+cruzar: ni a ×16 se anda tanto en un fotograma. Lo prueba
+`cruzar-la-cumbre.test.ts`, que falla sin el cambio.
+
+### Lo que no hace
+
+- **La tarjeta no tiene botones**: la elección se hace en tierra mirando el
+  dibujo de los tres caminos, como en un briefing, y el plan de vuelo no
+  cambia con ella. El juego reconoce el camino por lo que hace el avión y lo
+  que le hace el aire, no por lo que se tocó.
+- **Los puntos de notificación visual** de Los Rodeos y Tenerife Sur, que no
+  están en el repositorio.
+- **El rotor**: con la física del juego no sale en Canarias (H255 a H262); lo
+  que sacude es el salto de la capa de abajo, y la misión no nombra el rotor.
+- **La mecánica del relieve no tiene frase de la misión**: menea bajo y al
+  salir por encima de Santa Cruz, y la instructora solo habla del salto.
+  Lo que dice que se haga saca de los dos.
+- **El JAZ 20** con este día: diecisiete nudos de través en Los Rodeos pasan
+  de sus quince demostrados.
+
