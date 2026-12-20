@@ -48983,6 +48983,7 @@ export class Game {
     const alto = colocacionDeLaEstima({ ...plan, velocidad: this.aircraft.cruiseSpeed }).alto;
     const crucero =
       this.navegacion.cruceroPlaneado > 0 ? this.navegacion.cruceroPlaneado : this.terrain.runwayElevation + alto;
+    this.cruceroDeLaEstimaDeLaMision = crucero;
     return colocacionDeLaEstima({ ...plan, velocidad: this.laDeLaTabla(crucero) });
   }
 
@@ -49040,6 +49041,43 @@ export class Game {
         : null,
     );
     for (const suceso of sucesos) this.atenderALaEstimaDeLaMision(suceso);
+  }
+
+  /** La altura a la que se contó la verdadera del plan de la estima de la misión, m sobre el mar. */
+  private cruceroDeLaEstimaDeLaMision = 0;
+
+  /** La estima de la misión, para el banco. */
+  get estimaDeLaMisionParaBanco(): {
+    readonly fase: string;
+    readonly sinGps: boolean;
+    readonly queda: number;
+    readonly transcurrido: number;
+    readonly plan: ColocacionDeLaEstima;
+    readonly crucero: number;
+    readonly alVerla: { readonly donde: string; readonly distancia: number; readonly lateral: number } | null;
+    readonly cronometro: string | null;
+    readonly cronometroSinCifras: boolean;
+    readonly casaSinGps: boolean;
+    readonly marca: { readonly rumbo: number; readonly distancia: number } | null;
+    readonly sitio: { readonly x: number; readonly z: number } | null;
+  } | null {
+    const e = this.estimaDeLaMision;
+    if (!e) return null;
+    const crono = document.querySelector<HTMLElement>('[data-hud="cronometro"]');
+    return {
+      fase: e.fase,
+      sinGps: e.sinGps,
+      queda: e.queda,
+      transcurrido: e.transcurrido,
+      plan: e.plan,
+      crucero: this.cruceroDeLaEstimaDeLaMision,
+      alVerla: e.alVerla,
+      cronometro: crono && !crono.hidden ? (crono.textContent ?? "").split(/\s+/).filter(Boolean).join(" ") : null,
+      cronometroSinCifras: !!crono?.classList.contains("cronometro--sin-cifras"),
+      casaSinGps: !!document.querySelector('[data-hud="home"]')?.classList.contains("casa--sin-gps"),
+      marca: this.aDondeVoy,
+      sitio: this.sitioDeLaMision,
+    };
   }
 
   /** El nombre corto del campo donde acaba la misión: «Concepción». */

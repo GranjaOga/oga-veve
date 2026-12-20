@@ -794,7 +794,7 @@ export const SANGRE_A_CONCEPCION: Mission = {
  * **Por qué a Concepción y no a Bahía Negra.** El issue la ponía de Mariscal
  * Estigarribia a Bahía Negra, y Bahía Negra no es un campo del juego. Lo que
  * hace la misión es cruzar el Chaco sin nada que reconocer y acabar en el río,
- * y eso lo cumple Concepción igual: Bahía Negra está a 322 km al estenordeste,
+ * y eso lo cumple Concepción igual: Bahía Negra está a unos 325 km al nordeste,
  * en la orilla del Paraguay; Concepción, a **362 km a 115° verdaderos**, en la
  * otra orilla del mismo río, que la recta cruza a dos kilómetros y medio de
  * la pista. Es un campo del juego desde el que vuela el transporte militar al

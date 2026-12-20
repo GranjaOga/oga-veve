@@ -2988,6 +2988,8 @@ export function abrirLaVentanaDePruebas(juego: Game): void {
      * cronómetro y las dos rayas. Ver `flight/estima.ts`.
      */
     estima: () => juego.estimaParaBanco,
+    /** La estima de una misión a estima: «El Chaco a estima». */
+    estimaDeLaMision: () => juego.estimaDeLaMisionParaBanco,
     /**
      * «El altímetro miente»: la fase, la colocación con la cima medida, el
      * QNH dado, cuándo se puso la rueda, el margen de verdad y el que decía
