@@ -166,11 +166,27 @@ try {
 
   let masApartado = 0;
   const muestras = [];
+  const gases = [];
   let fotoMitad = false;
   const fin = Date.now() + 30 * 60000;
   while (Date.now() < fin && r.e.fase === "volando") {
     await pausa(500);
     await alAutomatico(morro);
+    /*
+     * **El gas, a la verdadera del plan**: el JAZ 40 no lleva gases
+     * automáticos y la velocidad es la de la palanca. Con tres cuartos de gas
+     * volaba a 146 nudos y no a los 181 del plan, y a cero el río no había
+     * salido. Lo que se mide aquí es el viento, no el motor: el gas se mueve
+     * para sostener la del plan, como lo haría quien la tiene escrita.
+     */
+    gases.push(
+      await page.evaluate((objetivo) => {
+        const o = globalThis.__oga;
+        const c = o.controles();
+        c.throttle = Math.max(0.2, Math.min(1, c.throttle + 0.004 * (objetivo - o.estado().airspeed)));
+        return c.throttle;
+      }, plan.velocidad),
+    );
     r = await leer(page);
     masApartado = Math.max(masApartado, Math.abs(deLado(r, plan)));
     muestras.push({ v: r.verdadera, y: r.y });
@@ -190,7 +206,9 @@ try {
   );
   comprobar("se ve el río y el GPS vuelve", r.e.fase === "vista" && !r.e.sinGps && !r.e.casaSinGps && r.e.sitio !== null && r.e.cronometro === null, `${r.e.fase}, a los ${(r.e.transcurrido / 60).toFixed(1)} min (el plan ${(plan.tiempo / 60).toFixed(1)}), quedaban ${(r.e.queda / 60).toFixed(1)} min`);
   const media = (f) => muestras.reduce((a, m) => a + f(m), 0) / Math.max(1, muestras.length);
-  console.log(`    en el camino: verdadera media ${(media((m) => m.v) / NUDO).toFixed(0)} kt, altura media ${Math.round(media((m) => m.y))} m`);
+  console.log(
+    `    en el camino: verdadera media ${(media((m) => m.v) / NUDO).toFixed(0)} kt, altura media ${Math.round(media((m) => m.y))} m, gas medio ${(gases.reduce((a, g) => a + g, 0) / Math.max(1, gases.length)).toFixed(2)}`,
+  );
   console.log(
     `    al ver el río: Concepción ${v?.donde} a ${((v?.distancia ?? 0) / 1000).toFixed(2)} km; de la recta ${((v?.lateral ?? 0) / 1000).toFixed(2)} km; lo más apartado en el camino ${(masApartado / 1000).toFixed(2)} km`,
   );
