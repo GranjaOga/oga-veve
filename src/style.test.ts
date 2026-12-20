@@ -94,3 +94,20 @@ describe("la hoja de estilos", () => {
     expect(cuenta.get("ficha")).toBe(1);
   });
 });
+
+/*
+ * **Sin GPS, la tarjeta de casa no dice dónde se está** (ADR 0031, H26n; ADR
+ * 0037, enmienda H319): ni la aguja ni la distancia al campo, ni la barra del
+ * trayecto con su avioncito, que es la posición del GPS sobre la ruta y, con
+ * el reloj, la velocidad sobre el suelo.
+ */
+describe("la tarjeta de casa sin GPS", () => {
+  it("esconde la aguja, la distancia y el trayecto, sin dejar su sitio", () => {
+    const regla = CSS.match(/((?:\.casa--sin-gps [^,{]+,\s*)*\.casa--sin-gps [^,{]+)\{([^}]*)\}/);
+    expect(regla).not.toBeNull();
+    const selectores = regla![1]!.split(",").map((x) => x.trim());
+    for (const pieza of ["aguja", "distancia", "trayecto"])
+      expect(selectores, pieza).toContain(`.casa--sin-gps .casa__${pieza}`);
+    expect(regla![2]).toMatch(/visibility:\s*hidden/);
+  });
+});

@@ -3234,7 +3234,8 @@ export class Hud {
     } | null,
   ): void {
     const numeros = this.escalera === "cifra" || this.escalera === "cabina";
-    this.cuentaDelTrayecto = trayecto && numeros ? cuentaDe(trayecto, this.escalera) : null;
+    // Sin GPS, ni las millas ni los minutos que quedan: salen de dónde está el avión. Ver `ponerSinGps`.
+    this.cuentaDelTrayecto = trayecto && numeros && !this.sinGps ? cuentaDe(trayecto, this.escalera) : null;
     if (!this.trayecto) return;
     esconder(this.trayecto, !trayecto);
     if (!trayecto) return;
@@ -5991,12 +5992,16 @@ export class Hud {
    */
   ponerSinGps(sin: boolean): void {
     this.home?.classList.toggle("casa--sin-gps", sin);
+    if (sin && !this.sinGps) this.cuentaDelTrayecto = null;
     this.sinGps = sin;
   }
 
   /**
    * Si el GPS está escondido: el cuadro tampoco enseña la velocidad sobre el
-   * suelo, que sale de él. Ver `loQueDaElGps` en `tablero.ts`.
+   * suelo, que sale de él (`loQueDaElGps` en `tablero.ts`), ni la tarjeta de
+   * casa las millas y los minutos que quedan (`ponerTrayecto`), ni la barra
+   * del trayecto (`casa--sin-gps` en `style.css`): con el reloj, las tres dan
+   * lo andado (ADR 0037, enmienda H319).
    */
   private sinGps = false;
 

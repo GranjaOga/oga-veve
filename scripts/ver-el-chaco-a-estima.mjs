@@ -73,6 +73,12 @@ const leer = (page) =>
       viento: j.vientoAqui?.aire ?? { x: 0, z: 0 },
       reloj: j.clock?.elapsedTime ?? 0,
       tarjeta: document.querySelector(".senal")?.textContent?.replace(/\s+/g, " ").trim() ?? "",
+      // La barra del trayecto de la tarjeta de casa, y lo que dice debajo: sin GPS, ni barra ni millas.
+      trayecto: (() => {
+        const b = document.querySelector('[data-hud="trayecto"]');
+        return !!b && !b.hidden && getComputedStyle(b).visibility !== "hidden";
+      })(),
+      glosa: document.querySelector('[data-hud="home-gloss"]')?.textContent ?? "",
       // La posición del tren, de 0 dentro a 1 fuera: la que vuela el modelo.
       tren: o.controles().tren,
       // La GS del cuadro: la cifra y si se ve. Ver `loQueDaElGps`.
@@ -211,7 +217,7 @@ try {
     );
     r = await leer(page);
     masApartado = Math.max(masApartado, Math.abs(deLado(r, plan)));
-    muestras.push({ v: r.verdadera, y: r.y, tren: r.tren, gs: r.gs });
+    muestras.push({ v: r.verdadera, y: r.y, tren: r.tren, gs: r.gs, trayecto: r.trayecto, glosa: r.glosa });
     if (!fotoMitad && r.e.transcurrido > plan.tiempo / 2) {
       fotoMitad = true;
       comprobar("a mitad, sin GPS y con el cronómetro bajando", r.e.sinGps && r.e.casaSinGps && r.e.cronometro !== null, `«${r.e.cronometro}», ${(deLado(r, plan) / 1000).toFixed(2)} km de la recta`);
@@ -244,6 +250,12 @@ try {
   comprobar("el tren, dentro todo el camino", conPatas === 0, `${conPatas} de ${muestras.length} muestras con el tren fuera`);
   const conGs = muestras.filter((m) => m.gs && (m.gs.texto !== "" || m.gs.visible)).length;
   comprobar("la GS, escondida todo el camino", conGs === 0, `${conGs} de ${muestras.length} muestras con la GS`);
+  const conTrayecto = muestras.filter((m) => m.trayecto || /NM/.test(m.glosa)).length;
+  comprobar(
+    "y la tarjeta de casa, sin el trayecto ni las millas que quedan",
+    conTrayecto === 0,
+    `${conTrayecto} de ${muestras.length} muestras con la barra o las millas; dice «${muestras.at(-1)?.glosa ?? ""}»`,
+  );
   const margen = 1.5 * 60;
   comprobar(
     `el río sale cuando dice el reloj, con ${margen / 60} min de margen`,
