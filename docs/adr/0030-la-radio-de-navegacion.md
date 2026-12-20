@@ -4024,3 +4024,136 @@ limpio.
 - **Una foto apartada cuando cambia la pantalla**: no vuelve a otro sitio, se
   queda fuera hasta que acaba la historia. Girar la tablet a mitad de una
   historia es raro, y una foto que salta de sitio es lo que se quería evitar.
+
+## Enmienda H314 (20-12-2026): la radio, detrás de todos los botones de la barra
+
+La ronda de la t145 dio en rojo, en las tres tiradas enteras con `OGA_FOTOS`,
+una comprobación que en la t144 pasaba:
+
+> taguato 1280×800: al conectar un mando sale su dibujo, entero, por delante
+> y sin pisar nada — la tarjeta en 844,280 → 1264,408, visibilidad hidden,
+> clases «senal lee-espera», sin aviso, en el rincón: nada, el rincón en 280
+
+Sin fotos, en cinco tiradas, verde. No la tapaba nada: el reparto la dejaba
+esperando porque caía encima de la tarjeta del gas, y caía ahí porque el
+rincón entero empezaba en 280, cuando en esa pantalla empieza en 64.
+
+### Lo que no era
+
+La sospecha era el banco: con fotos, `medirLoQueSeLee` deja puesto lo que
+enciende mientras se saca la foto y lo devuelve a mano en la medida
+siguiente, y algo medido con la radio larga puesta podía no rehacerse al
+devolverlo. Se midió con una sonda en `carteles`, en 1280 × 800 con el JAZ
+90: la barra, el rincón y su `--alto-de-la-barra`, la columna de mandos con
+su margen y su tope, la radio y la tarjeta, después de cada foto, después de
+cada devolución y justo antes del mando. **Todo vuelve a su sitio**: al acabar
+`mirarLoQueSeLee`, y medio segundo después, la barra acaba en 64, el rincón
+empieza en 64 y la radio está apagada. Lo que deja el rincón en 280 llega
+seis segundos más tarde.
+
+### Lo que era: la bienvenida de la comandante, en la radio
+
+Con un registro de cada frase que se escribe en la radio, en las dos tiradas:
+a los 13 s de cargar la página la tripulación dice «armar toboganes y
+verificación cruzada», y a los 16,9 s, la comandante da la bienvenida por
+megafonía. Esa frase sale con su texto de cada vez: en las cinco tiradas
+medidas, de 244 a 393 letras, en castellano o en inglés. Y la radio vive en
+la barra: en su sitio del marcado, entre la baliza y el teclado, se quedaba en
+sus 18 em en la primera fila —310 píxeles— y echaba a la segunda los botones
+de detrás. Con 393 letras, doce líneas: la barra bajaba de 64 a 345, el rincón
+con ella, y la columna de mandos, que desde H309 ya no puede bajar más
+(`--columna-tope` a 0), se quedaba debajo de la barra y se salía por abajo
+(el destino en 731–848 de una pantalla de 800). La tarjeta, en su sitio,
+pisaba el gas; corrida a la izquierda, el asa del cuadro; y esperaba lo que
+dura el anuncio.
+
+**Por qué solo con fotos**: las ocho fotos de `mirarLoQueSeLee` retrasan la
+comprobación del mando 1,6 s, de 17,5 a 19,2 s desde la carga, y la
+bienvenida empieza a los 16,9. En la tirada sin fotos medida caía también
+dentro, pero con la frase corta, la de 244 letras: la barra acababa en 237, y
+la tarjeta cabía corrida (706,237 → 1126,365) por encima del asa, que está en
+385. Con 300 letras o más ya no cabe. No es el banco: **le pasa a quien juega**
+en cada salida del JAZ 90 en esa pantalla, mientras dura la bienvenida, con la
+tarjeta de la orden del puesto —la de la baliza—, que es la que esperaba
+detrás.
+
+Y no solo con la bienvenida: con cualquier frase de la radio se movían de 8 a
+11 de los 11 botones de la barra, en todas las pantallas que no son el
+teléfono. La hoja ya lo decía de la radio —«lo que va a su lado en la barra
+se toca y no se mueve por ella»—, y era al revés.
+
+### Lo hecho
+
+**La radio va detrás de todos los botones de la barra** (`order: 1` en
+`.radio`). Parte de 18 em en la última fila, o abre una suya si no le
+quedan; crece hasta llenar el hueco y se para donde acaba la frase, como
+antes. Así los botones de delante no se mueven por ella, y una frase larga va
+en pocas líneas anchas en vez de en una columna estrecha. En el teléfono
+apaisado no cambia (`order: 0`): ahí la barra es una fila sola, la radio va en
+una línea y los cuatro puntos se quedan en la esquina.
+
+El reparto, el rincón y la columna no se tocan: lo que estaba mal no era
+dónde se ponía lo que cuelga de la barra, sino lo que la barra crecía.
+
+### Lo medido
+
+Con una sonda en el puesto de Tenerife Norte con el JAZ 90, sin arrancar,
+escribiendo en la radio la frase del banco (104 letras) y una bienvenida de
+377 letras, con la hoja de antes y con esta. Dónde acaba la barra, cuántos
+de sus 11 botones se mueven al salir la radio, dónde queda la columna de
+mandos y qué hace la tarjeta de la orden:
+
+| Con la bienvenida | Barra, antes | Después | Botones que se mueven, antes y después | Columna, antes | Después | Tarjeta, antes | Después |
+|---|---|---|---|---|---|---|---|
+| 1280 × 800 | 324 | **172** | 11, **0** | 336–827 | **284–775** | espera | **corrida, a la vista** |
+| 1280 × 800 con el dedo | 399 | **259** | 11, **5** | 411–821 | **366–780** | recogida y corrida, encima del cuadro | **espera** |
+| 1024 × 600 con el dedo | 334 | **241** | 11, **0** | 344–681 | **251–588** | espera | **recogida y corrida** |
+| 900 × 600 | 325 | **204** | 11, **4** | 335–734 | **215–614** | recogida y corrida | recogida |
+| 600 × 900 | 359 | 359 | 9, **2** | 370–585 | 370–585 | recogida y corrida | igual |
+| 500 × 800 | 349 | **297** | 10, **0** | 358–540 | **349–531** | recogida y corrida | **corrida** |
+| 680 × 960 | 338 | **277** | 8, **0** | 350–633 | **327–610** | corrida | corrida |
+| 915 × 412 con el dedo | una fila | igual | 3 de 4, igual | | | | |
+
+Con la frase del banco, la barra acaba antes o igual en todas: en 1280 × 800,
+en 108 y no en 151; en 900 × 600, en 111 y no en 176; en 600 × 900, igual,
+en 195. Los botones que se mueven son los de la última fila cuando la radio
+cabe a su lado: la fila va centrada, y la frase la ensancha.
+
+En `carteles`, sobre una copia con esto y la sonda, solo 1280 × 800 con
+ratón y con el dedo y con fotos, dos tiradas: **90 de 90** las dos. En las dos
+la bienvenida, de 391 letras, estaba en la radio al conectar el mando: la
+barra acababa en 172 y la tarjeta salía corrida, en 706,172 → 1126,300.
+
+### Lo que no se arregla aquí
+
+- **En 1280 × 800 con el dedo, con la bienvenida, la tarjeta espera.** La
+  barra lleva dos filas de botones, y con la radio acaba en 259; con el dedo el
+  cuadro va despegado, con el asa en 342–376 y la columna de mandos desde 366:
+  a una tarjeta de 128 de alto no le queda fila. Antes se recogía y se corría a
+  890–1030 × 399–527, encima del borde derecho del cuadro, que va de 264 a 1016.
+  Esperar es lo que dice el reparto cuando no cabe, y vuelve al callarse la
+  radio.
+- **En 900 × 600 con ratón, con la bienvenida, la columna de mandos acaba en
+  614**, 14 píxeles por debajo de la pantalla (antes, en 734): la barra acaba
+  en 204 y la columna mide 399, y con el tope a 0 ya no sube más.
+- **`carteles` mide la radio con una frase de 104 letras**, y lo más largo que
+  lleva es la bienvenida, cuatro veces más. Con la bienvenida en el banco, las
+  dos de arriba saldrían en rojo, y 600 × 900, con la barra en 359, no se ha
+  mirado con lo demás encendido.
+
+### Y el banco
+
+`carteles`, cuando la tarjeta del mando no recibe el toque, decía las medidas
+del rincón leídas en la raíz del HUD, y el HUD las escribe solo en quien las
+lee (H297): en las tres tiradas de la ronda salieron todas en «-». Ahora las
+lee de `.rincon` y `.hud__derecha`, y dice además dónde acaba la barra y qué
+lleva la radio, con sus letras: es lo que habría dicho la causa a la primera.
+
+### Lo que no se ha comprobado
+
+- **Con una frase muy corta en la radio**, que cabe en la última fila al lado
+  de los botones: los de esa fila se corren lo que mide la mitad de la frase.
+  Antes se movían todos.
+- **Firefox 98**, que entiende `order` desde siempre, pero no se ha abierto.
+- **En vuelo**: la sonda y `carteles` miden en el puesto. La radio habla sobre
+  todo volando, y ahí la columna de la izquierda lleva tarjetas.
