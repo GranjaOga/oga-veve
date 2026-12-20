@@ -1567,7 +1567,26 @@ for (const [ancho, alto, dedo] of [...PANTALLAS.filter(deLasPedidas), ...fueraDe
         ? (() => {
             const r = p.getBoundingClientRect();
             const q = p.closest("[data-hud]");
-            return `${q?.dataset.hud ?? String(p.className?.baseVal ?? p.className).slice(0, 24)} ${Math.round(r.left)},${Math.round(r.top)} → ${Math.round(r.right)},${Math.round(r.bottom)}, la tarjeta en ${Math.round(c.left)},${Math.round(c.top)} → ${Math.round(c.right)},${Math.round(c.bottom)}, opacidad ${getComputedStyle(senal).opacity}`;
+            // Y si no hay nada encima es que la tarjeta no recibe el toque
+            // porque espera escondida: con qué clase, si el HUD está avisando
+            // y qué hay en el rincón por encima de ella.
+            const hud = document.querySelector(".hud");
+            const rincon = senal.closest(".rincon");
+            const enElRincon = rincon
+              ? [...rincon.children]
+                  .filter((h) => h !== senal && !h.contains(senal) && h.getBoundingClientRect().height > 2)
+                  .map((h) => {
+                    const b = h.getBoundingClientRect();
+                    return `${h.dataset.hud ?? String(h.className).slice(0, 20)} ${Math.round(b.top)}–${Math.round(b.bottom)}`;
+                  })
+                  .join(", ")
+              : "sin rincón";
+            return (
+              `${p.tagName.toLowerCase()} ${q?.dataset.hud ?? String(p.className?.baseVal ?? p.className).slice(0, 24)} ${Math.round(r.left)},${Math.round(r.top)} → ${Math.round(r.right)},${Math.round(r.bottom)}, ` +
+              `la tarjeta en ${Math.round(c.left)},${Math.round(c.top)} → ${Math.round(c.right)},${Math.round(c.bottom)}, opacidad ${getComputedStyle(senal).opacity}, ` +
+              `visibilidad ${getComputedStyle(senal).visibility}, clases «${senal.className}», ` +
+              `${hud?.classList.contains("hud--avisando") ? "avisando" : "sin aviso"}, en el rincón: ${enElRincon || "nada"}`
+            );
           })()
         : "";
     const dibujo = !!senal.querySelector('[data-hud="senal-dibujo"] svg');
