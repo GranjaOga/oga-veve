@@ -4333,7 +4333,11 @@ vacía, que el cronómetro también esperaba sin dejar su sitio. Ahora el
 rincón colgado de la izquierda —el del teléfono y el de cabina por debajo de
 640 de alto— va en fila desde la tarjeta, los dibujos a su lado como antes y
 el cronómetro detrás: la tarjeta queda en 62–109, y si alguien espera, es el
-cronómetro. En los cuatro teléfonos, con los dos juegos, **468 de 468**.
+cronómetro. En los cuatro teléfonos, con los dos juegos, **468 de 468**. Y
+`carteles` entero, con `OGA_FOTOS`, la GPU y en el puerto 5694 sobre una
+copia fija: **1.822 de 1.823**; el rojo, «sin errores» en 864 × 330, un
+módulo que no bajó al cargar (`game.ts`), con las otras de esa pantalla en
+verde, y repetida, 60 de 60.
 
 ### Las pruebas
 
