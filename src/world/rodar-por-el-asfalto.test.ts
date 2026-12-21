@@ -46,7 +46,7 @@ import { PlanDeVuelo } from "./plan-de-vuelo";
 import { AIRCRAFT, type AircraftConfig } from "../flight/aircraft";
 import { cabeEn, campoDe } from "../flight/cabe";
 import { pistaNecesariaHoy } from "../flight/carrera";
-import { esDeLinea } from "../flight/velocidades-en-tierra";
+import { esDeLinea, velocidadesEnTierra } from "../flight/velocidades-en-tierra";
 import { construirGrafo, LEJOS_DE_LA_PARED, type Grafo } from "./rodaje";
 import { enEjesDePista } from "./rumbo";
 import { SCENARIOS, conViento, type Scenario } from "./scenarios";
@@ -962,10 +962,26 @@ function mirarLaVuelta(
   // Recalculando, solo desde la parada de siempre: las otras miran la salida.
   if (fraccion !== undefined) return;
   const L = largo(vuelta);
+  /*
+   * **Pasada la media vuelta, a paso de viraje.** El avión para la prueba a
+   * ocho metros por segundo, y con eso se recalculaba desde cualquier punto
+   * de la raya. Pero una media vuelta en la pista es de seis metros de radio,
+   * y a ocho metros por segundo eso es una ge de lado: quien vuelve por la
+   * pista hacia la boca que pasó viene de darla, y no lleva más que lo de un
+   * viraje. Con los ocho de antes, en Coronel Oviedo por la 03 —una sola
+   * salida, en ángulo recto, treinta metros por delante de donde se para—, la
+   * boca no se podía tomar ni volviendo hacia ella, y la raya recalculada
+   * daba otra media vuelta setenta metros más atrás.
+   */
+  const deVuelta = (rumbo: number) => Math.cos(rumbo - h) < 0;
+  const viraje = velocidadesEnTierra(avion).viraje;
   for (let s = 10; s < L - 30; s += CADA) {
     const p = aLosMetros(vuelta, s);
     const antes = plan.vecesQueSePusoLaRuta;
-    const otra = [...plan.recalcularDesde(p, rumboEn(vuelta, s), "a-plataforma")];
+    const rumbo = rumboEn(vuelta, s);
+    const otra = [
+      ...plan.recalcularDesde(p, rumbo, "a-plataforma", deVuelta(rumbo) ? Math.min(8, viraje) : undefined),
+    ];
     const dr = `${dv} recalculando a ${s.toFixed(0)} m`;
     if (plan.vecesQueSePusoLaRuta === antes) {
       mal("(d) vuelta sin ruta al recalcular", dr, "");

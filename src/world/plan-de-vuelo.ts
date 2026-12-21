@@ -5413,10 +5413,17 @@ export class PlanDeVuelo {
    * avión se aparta de la raya o se pasa una salida; lo usa la prueba de los
    * dieciocho campos para mirar la raya recalculada desde cualquier punto de
    * la ruta. Ver `rodar-por-el-asfalto.test.ts`.
+   *
+   * **Y con la velocidad que lleva ahí, si se sabe.** Sin ella vale la del
+   * último fotograma, y en el juego es la de verdad; pero la prueba recalcula
+   * desde puntos por los que el avión no puede pasar a esa velocidad, como la
+   * vuelta de una media vuelta en la pista, y con lo que se frena desde ahí
+   * se decide qué salida queda por delante. Ver `salidaPorDelanteQue`.
    */
-  recalcularDesde(donde: Punto, rumbo: number, fase: Fase): readonly Punto[] {
+  recalcularDesde(donde: Punto, rumbo: number, fase: Fase, velocidad?: number): readonly Punto[] {
     this.ultimaPos = donde;
     this.ultimoRumbo = rumbo;
+    if (velocidad !== undefined) this.ultimaVelocidad = velocidad;
     this.trazarDesdeAqui(fase);
     return this.rutaCruda();
   }
