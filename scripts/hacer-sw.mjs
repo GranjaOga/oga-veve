@@ -86,13 +86,13 @@ const SE_BAJA_AL_USARLO = /^assets\/[\w-]+\.aero-[\w-]+\.js$/i;
 /**
  * **Y el panel de accesibilidad, con su versión en la dirección.**
  *
- * Se pide como `vendor/oksigenia-access-panel.js?v=<versión>` —la casa lo
- * sirve así en todas sus webs, ver `src/ui/panel-de-acceso.ts`— y la caché
- * distingue por la dirección entera: precargado sin la `?v=` era una copia que
- * nadie pedía, y la que se pide no estaba sin red. La versión se lee de donde
+ * Se pide como `oga-access-panel.js?v=<versión>` —ver
+ * `src/ui/panel-de-acceso.ts`— y la caché distingue por la dirección entera:
+ * precargado sin la `?v=` era una copia que nadie pedía, y la que se pide no
+ * estaba sin red. La versión se lee de donde
  * se pide, para que no haya dos.
  */
-const PANEL = "vendor/oksigenia-access-panel.js";
+const PANEL = "oga-access-panel.js";
 const VERSION_DEL_PANEL = /VERSION_DEL_PANEL = "([\w.-]+)"/.exec(
   readFileSync("src/ui/panel-de-acceso.ts", "utf8"),
 )?.[1];

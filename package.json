@@ -1,7 +1,7 @@
 {
   "name": "oga-veve",
   "version": "0.1.0",
-  "description": "Simulador de vuelo para navegador — volar sobre Paraguay. Producto Oksigenia SL bajo la marca Granja Óga.",
+  "description": "Simulador de vuelo para navegador — volar sobre Paraguay. Producto de Granja Óga.",
   "license": "Apache-2.0",
   "private": false,
   "type": "module",

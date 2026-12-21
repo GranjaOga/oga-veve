@@ -29,8 +29,8 @@
  * que se toque, que no está en el vuelo, que con un enlace directo al vuelo ni
  * se pide, y que no pide nada fuera de casa. Ver `ui/panel-de-acceso.ts`.
  *
- * La misma comprobación, para cualquier web de Oksigenia, vive en la batería
- * común de hq (`kit/bateria-navegador/touch.mjs`).
+ * La misma comprobación, para cualquier web, vive en la batería común de hq
+ * (`kit/bateria-navegador/touch.mjs`).
  *
  *     npm run toque
  *     OGA_FOTOS=/tmp/fotos npm run toque     (con capturas)
@@ -127,7 +127,7 @@ try {
 
     // Y abierto el panel, sus botones también.
     await page.evaluate(() =>
-      document.querySelector("oksigenia-access-panel")?.shadowRoot?.querySelector("#oks-trigger")?.click(),
+      document.querySelector("oga-access-panel")?.shadowRoot?.querySelector("#oga-trigger")?.click(),
     );
     await page.waitForTimeout(400);
     await lasDosPreguntas(page, `panel de accesibilidad ${tam}`, { soloSombra: true });
@@ -143,7 +143,7 @@ try {
     await page.waitForFunction(() => globalThis.__oga?.estado?.(), null, { timeout: 90000 }).catch(() => {});
     await page.waitForTimeout(2500);
     const enVuelo = await page.evaluate(() => {
-      const p = document.querySelector("oksigenia-access-panel");
+      const p = document.querySelector("oga-access-panel");
       return p ? getComputedStyle(p).display !== "none" && !p.hidden : false;
     });
     comprobar(`vuelo ${tam}: sin panel de accesibilidad`, !enVuelo, enVuelo ? "se ve" : "escondido",
@@ -166,7 +166,7 @@ try {
     const page = await navegador.newPage({ viewport: { width: 1280, height: 800 } });
     let pedido = false;
     page.on("request", (r) => {
-      if (r.url().includes("oksigenia-access-panel")) pedido = true;
+      if (r.url().includes("oga-access-panel")) pedido = true;
     });
     await page.addInitScript(PRIMERA_VEZ);
     await page.goto(`${BASE}/?escenario=pettirossi`);
@@ -257,8 +257,8 @@ async function foto(page, nombre) {
 /** Que el botón del panel se vea, mida lo que pide el dedo y no pise nada que se toque. */
 async function elPanelNoTapa(page, donde) {
   const m = await page.evaluate((TOCABLE) => {
-    const host = document.querySelector("oksigenia-access-panel");
-    const b = host && !host.hidden ? host.shadowRoot?.querySelector("#oks-trigger") : null;
+    const host = document.querySelector("oga-access-panel");
+    const b = host && !host.hidden ? host.shadowRoot?.querySelector("#oga-trigger") : null;
     if (!b) return null;
     const r = b.getBoundingClientRect();
     // El lado, de su caja y no de lo que se ve: apretado encoge un 7 % y vuelve.

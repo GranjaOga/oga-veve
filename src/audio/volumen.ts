@@ -26,12 +26,12 @@
  *
  * ## Bajo de partida, porque en un aula hay veintiocho
  *
- * Visto en aulas de verdad (`oksigenia-hq/shared/diseno-por-edades.md`, «la
+ * Visto en aulas de verdad (hq, `shared/diseno-por-edades.md`, «la
  * voz empieza baja» y «el volumen, regulable y bajo de partida»): veintiocho
  * Chromebooks hablando a la vez dieron risas y ruido y rompieron el trabajo, y
  * en la pizarra de un primero una voz que sale de golpe muy alta asustó a los
  * pequeños. Así que la primera vez **suena a un cuarto**: una ganancia de
- * 0,25, que es lo que ponen las ayudas con voz de Oksigenia
+ * 0,25, que es lo que ponen las ayudas con voz de las otras páginas
  * (`audio.volume = 0.25`, que es amplitud y no recorrido). Aquí el deslizador
  * va en posición y la ganancia es su cuadrado, así que un cuarto de ganancia
  * es el deslizador **a medio recorrido**: −12 dB del tope, que el oído oye
@@ -50,9 +50,10 @@
  * dos claves del aparato:
  *
  * - `oks-volumen`, la ganancia de 0 a 1. Es la clave que ya usan las ayudas
- *   con voz de Oksigenia —«uno para todos los juegos del aparato»—, con el
- *   mismo significado: donde compartan origen, lo que se ajustó en uno vale
- *   en el otro.
+ *   con voz de otras páginas —«uno para todos los juegos del aparato»—, con
+ *   el mismo significado: donde compartan origen, lo que se ajustó en uno
+ *   vale en el otro. Por eso no se le cambia el nombre: con otro, quien ya
+ *   tenía un volumen elegido volvería al de fábrica.
  * - `oga-veve:mudo`, si está callado. El silencio es de este juego: callar la
  *   pizarra aquí no tiene por qué callar la ayuda de otra página.
  *

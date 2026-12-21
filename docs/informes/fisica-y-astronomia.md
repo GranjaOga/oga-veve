@@ -102,4 +102,4 @@ Listas para abrir
 5.  Integración del planetario en el cielo del simulador: efemérides reales de sol, luna con fase coherente y estrellas; crepúsculos por capas.
 6.  Kit docente MEC: seis guiones de vuelo de 20 minutos (primaria y secundaria), modo proyector y PWA offline.
 
-Óga Veve · Oksigenia SL / Granja Óga · Gratis a perpetuidad para la educación paraguaya
+Óga Veve · Granja Óga · Gratis a perpetuidad para la educación paraguaya

@@ -1,6 +1,6 @@
 # La Libreta de Vuelo
 
-*Óga Veve · metajuego · Oksigenia SL / Granja Óga*
+*Óga Veve · metajuego · Granja Óga*
 
 > Informe de diseño de agosto de 2026, uno de los ocho que recoge la [visión del proyecto](../vision.md) en su sección 10. Se conserva tal como se escribió; lo que el juego ha decidido después manda sobre lo que aquí se propone.
 
@@ -192,4 +192,4 @@ Anexo
 
 6.  `feat(aula)` Modo escuadrilla: PWA offline, panel de la seño, vuelo de bautismo de cinco minutos y tablón sin ranking.
 
-Óga Veve · Oksigenia SL, bajo la marca Granja Óga · Gratis a perpetuidad para toda la educación paraguaya.
+Óga Veve · Granja Óga · Gratis a perpetuidad para toda la educación paraguaya.

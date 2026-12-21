@@ -3780,8 +3780,8 @@ for (const [ancho, alto, dedo] of PANTALLAS.filter(([w, h]) => w > h))
 
 /*
  * **La pantalla de inicio, de pie y en el portátil.** En un teléfono de pie el
- * pie —Granja Óga, Hecho en Capiibary, la firma de Oksigenia, Código
- * fuente— quedaba pegado a la izquierda debajo de los idiomas, que van
+ * pie —Granja Óga, Hecho en Capiibary, la firma y el código— quedaba
+ * pegado a la izquierda debajo de los idiomas, que van
  * centrados; y el logotipo no contrastaba con el verde, también en el
  * portátil. Se mira que cada línea del pie quede centrada y que el sello
  * lleve su contorno claro.
@@ -4185,7 +4185,7 @@ function medirElHangar() {
   const hangar = document.querySelector(".hangar");
   const caja = (el) => {
     // Los letreros, por su texto: la caja de un título va de lado a lado.
-    if (el.matches(".hangar__marca, .hangar__pregunta, .hangar__reposo, .pie__hecho, .pie__promesa, .ajuste__titulo")) {
+    if (el.matches(".hangar__marca, .hangar__pregunta, .hangar__reposo, .pie__hecho, .pie__codigo, .pie__promesa, .ajuste__titulo")) {
       const r = document.createRange();
       r.selectNodeContents(el);
       return r.getBoundingClientRect();
@@ -4195,7 +4195,7 @@ function medirElHangar() {
   const piezas = [
     ...hangar.querySelectorAll(
       ".marca, .hangar__marca, .hangar__pregunta, .hangar__reposo, .ficha, .ajuste__titulo, .idioma, .mundo, .pizarra-boton, " +
-        ".pie__marca, .pie__hecho, .pie__enlace, .pie__promesa, .paso, .hangar__despegar",
+        ".pie__marca, .pie__hecho, .pie__codigo, .pie__promesa, .paso, .hangar__despegar",
     ),
   ].filter((el) => {
     if (el.closest("[hidden]")) return false;

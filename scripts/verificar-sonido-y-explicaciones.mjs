@@ -3,7 +3,7 @@
  *
  * En un 5.º, veintiocho Chromebooks hablando a la vez dieron risas y ruido; en
  * la pizarra de un 1.º, una voz que salió de golpe muy alta asustó a los
- * pequeños (`oksigenia-hq/shared/diseno-por-edades.md`). Y dos pantallas que
+ * pequeños (hq, `shared/diseno-por-edades.md`). Y dos pantallas que
  * se abren solas —la de las teclas y el final del vuelo— salían sin que nadie
  * las explicara. Esto mira, en un portátil con ratón, una tablet y un teléfono
  * apaisados:

@@ -16,7 +16,7 @@ Ese texto va también en la pantalla de créditos del juego, no solo aquí.
 
 Estos ficheros son una **base de datos derivada** de OpenStreetMap, así que
 heredan la ODbL. El resto del proyecto no: el código va bajo Apache-2.0 y el
-contenido propio es de Oksigenia SL.
+contenido propio es de Granja Óga.
 
 La separación se sostiene porque **aquí dentro solo hay datos** —números y
 nombres—, nunca arte ni código. El propio extractor vive en `scripts/` y es

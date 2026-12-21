@@ -1,6 +1,6 @@
 # El paisaje sonoro, del pistón al arpa
 
-*Óga Veve · Oksigenia SL · documento de diseño de sonido*
+*Óga Veve · Granja Óga · documento de diseño de sonido*
 
 > Informe de diseño de agosto de 2026, uno de los ocho que recoge la [visión del proyecto](../vision.md) en su sección 10. Se conserva tal como se escribió; lo que el juego ha decidido después manda sobre lo que aquí se propone.
 
@@ -87,4 +87,4 @@ Chrome y Safari solo permiten audio tras un gesto. Nada de pantalla de «activar
 4.  audio-04 · **Idioma de motivos de arpa:** 5 muestras (~12 KB), 7 motivos con la gramática subir/bajar/repetir/acelerar, validados con niños que no leen.
 5.  audio-05 · **Encargo de guarania y polca en stems:** arpista paraguayo con cesión por escrito, 2–3 stems por pieza, carga perezosa ≤1,6 MB y mezcla adaptativa por `GainNode`.
 
-Óga Veve · Granja Óga / Oksigenia SL · gratis a perpetuidad para la educación paraguaya
+Óga Veve · Granja Óga · gratis a perpetuidad para la educación paraguaya

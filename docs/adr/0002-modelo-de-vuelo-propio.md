@@ -13,7 +13,7 @@ Nuestras restricciones son tres:
 
 1. El juego se vende o se licencia. La licencia importa.
 2. El público son chicos. Volar tiene que sentirse bien antes que ser exacto.
-3. El FDM es el activo técnico diferencial de Oksigenia en este producto.
+3. El FDM es el activo técnico diferencial de Granja Óga en este producto.
 
 ## Decisión
 

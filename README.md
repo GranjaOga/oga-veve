@@ -17,11 +17,11 @@ Para desarrollar: `npm install && npm run dev`.
 > grabadas, un vuelo largo de Madrid a Asunción por capítulos y cuatro
 > peldaños de edad. Funciona **sin conexión** a partir de la segunda visita.
 >
-> Falta el multijugador, entre otras cosas. Lo que falta está en los
-> [issues](https://github.com/OksigeniaSL/oga-veve/issues).
+> Falta el multijugador, entre otras cosas. Lo que falta está en los issues
+> del repositorio.
 
-Producto de **[Oksigenia SL](https://oksigenia.com)**, publicado bajo la
-marca **Granja Óga**. **Gratis, para quien quiera usarlo.** Las rutas son de
+Producto de **[Granja Óga](https://granjaoga.com/)**, que lo publica con su
+marca. **Gratis, para quien quiera usarlo.** Las rutas son de
 Paraguay y de Canarias; quien juega puede estar en cualquier parte. La licencia,
 en [LICENSE-CONTENIDO.md](LICENSE-CONTENIDO.md).
 
@@ -200,7 +200,7 @@ encuentra con las unidades de verdad en el mismo gesto.
 ## Licencia
 
 - **Código** — [Apache-2.0](LICENSE). Úsalo, véndelo, no nos preguntes.
-- **Contenido** — propietario, © Oksigenia SL, y **libre para todo uso sin ánimo
+- **Contenido** — propietario, © Granja Óga, y **libre para todo uso sin ánimo
   de lucro**, en cualquier país: gratis, permanente, sin trámites.
   [Detalles](LICENSE-CONTENIDO.md).
 - **Marcas** — no se ceden.
@@ -220,14 +220,9 @@ esto tiene derecho a saberlo: el código es Apache-2.0 y los datos son de
 OpenStreetMap y de dominio público, así que si un día esto se apaga, cualquiera
 puede volver a encenderlo.
 
-Si quieres que dure, [Liberapay](https://liberapay.com/Oksigenia) y
-[PayPal](https://www.paypal.com/donate/?business=paypal@oksigenia.cc&currency_code=EUR).
-Lo que llegue va a lo que de verdad cuesta dinero: las teselas del mundo real,
-que se pagan por vuelo.
-
 ## Contribuir
 
-Issues y pull requests, bienvenidos. Antes de mandar código, lee
+Issues y pull requests, bienvenidos. Antes de enviar código, lee
 [docs/adr/](docs/adr/) para no chocar con una decisión ya tomada, y
 [AGENTS.md](AGENTS.md) si trabajas con herramientas de asistencia.
 

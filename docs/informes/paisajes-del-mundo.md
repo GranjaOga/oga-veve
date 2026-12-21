@@ -125,4 +125,4 @@ Para un equipo pequeño: seis escenarios al lanzar (valle, chaco, dunas, archipi
 
 06 · escenario · Islas del cielo: heightfield de doble cara por isla, mar de nubes y colisión por isla con reaparición amable.
 
-Óga Veve · Oksigenia SL / Granja Óga · diseño de terreno, agosto de 2026
+Óga Veve · Granja Óga · diseño de terreno, agosto de 2026

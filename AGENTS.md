@@ -5,8 +5,8 @@ código sin haber estado en las conversaciones que lo originaron.
 
 ## Qué es
 
-Simulador de vuelo para navegador. Producto de **Oksigenia SL**, publicado
-bajo la marca **Granja Óga**. Lo puede usar cualquiera que quiera, esté donde
+Simulador de vuelo para navegador. Producto de **Granja Óga**, que lo
+publica con su marca. Lo puede usar cualquiera que quiera, esté donde
 esté: está pensado para niños desde los 4 años y para adultos que quieran volar
 sin leer un manual. Los vuelos van por rutas de Paraguay y de Canarias; eso es
 dónde se vuela, no para quién es.
@@ -72,7 +72,7 @@ En la práctica, tres consecuencias que sí son decisiones concretas:
      con voseo y sin españolismos, junto al guaraní (`gug`) y al inglés
      (`en`), que está por la aeronáutica y no por los turistas.
    - *Texto de desarrollo* —README, ADR, este fichero, comentarios del
-     código, mensajes de commit— lo escribe Oksigenia desde Canarias y va en
+     código, mensajes de commit— se escribe desde Canarias y va en
      **castellano peninsular**. No hay que fingir un acento que no es el
      nuestro para hablarnos entre nosotros.
 2. **Se juega sin saber leer.** La jugadora más joven tiene cuatro años. Lo
@@ -144,7 +144,7 @@ Y antes de tocar una pantalla, una pieza o una voz, `DESIGN.md`.
 
 ## Publicación
 
-Los créditos del juego y el `NOTICE` mencionan a Oksigenia SL y Granja Óga.
+Los créditos del juego y el `NOTICE` mencionan a Granja Óga, y a nadie más.
 No se acreditan herramientas de desarrollo, ni de asistencia, ni de
 generación, ni en el repositorio ni en el juego ni en los mensajes de commit.
 

@@ -8,7 +8,7 @@
  *
  * Los objetivos son **datos**, no funciones: así viven en `src/content/`
  * junto al resto del contenido, que es la frontera del ADR 0004 —el motor es
- * Apache-2.0 y el contenido es de Oksigenia SL—, y así puede escribirlos
+ * Apache-2.0 y el contenido es de Granja Óga—, y así puede escribirlos
  * alguien que no programa.
  */
 

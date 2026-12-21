@@ -60,7 +60,7 @@ import { SILUETAS } from "../src/ui/siluetas.ts";
 
 const CACHE = "datos/carta";
 const SALIDA = "src/assets/carta";
-const AGENTE = "oga-veve/0.1 (+https://github.com/OksigeniaSL/oga-veve)";
+const AGENTE = "oga-veve/0.1 (+https://granjaoga.com/oga-veve/)";
 
 /** Radio terrestre medio, m. El mismo que el resto del juego. */
 const R = 6371008;

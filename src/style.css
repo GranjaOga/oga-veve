@@ -5428,14 +5428,12 @@ button.motor__tecla::after {
 }
 
 /*
- * **El pie de Oksigenia**, al final de los créditos. Ver
- * `ui/pie-de-oksigenia.ts`.
+ * **El pie**, al final de los créditos. Ver `ui/pie-de-los-creditos.ts`.
  *
- * La firma, el correo y el sello van uno debajo de otro y no en una línea con
- * puntos, como en el pie de una web ancha: en los quinientos y pico píxeles de
- * este panel no caben nunca en una, y al partirse el punto se quedaba colgando
- * al final del renglón. Es lo mismo que hace el pie de jepyso.com en un
- * teléfono.
+ * La firma y el correo van uno debajo de otro y no en una línea con puntos,
+ * como en el pie de una web ancha: en los quinientos y pico píxeles de este
+ * panel no siempre caben en una, y al partirse el punto se quedaba colgando
+ * al final del renglón.
  */
 .creditos__pie {
   margin-top: 18px;
@@ -5455,44 +5453,6 @@ button.motor__tecla::after {
   display: inline-flex;
   align-items: center;
   min-height: var(--tacto);
-}
-
-/*
- * Los seis iconos, del tamaño del dedo y con el margen negativo para que el
- * dibujo del primero quede alineado con la letra de arriba, y no su caja.
- */
-.creditos__redes {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  margin: 0 calc((22px - var(--tacto)) / 2);
-  padding: 0;
-}
-
-.creditos__redes a {
-  display: inline-grid;
-  place-items: center;
-  width: var(--tacto);
-  height: var(--tacto);
-  border-radius: 50%;
-}
-
-.creditos__redes svg {
-  width: 22px;
-  height: 22px;
-  fill: currentColor;
-}
-
-/* Lo que se aprieta responde, y el `:hover`, solo donde hay ratón. */
-.creditos__redes a:active {
-  background: rgba(228, 226, 218, 0.16);
-}
-
-@media (hover: hover) {
-  .creditos__redes a:hover {
-    background: rgba(228, 226, 218, 0.1);
-  }
 }
 
 /* Foco visible en todo lo que se puede enfocar: criterio 2.4.7. */
@@ -8658,9 +8618,9 @@ button.motor__tecla::after {
    */
   --hangar-lista: max(220px, calc(var(--alto-visible) - 300px));
   /*
-   * Y sitio abajo para la barra fija, que si no tapa el pie: los enlaces de
-   * Granja Óga, de Oksigenia y del código fuente quedaban debajo de ella en
-   * todas las pantallas, ni bajando hasta el final se podían tocar.
+   * Y sitio abajo para la barra fija, que si no tapa el pie: lo que lleva
+   * quedaba debajo de ella en todas las pantallas, y ni bajando hasta el
+   * final se podían tocar sus enlaces.
    */
   padding-bottom: calc(150px + env(safe-area-inset-bottom));
 }
@@ -8837,25 +8797,6 @@ button.motor__tecla::after {
   color: var(--beige);
   font-weight: 600;
   text-decoration: none;
-}
-
-.pie__enlace {
-  color: var(--ocre);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.pie__enlace:focus-visible,
-.pie__enlace:active {
-  color: var(--terracota-tinta);
-  text-decoration: underline;
-}
-
-@media (hover: hover) {
-  .pie__enlace:hover {
-    color: var(--terracota-tinta);
-    text-decoration: underline;
-  }
 }
 
 .pie__promesa {
@@ -17953,15 +17894,14 @@ button.motor__tecla::after {
 }
 
 /*
- * ── El panel de accesibilidad de Oksigenia ──
+ * ── El panel de accesibilidad ──
  *
  * Arriba a la derecha en las dos pantallas de antes de volar, que es la
  * esquina que el hangar deja libre siempre. Ver `ui/panel-de-acceso.ts`.
  *
  * - **Del tamaño del tacto del juego** (48 px y no sus 55) y con la paleta de
- *   la casa, como los botones de idioma: el dibujo de Vitruvio sigue siendo
- *   el del panel de todas las webs de Oksigenia, que es lo que hace que se
- *   reconozca.
+ *   la casa, como los botones de idioma, y con el dibujo de Vitruvio, que es
+ *   el que se reconoce como el de la accesibilidad.
  * - **Por debajo de lo que se abre encima de estas pantallas** y por encima
  *   de ellas: el hangar va en el 20 y los pilotos en el 80. Con su 9 999 999
  *   de fábrica quedaría encima de cualquier cosa que se abra después.
@@ -17970,24 +17910,24 @@ button.motor__tecla::after {
  *   abierto. Con el dedo, sin `:hover`; y al apretar responde, con la misma
  *   escala que los botones redondos del juego (DESIGN.md §9).
  */
-oksigenia-access-panel {
-  --oks-btn-size: 48px;
-  --oks-bg: var(--verde-bosque);
-  --oks-icon: var(--beige);
-  --oks-h-bg: var(--beige);
-  --oks-h-icon: var(--verde-bosque);
-  --oks-z: 85;
+oga-access-panel {
+  --oga-btn-size: 48px;
+  --oga-bg: var(--verde-bosque);
+  --oga-icon: var(--beige);
+  --oga-h-bg: var(--beige);
+  --oga-h-icon: var(--verde-bosque);
+  --oga-z: 85;
 }
 
 @media (hover: none) {
-  oksigenia-access-panel::part(trigger):hover {
-    background: var(--oks-bg);
-    color: var(--oks-icon);
+  oga-access-panel::part(trigger):hover {
+    background: var(--oga-bg);
+    color: var(--oga-icon);
     transform: none;
   }
 }
 
-oksigenia-access-panel::part(trigger):active {
+oga-access-panel::part(trigger):active {
   transform: scale(0.93);
   transition-duration: 90ms;
 }
@@ -18000,7 +17940,7 @@ oksigenia-access-panel::part(trigger):active {
  * no lo veía: miraba el elemento que hospeda la sombra, que no cambia, y no el
  * botón de dentro, que es el que tiene el foco.
  */
-oksigenia-access-panel::part(trigger):focus-visible {
+oga-access-panel::part(trigger):focus-visible {
   outline: 3px solid var(--ocre);
   outline-offset: 2px;
 }
@@ -18012,11 +17952,11 @@ oksigenia-access-panel::part(trigger):focus-visible {
  * en los 44 que pide el dedo: acaba en 48, tres por encima de las tarjetas.
  */
 @media (max-height: 460px) {
-  oksigenia-access-panel {
-    --oks-btn-size: 44px;
+  oga-access-panel {
+    --oga-btn-size: 44px;
   }
 
-  oksigenia-access-panel::part(trigger) {
+  oga-access-panel::part(trigger) {
     margin-top: -16px;
   }
 }
@@ -19028,7 +18968,7 @@ oksigenia-access-panel::part(trigger):focus-visible {
    * pulgares —la palanca, el timón y el motor ocupan el borde entero—, pero
    * escondido detrás de un botón no se encuentra cuando hace falta: en un
    * aula, con una voz que sale de golpe, el altavoz para quitarla tiene que
-   * estar siempre a la vista, y el deslizador con él (oksigenia-hq,
+   * estar siempre a la vista, y el deslizador con él (hq,
    * `shared/diseno-por-edades.md`). Tumbado y sin el hueco de al lado del
    * cuadro, que aquí no se mide: va en la fila como un botón más.
    */

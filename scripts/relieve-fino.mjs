@@ -51,7 +51,7 @@ import { anillosDe, dentroDelAnillo, simplificarAnillo } from "./osm-comun.mjs";
 
 const CACHE = "datos/relieve-fino";
 const SALIDA = "data/terrain/parches";
-const AGENTE = "oga-veve/0.1 (+https://github.com/OksigeniaSL/oga-veve)";
+const AGENTE = "oga-veve/0.1 (+https://granjaoga.com/oga-veve/)";
 
 /** Radio terrestre medio, m. El mismo que el resto de extractores. */
 const R = 6371008;

@@ -3,7 +3,7 @@
  * de Ara en su primer vuelo y de la cabina de pasaje.
  *
  * Pedido por Enrique (punto 278 de su lista), con la colección terminada: una
- * serie de dibujos del mismo estilo, coherentes entre sí, de Oksigenia SL y con
+ * serie de dibujos del mismo estilo, coherentes entre sí, de Granja Óga y con
  * licencia de uso de su proveedor —ver `CREDITOS.md`—. Van en tres sitios, y
  * en cada uno por lo que cuenta:
  *

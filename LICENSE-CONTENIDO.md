@@ -31,12 +31,12 @@ El contenido creativo **no** es Apache-2.0. Esto incluye:
   datos de escenario, y los assets asociados).
 - Los personajes de Granja Óga y sus nombres.
 
-Todo ello es **© 2026 Oksigenia SL, todos los derechos reservados**, con las
+Todo ello es **© 2026 Granja Óga, todos los derechos reservados**, con las
 concesiones que siguen.
 
 ### Para cualquiera: todo uso sin ánimo de lucro
 
-> Oksigenia SL concede de forma **gratuita, permanente e irrevocable**, a
+> Granja Óga concede de forma **gratuita, permanente e irrevocable**, a
 > cualquier persona o entidad de cualquier país, el derecho de usar, instalar,
 > proyectar, copiar y distribuir Óga Veve —código y contenido— para **todo uso
 > sin ánimo de lucro**.
@@ -44,8 +44,8 @@ concesiones que siguen.
 > **No hace falta registrarse, pedir permiso, avisar ni pagar nada.**
 >
 > Únicos límites: esta concesión no autoriza a vender el juego ni a cobrar por
-> él, ni a retirarle los créditos, ni a usar las marcas Oksigenia o Granja Óga
-> para respaldar productos o servicios de terceros.
+> él, ni a retirarle los créditos, ni a usar la marca Granja Óga para
+> respaldar productos o servicios de terceros.
 
 Un colegio, una biblioteca, una asociación o una familia, públicos o privados y
 de donde sean, que lo usen sin cobrar por él entran aquí, aunque el colegio sea
@@ -55,7 +55,7 @@ de pago.
 
 Esta concesión se dio la primera y es irrevocable, así que sigue tal cual:
 
-> Oksigenia SL concede de forma **gratuita, permanente e irrevocable** el
+> Granja Óga concede de forma **gratuita, permanente e irrevocable** el
 > derecho de usar, instalar, proyectar, copiar y distribuir internamente
 > Óga Veve —código y contenido— a:
 >
@@ -70,23 +70,23 @@ Esta concesión se dio la primera y es irrevocable, así que sigue tal cual:
 > **No hace falta registrarse, pedir permiso, avisar ni pagar nada.**
 >
 > Único límite: esta excepción no autoriza a revender el juego, ni a
-> retirarle los créditos, ni a usar las marcas Oksigenia o Granja Óga para
-> respaldar productos o servicios de terceros.
+> retirarle los créditos, ni a usar la marca Granja Óga para respaldar
+> productos o servicios de terceros.
 
 Si eres un colegio y alguien te está cobrando por esto, te están cobrando de
-más. Escribe y lo arreglamos.
+más. Escribe a hola@granjaoga.com y lo arreglamos.
 
 ### Uso comercial
 
 Para uso comercial del contenido —venderlo, cobrar por él, ponerle publicidad o
-integrarlo en un producto—, contacta con Oksigenia SL. El código, insistimos, es
+integrarlo en un producto—, escribe a Granja Óga, hola@granjaoga.com. El
+código, insistimos, es
 libre para todos.
 
 ### Lo que no entra en ninguna de las dos licencias
 
-- **Las marcas**, los nombres y los logotipos de Oksigenia y Granja Óga no se
-  ceden: se pueden nombrar para decir de dónde viene el juego, y nada más.
-  OKSIGENIA® es una marca registrada.
+- **La marca**, el nombre y el logotipo de Granja Óga no se ceden: se pueden
+  nombrar para decir de dónde viene el juego, y nada más.
 - **Los datos y los assets de terceros** siguen con su licencia y su atribución,
   que no se pueden quitar. Cada uno, en [CREDITOS.md](CREDITOS.md).
 
@@ -100,6 +100,6 @@ libre para todos.
 | Relieve derivado de Copernicus DEM GLO-30 | Gratuito, comercial permitido, **atribución literal obligatoria** | Sí, con la atribución | Sí, con la atribución |
 | Relieve derivado del PNOA-LiDAR MDT05 (IGN) | CC BY 4.0 | Sí, con atribución | Sí, con atribución |
 | Arte, audio, escenarios, personajes | Propietario, con la concesión de arriba | Sí, gratis y para siempre | No, salvo acuerdo |
-| Marcas Oksigenia / Granja Óga | No se ceden | Solo para decir de dónde viene | No |
+| Marca Granja Óga | No se cede | Solo para decir de dónde viene | No |
 
 El resto de los datos de terceros, con su licencia, en [CREDITOS.md](CREDITOS.md).

@@ -737,7 +737,7 @@ y al apagar los motores con la tripulación despidiéndose todavía, suena en
 cuanto termina. En la escena, el embarque dura un poco más que antes —ocho
 segundos callados entre lo primero de Ara y la bienvenida— para que se oiga.
 
-Las piezas son de Oksigenia, con licencia de uso de su proveedor, y vienen de
+Las piezas son de Granja Óga, con licencia de uso de su proveedor, y vienen de
 noventa segundos con su fundido final. `scripts/hacer-musica.mjs` las deja en
 **una vuelta sin salto**: busca, por las notas y por el pulso, dónde se parece
 el final al principio, afina el punto a la muestra y los cruza en dos

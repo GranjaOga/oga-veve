@@ -7,7 +7,7 @@
  * niebla, las canoas cargadas para rodear el Iguazú— salga una imagen de eso
  * mismo. Primero fueron fotos de Wikimedia Commons, y parecían «sacadas de
  * enciclopedias empolvadas» (punto 306): ahora son dibujos de cuento de la
- * misma colección que los demás del juego, de Oksigenia SL y con licencia de
+ * misma colección que los demás del juego, de Granja Óga y con licencia de
  * uso de su proveedor —ver `CREDITOS.md`—.
  *
  * ## Dibujan lo que cuenta la historia

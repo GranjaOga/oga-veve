@@ -4,7 +4,7 @@
  * Esto es **contenido**, no motor: son datos que describen dónde hay que ir
  * y qué cuenta como haberlo hecho. Vive aquí y no en `src/missions/` porque
  * es la frontera del ADR 0004 —el código es Apache-2.0 y el contenido es de
- * Oksigenia SL— y porque así puede escribir una misión alguien que no
+ * Granja Óga— y porque así puede escribir una misión alguien que no
  * programa.
  *
  * El hilo que las une no es la habilidad, es el servicio: se vuela para

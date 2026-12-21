@@ -1,13 +1,10 @@
 /**
- * **El panel de accesibilidad de Oksigenia**, en las dos pantallas de antes de
- * volar y en ninguna otra.
+ * **El panel de accesibilidad**, en las dos pantallas de antes de volar y en
+ * ninguna otra.
  *
- * Toda web de Oksigenia lleva su firma: el enlace del pie —ya estaba, ver
- * `pie()` en `marca.ts`— y `<oksigenia-access-panel>`, de
- * `@oksigenia/access-panel` (MIT, de la casa). Va **vendorizado** en
- * `public/vendor/` y se pide con `?v=<versión>`: sin CDN, porque este juego no
- * le cuenta a nadie quién lo abre (regla 7 de `AGENTS.md`), y el panel no hace
- * ninguna petición propia.
+ * Es `<oga-access-panel>`, código del juego: vive en `public/` y se pide con
+ * `?v=<versión>`, sin CDN, porque este juego no le cuenta a nadie quién lo
+ * abre (regla 7 de `AGENTS.md`), y el panel no hace ninguna petición propia.
  *
  * Tres decisiones que no son de gusto:
  *
@@ -34,7 +31,7 @@
 
 import { getLocale, type Locale } from "../i18n";
 
-/** La versión vendorizada: la del fichero de `public/vendor/` y la de `CREDITOS.md`. */
+/** La versión del panel: la que lleva su dirección, para la caché, y la de `CREDITOS.md`. */
 export const VERSION_DEL_PANEL = "0.12.0";
 
 /** Las pantallas que lo llevan, por orden de aparición. */
@@ -82,11 +79,10 @@ type Panel = HTMLElement & { close?: () => void };
  * negro—. No se sabía si estaba puesto hasta tocar otra cosa. Y ninguno
  * respondía al apretar.
  *
- * El arreglo de verdad es del paquete, que es de la casa y lo llevan todas
- * las webs (está dicho a quien lo publica); mientras tanto se pone desde aquí,
- * sin tocar el fichero vendorizado. Con el dedo, cada botón con el `:hover`
- * igual que en reposo —sus colores, copiados de su hoja de la 0.12.0—, y al
- * apretar, la escala de los botones del juego.
+ * Se pone desde aquí y no en el fichero del panel, que se sirve tal cual.
+ * Con el dedo, cada botón con el `:hover` igual que en reposo —sus colores,
+ * copiados de su hoja de la 0.12.0—, y al apretar, la escala de los botones
+ * del juego.
  *
  * Va como `<style>` dentro de su sombra, y no como hoja adoptada, porque
  * Firefox 98 no las tiene; y se repone cada vez que el panel se repinta, que
@@ -94,21 +90,20 @@ type Panel = HTMLElement & { close?: () => void };
  */
 const PARCHE_TACTIL = `
 @media (hover: none) {
-  .oks-access-close:hover { background: #f0f0f0; border-color: #ddd; }
-  .oks-preset:hover { background: #f0f4f8; color: #333; }
-  .oks-preset.is-flashing:hover { background: #000; color: #fff; }
-  .oks-access-opt:hover { background: #f9f9f9; color: #333; border-color: #eee; }
-  .oks-access-opt.is-active:hover { background: #fff; border-color: #000; }
-  .oks-access-opt:hover .oks-levels span { background: #ddd; }
-  .oks-access-reset:hover { background: transparent; color: #000; }
-  .oks-access-fold:hover { background: #f2f2f2; color: #000; }
+  .oga-access-close:hover { background: #f0f0f0; border-color: #ddd; }
+  .oga-preset:hover { background: #f0f4f8; color: #333; }
+  .oga-preset.is-flashing:hover { background: #000; color: #fff; }
+  .oga-access-opt:hover { background: #f9f9f9; color: #333; border-color: #eee; }
+  .oga-access-opt.is-active:hover { background: #fff; border-color: #000; }
+  .oga-access-opt:hover .oga-levels span { background: #ddd; }
+  .oga-access-reset:hover { background: transparent; color: #000; }
+  .oga-access-fold:hover { background: #f2f2f2; color: #000; }
 }
-.oks-access-close:active,
-.oks-preset:active,
-.oks-access-opt:active,
-.oks-access-reset:active,
-.oks-access-fold:active { scale: 0.96; }
-.oks-access-branding a:active { border-bottom-style: solid; opacity: 0.7; }
+.oga-access-close:active,
+.oga-preset:active,
+.oga-access-opt:active,
+.oga-access-reset:active,
+.oga-access-fold:active { scale: 0.96; }
 `;
 
 function parchear(panel: Panel): void {
@@ -164,7 +159,7 @@ export function vigilarElPanelDeAcceso(doc: Document = document): void {
 }
 
 function crear(doc: Document): Panel {
-  const panel = doc.createElement("oksigenia-access-panel") as Panel;
+  const panel = doc.createElement("oga-access-panel") as Panel;
   panel.setAttribute("position", "top-right");
   panel.setAttribute("trigger-icon", "vitruvian");
   panel.setAttribute("storage-key", "oga-veve:acceso");
@@ -180,15 +175,15 @@ function crear(doc: Document): Panel {
   doc.body.append(panel);
   /*
    * Un `<script>` y no un `import`: Vite metería el panel en el paquete con
-   * otro nombre, y la casa lo quiere servido tal cual con su versión, el
-   * mismo fichero en todas las webs. Si no baja —sin red la primera vez—, no
-   * hay panel y el juego sigue igual.
+   * otro nombre, y así se sirve tal cual con su versión en la dirección, que
+   * es la que precarga el service worker (`scripts/hacer-sw.mjs`). Si no
+   * baja —sin red la primera vez—, no hay panel y el juego sigue igual.
    */
   const guion = doc.createElement("script");
   guion.type = "module";
-  guion.src = `./vendor/oksigenia-access-panel.js?v=${VERSION_DEL_PANEL}`;
+  guion.src = `./oga-access-panel.js?v=${VERSION_DEL_PANEL}`;
   guion.addEventListener("load", () => {
-    void customElements.whenDefined("oksigenia-access-panel").then(() => {
+    void customElements.whenDefined("oga-access-panel").then(() => {
       parchear(panel);
       doc.documentElement.classList.add("con-panel-de-acceso");
     });

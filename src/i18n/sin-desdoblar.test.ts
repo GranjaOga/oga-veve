@@ -4,7 +4,7 @@
  * «Señoras y señores» se queda, porque es la fórmula de siempre de la
  * megafonía y no un desdoblamiento hecho a propósito.
  *
- * Es una norma de Oksigenia para todos sus trabajos, y se coló en la
+ * Es una norma de la casa para todos sus trabajos, y se coló en la
  * bienvenida de la comandante y en su saludo a los chicos, grabados ya en la
  * voz. Esto la vigila en los textos que se leen y se graban, en castellano y
  * en inglés, porque una norma que solo vive en una memoria se cumple mientras

@@ -103,8 +103,7 @@ export const GUG: Dictionary = {
   "hangar.como": "¿Mba’eichagua piloto piko nde?",
   "hangar.despegar": "¡Javeve!",
   "pie.hecho": "Ojejapo Capiibary, Paraguáipe.",
-  "pie.oksigenia": "Omoheñói Oksigenia",
-  "pie.codigo": "Código ypy",
+  "pie.codigo": "Código sãso Apache-2.0 guýpe",
   "pie.promesa": "Ndereikotevẽi cuenta: eipe'a ha eveve.",
   "hangar.volver": "Eiporavo ambue tenda",
   "mapa.title": "Ehecha mapa",
@@ -286,7 +285,7 @@ export const GUG: Dictionary = {
   // ── Créditos ───────────────────────────────────────────────────────────
   "credits.title": "Aguyje",
   "credits.close": "Emboty",
-  "credits.madeBy": "Oksigenia SL mba'e, Granja Óga rérape.",
+  "credits.madeBy": "Granja Óga mba'e.",
   "credits.educational":
     "Reipuru reíta opa ára Paraguay mbo'ehao kuérape: mbo'ehao, mbo'ehára, temimbo'e ha ogaygua. Ndaipóri trámite ha ndaipóri jehepyme'ẽ.",
   // La parte legal va en el idioma en que la exige la licencia: traducir una
@@ -311,7 +310,7 @@ export const GUG: Dictionary = {
     "Ortofoto de Paraguay: EOxCloudless (cloudless.eox.at) de EOX IT Services GmbH — contiene datos Copernicus Sentinel modificados, 2020.",
   "credits.engine": "Veve modelo: {model}",
   "credits.licence":
-    "Código sãso Apache-2.0 guýpe. Mba'ekuaa ha marca, © Oksigenia SL.",
+    "Código sãso Apache-2.0 guýpe. Mba'ekuaa ha marca, © Granja Óga.",
   "credits.dedication":
     "Guillermo Ayala-pe, Parque Nacional del Teide pegua, omoarandúva cuarenta año pukukue mbo'esyry kuérape upe yvyty. Ko ñembosarái rembiapoukapy ha'e imba'e: tekorosã, tekorosã, tekorosã — upégui, opa ambue ha'e ñemoarandu.",
 
