@@ -1,0 +1,68 @@
+{
+  "id": "SGBN",
+  "name": "Bahía Negra Airport",
+  "sinTorre": true,
+  "source": {
+    "osm": "overpass",
+    "extracted": "2026-12-21",
+    "ourairports": "41566",
+    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README."
+  },
+  "origin": {
+    "lat": -20.230777,
+    "lon": -58.170455
+  },
+  "elevationM": 84.4,
+  "runways": [
+    {
+      "ref": "02/20",
+      "widthM": 45,
+      "surface": "grass",
+      "lit": false,
+      "centerline": [
+        [
+          96.2,
+          478.1
+        ],
+        [
+          -103.1,
+          -461
+        ]
+      ],
+      "thresholds": {
+        "20": {
+          "xy": [
+            96.2,
+            478.1
+          ],
+          "elevM": null,
+          "headingTrue": 192,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        },
+        "02": {
+          "xy": [
+            -103.1,
+            -461
+          ],
+          "elevM": null,
+          "headingTrue": 12,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        }
+      },
+      "markings": null,
+      "magneticVariation": 8
+    }
+  ],
+  "taxiways": [],
+  "aprons": [],
+  "buildings": [],
+  "helipads": [],
+  "parkingPositions": [],
+  "holdingPositions": [],
+  "windsocks": [],
+  "visualAids": []
+}
