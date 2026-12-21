@@ -164,56 +164,56 @@
 164	destino.estigarribia	Mariscal Estigarribia
 165	destino.ayolas	Ayolas
 166	destino.pilar	Pilar
-167	destino.coronel-oviedo	Coronel Oviedo
-168	destino.villarrica	Villarrica
-169	torre.solo.subir.2	ascienda a dos mil pies
-170	torre.solo.subir.3	ascienda a tres mil pies
-171	torre.solo.desvioDerecha	deviation right of route approved, advise clear of weather
-172	torre.solo.desvioIzquierda	deviation left of route approved, advise clear of weather
-173	torre.solo.regresoPorPista	regreso por pista
-174	torre.solo.continueAproximacion	continúe aproximación
-175	torre.solo.continueApproach	continue approach
-176	torre.solo.detrasAlinee	detrás del tránsito que aterriza, alinee y espere pista
-177	torre.solo.detras	detrás
-178	torre.solo.behindLineUpAndWait	behind the landing traffic, line up and wait runway
-179	torre.solo.behind	behind
-180	torre.solo.decimal	decimal
-181	torre.solo.contact.asuncionApproach	contact Asunción approach
-182	torre.solo.contact.asuncionTower	contact Asunción tower
-183	torre.solo.contact.guaraniApproach	contact Guaraní approach
-184	torre.solo.contact.guaraniTower	contact Guaraní tower
-185	torre.solo.contact.encarnacionTower	contact Encarnación tower
-186	torre.solo.contact.madridApproach	contact Madrid approach
-187	torre.solo.contact.madridControl	contact Madrid control
-188	torre.solo.contact.barajasTower	contact Barajas tower
-189	torre.solo.contact.cuatroVientosTower	contact Cuatro Vientos tower
-190	torre.solo.contact.mariscalInformation	contact Mariscal information
-191	torre.solo.contact.pedroJuanInformation	contact Pedro Juan information
-192	torre.solo.contact.concepcionInformation	contact Concepción information
-193	torre.solo.contact.pilarInformation	contact Pilar information
-194	torre.solo.descendToAltitude	descend to altitude
-195	altura.miles.1	one thousand
-196	altura.miles.2	two thousand
-197	altura.miles.3	three thousand
-198	altura.miles.4	four thousand
-199	altura.miles.5	five thousand
-200	altura.miles.6	six thousand
-201	altura.miles.7	seven thousand
-202	altura.miles.8	eight thousand
-203	altura.miles.9	niner thousand
-204	altura.cientos.1	one hundred
-205	altura.cientos.2	two hundred
-206	altura.cientos.3	three hundred
-207	altura.cientos.4	four hundred
-208	altura.cientos.5	five hundred
-209	altura.cientos.6	six hundred
-210	altura.cientos.7	seven hundred
-211	altura.cientos.8	eight hundred
-212	altura.cientos.9	niner hundred
-213	altura.feet	feet
-214	reglaje.qnh	QNH
-215	transpondedor.squawk	squawk
-216	torre.solo.cleared	cleared
-217	aproximacion.ils	ILS
-218	aproximacion.rnp	RNP
-219	aproximacion.approach	approach
+167	torre.solo.subir.2	ascienda a dos mil pies
+168	torre.solo.subir.3	ascienda a tres mil pies
+169	torre.solo.desvioDerecha	deviation right of route approved, advise clear of weather
+170	torre.solo.desvioIzquierda	deviation left of route approved, advise clear of weather
+171	torre.solo.regresoPorPista	regreso por pista
+172	torre.solo.continueAproximacion	continúe aproximación
+173	torre.solo.continueApproach	continue approach
+174	torre.solo.detrasAlinee	detrás del tránsito que aterriza, alinee y espere pista
+175	torre.solo.detras	detrás
+176	torre.solo.behindLineUpAndWait	behind the landing traffic, line up and wait runway
+177	torre.solo.behind	behind
+178	torre.solo.decimal	decimal
+179	torre.solo.contact.asuncionApproach	contact Asunción approach
+180	torre.solo.contact.asuncionTower	contact Asunción tower
+181	torre.solo.contact.guaraniApproach	contact Guaraní approach
+182	torre.solo.contact.guaraniTower	contact Guaraní tower
+183	torre.solo.contact.encarnacionTower	contact Encarnación tower
+184	torre.solo.contact.madridApproach	contact Madrid approach
+185	torre.solo.contact.madridControl	contact Madrid control
+186	torre.solo.contact.barajasTower	contact Barajas tower
+187	torre.solo.contact.cuatroVientosTower	contact Cuatro Vientos tower
+188	torre.solo.contact.mariscalInformation	contact Mariscal information
+189	torre.solo.contact.pedroJuanInformation	contact Pedro Juan information
+190	torre.solo.contact.concepcionInformation	contact Concepción information
+191	torre.solo.contact.pilarInformation	contact Pilar information
+192	torre.solo.descendToAltitude	descend to altitude
+193	altura.miles.1	one thousand
+194	altura.miles.2	two thousand
+195	altura.miles.3	three thousand
+196	altura.miles.4	four thousand
+197	altura.miles.5	five thousand
+198	altura.miles.6	six thousand
+199	altura.miles.7	seven thousand
+200	altura.miles.8	eight thousand
+201	altura.miles.9	niner thousand
+202	altura.cientos.1	one hundred
+203	altura.cientos.2	two hundred
+204	altura.cientos.3	three hundred
+205	altura.cientos.4	four hundred
+206	altura.cientos.5	five hundred
+207	altura.cientos.6	six hundred
+208	altura.cientos.7	seven hundred
+209	altura.cientos.8	eight hundred
+210	altura.cientos.9	niner hundred
+211	altura.feet	feet
+212	reglaje.qnh	QNH
+213	transpondedor.squawk	squawk
+214	torre.solo.cleared	cleared
+215	aproximacion.ils	ILS
+216	aproximacion.rnp	RNP
+217	aproximacion.approach	approach
+218	destino.coronel-oviedo	Coronel Oviedo
+219	destino.villarrica	Villarrica

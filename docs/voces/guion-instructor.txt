@@ -811,8 +811,6 @@ El PAPI son cuatro luces al lado de la pista. Cada una se ve blanca desde arriba
 ¿Seguimos volando? Desde acá podemos ir hasta Mariscal Estigarribia.
 ¿Seguimos volando? Desde acá podemos ir hasta Ayolas.
 ¿Seguimos volando? Desde acá podemos ir hasta Pilar.
-¿Seguimos volando? Desde acá podemos ir hasta Coronel Oviedo.
-¿Seguimos volando? Desde acá podemos ir hasta Villarrica.
 ¿Seguimos volando? Desde acá podemos ir hasta Yvytu Rape, la pista de la Granja Óga.
 ¿Seguimos volando? Desde acá podemos ir hasta Tenerife Norte.
 ¿Seguimos volando? Desde acá podemos ir hasta Tenerife Sur.
@@ -1037,8 +1035,6 @@ eight
 niner
 Ayolas
 Yvytu Rape
-Coronel Oviedo
-Villarrica
 Acá no hay torre, así que decimos por la radio dónde estamos, para que nos oiga quien ande cerca.
 Acá no hay torre: elegí qué decimos por la radio, según dónde estamos.
 Esa era. Así nos oye quien ande cerca.
@@ -1120,3 +1116,7 @@ Por la costa, sobre el mar. Es más largo, pero lejos de la ladera el aire va tr
 Esto que se menea es el aire del alisio, que cae por la ladera y se revuelve abajo, del lado de abajo del viento. Tranquilo: apretá el cinturón y salí hacia el mar, o subí por encima de la capa.
 ¡Muy bien! Saliste del meneo: lejos de la ladera el aire se calma. Apartarse o volverse también es ganar.
 ¡Llegamos a Tenerife Sur! El viento fue el mismo por los tres caminos; lo que cambia es el aire que encontrás en cada uno. Elegir el camino también es volar.
+¿Seguimos volando? Desde acá podemos ir hasta Coronel Oviedo.
+¿Seguimos volando? Desde acá podemos ir hasta Villarrica.
+Coronel Oviedo
+Villarrica

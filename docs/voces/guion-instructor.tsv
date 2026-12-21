@@ -811,312 +811,312 @@
 811	seguir.estigarribia	¿Seguimos volando? Desde acá podemos ir hasta Mariscal Estigarribia.
 812	seguir.ayolas	¿Seguimos volando? Desde acá podemos ir hasta Ayolas.
 813	seguir.pilar	¿Seguimos volando? Desde acá podemos ir hasta Pilar.
-814	seguir.coronel-oviedo	¿Seguimos volando? Desde acá podemos ir hasta Coronel Oviedo.
-815	seguir.villarrica	¿Seguimos volando? Desde acá podemos ir hasta Villarrica.
-816	seguir.yvytu-rape	¿Seguimos volando? Desde acá podemos ir hasta Yvytu Rape, la pista de la Granja Óga.
-817	seguir.tenerife-norte	¿Seguimos volando? Desde acá podemos ir hasta Tenerife Norte.
-818	seguir.tenerife-sur	¿Seguimos volando? Desde acá podemos ir hasta Tenerife Sur.
-819	seguir.gran-canaria	¿Seguimos volando? Desde acá podemos ir hasta Gran Canaria.
-820	seguir.lanzarote	¿Seguimos volando? Desde acá podemos ir hasta Lanzarote.
-821	seguir.fuerteventura	¿Seguimos volando? Desde acá podemos ir hasta Fuerteventura.
-822	seguir.la-palma	¿Seguimos volando? Desde acá podemos ir hasta La Palma.
-823	seguir.el-hierro	¿Seguimos volando? Desde acá podemos ir hasta El Hierro.
-824	seguir.la-gomera	¿Seguimos volando? Desde acá podemos ir hasta La Gomera.
-825	tarjeta.voz.lucesPuntas	Estas son las luces de navegación: roja en la punta izquierda, verde en la derecha, y en cada punta, una blanca que mira para atrás. Si de noche ves la roja y la verde juntas, ese avión viene de frente.
-826	tarjeta.voz.motorTurbo	Este avión lleva dos motores de seis cilindros, con turbo: el turbo les mete el aire apretado, y así, al subir, no pierden fuerza hasta muy arriba. Y mirá las hélices: giran al revés una de la otra.
-827	parte.explica.miramos	Antes de salir, miramos cómo está el tiempo.
-828	parte.explica.aca.tormenta	Hoy acá hay tormenta encima del campo, y con tormenta no se sale.
-829	parte.explica.aca.visibilidad	Hoy acá se ve muy poco, menos de lo que necesita este avión.
-830	parte.explica.aca.techo	Hoy acá las nubes están muy bajas, más de lo que aguanta este avión.
-831	parte.explica.aca.visibilidadYTecho	Hoy acá se ve muy poco y las nubes están muy bajas, más de lo que aguanta este avión.
-832	parte.explica.aca.cruzado	Hoy acá sopla mucho viento de costado, más del que aguanta este avión.
-833	parte.explica.aca.pista	Hoy a este avión no le alcanza la pista para despegar con su margen.
-834	parte.explica.alla.tormenta	Hoy donde vamos hay tormenta encima del campo, y con tormenta no se aterriza.
-835	parte.explica.alla.visibilidad	Hoy donde vamos se ve muy poco, menos de lo que necesita este avión.
-836	parte.explica.alla.techo	Hoy donde vamos las nubes están muy bajas, más de lo que aguanta este avión.
-837	parte.explica.alla.visibilidadYTecho	Hoy donde vamos se ve muy poco y las nubes están muy bajas, más de lo que aguanta este avión.
-838	parte.explica.alla.cruzado	Hoy donde vamos sopla mucho viento de costado, más del que aguanta este avión.
-839	parte.explica.elegis	Podemos quedarnos en tierra, esperar un rato o salir igual. Vos elegís.
-840	parte.explica.tambienSalir	Y si querés, también podés salir igual: la decisión es tuya.
-841	parte.explica.bien	Hoy el tiempo está bien para este avión: podemos salir cuando quieras.
-842	parte.senala.quedarse	Con este nos quedamos hoy en tierra, y eso también es ganar.
-843	parte.senala.esperar	Con este esperamos un ratito y volvemos a mirar el tiempo.
-844	parte.senala.salirIgual	Con este salimos igual, con cuidado, y si no se puede, volvemos.
-845	teclas.explica.abajo	Estas son las teclas para volar. Las que tienen dibujo son las que vas a usar: apretá una y mirá cómo se ilumina.
-846	teclas.explica.arriba	Estas son las teclas para volar y lo que hace cada una. Si alguna te queda incómoda, abrí «Cambiar las teclas» y elegí otra.
-847	fin.explica.hoja	En la hoja, cada visto es algo que te salió bien.
-848	fin.explica.abajo	La raya es por dónde volaste. Para volar otra vez, tocá la flecha redonda.
-849	fin.explica.arriba	En el plano, la raya es por dónde volaste. Para volar otra vez, tocá «Otro vuelo».
-850	tarjeta.voz.rotor	Este es el rotor principal. Sus cuatro palas son alas que giran doscientas sesenta y cinco vueltas por minuto, y sostienen al helicóptero en el aire. Si el rotor se inclina, el helicóptero va para ese lado.
-851	tarjeta.voz.plato	Este es el plato oscilante, debajo del rotor. Cuando subís el colectivo, el plato sube, las palas se inclinan más y empujan más aire para abajo. Cuando movés el cíclico, el plato se inclina, y el rotor se inclina con él.
-852	tarjeta.voz.rotorDeCola	Este es el rotor de cola, en el costado derecho. El rotor grande, al girar, empuja al helicóptero a girar para el otro lado, y el de cola lo aguanta. Con los pedales empuja más o menos, y la nariz gira.
-853	tarjeta.voz.trenHelicoptero	Este es el tren de aterrizaje. Sale para posarse, y después de despegar se recoge: la rueda de adelante, hacia atrás, y las de los costados, para arriba. Así el aire pasa mejor y el helicóptero va más rápido.
-854	vuelo.apapiBien	Una roja y una blanca: vas bien
-855	vuelo.consejo.narizAbajoApapi	Nariz un poquito abajo, hasta ver una blanca y una roja en las dos luces de al lado de la pista.
-856	vuelo.consejo.narizArribaApapi	Nariz un poquito arriba, hasta ver una blanca y una roja en las dos luces de al lado de la pista.
-857	vuelo.consejo.masGasApapi	Un poco bajo para la pista: un toque de gas, la nariz quieta, hasta ver una blanca y una roja en las dos luces de al lado de la pista.
-858	vuelo.consejo.menosGasApapi	Un poco alto para la pista: un poquito menos de gas, la nariz quieta, hasta ver una blanca y una roja en las dos luces de al lado de la pista.
-859	explica.apapi.texto	El APAPI son dos luces al lado de la pista: es el PAPI corto de los aeropuertos chicos. Cada una se ve blanca desde arriba y roja desde abajo. Una blanca y una roja: vas por la senda. Las dos blancas, vas alto; las dos rojas, vas bajo.
-860	mission.teno.presenta	En 2016 se hundió un pedazo de la carretera de Punta de Teno, y la gente quedó aislada junto al faro. El mar estaba muy bravo para los barcos. Vamos a buscarla en helicóptero.
-861	mission.teno.ir	Vamos al oeste, por la costa norte, hasta la punta de la isla. El Teide te queda a la izquierda.
-862	mission.teno.posarse	Ya estamos en Punta de Teno. Bajá al llano, donde está el aro verde, y posate despacio, de cara al viento.
-863	mission.teno.suben	Ya estamos en el suelo. El rotor sigue girando, y la tripulación baja a ayudar a subir a la gente.
-864	mission.teno.porDelante	La gente se acerca por delante, donde la ve el piloto, y nunca por la cola: ahí gira el rotor de cola, que casi no se ve.
-865	mission.teno.despegar	Ya subieron todos y la puerta está cerrada. Despegá despacio, derecho para arriba.
-866	mission.teno.garachico	Ahora vamos al puerto de Garachico, por la costa hacia el este. Posate en la explanada, de cara al viento.
-867	mission.teno.bajan	Llegamos. La tripulación los ayuda a bajar con cuidado, por delante y lejos de la cola.
-868	mission.teno.cierre	¡Lo hiciste! En 2016 fueron 123 personas y cinco perros, en dos Super Puma como este y otros tres helicópteros.
-869	explica.sello.teno.texto	El faro de Teno: fuiste a buscar a la gente que se quedó aislada junto al faro y la llevaste al puerto de Garachico, como hicieron los helicópteros del Ejército en 2016. Para eso sirve un helicóptero: se posa donde no hay pista, y a veces ni carretera.
-870	explica.fli.texto	El FLI dice cuánta fuerza le queda a cada motor antes de llegar a su primer límite. Un motor de helicóptero tiene tres: el par, que es la fuerza que aguanta la caja que mueve el rotor; la temperatura de la turbina, y las vueltas del generador de gas, el NG. La aguja del 1 y la del 2 marcan el que esté más cerca. En el verde sobra fuerza; el ámbar es la potencia de despegue, que se usa solo un rato, y la raya roja es el tope.
-871	explica.rotor.texto	La aguja ancha y blanca son las vueltas del rotor, el NR. El regulador de los motores las sostiene casi quietas en el cien por cien, se suba o se baje el colectivo. Encima van las dos agujas finas de las turbinas de los motores, el NF, casadas con el rotor mientras lo mueven. Si el NR cae, es lo primero que hay que mirar: el rotor es lo que te sostiene, y sin vueltas no sostiene. Para que recupere, se baja el colectivo.
-872	vuelo.perdido	Nos alejamos mucho del campo. Tocá la flecha de casa, la que brilla, y el automático gira el avión hacia allá
-873	vuelo.perdidoSinAutomatico	Nos alejamos mucho del campo. Girá despacito hasta que la flecha de casa apunte para arriba, y así volvemos
-874	vuelo.perdido.volvemos	¡Eso! El automático ya gira el avión hacia el campo
-875	vuelo.tractorALaRaya	Nos quedamos en el pasto, fuera de la raya. No pasa nada: tocá el tractor, que viene a buscarnos y nos lleva a la raya verde
-876	vuelo.flapsParaDespegar	Para despegar, bajá los flaps una muesca: con ellos el ala sostiene antes.
-877	vuelo.flapsDeDespeguePuestos	Los flaps de despegue los puse yo: una muesca, para que el ala sostenga antes.
-878	vuelo.recogeLosFlaps	Ya vamos altos y rápidos: subí los flaps.
-879	vuelo.losFlapsLosSubiYo	Los flaps los subí yo: a esta velocidad el ala ya no los necesita.
-880	vuelo.avisoDeConfiguracion	Eso que sonó es el avión: avisa que faltan los flaps de despegue. Bajá el motor y poné una muesca.
-881	vuelo.terrInhibit.apagado	Esta pista el avión no la conoce, así que le apagué el aviso de los cerros de adelante. Si bajamos de más, igual nos avisa.
-882	vuelo.terrInhibit.prendido	Ya estamos lejos de esa pista: le volví a prender al avión el aviso de los cerros.
-883	vuelo.anillo	Estás bajando dentro del viento que echa tu rotor, y así no te sostiene. Subir el colectivo no te saca: cíclico adelante, ganá velocidad, y salís.
-884	ejercicio.autorrotacion.antes	Hoy practicamos la autorrotación. En un ratito se van a parar los motores, a propósito, y no nos vamos a caer: el rotor sigue girando con el aire que sube, bajamos planeando y nos posamos con su giro
-885	ejercicio.autorrotacion.ahora	Ya se pararon los motores. Fijate: no nos caemos. El aire que sube hace girar el rotor, y bajamos planeando, tranquilos
-886	ejercicio.autorrotacion.ahoraTuyo	Ya se pararon los motores. Colectivo abajo enseguida, para que el rotor no pierda vueltas, y la nariz para sostener setenta nudos. El aire que sube lo hace girar
-887	ejercicio.autorrotacion.recogida	Ya cerca del suelo levantamos la nariz: frenamos, y el rotor gira más rápido. Con ese giro nos posamos suave
-888	ejercicio.autorrotacion.recogidaTuya	Cien pies: levantá la nariz para frenar. Cerca del suelo, nivelá y subí el colectivo, para posarte con el giro del rotor
-889	ejercicio.autorrotacion.bien	Ejercicio hecho: sin motor, el helicóptero bajó entero. El rotor siguió girando con el aire que sube, y con su giro te posaste. Así lo practican los pilotos de helicóptero
-890	vuelo.rotorBajo	Ese sonido avisa que el rotor gira despacio. Colectivo abajo, que el aire que sube le devuelve las vueltas
-891	vuelo.rotorBajo.toma	Ese sonido avisa que el rotor gira más despacio. Ahora es lo normal: gastamos su giro para posarnos suave
-892	ejercicio.estacionario.antes	Lo más difícil de un helicóptero es quedarse quieto en el aire. Subí un poquito con el colectivo, soltalo, y quedate quieto encima de la hache
-893	ejercicio.estacionario.antesTuyo	Lo más difícil de un helicóptero es quedarse quieto en el aire: el rotor mueve su propio aire, y ese aire te empuja. Subí un poquito, y con toquecitos chiquitos de cíclico quedate quieto encima del sitio
-894	ejercicio.estacionario.asi	¡Así! Quietito, encima del sitio
-895	ejercicio.estacionario.bien	¡Te quedaste quieto en el aire! Es lo más difícil de volar un helicóptero, y lo lograste
-896	ejercicio.par.antes	Ahora vas a sentir el par. Subí un poquito y quedate quieto, que después te doy los pedales
-897	ejercicio.par.pedales	Los pedales son tuyos. Subí con el colectivo y mirá el morro
-898	ejercicio.par.seVa	¿Viste? Más colectivo, más par, y el morro se va a la izquierda. Pisá el pedal derecho, despacito, y se queda
-899	ejercicio.par.bien	¡Eso! Más colectivo, más pie, y el rotor de cola sostiene el morro. Los pedales vuelven a la ayuda
-900	ejercicio.efecto-suelo.antes	Cerca del suelo, sostenerse cuesta menos, y lo vas a ver en la aguja de la fuerza, la de la izquierda. Subí un poquito y quedate quieto cerca del suelo
-901	ejercicio.efecto-suelo.sube	Mirá dónde está la aguja. Ahora subí bien alto, más que el largo del helicóptero, y quedate quieto
-902	ejercicio.efecto-suelo.baja	¿Viste? Arriba la aguja subió: lejos del suelo cuesta más. Ahora bajá cerquita del suelo y quedate quieto
-903	ejercicio.efecto-suelo.bajaPrimero	Mirá dónde está la aguja, acá arriba. Ahora bajá cerquita del suelo y quedate quieto
-904	ejercicio.efecto-suelo.bien	¡La aguja bajó! Cerca del suelo, el aire que empuja el rotor rebota en el suelo y te ayuda a sostenerte. Es el efecto suelo
-905	vuelo.compensadorParaDespegar	Para despegar, poné el compensador en la franja verde del TRIM: así, al soltar, el avión sigue subiendo solo.
-906	vuelo.compensadorDeDespeguePuesto	El compensador lo puse yo en la franja verde: así, cuando soltés, el avión sigue subiendo solo.
-907	vuelo.avisoDeConfiguracionCompensador	Eso que sonó es el avión: avisa que el compensador no está en la franja verde. Bajá el motor y ponelo para despegar.
-908	carta.toca.pista	Esta es la pista: el camino largo y derecho donde el avión corre para despegar, y donde vuelve a posarse cuando aterriza.
-909	carta.toca.calle	Esta es una calle de rodaje: por acá el avión anda despacito, como un auto, para ir hasta la pista y volver.
-910	carta.toca.plataforma	Esta es la plataforma: donde los aviones esperan quietos mientras sube la gente y se les pone combustible.
-911	carta.toca.aerodromo	Esto es un aeródromo: un lugar con pista, donde los aviones pueden despegar y aterrizar.
-912	carta.toca.avion	Este es tu avión, y lo llevás vos.
-913	carta.toca.norte	Esto marca el norte. En una carta el norte va siempre arriba: a la derecha queda el este y a la izquierda, el oeste.
-914	carta.toca.vor	Esto es un VOR: una antena en el suelo que envía su señal de radio para todos lados. Con ella el avión sabe de qué lado del VOR está. Si tiene un cuadrado alrededor, lleva también un DME.
-915	carta.toca.dme	Esto es un DME: una radio en el suelo que le contesta al avión y le dice a cuántas millas está de ella.
-916	carta.toca.ndb	Esto es un NDB: una radio en el suelo que suena igual para todos lados. En el avión, una aguja apunta hacia ella, y así se sabe dónde queda.
-917	carta.toca.ils	Esto es un ILS: dos señales de radio que salen de la pista. Una dice si vas a la izquierda o a la derecha, y la otra si vas alto o bajo. Así se puede bajar hasta la pista aunque haya nubes.
-918	carta.toca.twr	Esta es la frecuencia de la torre: el número que se pone en la radio para hablar con quien da permiso para despegar y para aterrizar.
-919	carta.toca.atis	Esta es la frecuencia del ATIS: una grabación que repite el viento, la pista en uso y la presión del día. Se escucha antes de llamar a la torre.
-920	carta.toca.app	Esta es la frecuencia de aproximación: el control que ordena a los aviones que llegan y que se van, cuando todavía están lejos de la pista.
-921	carta.toca.gnd	Esta es la frecuencia de rodadura: con ella se habla para moverse por el suelo, de la plataforma a la pista y de vuelta.
-922	carta.toca.afis	Esta es la frecuencia del AFIS: alguien en el aeródromo que no da permisos, pero te cuenta el viento, la pista y quién más anda volando.
-923	carta.toca.frecuencia	Esta es una frecuencia de radio: el número que se pone en la radio para hablar con un servicio de tierra.
-924	carta.toca.msa	Este círculo es la MSA: la altitud más baja a la que se puede volar cerca del aeródromo pasando por encima de todos los cerros, con margen de sobra.
-925	carta.toca.taa	Este círculo es la TAA: la altitud más baja para llegar al punto donde empieza la aproximación pasando por encima de todo, con margen de sobra.
-926	carta.toca.if	Este es el punto intermedio: acá el avión ya se pone en línea con la pista y se prepara para bajar.
-927	carta.toca.faf	Desde este punto empieza la aproximación final: el avión va derecho a la pista, bajando con suavidad.
-928	carta.toca.mapt	Este es el punto de frustrada: si al llegar acá no ves la pista, no se baja más. Se sube y se vuelve a intentar, y eso es volar bien.
-929	carta.toca.minimos	Estos son los mínimos: lo más bajo que se puede llegar sin ver la pista. Cada columna es un tipo de avión, según lo rápido que llega, y la tuya va marcada.
-930	carta.toca.frustrada	Esta es la frustrada: el camino para subir otra vez si la llegada no sale bien. Está siempre preparada, y usarla es de buenos pilotos.
-931	vuelo.altitudMaxima	Pasamos la altura más alta que tiene aprobada este avión. Más arriba el aire es tan finito que su manual no lo deja: bajá tranquilo un poco.
-932	vuelo.sinRemontar	La torre nos dijo ir primero por la pista y dar la vuelta, para tener más pista por delante. Hoy alcanza igual: seguí
-933	vuelo.sinRemontarNoAlcanza	La torre nos dijo ir primero por la pista y dar la vuelta: desde acá no alcanza la pista para despegar
-934	vuelo.sinAutorizacion	Salimos sin que la torre nos autorizara a despegar. Eso se espera en el eje, hasta que la luz se pone verde fija. La pista es nuestra: seguí, y la próxima, esperala
-935	ejercicio.carga.antes	Hoy practicamos la carga suelta. La maleta de la bodega va sin amarrar, y subiendo se va a correr para atrás. Empujamos la palanca, compensamos y volvemos a la pista, con calma
-936	ejercicio.carga.suelta	Se corrió la maleta para atrás, y la nariz quiere subir. Empujá la palanca y compensá
-937	ejercicio.carga.despacio	Ahora suave: sin virajes fuertes y con velocidad de sobra, lejos de la pérdida. Volvemos a la pista más cercana
-938	ejercicio.carga.amarrada	La maleta iba amarrada, y no se movió. Por eso se amarra
-939	ejercicio.carga.bien	Ejercicio hecho: con la carga corrida, palanca adelante, suave y a tierra. Por eso la carga va siempre amarrada
-940	ejercicio.tren-de-morro.antes	Hoy practicamos el tren de nariz que no sale. Despegamos y metemos el tren. Al bajarlo para aterrizar, la rueda de adelante se va a quedar adentro: probamos la bajada de emergencia y, si tampoco sale, aterrizamos con la nariz arriba, con calma
-941	ejercicio.morro.noSale	Bajó el tren, pero la rueda de adelante no salió: hay dos luces verdes y no tres, y la roja sigue prendida. Andá más despacio, que la compañera prueba la bajada de emergencia
-942	ejercicio.morro.emergencia	La compañera tira de la perilla de emergencia, y el tren cae por su peso. Esperamos un poquito
-943	ejercicio.morro.tampoco	Tampoco salió. No pasa nada: avisamos a la torre y aterrizamos sobre las ruedas de atrás, con la nariz arriba todo lo que aguante. Cuando ya no aguante, la bajamos despacito, y sin frenos
-944	ejercicio.morro.bien	Ejercicio hecho: subir y bajar el tren, la bajada de emergencia, todo cortado antes de tocar, y la nariz arriba todo lo que aguantó. Así sale bien casi siempre
-945	ejercicio.fallo-de-radio.antes	Hoy practicamos quedarnos sin radio. Al subir se va a callar, a propósito. No pasa nada: ponemos un número en el transpondedor que se lo dice a la torre, volvemos al circuito y miramos la torre, que nos va a hablar con luces
-946	ejercicio.radio.callada	Se calló la radio: no oímos a la torre, y ella no nos oye. Todo bien: marco siete seis cero cero en el transpondedor, y con ese número la torre ya sabe que estamos sin radio. Seguimos el circuito, mirando la torre
-947	ejercicio.radio.destellos	Mirá la torre: una luz verde que parpadea. Quiere decir que volvamos para aterrizar. Le contestamos moviendo las alas, de un lado al otro
-948	ejercicio.radio.destellosDeNoche	Mirá la torre: una luz verde que parpadea. Quiere decir que volvamos para aterrizar. De noche se contesta con los faros: los prendo y los apago dos veces
-949	ejercicio.radio.alas	Eso: con las alas le dijimos que la vimos. Ahora esperamos la luz verde fija para aterrizar
-950	ejercicio.radio.roja	Luz roja fija: le dejamos el paso a otro avión y seguimos en el circuito. No aterrizamos: subimos, damos otra vuelta y miramos la torre
-951	ejercicio.radio.verde	Luz verde fija: la torre nos deja aterrizar
-952	ejercicio.radio.bien	¡Aterrizamos sin radio! El siete seis cero cero se lo dijo a la torre por nosotros, y la torre nos habló con su luz. Así lo hace un piloto de verdad
-953	ejercicio.radio.bienSinLaVerde	Ya estamos en tierra. Sin radio, la pista es nuestra cuando la torre prende la verde fija: la próxima, la esperamos dando otra vuelta
-954	ejercicio.reventon.antes	Hoy practicamos una rueda que se revienta corriendo por la pista, casi a la velocidad de despegar. Vas a oír un golpe, y el avión va a tirar para un lado: lo sostenés en el eje con el otro pie. Así de rápido conviene seguir: dejamos el tren afuera, avisamos a la torre y volvemos con toda la pista por delante. Y si parás dentro de la pista, también está bien
-955	ejercicio.reventon.izquierda	Se reventó una rueda de la izquierda: pie derecho, y seguimos
-956	ejercicio.reventon.derecha	Se reventó una rueda de la derecha: pie izquierdo, y seguimos
-957	ejercicio.reventon.tren	El tren lo dejamos afuera: adentro, la goma rota se puede enganchar. Con los dos motores, el avión sube bien igual. Avisamos a la torre, y volvemos
-958	ejercicio.reventon.sacalo	Con una rueda rota, el tren va mejor afuera: adentro, la goma suelta se puede enganchar. Sacalo, y volvemos así
-959	ejercicio.reventon.toma	Al tocar, el avión va a tirar otra vez para el lado de la rueda rota: sostené el eje con el otro pie, y frená suave y parejo, con calma
-960	ejercicio.reventon.bien	Ejercicio hecho: con una rueda rota, casi a la velocidad de despegar, conviene seguir. Volviste con toda la pista por delante, y así alcanza con frenar con calma
-961	ejercicio.reventon.bienParado	Paraste dentro de la pista, y parar también es ganar. Con una rueda rota se frena peor: por eso, casi a la velocidad de despegar, lo que suele convenir es seguir, y volver con toda la pista por delante
-962	ejercicio.ave.antes	Hoy practicamos un ave que se mete en un motor, después de despegar. Vas a oír un golpe, y después unos estallidos con un fogonazo: es el aire del motor, que por un momento se da vuelta. Suena fuerte, y casi nunca es grave. Primero volamos: el pie del otro lado, y la velocidad. Después llevamos atrás la palanca de ese motor hasta que se calle, y volvemos
-963	ejercicio.ave.izquierdo	Entró un ave en el motor izquierdo: pie derecho, y seguimos subiendo
-964	ejercicio.ave.derecho	Entró un ave en el motor derecho: pie izquierdo, y seguimos subiendo
-965	ejercicio.ave.petardeo	Esos estallidos son el aire del motor, que se da vuelta y sale por adelante con un fogonazo. El avión sigue subiendo: sostené el pie y la velocidad, con calma
-966	ejercicio.ave.palanca	Ya tenemos altura. Llevo atrás la palanca de ese motor, sin apuro, hasta que se calle
-967	ejercicio.ave.adelante	Se calló. Ahora la empujo de a poquito, a ver hasta dónde aguanta
-968	ejercicio.ave.aguanta	Así aguanta, y ahí la dejamos, sin pasarnos. Avisamos a la torre, y volvemos con los dos motores andando
-969	ejercicio.ave.noAguanta	Volvió a estallar: la llevo atrás del todo, y paro ese motor. El avión vuela bien con el otro. Avisamos a la torre, y volvemos
-970	ejercicio.ave.bien	Ejercicio hecho: primero volar, y después la palanca de ese motor. A los motores así los ensayan metiéndoles aves a toda potencia, y tienen que seguir andando veinte minutos. Por eso se vuela con calma
-971	ejercicio.ave.bienParado	Ejercicio hecho: primero volar, después la palanca, y como no aguantaba, lo paramos. A los motores así los ensayan metiéndoles aves, y con la más grande lo que se les pide es que se puedan parar sin peligro. Y el avión vuela bien con el otro
-972	ejercicio.reventon-al-tomar.antes	Hoy practicamos una rueda que se revienta al aterrizar. Damos la vuelta y, al tocar la pista, vas a oír un golpe, y el avión va a tirar para un lado. Son tres cosas: lo sostenés en el eje con el otro pie, suavecito; frenás con el pie, parejo, y con la reversa; y parás ahí, en la pista, sin apuro por salir
-973	ejercicio.rueda.izquierda	Se reventó una rueda de la izquierda: pie derecho, suavecito
-974	ejercicio.rueda.derecha	Se reventó una rueda de la derecha: pie izquierdo, suavecito
-975	ejercicio.rueda.freno	Ahora frená suave y parejo, y sacá toda la reversa, que no es de las ruedas
-976	ejercicio.rueda.para	Pará acá, en la pista. No hay apuro por salir
-977	ejercicio.rueda.rodando	Con la rueda rota es mejor parar en la pista: rodando, la goma suelta golpea el avión por abajo, y la otra rueda se calienta. Pará cuando puedas, con calma
-978	ejercicio.rueda.bien	Ejercicio hecho: el eje con el pie, sin corregir de más; el freno, suave y parejo; y parar en la pista, sin apuro. Ahora vienen a mirar la rueda, y la pista espera a que junten la goma
-979	ejercicio.rueda.bienFuera	Ejercicio hecho: sostuviste el eje y frenaste con calma. La próxima, pará en la pista: así la goma rota no golpea más, y vienen a mirar la rueda ahí mismo
-980	ejercicio.fallo-de-radio.antesSinRadar	Hoy practicamos quedarnos sin radio. Al subir se va a callar, a propósito. No pasa nada: ponemos en el transpondedor el número de sin radio, volvemos al circuito y miramos la torre, que nos ve llegar y nos va a hablar con luces
-981	ejercicio.radio.calladaSinRadar	Se calló la radio: no oímos a la torre, y ella no nos oye. Todo bien: marco siete seis cero cero, que sin radio se pone siempre, y lo ve quien nos tenga en su pantalla. La torre se da cuenta porque no contestamos y nos ve volver. Seguimos el circuito, mirando la torre
-982	ejercicio.radio.bienSinRadar	¡Aterrizamos sin radio! La torre se dio cuenta porque no contestábamos, nos vio llegar y nos habló con su luz. Y el siete seis cero cero quedó puesto, para quien lo pudiera ver. Así lo hace un piloto de verdad
-983	vuelo.estacionado.varios	Arrancá los motores
-984	vuelo.enPuesto.varios	Llegaste. Apagá los motores
-985	vuelo.cortaMotores.varios	Te hace la seña de cortar: apagá los motores
-986	vuelo.remolqueHaciaDelante	Tocá el tractor: nos lleva hasta la calle, y arrancamos cuando se va
-987	vuelo.remolqueDeEspaldas	Tocá el tractor: nos mete de espaldas en nuestro lugar
-988	vuelo.porque.esteril	¿Te diste cuenta? Ahora que bajamos, la comandante ya no cuenta cosas. Es una regla de los pilotos: cerca del suelo, en la cabina se habla solo del vuelo, para que nadie se distraiga.
-989	vuelo.porque.esterilConCifras	¿Te diste cuenta? Ahora que bajamos, la comandante ya no cuenta cosas. Es la regla de la cabina estéril: por debajo de diez mil pies, unos tres mil metros, subiendo o bajando, en la cabina se habla solo del vuelo. Nació porque conversar distrae justo cuando hay más trabajo.
-990	vuelo.porque.nudos	¿Viste las NM? Son millas náuticas. Si partís la vuelta a la Tierra de polo a polo en grados, y cada grado en sesenta minutos, cada minuto mide una milla: mil ochocientos cincuenta y dos metros. Por eso en las cartas de navegación un grado son sesenta millas. Y un nudo es una milla por hora.
-991	vuelo.porque.platos	¿Sabías que los dos pilotos no suelen comer lo mismo? Cuando les traen la comida a la cabina, cada uno come un plato distinto: así, si una comida cae mal, no les cae mal a los dos. En un avión todo se piensa para que nunca falle todo a la vez.
-992	carta.traza.dibujo	Esa es tu ruta, como hecha con lápiz sobre la carta. Cada rayita es un pedazo del camino: cuantas más rayitas, más lejos queda.
-993	carta.traza.cifras	Salieron solos el rumbo y la distancia. El rumbo es el magnético, el que marca la brújula, y la distancia va en millas náuticas.
-994	vuelo.inicioDeLaAproximacion	Acá empieza la aproximación. Nos alejamos del aeropuerto a propósito: el camino para aterrizar empieza lejos, así llegamos a la pista derechitos y bajando de a poco. Ahora damos la vuelta hacia ella.
-995	vuelo.porque.satelites	¿Ves los puntos del camino en el mapa? El avión los lleva guardados, y sabe dónde está él por los satélites. Así sigue el camino aunque afuera no se vea nada.
-996	vuelo.porque.satelitesConCifras	¿Ves los puntos de la ruta en la carta? El avión lleva guardado dónde queda cada uno, y sabe dónde está él escuchando por lo menos cuatro satélites. Así sigue el camino aunque afuera no se vea nada.
-997	vuelo.porque.rampa	¿Viste qué lejos de la pista empezamos a bajar? Es que bajamos por una rampa muy larga y muy suave, y para llegar abajo hace falta mucho camino.
-998	vuelo.porque.rampaConCifras	¿Cuándo se empieza a bajar? Con una cuenta: tres millas por cada mil pies que hay que bajar. Por eso, a treinta millas de la pista, se va a unos diez mil pies sobre ella.
-999	vuelo.porque.adsb	¿Alguna vez miraste aviones en el celular? Este avión dice solito, todo el tiempo, quién es y dónde está, y unas antenas en el suelo lo escuchan. Eso que mirás en el celular, ahora lo llevás vos.
-1000	vuelo.porque.adsbConCifras	¿Alguna vez miraste aviones en el celular? Este avión dice solito, una vez por segundo, quién es, dónde está, a qué altura va y a qué velocidad. Unas antenas en el suelo lo escuchan. Eso que mirás en el celular, ahora lo llevás vos.
-1001	vuelo.listaRetomada	Nos interrumpieron en medio de la lista: así se salta un paso sin querer. Por eso la lista empieza otra vez desde arriba, y lo que falta queda marcado. Y por eso, al despegar, se habla solo del vuelo.
-1002	vuelo.modo.flchSube	Cambió el modo: arriba dice FLCH. Subimos a la altura de la ventanilla con el motor fijo, y la velocidad la lleva la nariz.
-1003	vuelo.modo.flchSube.sinVer	El automático sube con el motor fijo: mirá la palanca, que se fue sola. La velocidad ahora la lleva la nariz.
-1004	vuelo.modo.flchBaja	Cambió el modo: arriba dice FLCH. Bajamos a la altura de la ventanilla con el motor al mínimo, y la velocidad la lleva la nariz.
-1005	vuelo.modo.flchBaja.sinVer	El automático baja con el motor al mínimo: mirá la palanca, que se fue sola. La velocidad ahora la lleva la nariz.
-1006	vuelo.pistaDeHoy	Hoy el viento viene del otro lado: aterrizamos por la otra punta, no por la de siempre. Mirá la pista que te marcan, no la que esperás ver. Así se equivocan hasta los pilotos que saben.
-1007	vuelo.decididoAntes	Allá las nubes están hoy muy bajas. Lo decidimos ahora, con calma: si a los mínimos no ves la pista, nos vamos al aire y al otro aeropuerto. Para eso cargamos combustible.
-1008	vuelo.decididoCumplido	¡Bien hecho! Hiciste lo que decidimos antes: sin pista, al aire. Ahora vamos al otro aeropuerto: seguí la flecha
-1009	vuelo.porque.puntosCiegos	Cada aparato tiene algo que no ve, y otro lo tapa. El radar no ve el aire que sacude sin nubes: por eso el cinturón. El que ve otros aviones no ve el suelo, y al revés: van los dos. Ninguno ve la funda del pitot: por eso la vuelta al avión.
-1010	vuelo.zonaRestringida	Ese borde rayado es una zona restringida: un parque nacional. Por encima no se vuela. La rodeamos.
-1011	vuelo.dentroDeZona	Entramos en la zona restringida. No pasa nada: salimos por lo más corto, con calma.
-1012	carta.toca.oca	Esta raya son tus mínimos: lo más bajo que podés llegar con tu avión sin ver la pista. Si llegás a ella y no la ves, subís por la frustrada, y eso es volar bien.
-1013	vuelo.tooLowGear	Eso que sonó es el avión: avisa que vas cerca del suelo con el tren arriba. Si vamos a aterrizar, sacá el tren; si no, subí.
-1014	vuelo.tooLowFlaps	Eso que sonó es el avión: avisa que vas cerca del suelo sin los flaps de aterrizar. Si vamos a aterrizar, bajalos del todo; si no, subí.
-1015	vuelo.tooLowTerrain	Eso que sonó es el avión: avisa que vas muy cerca del suelo y no estás aterrizando. Dejá de bajar y subí un poco.
-1016	ejercicio.parabrisas.antes	Hoy practicamos un ave que choca contra el parabrisas, al subir. Vas a oír un golpe y a ver una mancha con el vidrio rajado. Asusta, pero el vidrio aguanta: está hecho para eso. Primero volamos, mirando por donde se ve. Después miramos la raja, avisamos a la torre y volvemos
-1017	ejercicio.parabrisas.golpe	Un ave contra el parabrisas. El vidrio aguanta: seguí volando, y mirá por donde se ve
-1018	ejercicio.parabrisas.porque	A ese vidrio lo prueban disparándole un ave grande a toda velocidad, y no la deja pasar. Por eso seguimos con calma
-1019	ejercicio.parabrisas.lapiz	Ya tenemos altura, y miro la raja: le pongo la punta de un lápiz y muevo la cabeza. La raja se mueve, así que es la capa de afuera. La de adentro, que es la que aguanta, está entera
-1020	ejercicio.parabrisas.volver	Le aviso a la torre del ave, para que avise a los que vienen, y volvemos. Después de un ave, al avión lo revisan
-1021	ejercicio.parabrisas.bien	Ejercicio hecho: primero volaste, con calma, mirando por donde se veía. El vidrio aguantó, que para eso lo ensayan con aves. Ahora lo revisan, y le cambian el vidrio rajado
-1022	autoinfo.solo.traffic	traffic
-1023	autoinfo.solo.alineando	lining up for departure runway
-1024	autoinfo.solo.encola	downwind runway
-1025	autoinfo.solo.base	base runway
-1026	autoinfo.solo.final	final runway
-1027	autoinfo.solo.libre	clear of runway
-1028	cifra.0	zero
-1029	cifra.1	one
-1030	cifra.2	two
-1031	cifra.3	three
-1032	cifra.4	four
-1033	cifra.5	five
-1034	cifra.6	six
-1035	cifra.7	seven
-1036	cifra.8	eight
-1037	cifra.9	niner
-1038	destino.ayolas	Ayolas
-1039	destino.yvytu-rape	Yvytu Rape
-1040	destino.coronel-oviedo	Coronel Oviedo
-1041	destino.villarrica	Villarrica
-1042	vuelo.autoinfo.porque	Acá no hay torre, así que decimos por la radio dónde estamos, para que nos oiga quien ande cerca.
-1043	vuelo.autoinfo.elegi	Acá no hay torre: elegí qué decimos por la radio, según dónde estamos.
-1044	vuelo.autoinfo.bien	Esa era. Así nos oye quien ande cerca.
-1045	vuelo.autoinfo.otra	Era la del dibujo verde: la de donde estamos ahora.
-1046	ejercicio.morro.recycle	Antes, lo que pide su manual: la compañera sube el tren y lo vuelve a bajar. A veces, con eso sale
-1047	ejercicio.morro.corta	La compañera corta la batería, los magnetos y el combustible. Vos, la nariz arriba
-1048	ejercicio.morro.palas	Las hélices tocaron la pista y se doblaron: se cambian, y nadie se lastima. Para eso cortamos todo. Sin frenos, que ya para solo
-1049	vuelo.cruce.comprobala	Ahora comprobala vos: tocá la ventanilla y mirá si dice lo mismo que la torre. Uno la pone y el otro la mira: si uno se equivoca, el otro lo ve.
-1050	ejercicio.amerizaje.antes	Hoy practicamos amerizar: tocar el agua, sin pista. Un avión lo hizo en el río Hudson, y salieron todos. Preparamos el avión y bajamos despacito
-1051	ejercicio.amerizaje.olas	Contra las olas se frena de golpe. Virá hasta ir a lo largo de ellas, aunque el viento quede de costado
-1052	ejercicio.amerizaje.chalecos	Atrás, la tripulación les pone el chaleco a todos. Se infla al salir del avión, nunca adentro
-1053	ejercicio.amerizaje.avisos	Eso suena porque el avión no sabe que vamos al agua. El tren queda adentro, y seguimos bajando despacito
-1054	ejercicio.amerizaje.final	Alas bien niveladas, y bajá lo más despacio que puedas, con la nariz un poco arriba
-1055	ejercicio.amerizaje.bien	¡Muy bien! Alas niveladas, despacito y a lo largo de las olas: así se toca el agua. Ahora salimos, y el chaleco se infla afuera
-1056	ejercicio.amerizaje.alas	Tocamos con un ala baja. Sobre el agua, las alas van bien niveladas. Probamos otra vez
-1057	ejercicio.amerizaje.contraLasOlas	Tocamos contra las olas, y su cara frena de golpe. Se toca a lo largo de ellas. Probamos otra vez
-1058	ejercicio.amerizaje.rapido	Tocamos bajando rápido. Sobre el agua se toca lo más despacio posible. Probamos otra vez
-1059	ejercicio.simulador.conTiempo	Sesión de simulador, con nubes bajas, llovizna y rachas. Puede fallar más de una cosa, y no te digo qué ni cuándo. De a una: volá el avión y hacé cada procedimiento
-1060	ejercicio.simulador.bienDos	Sesión hecha: dos averías, una detrás de otra y con mal tiempo, y cada una con su procedimiento. Así se vuela en el simulador
-1061	vuelo.windshear	Eso que sonó es el avión: avisa de una cortante de viento. Gas a fondo y nariz arriba, sin tocar el tren ni los flaps.
-1062	ejercicio.cortante.antes	Hoy aterrizamos con una tormenta cerca de la pista. Debajo, el aire baja y se abre: si el avión avisa de cortante, gas a fondo y arriba, sin dudar
-1063	vuelo.trueno.contar	¿Oíste el trueno? Llegó unos segundos después del rayo, porque el sonido es mucho más lento que la luz: tarda unos tres segundos en recorrer un kilómetro. Con el próximo rayo, contá los segundos hasta que suene el trueno y dividilos entre tres: así sabés a cuántos kilómetros cayó
-1064	vuelo.carga.suave	¡Qué toma suave! La radio llegó como nueva.
-1065	vuelo.carga.golpe	Ese golpe lo sintió la carga. Con la mano suave, lo que llevamos viaja tranquilo.
-1066	vuelo.carga.rota	La radio no aguantó tanto golpe. No pasa nada: la próxima vez, mano suave y a tocar despacio.
-1067	mission.creciente.presenta	Creció el río Paraguay y en Ñeembucú el agua tapó los caminos. Llevamos comida, agua y una radio a Pilar. La radio es delicada: vamos a volar suave.
-1068	mission.creciente.rio	Seguí el río Paraguay para el sur. Con el agua alta, el río es lo que mejor se ve desde arriba.
-1069	mission.creciente.pilar	Ya se ve Pilar, a orillas del río. Bajá despacio y tocá suave, que la radio va atrás.
-1070	mission.creciente.cierre	¡Llegó la ayuda! Con la radio, la gente del Ñeembucú puede avisar qué necesita mientras el agua no baja.
-1071	mission.niebla.presenta	Hoy vamos a Encarnación, a orillas del Paraná. Y como en todo vuelo, ya sabemos a dónde ir si allá no se puede: a Ayolas, río abajo.
-1072	mission.niebla.encarnacion	Rumbo a Encarnación. Seguí la flecha hasta el Paraná.
-1073	mission.niebla.ayolas	Mirá abajo: la niebla tapó Encarnación y no se ve la pista. Así no se baja. Nos vamos a Ayolas, que tiene sol. Irse también es ganar.
-1074	mission.niebla.cierre	¡Muy bien decidido! Con niebla no se aterriza: se va a otra pista. Cuando se levante, Encarnación nos espera.
-1075	mission.traslado.presenta	Hoy llevamos a una persona de Concepción al hospital, en Asunción. Hay apuro, pero atrás va alguien que se siente mal: lo más rápido es ir derecho, y lo mejor, volar suave.
-1076	mission.traslado.rio	Derecho al sur. El río Paraguay va a tu izquierda; cuando lo cruces, Asunción está ahí nomás.
-1077	mission.traslado.asuncion	Ahí está Asunción, y la ambulancia ya nos espera. Bajá despacio y tocá suave: atrás va una persona.
-1078	mission.traslado.cierre	¡Llegamos! La ambulancia ya la lleva al hospital. Rápido y suave a la vez: así se vuela un traslado.
-1079	vuelo.ladoVerde.porque	Mirá la montaña: de un lado está verde y del otro, seca. Es por el alisio, el viento que viene del mar: choca contra la montaña, sube, se enfría y deja su agua de un lado. Al otro lado llega ya seco.
-1080	vuelo.ladoVerde.otraVez	Ahí está otra vez: un lado verde y el otro seco. ¿Te acordás? El alisio deja su agua de un lado de la montaña.
-1081	arco.instructora.tipo	¡Mirá! Los bomberos te saludan con un arco de agua: es tu primer vuelo con este avión. Pasá despacito por debajo.
-1082	arco.instructora.ruta	¡Mirá! Un arco de agua: es la primera vez que llegás acá con este avión. Así se recibe una ruta nueva.
-1083	arco.instructora.jubilacion	Un arco de agua para vos: con tantas horas de vuelo, así despiden los bomberos a un comandante que se jubila. ¡Gracias por tantos vuelos!
-1084	mission.gigantes.presenta	Hoy sacamos fotos de dos gigantes de agua. Primero, la represa de Itaipú: se mira desde el lado del río, un poco más alto que la pared. Seguí la flecha.
-1085	mission.gigantes.monday	Ahora, los saltos del Monday, al sur. Se miran desde el lado del cañón, adonde cae el agua.
-1086	mission.gigantes.cierre	¡Dos gigantes de agua en tu álbum! La represa guarda el agua arriba para hacer luz, y en los saltos el agua cae sola por el escalón de piedra.
-1087	mission.jesuiticas.presenta	Hoy vamos a las ruinas de Trinidad, una misión jesuítica. Se mira desde arriba, porque desde arriba se entiende cómo es el pueblo. Seguí la flecha.
-1088	mission.jesuiticas.cierre	¡Trinidad ya está en tu álbum! Las misiones se hacían todas así: la plaza en el medio, la iglesia en un lado y las casas alrededor.
-1089	explica.foto.itaipu.texto	¡Foto! Mirá: arriba está el lago, y abajo, el río. La pared los separa, y el lago queda más de cien metros más alto. Por eso hace luz: el agua cae desde el lago hasta las turbinas, al pie de la pared, y al caer las hace girar.
-1090	explica.foto.monday.texto	¡Foto! El río corre sobre piedra negra y dura, el basalto, y donde la piedra hace un escalón, el agua cae unos cuarenta metros. Abajo, la fuerza del agua va cavando la roca: por eso hay un pozo hondo y un cañón.
-1091	explica.foto.trinidad.texto	¡Foto! Mirá desde arriba: en el medio está la plaza, grande, donde se juntaba todo el pueblo. En un lado, la iglesia, que es lo más grande; y en los otros, las casas de las familias guaraníes, en filas largas y con galerías para no mojarse cuando llovía.
-1092	mission.sangre.presenta	Hoy llevamos sangre al hospital de Concepción: alguien la necesita. En el plan de vuelo pusimos HOSP, vuelo sanitario, y así la torre sabe que vamos con apuro. Lo rápido es salir sin demora e ir derecho; la nevera tiene frío de sobra, así que volamos suave.
-1093	mission.sangre.concepcion	Derecho a Concepción, siguiendo la flecha: ir recto es lo que más tiempo ahorra. Al llegar, bajá despacio y tocá suave: la nevera viaja tranquila.
-1094	mission.sangre.cierre	¡Llegamos! La ambulancia ya lleva la sangre al hospital. Rápido no es apurarse: es salir a tiempo, ir derecho y volar suave.
-1095	vuelo.carga.nevera.suave	¡Qué toma suave! La nevera llegó como nueva.
-1096	vuelo.carga.nevera.rota	La nevera se rajó con tanto golpe. No pasa nada: la próxima vez, mano suave y a tocar despacio.
-1097	vuelo.nevera.sinFrio	La nevera se quedó sin frío. Esa sangre vuelve al banco y sale otra; la próxima vez, salimos sin demora y vamos derecho.
-1098	ejercicio.autorrotacion.antesUnMotor	Hoy practicamos la autorrotación. En un ratito se va a parar el motor, a propósito, y no nos vamos a caer: el rotor sigue girando con el aire que sube, bajamos planeando y nos posamos con su giro
-1099	ejercicio.autorrotacion.ahoraUnMotor	Ya se paró el motor. Fijate: no nos caemos. El aire que sube hace girar el rotor, y bajamos planeando, tranquilos
-1100	ejercicio.autorrotacion.ahoraTuyoUnMotor	Ya se paró el motor. Colectivo abajo enseguida, para que el rotor no pierda vueltas, y la nariz para sostener sesenta nudos. El aire que sube lo hace girar
-1101	ejercicio.par.seVaDerecha	¿Viste? Más colectivo, más par, y el morro se va a la derecha. Pisá el pedal izquierdo, despacito, y se queda
-1102	ejercicio.efecto-suelo.antesPar	Cerca del suelo, sostenerse cuesta menos, y lo vas a ver en la aguja del par, la que está debajo del reloj grande de las vueltas. Subí un poquito y quedate quieto cerca del suelo
-1103	tarjeta.voz.rotor.uh-1h	Este es el rotor principal. Sus dos palas son alas que giran trescientas veinticuatro vueltas por minuto, y sostienen al helicóptero en el aire. Si el rotor se inclina, el helicóptero va para ese lado.
-1104	tarjeta.voz.rotorDeCola.uh-1h	Este es el rotor de cola, en el costado izquierdo. El rotor grande, al girar, empuja al helicóptero a girar para el otro lado, y el de cola lo aguanta. Con los pedales empuja más o menos, y la nariz gira.
-1105	explica.rotor-tacometro.texto	Este es el doble tacómetro. La aguja larga son las vueltas de la turbina del motor, y la corta, las del rotor. Mientras el motor mueve el rotor van juntas, una encima de la otra, en el verde: el regulador las sostiene ahí, se suba o se baje el colectivo. Si el motor se para, se separan: la del motor cae, y la del rotor la cuidás bajando el colectivo, porque el rotor es lo que te sostiene.
-1106	explica.rotor-par.texto	Este es el torquímetro: cuánta fuerza le pide el rotor al motor, en libras por pulgada cuadrada, PSI. Cuanto más subís el colectivo, más pide. La raya roja es lo que aguanta la caja de la transmisión: el motor podría dar algo más, pero la caja no lo soporta. Cerca del suelo pide menos, y lejos del suelo, más.
-1107	explica.rotor-egt.texto	Esta es la temperatura del escape, el aire caliente que sale de la turbina, en cientos de grados. Cuanta más fuerza le pedís al motor, más se calienta. En el verde puede ir todo el tiempo; en el ámbar, media hora como mucho; y la raya roja no se pasa.
-1108	explica.rotor-n1.texto	Este es el N1: lo rápido que gira el generador de gas, la parte de la turbina que traga el aire, lo aprieta y lo quema. En marcha y sin pedirle nada anda por el setenta por ciento; cuanta más fuerza le pide el rotor, más sube, hasta su raya roja. Las vueltas del rotor no cambian: lo que cambia es cuánto trabaja el motor.
-1109	vuelo.umbria.porque	Mirá esas lomas: de un lado tienen bosque y del otro, casi nada. El lado que mira al sol se calienta y se seca; el que le da la espalda queda más a la sombra, guarda el agua y ahí crece el bosque.
-1110	vuelo.umbria.otraVez	Ahí está otra vez: el lado de la sombra, verde, y el del sol, seco. ¿Te acordás? El sol seca la ladera que lo mira.
-1111	vuelo.glaciar.queEs	Mirá adelante: ese río blanco entre las montañas es un glaciar. Arriba es nieve de todo el año; abajo, donde se ve gris, es hielo viejo que se derrite en verano.
-1112	vuelo.glaciar.morrenas	¿Ves esas lomas de piedra a los costados del hielo? Las dejó el glaciar cuando era más grande. Hasta ahí llegaba.
-1113	mission.chaco.presenta	Hoy cruzamos el Chaco hasta Concepción como antes del GPS: con rumbo y reloj. El reloj arranca al despegar, encima del campo, que es el único lugar que conocemos seguro.
-1114	mission.chaco.rumbo	Ya corre el reloj. Seguí el rumbo que marca la brújula: apunta un poquito al viento, para que el viento no nos saque del camino.
-1115	mission.chaco.rio	¡El río Paraguay! Es lo primero que reconocemos desde Estigarribia, y ahora sabemos dónde estamos. Concepción está en la otra orilla: buscá la pista.
-1116	mission.chaco.cierre	¡Llegamos a Concepción! Cruzamos el Chaco con un rumbo y un reloj, hasta que el río nos dijo dónde estábamos. Así se navegaba antes de la radio.
-1117	mission.cruzar.presenta	Hoy cruzamos a Tenerife Sur con el alisio fuerte, y la isla está en el medio. Hay tres caminos: por arriba de todo, por la costa sobre el mar, o bajito por la ladera de abajo del viento. Mirá el dibujo y elegí antes de despegar.
-1118	mission.cruzar.arriba	Vamos por encima de la cumbre y de la capa del alisio. Acá arriba el aire sube y baja despacito, liso: es la onda de la montaña. Buen camino.
-1119	mission.cruzar.lado	Por la costa, sobre el mar. Es más largo, pero lejos de la ladera el aire va tranquilo. Bien pensado.
-1120	mission.cruzar.meneo	Esto que se menea es el aire del alisio, que cae por la ladera y se revuelve abajo, del lado de abajo del viento. Tranquilo: apretá el cinturón y salí hacia el mar, o subí por encima de la capa.
-1121	mission.cruzar.salio	¡Muy bien! Saliste del meneo: lejos de la ladera el aire se calma. Apartarse o volverse también es ganar.
-1122	mission.cruzar.cierre	¡Llegamos a Tenerife Sur! El viento fue el mismo por los tres caminos; lo que cambia es el aire que encontrás en cada uno. Elegir el camino también es volar.
+814	seguir.yvytu-rape	¿Seguimos volando? Desde acá podemos ir hasta Yvytu Rape, la pista de la Granja Óga.
+815	seguir.tenerife-norte	¿Seguimos volando? Desde acá podemos ir hasta Tenerife Norte.
+816	seguir.tenerife-sur	¿Seguimos volando? Desde acá podemos ir hasta Tenerife Sur.
+817	seguir.gran-canaria	¿Seguimos volando? Desde acá podemos ir hasta Gran Canaria.
+818	seguir.lanzarote	¿Seguimos volando? Desde acá podemos ir hasta Lanzarote.
+819	seguir.fuerteventura	¿Seguimos volando? Desde acá podemos ir hasta Fuerteventura.
+820	seguir.la-palma	¿Seguimos volando? Desde acá podemos ir hasta La Palma.
+821	seguir.el-hierro	¿Seguimos volando? Desde acá podemos ir hasta El Hierro.
+822	seguir.la-gomera	¿Seguimos volando? Desde acá podemos ir hasta La Gomera.
+823	tarjeta.voz.lucesPuntas	Estas son las luces de navegación: roja en la punta izquierda, verde en la derecha, y en cada punta, una blanca que mira para atrás. Si de noche ves la roja y la verde juntas, ese avión viene de frente.
+824	tarjeta.voz.motorTurbo	Este avión lleva dos motores de seis cilindros, con turbo: el turbo les mete el aire apretado, y así, al subir, no pierden fuerza hasta muy arriba. Y mirá las hélices: giran al revés una de la otra.
+825	parte.explica.miramos	Antes de salir, miramos cómo está el tiempo.
+826	parte.explica.aca.tormenta	Hoy acá hay tormenta encima del campo, y con tormenta no se sale.
+827	parte.explica.aca.visibilidad	Hoy acá se ve muy poco, menos de lo que necesita este avión.
+828	parte.explica.aca.techo	Hoy acá las nubes están muy bajas, más de lo que aguanta este avión.
+829	parte.explica.aca.visibilidadYTecho	Hoy acá se ve muy poco y las nubes están muy bajas, más de lo que aguanta este avión.
+830	parte.explica.aca.cruzado	Hoy acá sopla mucho viento de costado, más del que aguanta este avión.
+831	parte.explica.aca.pista	Hoy a este avión no le alcanza la pista para despegar con su margen.
+832	parte.explica.alla.tormenta	Hoy donde vamos hay tormenta encima del campo, y con tormenta no se aterriza.
+833	parte.explica.alla.visibilidad	Hoy donde vamos se ve muy poco, menos de lo que necesita este avión.
+834	parte.explica.alla.techo	Hoy donde vamos las nubes están muy bajas, más de lo que aguanta este avión.
+835	parte.explica.alla.visibilidadYTecho	Hoy donde vamos se ve muy poco y las nubes están muy bajas, más de lo que aguanta este avión.
+836	parte.explica.alla.cruzado	Hoy donde vamos sopla mucho viento de costado, más del que aguanta este avión.
+837	parte.explica.elegis	Podemos quedarnos en tierra, esperar un rato o salir igual. Vos elegís.
+838	parte.explica.tambienSalir	Y si querés, también podés salir igual: la decisión es tuya.
+839	parte.explica.bien	Hoy el tiempo está bien para este avión: podemos salir cuando quieras.
+840	parte.senala.quedarse	Con este nos quedamos hoy en tierra, y eso también es ganar.
+841	parte.senala.esperar	Con este esperamos un ratito y volvemos a mirar el tiempo.
+842	parte.senala.salirIgual	Con este salimos igual, con cuidado, y si no se puede, volvemos.
+843	teclas.explica.abajo	Estas son las teclas para volar. Las que tienen dibujo son las que vas a usar: apretá una y mirá cómo se ilumina.
+844	teclas.explica.arriba	Estas son las teclas para volar y lo que hace cada una. Si alguna te queda incómoda, abrí «Cambiar las teclas» y elegí otra.
+845	fin.explica.hoja	En la hoja, cada visto es algo que te salió bien.
+846	fin.explica.abajo	La raya es por dónde volaste. Para volar otra vez, tocá la flecha redonda.
+847	fin.explica.arriba	En el plano, la raya es por dónde volaste. Para volar otra vez, tocá «Otro vuelo».
+848	tarjeta.voz.rotor	Este es el rotor principal. Sus cuatro palas son alas que giran doscientas sesenta y cinco vueltas por minuto, y sostienen al helicóptero en el aire. Si el rotor se inclina, el helicóptero va para ese lado.
+849	tarjeta.voz.plato	Este es el plato oscilante, debajo del rotor. Cuando subís el colectivo, el plato sube, las palas se inclinan más y empujan más aire para abajo. Cuando movés el cíclico, el plato se inclina, y el rotor se inclina con él.
+850	tarjeta.voz.rotorDeCola	Este es el rotor de cola, en el costado derecho. El rotor grande, al girar, empuja al helicóptero a girar para el otro lado, y el de cola lo aguanta. Con los pedales empuja más o menos, y la nariz gira.
+851	tarjeta.voz.trenHelicoptero	Este es el tren de aterrizaje. Sale para posarse, y después de despegar se recoge: la rueda de adelante, hacia atrás, y las de los costados, para arriba. Así el aire pasa mejor y el helicóptero va más rápido.
+852	vuelo.apapiBien	Una roja y una blanca: vas bien
+853	vuelo.consejo.narizAbajoApapi	Nariz un poquito abajo, hasta ver una blanca y una roja en las dos luces de al lado de la pista.
+854	vuelo.consejo.narizArribaApapi	Nariz un poquito arriba, hasta ver una blanca y una roja en las dos luces de al lado de la pista.
+855	vuelo.consejo.masGasApapi	Un poco bajo para la pista: un toque de gas, la nariz quieta, hasta ver una blanca y una roja en las dos luces de al lado de la pista.
+856	vuelo.consejo.menosGasApapi	Un poco alto para la pista: un poquito menos de gas, la nariz quieta, hasta ver una blanca y una roja en las dos luces de al lado de la pista.
+857	explica.apapi.texto	El APAPI son dos luces al lado de la pista: es el PAPI corto de los aeropuertos chicos. Cada una se ve blanca desde arriba y roja desde abajo. Una blanca y una roja: vas por la senda. Las dos blancas, vas alto; las dos rojas, vas bajo.
+858	mission.teno.presenta	En 2016 se hundió un pedazo de la carretera de Punta de Teno, y la gente quedó aislada junto al faro. El mar estaba muy bravo para los barcos. Vamos a buscarla en helicóptero.
+859	mission.teno.ir	Vamos al oeste, por la costa norte, hasta la punta de la isla. El Teide te queda a la izquierda.
+860	mission.teno.posarse	Ya estamos en Punta de Teno. Bajá al llano, donde está el aro verde, y posate despacio, de cara al viento.
+861	mission.teno.suben	Ya estamos en el suelo. El rotor sigue girando, y la tripulación baja a ayudar a subir a la gente.
+862	mission.teno.porDelante	La gente se acerca por delante, donde la ve el piloto, y nunca por la cola: ahí gira el rotor de cola, que casi no se ve.
+863	mission.teno.despegar	Ya subieron todos y la puerta está cerrada. Despegá despacio, derecho para arriba.
+864	mission.teno.garachico	Ahora vamos al puerto de Garachico, por la costa hacia el este. Posate en la explanada, de cara al viento.
+865	mission.teno.bajan	Llegamos. La tripulación los ayuda a bajar con cuidado, por delante y lejos de la cola.
+866	mission.teno.cierre	¡Lo hiciste! En 2016 fueron 123 personas y cinco perros, en dos Super Puma como este y otros tres helicópteros.
+867	explica.sello.teno.texto	El faro de Teno: fuiste a buscar a la gente que se quedó aislada junto al faro y la llevaste al puerto de Garachico, como hicieron los helicópteros del Ejército en 2016. Para eso sirve un helicóptero: se posa donde no hay pista, y a veces ni carretera.
+868	explica.fli.texto	El FLI dice cuánta fuerza le queda a cada motor antes de llegar a su primer límite. Un motor de helicóptero tiene tres: el par, que es la fuerza que aguanta la caja que mueve el rotor; la temperatura de la turbina, y las vueltas del generador de gas, el NG. La aguja del 1 y la del 2 marcan el que esté más cerca. En el verde sobra fuerza; el ámbar es la potencia de despegue, que se usa solo un rato, y la raya roja es el tope.
+869	explica.rotor.texto	La aguja ancha y blanca son las vueltas del rotor, el NR. El regulador de los motores las sostiene casi quietas en el cien por cien, se suba o se baje el colectivo. Encima van las dos agujas finas de las turbinas de los motores, el NF, casadas con el rotor mientras lo mueven. Si el NR cae, es lo primero que hay que mirar: el rotor es lo que te sostiene, y sin vueltas no sostiene. Para que recupere, se baja el colectivo.
+870	vuelo.perdido	Nos alejamos mucho del campo. Tocá la flecha de casa, la que brilla, y el automático gira el avión hacia allá
+871	vuelo.perdidoSinAutomatico	Nos alejamos mucho del campo. Girá despacito hasta que la flecha de casa apunte para arriba, y así volvemos
+872	vuelo.perdido.volvemos	¡Eso! El automático ya gira el avión hacia el campo
+873	vuelo.tractorALaRaya	Nos quedamos en el pasto, fuera de la raya. No pasa nada: tocá el tractor, que viene a buscarnos y nos lleva a la raya verde
+874	vuelo.flapsParaDespegar	Para despegar, bajá los flaps una muesca: con ellos el ala sostiene antes.
+875	vuelo.flapsDeDespeguePuestos	Los flaps de despegue los puse yo: una muesca, para que el ala sostenga antes.
+876	vuelo.recogeLosFlaps	Ya vamos altos y rápidos: subí los flaps.
+877	vuelo.losFlapsLosSubiYo	Los flaps los subí yo: a esta velocidad el ala ya no los necesita.
+878	vuelo.avisoDeConfiguracion	Eso que sonó es el avión: avisa que faltan los flaps de despegue. Bajá el motor y poné una muesca.
+879	vuelo.terrInhibit.apagado	Esta pista el avión no la conoce, así que le apagué el aviso de los cerros de adelante. Si bajamos de más, igual nos avisa.
+880	vuelo.terrInhibit.prendido	Ya estamos lejos de esa pista: le volví a prender al avión el aviso de los cerros.
+881	vuelo.anillo	Estás bajando dentro del viento que echa tu rotor, y así no te sostiene. Subir el colectivo no te saca: cíclico adelante, ganá velocidad, y salís.
+882	ejercicio.autorrotacion.antes	Hoy practicamos la autorrotación. En un ratito se van a parar los motores, a propósito, y no nos vamos a caer: el rotor sigue girando con el aire que sube, bajamos planeando y nos posamos con su giro
+883	ejercicio.autorrotacion.ahora	Ya se pararon los motores. Fijate: no nos caemos. El aire que sube hace girar el rotor, y bajamos planeando, tranquilos
+884	ejercicio.autorrotacion.ahoraTuyo	Ya se pararon los motores. Colectivo abajo enseguida, para que el rotor no pierda vueltas, y la nariz para sostener setenta nudos. El aire que sube lo hace girar
+885	ejercicio.autorrotacion.recogida	Ya cerca del suelo levantamos la nariz: frenamos, y el rotor gira más rápido. Con ese giro nos posamos suave
+886	ejercicio.autorrotacion.recogidaTuya	Cien pies: levantá la nariz para frenar. Cerca del suelo, nivelá y subí el colectivo, para posarte con el giro del rotor
+887	ejercicio.autorrotacion.bien	Ejercicio hecho: sin motor, el helicóptero bajó entero. El rotor siguió girando con el aire que sube, y con su giro te posaste. Así lo practican los pilotos de helicóptero
+888	vuelo.rotorBajo	Ese sonido avisa que el rotor gira despacio. Colectivo abajo, que el aire que sube le devuelve las vueltas
+889	vuelo.rotorBajo.toma	Ese sonido avisa que el rotor gira más despacio. Ahora es lo normal: gastamos su giro para posarnos suave
+890	ejercicio.estacionario.antes	Lo más difícil de un helicóptero es quedarse quieto en el aire. Subí un poquito con el colectivo, soltalo, y quedate quieto encima de la hache
+891	ejercicio.estacionario.antesTuyo	Lo más difícil de un helicóptero es quedarse quieto en el aire: el rotor mueve su propio aire, y ese aire te empuja. Subí un poquito, y con toquecitos chiquitos de cíclico quedate quieto encima del sitio
+892	ejercicio.estacionario.asi	¡Así! Quietito, encima del sitio
+893	ejercicio.estacionario.bien	¡Te quedaste quieto en el aire! Es lo más difícil de volar un helicóptero, y lo lograste
+894	ejercicio.par.antes	Ahora vas a sentir el par. Subí un poquito y quedate quieto, que después te doy los pedales
+895	ejercicio.par.pedales	Los pedales son tuyos. Subí con el colectivo y mirá el morro
+896	ejercicio.par.seVa	¿Viste? Más colectivo, más par, y el morro se va a la izquierda. Pisá el pedal derecho, despacito, y se queda
+897	ejercicio.par.bien	¡Eso! Más colectivo, más pie, y el rotor de cola sostiene el morro. Los pedales vuelven a la ayuda
+898	ejercicio.efecto-suelo.antes	Cerca del suelo, sostenerse cuesta menos, y lo vas a ver en la aguja de la fuerza, la de la izquierda. Subí un poquito y quedate quieto cerca del suelo
+899	ejercicio.efecto-suelo.sube	Mirá dónde está la aguja. Ahora subí bien alto, más que el largo del helicóptero, y quedate quieto
+900	ejercicio.efecto-suelo.baja	¿Viste? Arriba la aguja subió: lejos del suelo cuesta más. Ahora bajá cerquita del suelo y quedate quieto
+901	ejercicio.efecto-suelo.bajaPrimero	Mirá dónde está la aguja, acá arriba. Ahora bajá cerquita del suelo y quedate quieto
+902	ejercicio.efecto-suelo.bien	¡La aguja bajó! Cerca del suelo, el aire que empuja el rotor rebota en el suelo y te ayuda a sostenerte. Es el efecto suelo
+903	vuelo.compensadorParaDespegar	Para despegar, poné el compensador en la franja verde del TRIM: así, al soltar, el avión sigue subiendo solo.
+904	vuelo.compensadorDeDespeguePuesto	El compensador lo puse yo en la franja verde: así, cuando soltés, el avión sigue subiendo solo.
+905	vuelo.avisoDeConfiguracionCompensador	Eso que sonó es el avión: avisa que el compensador no está en la franja verde. Bajá el motor y ponelo para despegar.
+906	carta.toca.pista	Esta es la pista: el camino largo y derecho donde el avión corre para despegar, y donde vuelve a posarse cuando aterriza.
+907	carta.toca.calle	Esta es una calle de rodaje: por acá el avión anda despacito, como un auto, para ir hasta la pista y volver.
+908	carta.toca.plataforma	Esta es la plataforma: donde los aviones esperan quietos mientras sube la gente y se les pone combustible.
+909	carta.toca.aerodromo	Esto es un aeródromo: un lugar con pista, donde los aviones pueden despegar y aterrizar.
+910	carta.toca.avion	Este es tu avión, y lo llevás vos.
+911	carta.toca.norte	Esto marca el norte. En una carta el norte va siempre arriba: a la derecha queda el este y a la izquierda, el oeste.
+912	carta.toca.vor	Esto es un VOR: una antena en el suelo que envía su señal de radio para todos lados. Con ella el avión sabe de qué lado del VOR está. Si tiene un cuadrado alrededor, lleva también un DME.
+913	carta.toca.dme	Esto es un DME: una radio en el suelo que le contesta al avión y le dice a cuántas millas está de ella.
+914	carta.toca.ndb	Esto es un NDB: una radio en el suelo que suena igual para todos lados. En el avión, una aguja apunta hacia ella, y así se sabe dónde queda.
+915	carta.toca.ils	Esto es un ILS: dos señales de radio que salen de la pista. Una dice si vas a la izquierda o a la derecha, y la otra si vas alto o bajo. Así se puede bajar hasta la pista aunque haya nubes.
+916	carta.toca.twr	Esta es la frecuencia de la torre: el número que se pone en la radio para hablar con quien da permiso para despegar y para aterrizar.
+917	carta.toca.atis	Esta es la frecuencia del ATIS: una grabación que repite el viento, la pista en uso y la presión del día. Se escucha antes de llamar a la torre.
+918	carta.toca.app	Esta es la frecuencia de aproximación: el control que ordena a los aviones que llegan y que se van, cuando todavía están lejos de la pista.
+919	carta.toca.gnd	Esta es la frecuencia de rodadura: con ella se habla para moverse por el suelo, de la plataforma a la pista y de vuelta.
+920	carta.toca.afis	Esta es la frecuencia del AFIS: alguien en el aeródromo que no da permisos, pero te cuenta el viento, la pista y quién más anda volando.
+921	carta.toca.frecuencia	Esta es una frecuencia de radio: el número que se pone en la radio para hablar con un servicio de tierra.
+922	carta.toca.msa	Este círculo es la MSA: la altitud más baja a la que se puede volar cerca del aeródromo pasando por encima de todos los cerros, con margen de sobra.
+923	carta.toca.taa	Este círculo es la TAA: la altitud más baja para llegar al punto donde empieza la aproximación pasando por encima de todo, con margen de sobra.
+924	carta.toca.if	Este es el punto intermedio: acá el avión ya se pone en línea con la pista y se prepara para bajar.
+925	carta.toca.faf	Desde este punto empieza la aproximación final: el avión va derecho a la pista, bajando con suavidad.
+926	carta.toca.mapt	Este es el punto de frustrada: si al llegar acá no ves la pista, no se baja más. Se sube y se vuelve a intentar, y eso es volar bien.
+927	carta.toca.minimos	Estos son los mínimos: lo más bajo que se puede llegar sin ver la pista. Cada columna es un tipo de avión, según lo rápido que llega, y la tuya va marcada.
+928	carta.toca.frustrada	Esta es la frustrada: el camino para subir otra vez si la llegada no sale bien. Está siempre preparada, y usarla es de buenos pilotos.
+929	vuelo.altitudMaxima	Pasamos la altura más alta que tiene aprobada este avión. Más arriba el aire es tan finito que su manual no lo deja: bajá tranquilo un poco.
+930	vuelo.sinRemontar	La torre nos dijo ir primero por la pista y dar la vuelta, para tener más pista por delante. Hoy alcanza igual: seguí
+931	vuelo.sinRemontarNoAlcanza	La torre nos dijo ir primero por la pista y dar la vuelta: desde acá no alcanza la pista para despegar
+932	vuelo.sinAutorizacion	Salimos sin que la torre nos autorizara a despegar. Eso se espera en el eje, hasta que la luz se pone verde fija. La pista es nuestra: seguí, y la próxima, esperala
+933	ejercicio.carga.antes	Hoy practicamos la carga suelta. La maleta de la bodega va sin amarrar, y subiendo se va a correr para atrás. Empujamos la palanca, compensamos y volvemos a la pista, con calma
+934	ejercicio.carga.suelta	Se corrió la maleta para atrás, y la nariz quiere subir. Empujá la palanca y compensá
+935	ejercicio.carga.despacio	Ahora suave: sin virajes fuertes y con velocidad de sobra, lejos de la pérdida. Volvemos a la pista más cercana
+936	ejercicio.carga.amarrada	La maleta iba amarrada, y no se movió. Por eso se amarra
+937	ejercicio.carga.bien	Ejercicio hecho: con la carga corrida, palanca adelante, suave y a tierra. Por eso la carga va siempre amarrada
+938	ejercicio.tren-de-morro.antes	Hoy practicamos el tren de nariz que no sale. Despegamos y metemos el tren. Al bajarlo para aterrizar, la rueda de adelante se va a quedar adentro: probamos la bajada de emergencia y, si tampoco sale, aterrizamos con la nariz arriba, con calma
+939	ejercicio.morro.noSale	Bajó el tren, pero la rueda de adelante no salió: hay dos luces verdes y no tres, y la roja sigue prendida. Andá más despacio, que la compañera prueba la bajada de emergencia
+940	ejercicio.morro.emergencia	La compañera tira de la perilla de emergencia, y el tren cae por su peso. Esperamos un poquito
+941	ejercicio.morro.tampoco	Tampoco salió. No pasa nada: avisamos a la torre y aterrizamos sobre las ruedas de atrás, con la nariz arriba todo lo que aguante. Cuando ya no aguante, la bajamos despacito, y sin frenos
+942	ejercicio.morro.bien	Ejercicio hecho: subir y bajar el tren, la bajada de emergencia, todo cortado antes de tocar, y la nariz arriba todo lo que aguantó. Así sale bien casi siempre
+943	ejercicio.fallo-de-radio.antes	Hoy practicamos quedarnos sin radio. Al subir se va a callar, a propósito. No pasa nada: ponemos un número en el transpondedor que se lo dice a la torre, volvemos al circuito y miramos la torre, que nos va a hablar con luces
+944	ejercicio.radio.callada	Se calló la radio: no oímos a la torre, y ella no nos oye. Todo bien: marco siete seis cero cero en el transpondedor, y con ese número la torre ya sabe que estamos sin radio. Seguimos el circuito, mirando la torre
+945	ejercicio.radio.destellos	Mirá la torre: una luz verde que parpadea. Quiere decir que volvamos para aterrizar. Le contestamos moviendo las alas, de un lado al otro
+946	ejercicio.radio.destellosDeNoche	Mirá la torre: una luz verde que parpadea. Quiere decir que volvamos para aterrizar. De noche se contesta con los faros: los prendo y los apago dos veces
+947	ejercicio.radio.alas	Eso: con las alas le dijimos que la vimos. Ahora esperamos la luz verde fija para aterrizar
+948	ejercicio.radio.roja	Luz roja fija: le dejamos el paso a otro avión y seguimos en el circuito. No aterrizamos: subimos, damos otra vuelta y miramos la torre
+949	ejercicio.radio.verde	Luz verde fija: la torre nos deja aterrizar
+950	ejercicio.radio.bien	¡Aterrizamos sin radio! El siete seis cero cero se lo dijo a la torre por nosotros, y la torre nos habló con su luz. Así lo hace un piloto de verdad
+951	ejercicio.radio.bienSinLaVerde	Ya estamos en tierra. Sin radio, la pista es nuestra cuando la torre prende la verde fija: la próxima, la esperamos dando otra vuelta
+952	ejercicio.reventon.antes	Hoy practicamos una rueda que se revienta corriendo por la pista, casi a la velocidad de despegar. Vas a oír un golpe, y el avión va a tirar para un lado: lo sostenés en el eje con el otro pie. Así de rápido conviene seguir: dejamos el tren afuera, avisamos a la torre y volvemos con toda la pista por delante. Y si parás dentro de la pista, también está bien
+953	ejercicio.reventon.izquierda	Se reventó una rueda de la izquierda: pie derecho, y seguimos
+954	ejercicio.reventon.derecha	Se reventó una rueda de la derecha: pie izquierdo, y seguimos
+955	ejercicio.reventon.tren	El tren lo dejamos afuera: adentro, la goma rota se puede enganchar. Con los dos motores, el avión sube bien igual. Avisamos a la torre, y volvemos
+956	ejercicio.reventon.sacalo	Con una rueda rota, el tren va mejor afuera: adentro, la goma suelta se puede enganchar. Sacalo, y volvemos así
+957	ejercicio.reventon.toma	Al tocar, el avión va a tirar otra vez para el lado de la rueda rota: sostené el eje con el otro pie, y frená suave y parejo, con calma
+958	ejercicio.reventon.bien	Ejercicio hecho: con una rueda rota, casi a la velocidad de despegar, conviene seguir. Volviste con toda la pista por delante, y así alcanza con frenar con calma
+959	ejercicio.reventon.bienParado	Paraste dentro de la pista, y parar también es ganar. Con una rueda rota se frena peor: por eso, casi a la velocidad de despegar, lo que suele convenir es seguir, y volver con toda la pista por delante
+960	ejercicio.ave.antes	Hoy practicamos un ave que se mete en un motor, después de despegar. Vas a oír un golpe, y después unos estallidos con un fogonazo: es el aire del motor, que por un momento se da vuelta. Suena fuerte, y casi nunca es grave. Primero volamos: el pie del otro lado, y la velocidad. Después llevamos atrás la palanca de ese motor hasta que se calle, y volvemos
+961	ejercicio.ave.izquierdo	Entró un ave en el motor izquierdo: pie derecho, y seguimos subiendo
+962	ejercicio.ave.derecho	Entró un ave en el motor derecho: pie izquierdo, y seguimos subiendo
+963	ejercicio.ave.petardeo	Esos estallidos son el aire del motor, que se da vuelta y sale por adelante con un fogonazo. El avión sigue subiendo: sostené el pie y la velocidad, con calma
+964	ejercicio.ave.palanca	Ya tenemos altura. Llevo atrás la palanca de ese motor, sin apuro, hasta que se calle
+965	ejercicio.ave.adelante	Se calló. Ahora la empujo de a poquito, a ver hasta dónde aguanta
+966	ejercicio.ave.aguanta	Así aguanta, y ahí la dejamos, sin pasarnos. Avisamos a la torre, y volvemos con los dos motores andando
+967	ejercicio.ave.noAguanta	Volvió a estallar: la llevo atrás del todo, y paro ese motor. El avión vuela bien con el otro. Avisamos a la torre, y volvemos
+968	ejercicio.ave.bien	Ejercicio hecho: primero volar, y después la palanca de ese motor. A los motores así los ensayan metiéndoles aves a toda potencia, y tienen que seguir andando veinte minutos. Por eso se vuela con calma
+969	ejercicio.ave.bienParado	Ejercicio hecho: primero volar, después la palanca, y como no aguantaba, lo paramos. A los motores así los ensayan metiéndoles aves, y con la más grande lo que se les pide es que se puedan parar sin peligro. Y el avión vuela bien con el otro
+970	ejercicio.reventon-al-tomar.antes	Hoy practicamos una rueda que se revienta al aterrizar. Damos la vuelta y, al tocar la pista, vas a oír un golpe, y el avión va a tirar para un lado. Son tres cosas: lo sostenés en el eje con el otro pie, suavecito; frenás con el pie, parejo, y con la reversa; y parás ahí, en la pista, sin apuro por salir
+971	ejercicio.rueda.izquierda	Se reventó una rueda de la izquierda: pie derecho, suavecito
+972	ejercicio.rueda.derecha	Se reventó una rueda de la derecha: pie izquierdo, suavecito
+973	ejercicio.rueda.freno	Ahora frená suave y parejo, y sacá toda la reversa, que no es de las ruedas
+974	ejercicio.rueda.para	Pará acá, en la pista. No hay apuro por salir
+975	ejercicio.rueda.rodando	Con la rueda rota es mejor parar en la pista: rodando, la goma suelta golpea el avión por abajo, y la otra rueda se calienta. Pará cuando puedas, con calma
+976	ejercicio.rueda.bien	Ejercicio hecho: el eje con el pie, sin corregir de más; el freno, suave y parejo; y parar en la pista, sin apuro. Ahora vienen a mirar la rueda, y la pista espera a que junten la goma
+977	ejercicio.rueda.bienFuera	Ejercicio hecho: sostuviste el eje y frenaste con calma. La próxima, pará en la pista: así la goma rota no golpea más, y vienen a mirar la rueda ahí mismo
+978	ejercicio.fallo-de-radio.antesSinRadar	Hoy practicamos quedarnos sin radio. Al subir se va a callar, a propósito. No pasa nada: ponemos en el transpondedor el número de sin radio, volvemos al circuito y miramos la torre, que nos ve llegar y nos va a hablar con luces
+979	ejercicio.radio.calladaSinRadar	Se calló la radio: no oímos a la torre, y ella no nos oye. Todo bien: marco siete seis cero cero, que sin radio se pone siempre, y lo ve quien nos tenga en su pantalla. La torre se da cuenta porque no contestamos y nos ve volver. Seguimos el circuito, mirando la torre
+980	ejercicio.radio.bienSinRadar	¡Aterrizamos sin radio! La torre se dio cuenta porque no contestábamos, nos vio llegar y nos habló con su luz. Y el siete seis cero cero quedó puesto, para quien lo pudiera ver. Así lo hace un piloto de verdad
+981	vuelo.estacionado.varios	Arrancá los motores
+982	vuelo.enPuesto.varios	Llegaste. Apagá los motores
+983	vuelo.cortaMotores.varios	Te hace la seña de cortar: apagá los motores
+984	vuelo.remolqueHaciaDelante	Tocá el tractor: nos lleva hasta la calle, y arrancamos cuando se va
+985	vuelo.remolqueDeEspaldas	Tocá el tractor: nos mete de espaldas en nuestro lugar
+986	vuelo.porque.esteril	¿Te diste cuenta? Ahora que bajamos, la comandante ya no cuenta cosas. Es una regla de los pilotos: cerca del suelo, en la cabina se habla solo del vuelo, para que nadie se distraiga.
+987	vuelo.porque.esterilConCifras	¿Te diste cuenta? Ahora que bajamos, la comandante ya no cuenta cosas. Es la regla de la cabina estéril: por debajo de diez mil pies, unos tres mil metros, subiendo o bajando, en la cabina se habla solo del vuelo. Nació porque conversar distrae justo cuando hay más trabajo.
+988	vuelo.porque.nudos	¿Viste las NM? Son millas náuticas. Si partís la vuelta a la Tierra de polo a polo en grados, y cada grado en sesenta minutos, cada minuto mide una milla: mil ochocientos cincuenta y dos metros. Por eso en las cartas de navegación un grado son sesenta millas. Y un nudo es una milla por hora.
+989	vuelo.porque.platos	¿Sabías que los dos pilotos no suelen comer lo mismo? Cuando les traen la comida a la cabina, cada uno come un plato distinto: así, si una comida cae mal, no les cae mal a los dos. En un avión todo se piensa para que nunca falle todo a la vez.
+990	carta.traza.dibujo	Esa es tu ruta, como hecha con lápiz sobre la carta. Cada rayita es un pedazo del camino: cuantas más rayitas, más lejos queda.
+991	carta.traza.cifras	Salieron solos el rumbo y la distancia. El rumbo es el magnético, el que marca la brújula, y la distancia va en millas náuticas.
+992	vuelo.inicioDeLaAproximacion	Acá empieza la aproximación. Nos alejamos del aeropuerto a propósito: el camino para aterrizar empieza lejos, así llegamos a la pista derechitos y bajando de a poco. Ahora damos la vuelta hacia ella.
+993	vuelo.porque.satelites	¿Ves los puntos del camino en el mapa? El avión los lleva guardados, y sabe dónde está él por los satélites. Así sigue el camino aunque afuera no se vea nada.
+994	vuelo.porque.satelitesConCifras	¿Ves los puntos de la ruta en la carta? El avión lleva guardado dónde queda cada uno, y sabe dónde está él escuchando por lo menos cuatro satélites. Así sigue el camino aunque afuera no se vea nada.
+995	vuelo.porque.rampa	¿Viste qué lejos de la pista empezamos a bajar? Es que bajamos por una rampa muy larga y muy suave, y para llegar abajo hace falta mucho camino.
+996	vuelo.porque.rampaConCifras	¿Cuándo se empieza a bajar? Con una cuenta: tres millas por cada mil pies que hay que bajar. Por eso, a treinta millas de la pista, se va a unos diez mil pies sobre ella.
+997	vuelo.porque.adsb	¿Alguna vez miraste aviones en el celular? Este avión dice solito, todo el tiempo, quién es y dónde está, y unas antenas en el suelo lo escuchan. Eso que mirás en el celular, ahora lo llevás vos.
+998	vuelo.porque.adsbConCifras	¿Alguna vez miraste aviones en el celular? Este avión dice solito, una vez por segundo, quién es, dónde está, a qué altura va y a qué velocidad. Unas antenas en el suelo lo escuchan. Eso que mirás en el celular, ahora lo llevás vos.
+999	vuelo.listaRetomada	Nos interrumpieron en medio de la lista: así se salta un paso sin querer. Por eso la lista empieza otra vez desde arriba, y lo que falta queda marcado. Y por eso, al despegar, se habla solo del vuelo.
+1000	vuelo.modo.flchSube	Cambió el modo: arriba dice FLCH. Subimos a la altura de la ventanilla con el motor fijo, y la velocidad la lleva la nariz.
+1001	vuelo.modo.flchSube.sinVer	El automático sube con el motor fijo: mirá la palanca, que se fue sola. La velocidad ahora la lleva la nariz.
+1002	vuelo.modo.flchBaja	Cambió el modo: arriba dice FLCH. Bajamos a la altura de la ventanilla con el motor al mínimo, y la velocidad la lleva la nariz.
+1003	vuelo.modo.flchBaja.sinVer	El automático baja con el motor al mínimo: mirá la palanca, que se fue sola. La velocidad ahora la lleva la nariz.
+1004	vuelo.pistaDeHoy	Hoy el viento viene del otro lado: aterrizamos por la otra punta, no por la de siempre. Mirá la pista que te marcan, no la que esperás ver. Así se equivocan hasta los pilotos que saben.
+1005	vuelo.decididoAntes	Allá las nubes están hoy muy bajas. Lo decidimos ahora, con calma: si a los mínimos no ves la pista, nos vamos al aire y al otro aeropuerto. Para eso cargamos combustible.
+1006	vuelo.decididoCumplido	¡Bien hecho! Hiciste lo que decidimos antes: sin pista, al aire. Ahora vamos al otro aeropuerto: seguí la flecha
+1007	vuelo.porque.puntosCiegos	Cada aparato tiene algo que no ve, y otro lo tapa. El radar no ve el aire que sacude sin nubes: por eso el cinturón. El que ve otros aviones no ve el suelo, y al revés: van los dos. Ninguno ve la funda del pitot: por eso la vuelta al avión.
+1008	vuelo.zonaRestringida	Ese borde rayado es una zona restringida: un parque nacional. Por encima no se vuela. La rodeamos.
+1009	vuelo.dentroDeZona	Entramos en la zona restringida. No pasa nada: salimos por lo más corto, con calma.
+1010	carta.toca.oca	Esta raya son tus mínimos: lo más bajo que podés llegar con tu avión sin ver la pista. Si llegás a ella y no la ves, subís por la frustrada, y eso es volar bien.
+1011	vuelo.tooLowGear	Eso que sonó es el avión: avisa que vas cerca del suelo con el tren arriba. Si vamos a aterrizar, sacá el tren; si no, subí.
+1012	vuelo.tooLowFlaps	Eso que sonó es el avión: avisa que vas cerca del suelo sin los flaps de aterrizar. Si vamos a aterrizar, bajalos del todo; si no, subí.
+1013	vuelo.tooLowTerrain	Eso que sonó es el avión: avisa que vas muy cerca del suelo y no estás aterrizando. Dejá de bajar y subí un poco.
+1014	ejercicio.parabrisas.antes	Hoy practicamos un ave que choca contra el parabrisas, al subir. Vas a oír un golpe y a ver una mancha con el vidrio rajado. Asusta, pero el vidrio aguanta: está hecho para eso. Primero volamos, mirando por donde se ve. Después miramos la raja, avisamos a la torre y volvemos
+1015	ejercicio.parabrisas.golpe	Un ave contra el parabrisas. El vidrio aguanta: seguí volando, y mirá por donde se ve
+1016	ejercicio.parabrisas.porque	A ese vidrio lo prueban disparándole un ave grande a toda velocidad, y no la deja pasar. Por eso seguimos con calma
+1017	ejercicio.parabrisas.lapiz	Ya tenemos altura, y miro la raja: le pongo la punta de un lápiz y muevo la cabeza. La raja se mueve, así que es la capa de afuera. La de adentro, que es la que aguanta, está entera
+1018	ejercicio.parabrisas.volver	Le aviso a la torre del ave, para que avise a los que vienen, y volvemos. Después de un ave, al avión lo revisan
+1019	ejercicio.parabrisas.bien	Ejercicio hecho: primero volaste, con calma, mirando por donde se veía. El vidrio aguantó, que para eso lo ensayan con aves. Ahora lo revisan, y le cambian el vidrio rajado
+1020	autoinfo.solo.traffic	traffic
+1021	autoinfo.solo.alineando	lining up for departure runway
+1022	autoinfo.solo.encola	downwind runway
+1023	autoinfo.solo.base	base runway
+1024	autoinfo.solo.final	final runway
+1025	autoinfo.solo.libre	clear of runway
+1026	cifra.0	zero
+1027	cifra.1	one
+1028	cifra.2	two
+1029	cifra.3	three
+1030	cifra.4	four
+1031	cifra.5	five
+1032	cifra.6	six
+1033	cifra.7	seven
+1034	cifra.8	eight
+1035	cifra.9	niner
+1036	destino.ayolas	Ayolas
+1037	destino.yvytu-rape	Yvytu Rape
+1038	vuelo.autoinfo.porque	Acá no hay torre, así que decimos por la radio dónde estamos, para que nos oiga quien ande cerca.
+1039	vuelo.autoinfo.elegi	Acá no hay torre: elegí qué decimos por la radio, según dónde estamos.
+1040	vuelo.autoinfo.bien	Esa era. Así nos oye quien ande cerca.
+1041	vuelo.autoinfo.otra	Era la del dibujo verde: la de donde estamos ahora.
+1042	ejercicio.morro.recycle	Antes, lo que pide su manual: la compañera sube el tren y lo vuelve a bajar. A veces, con eso sale
+1043	ejercicio.morro.corta	La compañera corta la batería, los magnetos y el combustible. Vos, la nariz arriba
+1044	ejercicio.morro.palas	Las hélices tocaron la pista y se doblaron: se cambian, y nadie se lastima. Para eso cortamos todo. Sin frenos, que ya para solo
+1045	vuelo.cruce.comprobala	Ahora comprobala vos: tocá la ventanilla y mirá si dice lo mismo que la torre. Uno la pone y el otro la mira: si uno se equivoca, el otro lo ve.
+1046	ejercicio.amerizaje.antes	Hoy practicamos amerizar: tocar el agua, sin pista. Un avión lo hizo en el río Hudson, y salieron todos. Preparamos el avión y bajamos despacito
+1047	ejercicio.amerizaje.olas	Contra las olas se frena de golpe. Virá hasta ir a lo largo de ellas, aunque el viento quede de costado
+1048	ejercicio.amerizaje.chalecos	Atrás, la tripulación les pone el chaleco a todos. Se infla al salir del avión, nunca adentro
+1049	ejercicio.amerizaje.avisos	Eso suena porque el avión no sabe que vamos al agua. El tren queda adentro, y seguimos bajando despacito
+1050	ejercicio.amerizaje.final	Alas bien niveladas, y bajá lo más despacio que puedas, con la nariz un poco arriba
+1051	ejercicio.amerizaje.bien	¡Muy bien! Alas niveladas, despacito y a lo largo de las olas: así se toca el agua. Ahora salimos, y el chaleco se infla afuera
+1052	ejercicio.amerizaje.alas	Tocamos con un ala baja. Sobre el agua, las alas van bien niveladas. Probamos otra vez
+1053	ejercicio.amerizaje.contraLasOlas	Tocamos contra las olas, y su cara frena de golpe. Se toca a lo largo de ellas. Probamos otra vez
+1054	ejercicio.amerizaje.rapido	Tocamos bajando rápido. Sobre el agua se toca lo más despacio posible. Probamos otra vez
+1055	ejercicio.simulador.conTiempo	Sesión de simulador, con nubes bajas, llovizna y rachas. Puede fallar más de una cosa, y no te digo qué ni cuándo. De a una: volá el avión y hacé cada procedimiento
+1056	ejercicio.simulador.bienDos	Sesión hecha: dos averías, una detrás de otra y con mal tiempo, y cada una con su procedimiento. Así se vuela en el simulador
+1057	vuelo.windshear	Eso que sonó es el avión: avisa de una cortante de viento. Gas a fondo y nariz arriba, sin tocar el tren ni los flaps.
+1058	ejercicio.cortante.antes	Hoy aterrizamos con una tormenta cerca de la pista. Debajo, el aire baja y se abre: si el avión avisa de cortante, gas a fondo y arriba, sin dudar
+1059	vuelo.trueno.contar	¿Oíste el trueno? Llegó unos segundos después del rayo, porque el sonido es mucho más lento que la luz: tarda unos tres segundos en recorrer un kilómetro. Con el próximo rayo, contá los segundos hasta que suene el trueno y dividilos entre tres: así sabés a cuántos kilómetros cayó
+1060	vuelo.carga.suave	¡Qué toma suave! La radio llegó como nueva.
+1061	vuelo.carga.golpe	Ese golpe lo sintió la carga. Con la mano suave, lo que llevamos viaja tranquilo.
+1062	vuelo.carga.rota	La radio no aguantó tanto golpe. No pasa nada: la próxima vez, mano suave y a tocar despacio.
+1063	mission.creciente.presenta	Creció el río Paraguay y en Ñeembucú el agua tapó los caminos. Llevamos comida, agua y una radio a Pilar. La radio es delicada: vamos a volar suave.
+1064	mission.creciente.rio	Seguí el río Paraguay para el sur. Con el agua alta, el río es lo que mejor se ve desde arriba.
+1065	mission.creciente.pilar	Ya se ve Pilar, a orillas del río. Bajá despacio y tocá suave, que la radio va atrás.
+1066	mission.creciente.cierre	¡Llegó la ayuda! Con la radio, la gente del Ñeembucú puede avisar qué necesita mientras el agua no baja.
+1067	mission.niebla.presenta	Hoy vamos a Encarnación, a orillas del Paraná. Y como en todo vuelo, ya sabemos a dónde ir si allá no se puede: a Ayolas, río abajo.
+1068	mission.niebla.encarnacion	Rumbo a Encarnación. Seguí la flecha hasta el Paraná.
+1069	mission.niebla.ayolas	Mirá abajo: la niebla tapó Encarnación y no se ve la pista. Así no se baja. Nos vamos a Ayolas, que tiene sol. Irse también es ganar.
+1070	mission.niebla.cierre	¡Muy bien decidido! Con niebla no se aterriza: se va a otra pista. Cuando se levante, Encarnación nos espera.
+1071	mission.traslado.presenta	Hoy llevamos a una persona de Concepción al hospital, en Asunción. Hay apuro, pero atrás va alguien que se siente mal: lo más rápido es ir derecho, y lo mejor, volar suave.
+1072	mission.traslado.rio	Derecho al sur. El río Paraguay va a tu izquierda; cuando lo cruces, Asunción está ahí nomás.
+1073	mission.traslado.asuncion	Ahí está Asunción, y la ambulancia ya nos espera. Bajá despacio y tocá suave: atrás va una persona.
+1074	mission.traslado.cierre	¡Llegamos! La ambulancia ya la lleva al hospital. Rápido y suave a la vez: así se vuela un traslado.
+1075	vuelo.ladoVerde.porque	Mirá la montaña: de un lado está verde y del otro, seca. Es por el alisio, el viento que viene del mar: choca contra la montaña, sube, se enfría y deja su agua de un lado. Al otro lado llega ya seco.
+1076	vuelo.ladoVerde.otraVez	Ahí está otra vez: un lado verde y el otro seco. ¿Te acordás? El alisio deja su agua de un lado de la montaña.
+1077	arco.instructora.tipo	¡Mirá! Los bomberos te saludan con un arco de agua: es tu primer vuelo con este avión. Pasá despacito por debajo.
+1078	arco.instructora.ruta	¡Mirá! Un arco de agua: es la primera vez que llegás acá con este avión. Así se recibe una ruta nueva.
+1079	arco.instructora.jubilacion	Un arco de agua para vos: con tantas horas de vuelo, así despiden los bomberos a un comandante que se jubila. ¡Gracias por tantos vuelos!
+1080	mission.gigantes.presenta	Hoy sacamos fotos de dos gigantes de agua. Primero, la represa de Itaipú: se mira desde el lado del río, un poco más alto que la pared. Seguí la flecha.
+1081	mission.gigantes.monday	Ahora, los saltos del Monday, al sur. Se miran desde el lado del cañón, adonde cae el agua.
+1082	mission.gigantes.cierre	¡Dos gigantes de agua en tu álbum! La represa guarda el agua arriba para hacer luz, y en los saltos el agua cae sola por el escalón de piedra.
+1083	mission.jesuiticas.presenta	Hoy vamos a las ruinas de Trinidad, una misión jesuítica. Se mira desde arriba, porque desde arriba se entiende cómo es el pueblo. Seguí la flecha.
+1084	mission.jesuiticas.cierre	¡Trinidad ya está en tu álbum! Las misiones se hacían todas así: la plaza en el medio, la iglesia en un lado y las casas alrededor.
+1085	explica.foto.itaipu.texto	¡Foto! Mirá: arriba está el lago, y abajo, el río. La pared los separa, y el lago queda más de cien metros más alto. Por eso hace luz: el agua cae desde el lago hasta las turbinas, al pie de la pared, y al caer las hace girar.
+1086	explica.foto.monday.texto	¡Foto! El río corre sobre piedra negra y dura, el basalto, y donde la piedra hace un escalón, el agua cae unos cuarenta metros. Abajo, la fuerza del agua va cavando la roca: por eso hay un pozo hondo y un cañón.
+1087	explica.foto.trinidad.texto	¡Foto! Mirá desde arriba: en el medio está la plaza, grande, donde se juntaba todo el pueblo. En un lado, la iglesia, que es lo más grande; y en los otros, las casas de las familias guaraníes, en filas largas y con galerías para no mojarse cuando llovía.
+1088	mission.sangre.presenta	Hoy llevamos sangre al hospital de Concepción: alguien la necesita. En el plan de vuelo pusimos HOSP, vuelo sanitario, y así la torre sabe que vamos con apuro. Lo rápido es salir sin demora e ir derecho; la nevera tiene frío de sobra, así que volamos suave.
+1089	mission.sangre.concepcion	Derecho a Concepción, siguiendo la flecha: ir recto es lo que más tiempo ahorra. Al llegar, bajá despacio y tocá suave: la nevera viaja tranquila.
+1090	mission.sangre.cierre	¡Llegamos! La ambulancia ya lleva la sangre al hospital. Rápido no es apurarse: es salir a tiempo, ir derecho y volar suave.
+1091	vuelo.carga.nevera.suave	¡Qué toma suave! La nevera llegó como nueva.
+1092	vuelo.carga.nevera.rota	La nevera se rajó con tanto golpe. No pasa nada: la próxima vez, mano suave y a tocar despacio.
+1093	vuelo.nevera.sinFrio	La nevera se quedó sin frío. Esa sangre vuelve al banco y sale otra; la próxima vez, salimos sin demora y vamos derecho.
+1094	ejercicio.autorrotacion.antesUnMotor	Hoy practicamos la autorrotación. En un ratito se va a parar el motor, a propósito, y no nos vamos a caer: el rotor sigue girando con el aire que sube, bajamos planeando y nos posamos con su giro
+1095	ejercicio.autorrotacion.ahoraUnMotor	Ya se paró el motor. Fijate: no nos caemos. El aire que sube hace girar el rotor, y bajamos planeando, tranquilos
+1096	ejercicio.autorrotacion.ahoraTuyoUnMotor	Ya se paró el motor. Colectivo abajo enseguida, para que el rotor no pierda vueltas, y la nariz para sostener sesenta nudos. El aire que sube lo hace girar
+1097	ejercicio.par.seVaDerecha	¿Viste? Más colectivo, más par, y el morro se va a la derecha. Pisá el pedal izquierdo, despacito, y se queda
+1098	ejercicio.efecto-suelo.antesPar	Cerca del suelo, sostenerse cuesta menos, y lo vas a ver en la aguja del par, la que está debajo del reloj grande de las vueltas. Subí un poquito y quedate quieto cerca del suelo
+1099	tarjeta.voz.rotor.uh-1h	Este es el rotor principal. Sus dos palas son alas que giran trescientas veinticuatro vueltas por minuto, y sostienen al helicóptero en el aire. Si el rotor se inclina, el helicóptero va para ese lado.
+1100	tarjeta.voz.rotorDeCola.uh-1h	Este es el rotor de cola, en el costado izquierdo. El rotor grande, al girar, empuja al helicóptero a girar para el otro lado, y el de cola lo aguanta. Con los pedales empuja más o menos, y la nariz gira.
+1101	explica.rotor-tacometro.texto	Este es el doble tacómetro. La aguja larga son las vueltas de la turbina del motor, y la corta, las del rotor. Mientras el motor mueve el rotor van juntas, una encima de la otra, en el verde: el regulador las sostiene ahí, se suba o se baje el colectivo. Si el motor se para, se separan: la del motor cae, y la del rotor la cuidás bajando el colectivo, porque el rotor es lo que te sostiene.
+1102	explica.rotor-par.texto	Este es el torquímetro: cuánta fuerza le pide el rotor al motor, en libras por pulgada cuadrada, PSI. Cuanto más subís el colectivo, más pide. La raya roja es lo que aguanta la caja de la transmisión: el motor podría dar algo más, pero la caja no lo soporta. Cerca del suelo pide menos, y lejos del suelo, más.
+1103	explica.rotor-egt.texto	Esta es la temperatura del escape, el aire caliente que sale de la turbina, en cientos de grados. Cuanta más fuerza le pedís al motor, más se calienta. En el verde puede ir todo el tiempo; en el ámbar, media hora como mucho; y la raya roja no se pasa.
+1104	explica.rotor-n1.texto	Este es el N1: lo rápido que gira el generador de gas, la parte de la turbina que traga el aire, lo aprieta y lo quema. En marcha y sin pedirle nada anda por el setenta por ciento; cuanta más fuerza le pide el rotor, más sube, hasta su raya roja. Las vueltas del rotor no cambian: lo que cambia es cuánto trabaja el motor.
+1105	vuelo.umbria.porque	Mirá esas lomas: de un lado tienen bosque y del otro, casi nada. El lado que mira al sol se calienta y se seca; el que le da la espalda queda más a la sombra, guarda el agua y ahí crece el bosque.
+1106	vuelo.umbria.otraVez	Ahí está otra vez: el lado de la sombra, verde, y el del sol, seco. ¿Te acordás? El sol seca la ladera que lo mira.
+1107	vuelo.glaciar.queEs	Mirá adelante: ese río blanco entre las montañas es un glaciar. Arriba es nieve de todo el año; abajo, donde se ve gris, es hielo viejo que se derrite en verano.
+1108	vuelo.glaciar.morrenas	¿Ves esas lomas de piedra a los costados del hielo? Las dejó el glaciar cuando era más grande. Hasta ahí llegaba.
+1109	mission.chaco.presenta	Hoy cruzamos el Chaco hasta Concepción como antes del GPS: con rumbo y reloj. El reloj arranca al despegar, encima del campo, que es el único lugar que conocemos seguro.
+1110	mission.chaco.rumbo	Ya corre el reloj. Seguí el rumbo que marca la brújula: apunta un poquito al viento, para que el viento no nos saque del camino.
+1111	mission.chaco.rio	¡El río Paraguay! Es lo primero que reconocemos desde Estigarribia, y ahora sabemos dónde estamos. Concepción está en la otra orilla: buscá la pista.
+1112	mission.chaco.cierre	¡Llegamos a Concepción! Cruzamos el Chaco con un rumbo y un reloj, hasta que el río nos dijo dónde estábamos. Así se navegaba antes de la radio.
+1113	mission.cruzar.presenta	Hoy cruzamos a Tenerife Sur con el alisio fuerte, y la isla está en el medio. Hay tres caminos: por arriba de todo, por la costa sobre el mar, o bajito por la ladera de abajo del viento. Mirá el dibujo y elegí antes de despegar.
+1114	mission.cruzar.arriba	Vamos por encima de la cumbre y de la capa del alisio. Acá arriba el aire sube y baja despacito, liso: es la onda de la montaña. Buen camino.
+1115	mission.cruzar.lado	Por la costa, sobre el mar. Es más largo, pero lejos de la ladera el aire va tranquilo. Bien pensado.
+1116	mission.cruzar.meneo	Esto que se menea es el aire del alisio, que cae por la ladera y se revuelve abajo, del lado de abajo del viento. Tranquilo: apretá el cinturón y salí hacia el mar, o subí por encima de la capa.
+1117	mission.cruzar.salio	¡Muy bien! Saliste del meneo: lejos de la ladera el aire se calma. Apartarse o volverse también es ganar.
+1118	mission.cruzar.cierre	¡Llegamos a Tenerife Sur! El viento fue el mismo por los tres caminos; lo que cambia es el aire que encontrás en cada uno. Elegir el camino también es volar.
+1119	seguir.coronel-oviedo	¿Seguimos volando? Desde acá podemos ir hasta Coronel Oviedo.
+1120	seguir.villarrica	¿Seguimos volando? Desde acá podemos ir hasta Villarrica.
+1121	destino.coronel-oviedo	Coronel Oviedo
+1122	destino.villarrica	Villarrica

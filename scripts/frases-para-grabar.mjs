@@ -4969,6 +4969,25 @@ for (const [paso, para, despacio] of DE_CRUZAR_LA_CUMBRE) {
 }
 
 /*
+ * **Y los campos que entraron después de grabar el guion, al final de cada
+ * voz.** Las frases de cada campo —la bienvenida, la bajada, la llegada, el
+ * vuelo siguiente, su nombre para la torre y la autoinformación— salen de
+ * bucles por campo, y un campo nuevo metía las suyas en medio: con Coronel
+ * Oviedo y Villarrica (H321), la comandante se renumeraba desde la 101, la
+ * torre desde la 166 y la instructora desde la 813. Lo grabado conserva su
+ * número (ver `puntos-ciegos.test.ts`), así que las de un campo nuevo se
+ * llevan detrás de todo, en el orden en que salían. El campo que entre
+ * después se añade a la lista.
+ */
+const CAMPOS_QUE_ENTRARON_DESPUES = ["coronel-oviedo", "villarrica"];
+const deUnCampoNuevo = new RegExp(`(?:^|\\.)(?:${CAMPOS_QUE_ENTRARON_DESPUES.join("|")})(?:~\\d+)?$`);
+{
+  const nuevas = filas.filter((f) => deUnCampoNuevo.test(f.id));
+  const antes = filas.filter((f) => !deUnCampoNuevo.test(f.id));
+  filas.splice(0, filas.length, ...antes, ...nuevas);
+}
+
+/*
  * Y un fichero por voz con **solo el texto**, una frase por línea y en el
  * orden de la tabla: es lo que se pega de una vez en el estudio, y lo que
  * vuelve son los audios en ese mismo orden.

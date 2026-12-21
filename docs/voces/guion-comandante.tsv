@@ -99,530 +99,530 @@
 099	comandante.descenso.hacia.estigarribia	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Mariscal Estigarribia.
 100	comandante.descenso.hacia.ayolas	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Ayolas.
 101	comandante.descenso.hacia.pilar	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Pilar.
-102	comandante.descenso.hacia.coronel-oviedo	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Coronel Oviedo.
-103	comandante.descenso.hacia.villarrica	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Villarrica.
-104	comandante.descenso.hacia.yvytu-rape	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Yvytu Rape, la pista de la Granja Óga.
-105	comandante.descenso.hacia.tenerife-norte	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Tenerife Norte.
-106	comandante.descenso.hacia.tenerife-sur	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Tenerife Sur.
-107	comandante.descenso.hacia.gran-canaria	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Gran Canaria.
-108	comandante.descenso.hacia.lanzarote	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Lanzarote.
-109	comandante.descenso.hacia.fuerteventura	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Fuerteventura.
-110	comandante.descenso.hacia.la-palma	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia La Palma.
-111	comandante.descenso.hacia.el-hierro	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia El Hierro.
-112	comandante.descenso.hacia.la-gomera	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia La Gomera.
-113	comandante.minutos.h75	Vamos a aterrizar en más o menos una hora y cuarto.
-114	comandante.minutos.h90	Vamos a aterrizar en más o menos una hora y media.
-115	comandante.minutos.h105	Vamos a aterrizar en más o menos una hora y cuarenta y cinco.
-116	comandante.minutos.h120	Vamos a aterrizar en más o menos dos horas.
-117	comandante.cielo.despejado	Allá el cielo está despejado.
-118	comandante.cielo.nubes	Allá hay algunas nubes.
-119	comandante.cielo.nublado	Allá está nublado.
-120	comandante.cielo.lluvia	Allá está lloviendo.
-121	comandante.cielo.tormenta	Allá hay tormenta, así que el avión se puede mover un poco: con el cinturón bien puesto, tranquilos.
-122	comandante.cielo.niebla	Allá hay niebla.
-123	comandante.aproximacion	Tripulación, prepararse para el aterrizaje.
-124	comandante.descensoDeEmergencia	Tripulación, descenso de emergencia.
-125	comandante.alturaSegura	Tripulación, ya estamos a una altura segura.
-126	comandante.mascaras	Señores pasajeros, les habla la comandante. Pónganse la máscara de oxígeno sobre la nariz y la boca: primero la suya, y después ayuden a los demás. Vamos a bajar rápido a una altura donde se respira bien.
-127	comandante.yaSeRespira	Señores pasajeros, les habla la comandante. Ya estamos a una altura donde se respira bien: pueden quitarse la máscara. Vamos al aeropuerto más cercano. Gracias por la calma.
-128	comandante.bienvenida.local	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo. Hoy damos una vuelta por los alrededores y volvemos acá mismo.
-129	comandante.bienvenida.pettirossi	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Asunción.
-130	comandante.bienvenida.guarani	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Ciudad del Este.
-131	comandante.bienvenida.encarnacion	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Encarnación.
-132	comandante.bienvenida.concepcion	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Concepción.
-133	comandante.bienvenida.pedro-juan	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Pedro Juan Caballero.
-134	comandante.bienvenida.estigarribia	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Mariscal Estigarribia.
-135	comandante.bienvenida.ayolas	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Ayolas.
-136	comandante.bienvenida.pilar	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Pilar.
-137	comandante.bienvenida.coronel-oviedo	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Coronel Oviedo.
-138	comandante.bienvenida.villarrica	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Villarrica.
-139	comandante.bienvenida.yvytu-rape	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Yvytu Rape, la pista de la Granja Óga.
-140	comandante.bienvenida.tenerife-norte	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Tenerife Norte.
-141	comandante.bienvenida.tenerife-sur	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Tenerife Sur.
-142	comandante.bienvenida.gran-canaria	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Gran Canaria.
-143	comandante.bienvenida.lanzarote	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Lanzarote.
-144	comandante.bienvenida.fuerteventura	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Fuerteventura.
-145	comandante.bienvenida.la-palma	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a La Palma.
-146	comandante.bienvenida.el-hierro	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a El Hierro.
-147	comandante.bienvenida.la-gomera	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a La Gomera.
-148	comandante.llegada.pettirossi	Señores pasajeros, bienvenidos a Asunción. Este aeropuerto lleva el nombre de Silvio Pettirossi, que fue el primer paraguayo en volar — así que están en buen sitio para aterrizar. Gracias por acompañarnos.
-149	comandante.llegada.pettirossi~2	Bienvenidos a Asunción. Este campo está en Luque, así que técnicamente todavía no llegaron a la capital: les falta un puente. Gracias por volar con nosotros.
-150	comandante.llegada.pettirossi~3	Señores pasajeros, estamos en Asunción. Si van para el centro, el río Paraguay les va a quedar a la derecha todo el camino. Gracias por acompañarnos.
-151	comandante.llegada.pettirossi~4	Bienvenidos a Asunción. Silvio Pettirossi hacía acrobacias cuando volar era todavía cosa de valientes; nosotros hoy lo hicimos tranquilo. Gracias por venir.
-152	comandante.llegada.pettirossi~5	Señores pasajeros, Asunción. Acá al lado está el Ñu Guasú, que de arriba se ve verde y de abajo también. Gracias por volar con nosotros.
-153	comandante.llegada.guarani	Bienvenidos a Ciudad del Este. Si miran hacia el sur, por ahí andan las cataratas y tres países que se tocan en la misma esquina. Gracias por volar con nosotros.
-154	comandante.llegada.guarani~2	Señores pasajeros, bienvenidos a Ciudad del Este. Acá cerca el Paraná mueve una de las represas más grandes del mundo. Gracias por acompañarnos.
-155	comandante.llegada.guarani~3	Bienvenidos a Ciudad del Este. Desde este campo, cruzando el Puente de la Amistad, se está en Brasil en diez minutos. Gracias por volar con nosotros.
-156	comandante.llegada.guarani~4	Señores pasajeros, estamos en Ciudad del Este. Si oyen un ruido de fondo que no es el motor, son las cataratas. Gracias por venir.
-157	comandante.llegada.guarani~5	Bienvenidos a Ciudad del Este, en Alto Paraná. Tres países se tocan acá al lado, y cada uno con su bandera en la punta. Gracias por acompañarnos.
-158	comandante.llegada.encarnacion	Señores pasajeros, estamos en Encarnación, a la orilla del Paraná. Gracias por venir — y si se quedan para el carnaval, abríguense poco.
-159	comandante.llegada.encarnacion~2	Bienvenidos a Encarnación. Enfrente, al otro lado del Paraná, ya es Argentina: el puente se ve desde la ventanilla. Gracias por volar con nosotros.
-160	comandante.llegada.encarnacion~3	Señores pasajeros, estamos en Encarnación. A media hora de acá están las ruinas de Trinidad, que llevan ahí desde antes que existiera el avión. Gracias por venir.
-161	comandante.llegada.encarnacion~4	Bienvenidos a Encarnación, la perla del sur. Acá la playa es de río, y no por eso es menos playa. Gracias por acompañarnos.
-162	comandante.llegada.encarnacion~5	Señores pasajeros, Encarnación. Bajen despacio la escalera, que después del carnaval las piernas no siempre responden. Gracias por volar con nosotros.
-163	comandante.llegada.estigarribia	Bienvenidos a Mariscal Estigarribia, en pleno Chaco. Acá la pista es larguísima y el horizonte también. Gracias por volar con nosotros.
-164	comandante.llegada.estigarribia~2	Señores pasajeros, bienvenidos a Mariscal Estigarribia. Esta pista mide más de tres kilómetros: sobra avión para lo que sobra asfalto. Gracias por acompañarnos.
-165	comandante.llegada.estigarribia~3	Bienvenidos a Mariscal Estigarribia. Acá en el Chaco el aire se mueve poco y calienta mucho; tomen agua. Gracias por volar con nosotros.
-166	comandante.llegada.estigarribia~4	Señores pasajeros, estamos en el Chaco Boreal. Desde acá hasta la próxima esquina hay más kilómetros que casas. Gracias por venir.
-167	comandante.llegada.estigarribia~5	Bienvenidos a Mariscal Estigarribia. Al norte están las colonias, al sur el camino, y en medio esto: sitio. Gracias por acompañarnos.
-168	comandante.llegada.pedro-juan	Señores pasajeros, bienvenidos a Pedro Juan Caballero, en Amambay. Acá la frontera con Brasil pasa por el medio de la calle. Gracias por acompañarnos.
-169	comandante.llegada.pedro-juan~2	Bienvenidos a Pedro Juan Caballero. Si cruzan la avenida, ya están en Ponta Porã y en otro país, sin mostrar nada. Gracias por volar con nosotros.
-170	comandante.llegada.pedro-juan~3	Señores pasajeros, estamos en Amambay. Acá los cerros se levantan de golpe en medio del campo, como si los hubieran puesto a mano. Gracias por venir.
-171	comandante.llegada.pedro-juan~4	Bienvenidos a Pedro Juan Caballero. Cerro Corá queda acá cerca, y en ese parque se acabó la Guerra Grande. Gracias por acompañarnos.
-172	comandante.llegada.pedro-juan~5	Señores pasajeros, Pedro Juan Caballero. Dos países, una calle y un solo aeropuerto: éste. Gracias por volar con nosotros.
-173	comandante.llegada.concepcion	Señores pasajeros, bienvenidos a Concepción. Del otro lado del río Paraguay empieza el Chaco, y de acá para el norte el río es el camino. Gracias por volar con nosotros.
-174	comandante.llegada.concepcion~2	Bienvenidos a Concepción. Por este río bajaban los barcos a Asunción cuando no había otro camino al norte. Gracias por acompañarnos.
-175	comandante.llegada.concepcion~3	Señores pasajeros, estamos en Concepción. Enfrente, del otro lado del río Paraguay, ya es el Chaco: más de la mitad del país, y la parte donde vive menos gente. Gracias por venir.
-176	comandante.llegada.concepcion~4	Bienvenidos a Concepción, la perla del norte. Desde acá, río arriba, están Vallemí, Fuerte Olimpo y Bahía Negra. Gracias por volar con nosotros.
-177	comandante.llegada.concepcion~5	Señores pasajeros, Concepción. Doscientos kilómetros de Asunción en línea recta, y por el río bastantes más. Gracias por acompañarnos.
-178	comandante.llegada.ayolas	Señores pasajeros, bienvenidos a Ayolas. A veinte kilómetros está Yacyretá, la represa que el Paraguay comparte con la Argentina sobre el Paraná. Gracias por volar con nosotros.
-179	comandante.llegada.ayolas~2	Bienvenidos a Ayolas. Esta pista se hizo para la represa, y la cuida la Entidad Binacional Yacyretá. Gracias por acompañarnos.
-180	comandante.llegada.ayolas~3	Señores pasajeros, estamos en Ayolas, en Misiones. Del otro lado del Paraná ya es la Argentina: Ituzaingó, en Corrientes. Gracias por venir.
-181	comandante.llegada.ayolas~4	Bienvenidos a Ayolas. El pueblo lleva el nombre de Juan de Ayolas, uno de los primeros españoles que remontaron el Paraná y el Paraguay. Gracias por volar con nosotros.
-182	comandante.llegada.ayolas~5	Señores pasajeros, Ayolas. Acá nadie nos habló por la radio: esta pista no tiene torre, y se aterriza mirando. Gracias por acompañarnos.
-183	comandante.llegada.pilar	Señores pasajeros, bienvenidos a Pilar, la capital del Ñeembucú, a orillas del río Paraguay. Gracias por volar con nosotros.
-184	comandante.llegada.pilar~2	Bienvenidos a Pilar. Río abajo está Humaitá, la fortaleza de la Guerra Grande que cerraba el paso a los barcos. Gracias por acompañarnos.
-185	comandante.llegada.pilar~3	Señores pasajeros, estamos en el Ñeembucú: esteros, lagunas y cielo grande. Desde el aire se ve cuánta agua tiene esta tierra. Gracias por venir.
-186	comandante.llegada.pilar~4	Bienvenidos a Pilar. Esta pista mide mil doscientos metros y dieciocho de ancho: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.
-187	comandante.llegada.pilar~5	Señores pasajeros, Pilar. Del otro lado del río Paraguay ya es la Argentina. Gracias por acompañarnos.
-188	comandante.llegada.coronel-oviedo	Señores pasajeros, bienvenidos a Coronel Oviedo, la capital de Caaguazú. Gracias por volar con nosotros.
-189	comandante.llegada.coronel-oviedo~2	Bienvenidos a Coronel Oviedo. Acá se cruzan la ruta de Asunción a Ciudad del Este y la que baja al Guairá. Gracias por acompañarnos.
-190	comandante.llegada.coronel-oviedo~3	Señores pasajeros, Coronel Oviedo. Esta pista no tiene torre: se aterriza mirando y avisando por la radio. Gracias por venir.
-191	comandante.llegada.villarrica	Señores pasajeros, bienvenidos a Villarrica, la capital del Guairá. Gracias por volar con nosotros.
-192	comandante.llegada.villarrica~2	Bienvenidos a Villarrica. Al este se ve la cordillera del Ybytyruzú, y en ella el Tres Kandú, el cerro más alto del país. Gracias por acompañarnos.
-193	comandante.llegada.villarrica~3	Señores pasajeros, Villarrica. Aterrizamos en una pista de tierra: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.
-194	comandante.llegada.yvytu-rape	Bienvenidos a Yvytu Rape, la pista de la Granja Óga. Acá no hay cintas ni pasillos: se baja, se estira uno y ya está en casa. Gracias por volar con nosotros.
-195	comandante.llegada.yvytu-rape~2	Señores pasajeros, estamos en Yvytu Rape. El nombre quiere decir camino del viento, y hoy el viento nos dejó pasar. Gracias por acompañarnos.
-196	comandante.llegada.yvytu-rape~3	Bienvenidos a la pista de la Granja Óga. Cuidado al bajar, que acá el pasto se moja de noche. Gracias por volar con nosotros.
-197	comandante.llegada.yvytu-rape~4	Señores pasajeros, Yvytu Rape. Esto no tiene terminal, ni falta que hace: la casa está a cien metros. Gracias por venir.
-198	comandante.llegada.yvytu-rape~5	Bienvenidos a Yvytu Rape. Si ven animales cerca de la pista, no se preocupen: viven acá y nosotros somos las visitas. Gracias por acompañarnos.
-199	comandante.llegada.valle-cordillera	Señores pasajeros, bienvenidos al Valle de la Cordillera. Miren por la ventanilla antes de bajar, que esto de verde no se cansa. Gracias por venir.
-200	comandante.llegada.valle-cordillera~2	Bienvenidos al Valle de la Cordillera. Estas lomas no son montañas, pero desde el aire disimulan muy bien. Gracias por volar con nosotros.
-201	comandante.llegada.valle-cordillera~3	Señores pasajeros, estamos en el valle. Abajo hay río, y el río va para donde quiere. Gracias por venir.
-202	comandante.llegada.valle-cordillera~4	Bienvenidos al Valle de la Cordillera. Acá el verde tiene como seis colores distintos y todos se llaman verde. Gracias por acompañarnos.
-203	comandante.llegada.valle-cordillera~5	Señores pasajeros, el Valle de la Cordillera. Se aterriza mirando al campo, que es la mejor manera de aterrizar. Gracias por volar con nosotros.
-204	comandante.llegada.chaco	Bienvenidos a la Llanura del Chaco. Acá el cielo empieza en el suelo y no se acaba nunca. Gracias por volar con nosotros.
-205	comandante.llegada.chaco~2	Señores pasajeros, bienvenidos a la Llanura del Chaco. Acá no hay cuesta ninguna: se mire donde se mire, es recto. Gracias por acompañarnos.
-206	comandante.llegada.chaco~3	Bienvenidos al Chaco. Si buscan una referencia en el horizonte, la referencia es el horizonte. Gracias por volar con nosotros.
-207	comandante.llegada.chaco~4	Señores pasajeros, estamos en la llanura. De noche acá se ven estrellas que en la ciudad no existen. Gracias por venir.
-208	comandante.llegada.chaco~5	Bienvenidos a la Llanura del Chaco. Poca gente, mucho bicho y un cielo enorme: eso es todo, y es bastante. Gracias por acompañarnos.
-209	comandante.llegada.tenerife-norte	Señores pasajeros, bienvenidos a Tenerife Norte. Si al salir les recibe una nube, no se asusten: acá el mar de nubes llega hasta la puerta. Gracias por acompañarnos.
-210	comandante.llegada.tenerife-norte~2	Bienvenidos a Tenerife Norte. Estamos a más de seiscientos metros sobre el mar, así que acá arriba abriga un poco más. Gracias por volar con nosotros.
-211	comandante.llegada.tenerife-norte~3	Señores pasajeros, estamos en Los Rodeos. La Laguna queda acá al lado, y su casco viejo es Patrimonio de la Humanidad. Gracias por venir.
-212	comandante.llegada.tenerife-norte~4	Bienvenidos a Tenerife Norte. Durante medio siglo éste fue el único aeropuerto de la isla; el del sur es el hermano pequeño. Gracias por acompañarnos.
-213	comandante.llegada.tenerife-norte~5	Señores pasajeros, Tenerife Norte. Si el Teide se dejó ver en el camino, hoy tuvieron suerte. Gracias por volar con nosotros.
-214	comandante.llegada.tenerife-sur	Bienvenidos a Tenerife Sur. Acá abajo casi siempre hace sol y casi siempre sopla — las dos cosas a la vez. Gracias por volar con nosotros.
-215	comandante.llegada.tenerife-sur~2	Señores pasajeros, bienvenidos a Tenerife Sur. Este aeropuerto abrió a los pasajeros en octubre de 1978. Gracias por acompañarnos.
-216	comandante.llegada.tenerife-sur~3	Bienvenidos a Tenerife Sur, en Granadilla. Acá al lado, en El Médano, el viento se usa para navegar encima de una tabla. Gracias por volar con nosotros.
-217	comandante.llegada.tenerife-sur~4	Señores pasajeros, estamos en el sur de Tenerife. Esa montaña colorada que se ve desde la pista es justo eso: colorada. Gracias por venir.
-218	comandante.llegada.tenerife-sur~5	Bienvenidos a Tenerife Sur. Misma isla que el norte y otro clima: eso también es Canarias. Gracias por acompañarnos.
-219	comandante.llegada.gran-canaria	Señores pasajeros, bienvenidos a Gran Canaria. Dicen que esta isla tiene todos los climas del mundo en una tarde; ya nos contarán. Gracias por venir.
-220	comandante.llegada.gran-canaria~2	Bienvenidos a Gran Canaria. Este campo lo comparte la aviación civil con una base aérea, así que no se extrañen de los vecinos. Gracias por volar con nosotros.
-221	comandante.llegada.gran-canaria~3	Señores pasajeros, estamos en Gando. Al sur están las dunas de Maspalomas, que son arena de verdad y no de mentira. Gracias por venir.
-222	comandante.llegada.gran-canaria~4	Bienvenidos a Gran Canaria. A esta isla la llaman un continente en miniatura, y en una hora de coche se entiende por qué. Gracias por acompañarnos.
-223	comandante.llegada.gran-canaria~5	Señores pasajeros, Gran Canaria. Si se van al centro de la isla, lleven algo de abrigo: allá arriba no es playa. Gracias por volar con nosotros.
-224	comandante.llegada.lanzarote	Bienvenidos a Lanzarote. Esa tierra negra que ven no es sombra: es lava, y es más joven que casi todo lo demás. Gracias por volar con nosotros.
-225	comandante.llegada.lanzarote~2	Señores pasajeros, bienvenidos a Lanzarote. Este aeropuerto lleva el nombre de César Manrique, que se pasó la vida peleando para que la isla siguiera pareciéndose a sí misma. Gracias por acompañarnos.
-226	comandante.llegada.lanzarote~3	Bienvenidos a Lanzarote. En Timanfaya el suelo todavía está caliente a unos metros de profundidad. Gracias por volar con nosotros.
-227	comandante.llegada.lanzarote~4	Señores pasajeros, estamos en Lanzarote. Acá las viñas crecen en hoyos cavados en la ceniza, una por hoyo. Gracias por venir.
-228	comandante.llegada.lanzarote~5	Bienvenidos a Lanzarote. Los volcanes que ven estuvieron seis años seguidos en erupción, y de eso hace nada: el siglo dieciocho. Gracias por acompañarnos.
-229	comandante.llegada.fuerteventura	Señores pasajeros, bienvenidos a Fuerteventura. Acá el viento es el que manda, y por eso la arena cambia de sitio. Gracias por acompañarnos.
-230	comandante.llegada.fuerteventura~2	Bienvenidos a Fuerteventura. Ésta es la isla más vieja del archipiélago: lleva millones de años dejándose gastar por el viento. Gracias por volar con nosotros.
-231	comandante.llegada.fuerteventura~3	Señores pasajeros, estamos en Fuerteventura. Al norte, en Corralejo, hay un desierto de arena que se mueve solo. Gracias por venir.
-232	comandante.llegada.fuerteventura~4	Bienvenidos a Fuerteventura. Acá hay más cabras que gente, y el queso lo demuestra. Gracias por acompañarnos.
-233	comandante.llegada.fuerteventura~5	Señores pasajeros, Fuerteventura. Las playas de esta isla se miden en kilómetros, no en metros. Gracias por volar con nosotros.
-234	comandante.llegada.la-palma	Bienvenidos a La Palma. Acá arriba hay telescopios mirando el cielo, así que esta noche no miren la pantalla: miren para arriba. Gracias por volar con nosotros.
-235	comandante.llegada.la-palma~2	Señores pasajeros, bienvenidos a La Palma. A esta isla la llaman la isla bonita, y desde el aire no hay mucho que discutir. Gracias por acompañarnos.
-236	comandante.llegada.la-palma~3	Bienvenidos a La Palma. En el centro tiene una caldera enorme, y dentro caben barrancos, bosque y niebla. Gracias por volar con nosotros.
-237	comandante.llegada.la-palma~4	Señores pasajeros, estamos en La Palma. Hace poco un volcán cambió el mapa de esta isla; lo que ven es más nuevo que ustedes. Gracias por venir.
-238	comandante.llegada.la-palma~5	Bienvenidos a La Palma. Acá el cielo de noche está protegido por ley, para que se siga viendo. Gracias por acompañarnos.
-239	comandante.llegada.el-hierro	Señores pasajeros, bienvenidos a El Hierro. Durante siglos esta isla fue el final del mapa: desde acá, ya no había nada dibujado. Gracias por venir.
-240	comandante.llegada.el-hierro~2	Bienvenidos a El Hierro. Es la más pequeña y la más lejana, y llegar acá siempre tiene algo de hazaña. Gracias por volar con nosotros.
-241	comandante.llegada.el-hierro~3	Señores pasajeros, estamos en El Hierro. Durante siglos los mapas empezaban a contar los grados desde esta isla. Gracias por venir.
-242	comandante.llegada.el-hierro~4	Bienvenidos a El Hierro. Acá el viento y el agua le dan luz a la isla entera: se lo inventaron ellos. Gracias por acompañarnos.
-243	comandante.llegada.el-hierro~5	Señores pasajeros, El Hierro. Hay sabinas retorcidas por el viento que llevan así cientos de años y no se quejan. Gracias por volar con nosotros.
-244	comandante.llegada.la-gomera	Bienvenidos a La Gomera. Acá la gente se habla de un barranco a otro silbando, y se entiende todo. Gracias por volar con nosotros.
-245	comandante.llegada.la-gomera~2	Señores pasajeros, bienvenidos a La Gomera. El silbo con el que se hablan acá está reconocido por la Unesco, y no es un juego: es un idioma. Gracias por acompañarnos.
-246	comandante.llegada.la-gomera~3	Bienvenidos a La Gomera. Arriba, en Garajonay, hay un bosque de niebla que ya existía cuando Europa era otra cosa. Gracias por volar con nosotros.
-247	comandante.llegada.la-gomera~4	Señores pasajeros, estamos en La Gomera. De San Sebastián salió Colón para el último viaje antes de América. Gracias por venir.
-248	comandante.llegada.la-gomera~5	Bienvenidos a La Gomera. Esta isla es casi toda cuesta, así que lo llano que pisan ahora es raro. Gracias por acompañarnos.
-249	comandante.llegada.cuatro-vientos	Señores pasajeros, bienvenidos a Cuatro Vientos. Este es el aeródromo más antiguo de España y todavía trabaja: no se jubila nadie acá. Gracias por acompañarnos.
-250	comandante.llegada.cuatro-vientos~2	Bienvenidos a Cuatro Vientos. Acá se vuela desde mil novecientos once, y todavía no se han cansado. Gracias por volar con nosotros.
-251	comandante.llegada.cuatro-vientos~3	Señores pasajeros, estamos en Cuatro Vientos. Al lado hay un museo lleno de aviones que ya no vuelan y merecen que se los mire. Gracias por venir.
-252	comandante.llegada.cuatro-vientos~4	Bienvenidos a Cuatro Vientos. De este campo salió el avión que cruzó el Atlántico y le puso el nombre al sitio. Gracias por acompañarnos.
-253	comandante.llegada.cuatro-vientos~5	Señores pasajeros, Cuatro Vientos. Acá aprenden a volar los que después van a los grandes: buen sitio para aterrizar. Gracias por volar con nosotros.
-254	comandante.minutos.2	Vamos a aterrizar en unos dos minutos.
-255	comandante.minutos.3	Vamos a aterrizar en unos tres minutos.
-256	comandante.minutos.4	Vamos a aterrizar en unos cuatro minutos.
-257	comandante.minutos.5	Vamos a aterrizar en unos cinco minutos.
-258	comandante.minutos.10	Vamos a aterrizar en unos diez minutos.
-259	comandante.minutos.15	Vamos a aterrizar en unos quince minutos.
-260	comandante.minutos.20	Vamos a aterrizar en unos veinte minutos.
-261	comandante.minutos.25	Vamos a aterrizar en unos veinticinco minutos.
-262	comandante.minutos.30	Vamos a aterrizar en unos treinta minutos.
-263	comandante.minutos.35	Vamos a aterrizar en unos treinta y cinco minutos.
-264	comandante.minutos.40	Vamos a aterrizar en unos cuarenta minutos.
-265	comandante.minutos.45	Vamos a aterrizar en unos cuarenta y cinco minutos.
-266	comandante.minutos.50	Vamos a aterrizar en unos cincuenta minutos.
-267	comandante.minutos.55	Vamos a aterrizar en unos cincuenta y cinco minutos.
-268	comandante.minutos.60	Vamos a aterrizar en unos sesenta minutos.
-269	comandante.minutos.0	Vamos a aterrizar en unos cero minutos.
-270	comandante.previsto.vuelo.2	El vuelo va a durar unos dos minutos.
-271	comandante.previsto.vuelo.3	El vuelo va a durar unos tres minutos.
-272	comandante.previsto.vuelo.4	El vuelo va a durar unos cuatro minutos.
-273	comandante.previsto.vuelo.5	El vuelo va a durar unos cinco minutos.
-274	comandante.previsto.vuelo.10	El vuelo va a durar unos diez minutos.
-275	comandante.previsto.vuelo.15	El vuelo va a durar unos quince minutos.
-276	comandante.previsto.vuelo.20	El vuelo va a durar unos veinte minutos.
-277	comandante.previsto.vuelo.25	El vuelo va a durar unos veinticinco minutos.
-278	comandante.previsto.vuelo.30	El vuelo va a durar unos treinta minutos.
-279	comandante.previsto.vuelo.35	El vuelo va a durar unos treinta y cinco minutos.
-280	comandante.previsto.vuelo.40	El vuelo va a durar unos cuarenta minutos.
-281	comandante.previsto.vuelo.45	El vuelo va a durar unos cuarenta y cinco minutos.
-282	comandante.previsto.vuelo.50	El vuelo va a durar unos cincuenta minutos.
-283	comandante.previsto.vuelo.55	El vuelo va a durar unos cincuenta y cinco minutos.
-284	comandante.previsto.vuelo.60	El vuelo va a durar unos sesenta minutos.
-285	comandante.previsto.vuelo.0	El vuelo va a durar unos cero minutos.
-286	comandante.previsto.nivel.5	Vamos a volar a cinco mil pies.
-287	comandante.previsto.nivel.6	Vamos a volar a seis mil pies.
-288	comandante.previsto.nivel.7	Vamos a volar a siete mil pies.
-289	comandante.previsto.nivel.8	Vamos a volar a ocho mil pies.
-290	comandante.previsto.nivel.9	Vamos a volar a nueve mil pies.
-291	comandante.previsto.nivel.10	Vamos a volar a diez mil pies.
-292	comandante.previsto.nivel.11	Vamos a volar a once mil pies.
-293	comandante.previsto.nivel.12	Vamos a volar a doce mil pies.
-294	comandante.previsto.nivel.13	Vamos a volar a trece mil pies.
-295	comandante.previsto.nivel.14	Vamos a volar a catorce mil pies.
-296	comandante.previsto.nivel.15	Vamos a volar a quince mil pies.
-297	comandante.previsto.nivel.16	Vamos a volar a dieciséis mil pies.
-298	comandante.previsto.nivel.17	Vamos a volar a diecisiete mil pies.
-299	comandante.previsto.nivel.18	Vamos a volar a dieciocho mil pies.
-300	comandante.previsto.nivel.19	Vamos a volar a diecinueve mil pies.
-301	comandante.previsto.nivel.20	Vamos a volar a veinte mil pies.
-302	comandante.previsto.nivel.21	Vamos a volar a veintiún mil pies.
-303	comandante.previsto.nivel.22	Vamos a volar a veintidós mil pies.
-304	comandante.previsto.nivel.23	Vamos a volar a veintitrés mil pies.
-305	comandante.previsto.nivel.24	Vamos a volar a veinticuatro mil pies.
-306	comandante.previsto.nivel.25	Vamos a volar a veinticinco mil pies.
-307	comandante.previsto.nivel.26	Vamos a volar a veintiséis mil pies.
-308	comandante.previsto.nivel.27	Vamos a volar a veintisiete mil pies.
-309	comandante.previsto.nivel.28	Vamos a volar a veintiocho mil pies.
-310	comandante.previsto.nivel.29	Vamos a volar a veintinueve mil pies.
-311	comandante.temperatura.0	La temperatura es de cero grados.
-312	comandante.temperatura.1	La temperatura es de un grado.
-313	comandante.temperatura.2	La temperatura es de dos grados.
-314	comandante.temperatura.3	La temperatura es de tres grados.
-315	comandante.temperatura.4	La temperatura es de cuatro grados.
-316	comandante.temperatura.5	La temperatura es de cinco grados.
-317	comandante.temperatura.6	La temperatura es de seis grados.
-318	comandante.temperatura.7	La temperatura es de siete grados.
-319	comandante.temperatura.8	La temperatura es de ocho grados.
-320	comandante.temperatura.9	La temperatura es de nueve grados.
-321	comandante.temperatura.10	La temperatura es de diez grados.
-322	comandante.temperatura.11	La temperatura es de once grados.
-323	comandante.temperatura.12	La temperatura es de doce grados.
-324	comandante.temperatura.13	La temperatura es de trece grados.
-325	comandante.temperatura.14	La temperatura es de catorce grados.
-326	comandante.temperatura.15	La temperatura es de quince grados.
-327	comandante.temperatura.16	La temperatura es de dieciséis grados.
-328	comandante.temperatura.17	La temperatura es de diecisiete grados.
-329	comandante.temperatura.18	La temperatura es de dieciocho grados.
-330	comandante.temperatura.19	La temperatura es de diecinueve grados.
-331	comandante.temperatura.20	La temperatura es de veinte grados.
-332	comandante.temperatura.21	La temperatura es de veintiún grados.
-333	comandante.temperatura.22	La temperatura es de veintidós grados.
-334	comandante.temperatura.23	La temperatura es de veintitrés grados.
-335	comandante.temperatura.24	La temperatura es de veinticuatro grados.
-336	comandante.temperatura.25	La temperatura es de veinticinco grados.
-337	comandante.temperatura.26	La temperatura es de veintiséis grados.
-338	comandante.temperatura.27	La temperatura es de veintisiete grados.
-339	comandante.temperatura.28	La temperatura es de veintiocho grados.
-340	comandante.temperatura.29	La temperatura es de veintinueve grados.
-341	comandante.temperatura.30	La temperatura es de treinta grados.
-342	comandante.temperatura.31	La temperatura es de treinta y un grado.
-343	comandante.temperatura.32	La temperatura es de treinta y dos grados.
-344	comandante.temperatura.33	La temperatura es de treinta y tres grados.
-345	comandante.temperatura.34	La temperatura es de treinta y cuatro grados.
-346	comandante.temperatura.35	La temperatura es de treinta y cinco grados.
-347	comandante.temperatura.36	La temperatura es de treinta y seis grados.
-348	comandante.temperatura.37	La temperatura es de treinta y siete grados.
-349	comandante.temperatura.38	La temperatura es de treinta y ocho grados.
-350	comandante.temperatura.39	La temperatura es de treinta y nueve grados.
-351	comandante.temperatura.40	La temperatura es de cuarenta grados.
-352	comandante.temperatura.41	La temperatura es de cuarenta y un grado.
-353	comandante.temperatura.42	La temperatura es de cuarenta y dos grados.
-354	comandante.temperatura.43	La temperatura es de cuarenta y tres grados.
-355	comandante.temperatura.44	La temperatura es de cuarenta y cuatro grados.
-356	comandante.temperatura.45	La temperatura es de cuarenta y cinco grados.
-357	comandante.temperatura.menos1	La temperatura es de un grado bajo cero.
-358	comandante.temperatura.menos2	La temperatura es de dos grados bajo cero.
-359	comandante.temperatura.menos3	La temperatura es de tres grados bajo cero.
-360	comandante.temperatura.menos4	La temperatura es de cuatro grados bajo cero.
-361	comandante.temperatura.menos5	La temperatura es de cinco grados bajo cero.
-362	inicio.mama.hola	¡Hoy pilotás vos, mi amor! Yo voy acá, a tu lado. El avión te espera en cada paso, y si algo no sale, lo probamos otra vez.
-363	inicio.mama.motor	Primero, el motor. Apretá la llave que brilla y escuchá cómo se despierta.
-364	inicio.mama.motor.otra1	Buscá la llavecita que se mueve, mi vida. Apretala una vez, sin miedo.
-365	inicio.mama.motor.otra2	El motor se prende con la llave. Hacé como el dibujo: un toquecito, y listo.
-366	inicio.mama.motor.bien	¡Eso! Ese ruido es la hélice dando vueltas. Ya tenemos motor.
-367	inicio.mama.gas	Con el gas. Hacé como el dibujo y dale todo el gas: así la hélice tira con todas sus fuerzas.
-368	inicio.mama.gas.otra1	El gas es el motor con la flechita para arriba. Dale, empujalo hasta arriba del todo.
-369	inicio.mama.gas.otra2	Mirá el dibujo que brilla: ese es el gas. Dale más, mi amor, que el avión está esperando.
-370	inicio.mama.gas.bien	¡Muy bien! Yo te sostengo el gas. Mirá cómo corremos por la pista.
-371	inicio.mama.carrera	Todavía no. Un avión necesita mucha velocidad para que el aire lo levante. Yo te aviso.
-372	inicio.mama.despegar	¡Ahora! Para despegar, apretá la flecha de subir.
-373	inicio.mama.despegar.otra1	La flecha que apunta para arriba, la que brilla. Apretala y el avión levanta la nariz.
-374	inicio.mama.despegar.otra2	La de subir, mi amor, la que mira al cielo. Probá otra vez, sin apuro.
-375	inicio.mama.despegar.bien	¡Despegaste! Así lo hace un avión de verdad: primero corre, y después levanta la nariz.
-376	inicio.mama.izquierda	Los aviones no doblan como un auto: viran inclinando las alas. Apretá la flecha de la izquierda.
-377	inicio.mama.izquierda.otra1	La flecha de la izquierda, mi vida, la que brilla en el dibujo. Apretala y mirá el ala.
-378	inicio.mama.izquierda.otra2	Hacé como el dibujo: la flecha que va para la izquierda, y el ala de ese lado baja.
-379	inicio.mama.masRato1	¡Así! Un poquito más: dejala apretada hasta que el ala baje bien.
-380	inicio.mama.masRato2	Vas bien. Mantenela un ratito más, que el avión se inclina despacito.
-381	inicio.mama.izquierda.bien	¡Eso! ¿Ves cómo baja el ala de ese lado? Así se vira.
-382	inicio.mama.derecha	¡Dale! Ahora la flecha de la derecha, la que brilla.
-383	inicio.mama.derecha.otra1	La flecha de la derecha, mi amor, la del otro lado. Apretala y mirá cómo cambia el ala.
-384	inicio.mama.derecha.otra2	Hacé como el dibujo: la flecha que va para la derecha, y el avión vira para allá.
-385	inicio.mama.derecha.bien	¡Perfecto! A la izquierda y a la derecha: ya sabés virar.
-386	inicio.mama.nivelar	Enderezamos las alas. Hacé como el dibujo, despacito, hasta que el avión quede derecho como una mesa.
-387	inicio.mama.nivelar.otra1	Despacito, mi vida, hasta que las dos alas queden iguales, como tus brazos abiertos.
-388	inicio.mama.nivelar.otra2	Mirá el dibujo: un poquito para el otro lado, y soltá cuando el avión quede derecho.
-389	inicio.mama.nivelar.bien	¡Derechito! Las alas parejas: así se vuela tranquilo.
-390	inicio.mama.fin	¡Volaste vos, mi amor! Te ganaste tu primer sello del cuaderno. Ahora seguí volando, que el cielo es tuyo.
-391	inicio.mama.finOtra	¡Qué lindo vuelo, mi amor! Tu sello de este campo ya está en el cuaderno. Ahora seguí volando, que el cielo es tuyo.
-392	inicio.mama.aterrizar.hola	¡Hoy aterrizás vos, mi amor! En el aire el avión no se puede quedar quieto, así que yo lo llevo mientras te enseño.
-393	inicio.mama.aterrizar.gas	Vamos un poquito rápido para aterrizar. Hacé como el dibujo y dale un poquito menos de gas.
-394	inicio.mama.aterrizar.gas.otra1	El gas, mi vida, un poquito para abajo: así el motor afloja y el avión va más despacio.
-395	inicio.mama.aterrizar.gas.otra2	Mirá el dibujo que brilla: es el gas. Un toquecito para abajo, sin apuro.
-396	inicio.mama.aterrizar.gas.bien	¡Eso! ¿Escuchás cómo se calma el motor? Ya vamos a la velocidad justa para aterrizar.
-397	inicio.mama.aterrizar.gas.yo	Esta vez el gas lo bajo yo, mirá la palanca: un poquito nomás, y el motor se calma.
-398	inicio.mama.aterrizar.nariz	Con la nariz. Bajala un poquito, como en el dibujo, que apunte a la pista por adentro de los aros.
-399	inicio.mama.aterrizar.nariz.otra1	La nariz un poquito para abajo, mi amor, que mire la pista. El avión va por adentro de los aros.
-400	inicio.mama.aterrizar.nariz.otra2	Hacé como el dibujo: un toquecito para abajo, y la nariz apunta a la pista.
-401	inicio.mama.aterrizar.nariz.bien	¡Porque vamos justito por el caminito! Así se baja a una pista: despacito y derecho.
-402	inicio.mama.aterrizar.nariz.yo	Esta vez la nariz la bajo yo, mirá: un poquito nomás, y apunta a la pista.
-403	inicio.mama.aterrizar.aros	Son para aprender: dibujan el caminito para bajar a la pista. En los aeropuertos, ese caminito lo marcan unas luces al lado de la pista.
-404	inicio.mama.aterrizar.senda	Es que ya llegamos. Cuando estemos bajito, yo saco el gas y vos levantás la nariz, suave, para posarnos.
-405	inicio.mama.aterrizar.recogida	¡Ahora! Levantá la nariz un poquito, suave, suave.
-406	inicio.mama.aterrizar.recogida.bien	¡Aterrizaste! Primero las ruedas de atrás, suavecito, como lo hace un avión de verdad.
-407	inicio.mama.aterrizar.recogida.yo	¡Aterrizamos! Esta vez la nariz la levanté yo. La próxima, la levantás vos.
-408	inicio.mama.aterrizar.frenar	Con el freno, como en un auto. Apretá el freno del dibujo y yo te ayudo a parar.
-409	inicio.mama.aterrizar.frenar.otra1	El freno, mi vida, el dibujo que brilla. Apretalo y el avión se va parando.
-410	inicio.mama.aterrizar.frenar.otra2	Buscá el freno en el dibujo y apretalo una vez, sin miedo. La pista es larga.
-411	inicio.mama.aterrizar.frenar.bien	¡Muy bien! Mirá cómo frenamos, despacito y por el medio de la pista.
-412	inicio.mama.aterrizar.fin	¡Aterrizaste, mi amor! Te ganaste tu primer sello del cuaderno. Cuando quieras, volamos otra vez.
-413	inicio.mama.aterrizar.finOtra	¡Qué lindo aterrizaje, mi amor! El sello de este campo ya está en tu cuaderno. Cuando quieras, volamos otra vez.
-414	inicio.mama.pasaje.espera	Señores pasajeros, enseguida despegamos. Antes de entrar en la pista, siempre esperamos el permiso de la torre de control.
-415	inicio.mama.pasaje.nubes	Señores pasajeros, les habla la comandante. Para quienes vuelan hoy por primera vez: las nubes que pasamos al subir están hechas de agua, de millones de gotitas tan chiquitas y livianas que el aire las sostiene.
-416	inicio.mama.pasaje.reversa	Y para quienes volaron hoy por primera vez: ese ruido fuerte de los motores al aterrizar era para frenar. Los motores echan el aire hacia adelante, y eso frena el avión.
-417	inicio.mama.pasaje.ala	Señores pasajeros, para quienes vuelan hoy por primera vez: ¿cómo se sostiene en el aire un avión tan pesado? Las alas van un poquito inclinadas y empujan el aire hacia abajo, y el aire las empuja a ellas hacia arriba. Por eso hay que ir rápido.
-418	inicio.mama.pasaje.altoRapido	Y para quienes vuelan hoy por primera vez: ahora vamos más alto que la cumbre del Teide, y a más de quinientos kilómetros por hora, mucho más rápido que cualquier coche.
-419	inicio.mama.pasaje.bajando	Señores pasajeros, para quienes vuelan hoy por primera vez: para bajar no apagamos los motores. Los dejamos suavecito, y el avión va bajando poco a poco, como por un tobogán muy largo.
-420	comandante.bienvenida.saludo.pasajeros.dias	Buenos días, señores pasajeros. Les habla la comandante Jazlyn.
-421	comandante.bienvenida.saludo.pasajeros.tardes	Buenas tardes, señores pasajeros. Les habla la comandante Jazlyn.
-422	comandante.bienvenida.saludo.pasajeros.noches	Buenas noches, señores pasajeros. Les habla la comandante Jazlyn.
-423	comandante.bienvenida.saludo.cabina.dias	Muy buenos días desde la cabina de mando: les saluda la comandante Jazlyn.
-424	comandante.bienvenida.saludo.cabina.tardes	Muy buenas tardes desde la cabina de mando: les saluda la comandante Jazlyn.
-425	comandante.bienvenida.saludo.cabina.noches	Muy buenas noches desde la cabina de mando: les saluda la comandante Jazlyn.
-426	comandante.bienvenida.saludo.chicos.dias	Señoras y señores, y los más chicos de a bordo: ¡buenos días! Les habla la comandante Jazlyn.
-427	comandante.bienvenida.saludo.chicos.tardes	Señoras y señores, y los más chicos de a bordo: ¡buenas tardes! Les habla la comandante Jazlyn.
-428	comandante.bienvenida.saludo.chicos.noches	Señoras y señores, y los más chicos de a bordo: ¡buenas noches! Les habla la comandante Jazlyn.
-429	comandante.bienvenida.gracia.1	Señores pasajeros, les habla la comandante Jazlyn, desde la oficina con la mejor vista de todo el avión.
-430	comandante.bienvenida.gracia.2	Señores pasajeros, buenas: les habla la comandante Jazlyn. Ya revisamos todo, el avión está listo, y yo también.
-431	comandante.bienvenida.gracia.3	Señores pasajeros, les habla la comandante Jazlyn. Tengo el trabajo más lindo del mundo, y hoy me toca llevarlos a ustedes.
-432	comandante.bienvenida.a.local	Bienvenidos a bordo. Hoy damos una vuelta por los alrededores y volvemos acá mismo.
-433	comandante.bienvenida.a.pettirossi	Bienvenidos a bordo de este vuelo a Asunción.
-434	comandante.bienvenida.a.guarani	Bienvenidos a bordo de este vuelo a Ciudad del Este.
-435	comandante.bienvenida.a.encarnacion	Bienvenidos a bordo de este vuelo a Encarnación.
-436	comandante.bienvenida.a.concepcion	Bienvenidos a bordo de este vuelo a Concepción.
-437	comandante.bienvenida.a.pedro-juan	Bienvenidos a bordo de este vuelo a Pedro Juan Caballero.
-438	comandante.bienvenida.a.estigarribia	Bienvenidos a bordo de este vuelo a Mariscal Estigarribia.
-439	comandante.bienvenida.a.ayolas	Bienvenidos a bordo de este vuelo a Ayolas.
-440	comandante.bienvenida.a.pilar	Bienvenidos a bordo de este vuelo a Pilar.
-441	comandante.bienvenida.a.coronel-oviedo	Bienvenidos a bordo de este vuelo a Coronel Oviedo.
-442	comandante.bienvenida.a.villarrica	Bienvenidos a bordo de este vuelo a Villarrica.
-443	comandante.bienvenida.a.yvytu-rape	Bienvenidos a bordo de este vuelo a Yvytu Rape, la pista de la Granja Óga.
-444	comandante.bienvenida.a.tenerife-norte	Bienvenidos a bordo de este vuelo a Tenerife Norte.
-445	comandante.bienvenida.a.tenerife-sur	Bienvenidos a bordo de este vuelo a Tenerife Sur.
-446	comandante.bienvenida.a.gran-canaria	Bienvenidos a bordo de este vuelo a Gran Canaria.
-447	comandante.bienvenida.a.lanzarote	Bienvenidos a bordo de este vuelo a Lanzarote.
-448	comandante.bienvenida.a.fuerteventura	Bienvenidos a bordo de este vuelo a Fuerteventura.
-449	comandante.bienvenida.a.la-palma	Bienvenidos a bordo de este vuelo a La Palma.
-450	comandante.bienvenida.a.el-hierro	Bienvenidos a bordo de este vuelo a El Hierro.
-451	comandante.bienvenida.a.la-gomera	Bienvenidos a bordo de este vuelo a La Gomera.
-452	comandante.bienvenida.detalle.local	Bienvenidos a bordo. Hoy no vamos lejos: damos una vuelta para mirar todo desde arriba, y volvemos acá mismo.
-453	comandante.bienvenida.detalle.pettirossi	Bienvenidos a bordo: hoy los llevamos a Asunción, la capital, a orillas del río Paraguay.
-454	comandante.bienvenida.detalle.guarani	Bienvenidos a bordo: hoy los llevamos a Ciudad del Este, la segunda ciudad más grande del país.
-455	comandante.bienvenida.detalle.encarnacion	Bienvenidos a bordo: hoy los llevamos a Encarnación, la capital de Itapúa, a orillas del Paraná.
-456	comandante.bienvenida.detalle.concepcion	Bienvenidos a bordo: hoy los llevamos al norte, a Concepción, a orillas del río Paraguay.
-457	comandante.bienvenida.detalle.pedro-juan	Bienvenidos a bordo: hoy los llevamos a Pedro Juan Caballero, en la frontera con Brasil.
-458	comandante.bienvenida.detalle.estigarribia	Bienvenidos a bordo: hoy los llevamos a Mariscal Estigarribia, en pleno Chaco.
-459	comandante.bienvenida.detalle.ayolas	Bienvenidos a bordo: hoy los llevamos a Ayolas, al lado de la represa de Yacyretá.
-460	comandante.bienvenida.detalle.pilar	Bienvenidos a bordo: hoy los llevamos a Pilar, en el Ñeembucú, tierra de esteros.
-461	comandante.bienvenida.detalle.coronel-oviedo	Bienvenidos a bordo: hoy los llevamos a Coronel Oviedo, donde se cruzan los caminos del centro del país.
-462	comandante.bienvenida.detalle.villarrica	Bienvenidos a bordo: hoy los llevamos a Villarrica, al pie de la cordillera del Ybytyruzú.
-463	comandante.bienvenida.detalle.yvytu-rape	Bienvenidos a bordo: hoy los llevamos a Yvytu Rape, la pista de pasto de la Granja Óga.
-464	comandante.bienvenida.detalle.tenerife-norte	Bienvenidos a bordo: hoy los llevamos a Tenerife Norte, en La Laguna.
-465	comandante.bienvenida.detalle.tenerife-sur	Bienvenidos a bordo: hoy los llevamos a Tenerife Sur, en la isla del Teide.
-466	comandante.bienvenida.detalle.gran-canaria	Bienvenidos a bordo: hoy los llevamos a Gran Canaria, una isla casi redonda, con su cumbre en el medio.
-467	comandante.bienvenida.detalle.lanzarote	Bienvenidos a bordo: hoy los llevamos a Lanzarote, la isla de los volcanes.
-468	comandante.bienvenida.detalle.fuerteventura	Bienvenidos a bordo: hoy los llevamos a Fuerteventura, la isla más cerca de África.
-469	comandante.bienvenida.detalle.la-palma	Bienvenidos a bordo: hoy los llevamos a La Palma, la isla de los telescopios.
-470	comandante.bienvenida.detalle.el-hierro	Bienvenidos a bordo: hoy los llevamos a El Hierro, la isla que queda más al oeste de España.
-471	comandante.bienvenida.detalle.la-gomera	Bienvenidos a bordo: hoy los llevamos a La Gomera, la isla donde se habla silbando.
-472	comandante.bienvenida.cierre.disfruten	Relájense, pónganse cómodos y disfruten del vuelo.
-473	comandante.bienvenida.cierre.gracias	Gracias por volar con nosotros, y que tengan un lindo viaje.
-474	comandante.bienvenida.cierre.acomodense	Acomódense tranquilos, que en un ratito salimos.
-475	comandante.mitad.camino	Señores pasajeros, les habla otra vez la comandante: ya vamos por la mitad del camino.
-476	comandante.mitad.viaje	Señores pasajeros, les habla la comandante, para contarles cómo vamos: ya pasamos la mitad del viaje.
-477	comandante.mitad.parte	Les paso el último parte del tiempo en destino.
-478	comandante.chicos.primeraVez	Señores pasajeros, les habla la comandante. Un saludo especial para quien hoy vuela por primera vez: eso que se siente en la panza cuando el avión sube o baja es normal, y a todos nos pasó la primera vez.
-479	comandante.chicos.tripulacion	Señores pasajeros, les habla la comandante. Un saludo grande a los chicos que viajan hoy: desde ahora son parte de la tripulación, y les toca vigilar el cielo por la ventanilla.
-480	comandante.chicos.aterrizar	Señores pasajeros, les habla la comandante. Un saludo a los más chiquitos y a quien sube a un avión por primera vez: bienvenidos al cielo. Cuando bajemos, miren por la ventanilla cómo todo se va haciendo grande otra vez.
-481	comandante.curiosidad.alas	Señores pasajeros, algo para los que van en la ventanilla: si miran el ala, la van a ver doblada un poquito hacia arriba. Es el aire que nos sostiene, empujándola. Está hecha para eso, así que tranquilos.
-482	comandante.curiosidad.rayas	Señores pasajeros, un dato curioso de la comandante: las rayas blancas que dejan algunos aviones en el cielo son nubes. El vapor de agua que sale de los motores se congela con el frío, y queda dibujado ahí arriba.
-483	comandante.curiosidad.ventanilla	Señores pasajeros, un secreto de las ventanillas: muchas tienen un agujerito chiquito abajo. No es una falla: así el vidrio de afuera hace toda la fuerza, y el de adentro no se empaña.
-484	comandante.curiosidad.ingles	Señores pasajeros, un dato curioso de la comandante: el inglés es el idioma de la aviación. Un piloto de cualquier país puede hablar en inglés con la torre de cualquier aeropuerto internacional, y se entienden.
-485	comandante.curiosidad.llave	Señores pasajeros, un secreto de la cabina: los aviones no tienen llave para arrancar, como los autos. Se arrancan con botones, siguiendo una lista, paso por paso.
-486	comandante.curiosidad.viento	Señores pasajeros, ¿sabían que los aviones despegan y aterrizan de cara al viento? Con el viento de frente, el avión tiene que correr menos para que el aire lo levante, y le alcanza con menos pista.
-487	inicio.mama.pasaje.meneo	Señores pasajeros, les habla la comandante. Lo que notan es el aire de dentro de la nube, que sube y baja: es normal. Las alas están hechas para doblarse un poco, y por eso se mueven. Y por eso llevamos el cinturón abrochado.
-488	inicio.mama.pasaje.teide	Señores pasajeros, para quienes no lo conozcan: el Teide es el volcán de Tenerife, y con sus tres mil setecientos quince metros es la montaña más alta de España.
-489	inicio.mama.pasaje.menosGas	Para quienes vuelan hoy por primera vez: al poco de despegar quitamos un poco de gas, y los motores sonaron más bajito. Para subir no hace falta tanta fuerza como para despegar.
-490	inicio.mama.pasaje.masGas	Y un poco antes de tocar, los motores sonaron más fuerte: con las ruedas y los flaps fuera, el avión frena mucho, y hace falta más fuerza para no perder velocidad.
-491	inicio.mama.pasaje.vueltaEnPista	Señores pasajeros: dimos la vuelta en la pista porque las salidas hacia la terminal nos quedaron atrás, y más adelante no hay ninguna. Al final de la pista hay un ensanche para dar la vuelta.
-492	inicio.mama.pasaje.permisoDeVuelta	Para ir por la pista al revés hace falta permiso de la torre de control: mientras vamos por ella, nadie más puede aterrizar ni despegar.
-493	inicio.mama.pasaje.viento	Hoy el viento viene del noreste, y los aviones despegan, siempre que pueden, con el viento por delante: así suben antes. Por eso salimos hacia el este, y luego damos la vuelta hacia La Palma.
-494	inicio.mama.pasaje.mazo	Señores pasajeros: ese pueblo de la ladera que vieron por la izquierda al llegar es Villa de Mazo.
-495	comandante.turbulencia.sentados.moderada	Señores pasajeros, les habla la comandante. Más adelante hay turbulencia moderada: el avión se va a mover bastante un rato. Es normal, y el avión está hecho para esto. Sigan sentados, con el cinturón bien abrochado.
-496	comandante.turbulencia.moderada.sinTripulacion	Señores pasajeros, les habla la comandante. Más adelante hay turbulencia moderada: el avión se va a mover bastante un rato. Es normal, y el avión está hecho para esto. Vuelvan a su asiento, abróchense bien el cinturón y guarden lo que tengan suelto.
-497	comandante.turbulencia.ahora.moderada.sinTripulacion	Señores pasajeros, les habla la comandante. Estamos pasando por turbulencia moderada que no se veía venir: no sale en el radar. Es normal y el avión está hecho para esto. Vuelvan a su asiento y abróchense bien el cinturón.
-498	comandante.turbulencia.otraVez.moderada.sinTripulacion	Señores pasajeros, otra vez viene turbulencia, esta vez un poco más movida. Igual que antes: todos sentados y con el cinturón bien puesto.
-499	comandante.cinturones	Señores pasajeros, nos preparamos para aterrizar: comprueben que tienen el cinturón bien abrochado. En este avión no viaja tripulación de cabina, así que eso se lo pido yo. Gracias.
-500	comandante.sigue.pettirossi	Y para los que siguen viaje: este mismo avión sale después hacia Asunción.
-501	comandante.sigue.guarani	Y para los que siguen viaje: este mismo avión sale después hacia Ciudad del Este.
-502	comandante.sigue.encarnacion	Y para los que siguen viaje: este mismo avión sale después hacia Encarnación.
-503	comandante.sigue.concepcion	Y para los que siguen viaje: este mismo avión sale después hacia Concepción.
-504	comandante.sigue.pedro-juan	Y para los que siguen viaje: este mismo avión sale después hacia Pedro Juan Caballero.
-505	comandante.sigue.estigarribia	Y para los que siguen viaje: este mismo avión sale después hacia Mariscal Estigarribia.
-506	comandante.sigue.ayolas	Y para los que siguen viaje: este mismo avión sale después hacia Ayolas.
-507	comandante.sigue.pilar	Y para los que siguen viaje: este mismo avión sale después hacia Pilar.
-508	comandante.sigue.coronel-oviedo	Y para los que siguen viaje: este mismo avión sale después hacia Coronel Oviedo.
-509	comandante.sigue.villarrica	Y para los que siguen viaje: este mismo avión sale después hacia Villarrica.
-510	comandante.sigue.yvytu-rape	Y para los que siguen viaje: este mismo avión sale después hacia Yvytu Rape, la pista de la Granja Óga.
-511	comandante.sigue.tenerife-norte	Y para los que siguen viaje: este mismo avión sale después hacia Tenerife Norte.
-512	comandante.sigue.tenerife-sur	Y para los que siguen viaje: este mismo avión sale después hacia Tenerife Sur.
-513	comandante.sigue.gran-canaria	Y para los que siguen viaje: este mismo avión sale después hacia Gran Canaria.
-514	comandante.sigue.lanzarote	Y para los que siguen viaje: este mismo avión sale después hacia Lanzarote.
-515	comandante.sigue.fuerteventura	Y para los que siguen viaje: este mismo avión sale después hacia Fuerteventura.
-516	comandante.sigue.la-palma	Y para los que siguen viaje: este mismo avión sale después hacia La Palma.
-517	comandante.sigue.el-hierro	Y para los que siguen viaje: este mismo avión sale después hacia El Hierro.
-518	comandante.sigue.la-gomera	Y para los que siguen viaje: este mismo avión sale después hacia La Gomera.
-519	comandante.previsto.nivel.3	Vamos a volar a tres mil pies.
-520	comandante.previsto.nivel.4	Vamos a volar a cuatro mil pies.
-521	comandante.crucero~2	Señores pasajeros, les habla la comandante: ya llegamos a nuestra altura. Se apagó la señal del cinturón; si se quedan sentados, déjenselo puesto, flojito.
-522	comandante.crucero~3	Terminamos de subir, señores pasajeros. Pueden soltarse el cinturón para moverse un poco; sentados, mejor con el cinturón puestito.
-523	comandante.largo.bajada	Señores pasajeros, les habla nuevamente la comandante. En unos minutos empezamos a bajar.
-524	comandante.largo.hora.0545	En Asunción son las cinco y cuarenta y cinco de la mañana.
-525	comandante.largo.hora.0645	En Asunción son las seis y cuarenta y cinco de la mañana.
-526	comandante.largo.llegada.verano	Aquí son las seis y veinticinco de la mañana. Que tengan un muy lindo día.
-527	comandante.largo.llegada.invierno	Aquí son las siete y media de la mañana. Que tengan un muy lindo día.
-528	comandante.largo.luces	Señores pasajeros, vamos a bajar las luces, que para el cuerpo ya es de noche. Sentados, el cinturón siempre puesto.
-529	comandante.largo.bienvenida	Señores pasajeros, buenas noches, les habla la comandante Jazlyn. Ya cerramos las puertas: bienvenidos a bordo de este vuelo a Asunción.
-530	comandante.largo.vueloVerano	Vamos a volar once horas y cuarto, a unos once mil metros de altura y con algo de viento de cara. Llegamos a Asunción a las seis y veinticinco de la mañana, hora de allá.
-531	comandante.largo.vueloInvierno	Vamos a volar once horas y cuarto, a unos once mil metros de altura y con algo de viento de cara. Llegamos a Asunción a las siete y media de la mañana, hora de allá.
-532	comandante.largo.tresPilotos	Como el vuelo es largo, hoy vamos tres pilotos, y nos turnamos para descansar en unas camas que hay encima de la cabina de mando. Aunque descanse, sigo siendo la responsable del vuelo: si hace falta, me despiertan. Que tengan un buen vuelo.
-533	comandante.largo.cinturon	Señores pasajeros, seguimos subiendo, pero ya apagamos la luz del cinturón. Mientras estén sentados, manténganlo abrochado, por favor.
-534	piloto.solo.decimal	decimal
-535	cifra.0	zero
-536	cifra.1	one
-537	cifra.2	two
-538	cifra.3	three
-539	cifra.4	four
-540	cifra.5	five
-541	cifra.6	six
-542	cifra.7	seven
-543	cifra.8	eight
-544	cifra.9	niner
-545	fonetico.alfa	Alfa
-546	fonetico.bravo	Bravo
-547	fonetico.charlie	Charlie
-548	fonetico.delta	Delta
-549	fonetico.echo	Echo
-550	fonetico.foxtrot	Foxtrot
-551	fonetico.golf	Golf
-552	fonetico.hotel	Hotel
-553	fonetico.india	India
-554	fonetico.juliett	Juliett
-555	fonetico.kilo	Kilo
-556	fonetico.lima	Lima
-557	fonetico.mike	Mike
-558	fonetico.november	November
-559	fonetico.oscar	Oscar
-560	fonetico.papa	Papa
-561	fonetico.quebec	Quebec
-562	fonetico.romeo	Romeo
-563	fonetico.sierra	Sierra
-564	fonetico.tango	Tango
-565	fonetico.uniform	Uniform
-566	fonetico.victor	Victor
-567	fonetico.whiskey	Whiskey
-568	fonetico.xray	X-ray
-569	fonetico.yankee	Yankee
-570	fonetico.zulu	Zulu
-571	piloto.solo.descendToAltitude	descend to altitude
-572	altura.miles.1	one thousand
-573	altura.miles.2	two thousand
-574	altura.miles.3	three thousand
-575	altura.miles.4	four thousand
-576	altura.miles.5	five thousand
-577	altura.miles.6	six thousand
-578	altura.miles.7	seven thousand
-579	altura.miles.8	eight thousand
-580	altura.miles.9	niner thousand
-581	altura.cientos.1	one hundred
-582	altura.cientos.2	two hundred
-583	altura.cientos.3	three hundred
-584	altura.cientos.4	four hundred
-585	altura.cientos.5	five hundred
-586	altura.cientos.6	six hundred
-587	altura.cientos.7	seven hundred
-588	altura.cientos.8	eight hundred
-589	altura.cientos.9	niner hundred
-590	altura.feet	feet
-591	reglaje.qnh	QNH
-592	transpondedor.squawk	squawk
-593	piloto.solo.clearedTo	cleared to
-594	destino.pettirossi	Asunción
-595	destino.guarani	Guaraní
-596	destino.encarnacion	Encarnación
-597	destino.yvytu-rape	Yvytu Rape
-598	destino.concepcion	Concepción
-599	destino.pedro-juan	Pedro Juan Caballero
-600	destino.estigarribia	Mariscal Estigarribia
-601	destino.ayolas	Ayolas
-602	destino.pilar	Pilar
-603	destino.coronel-oviedo	Coronel Oviedo
-604	destino.villarrica	Villarrica
-605	destino.tenerife-norte	Tenerife Norte
-606	destino.tenerife-sur	Tenerife Sur
-607	destino.gran-canaria	Gran Canaria
-608	destino.lanzarote	Lanzarote
-609	destino.fuerteventura	Fuerteventura
-610	destino.la-palma	La Palma
-611	destino.el-hierro	El Hierro
-612	destino.la-gomera	La Gomera
-613	piloto.solo.cleared	cleared
-614	aproximacion.ils	ILS
-615	aproximacion.rnp	RNP
-616	aproximacion.approach	approach
-617	piloto.solo.runway	runway
-618	lado.left	left
-619	lado.right	right
-620	autoinfo.solo.traffic	traffic
-621	autoinfo.solo.alineando	lining up for departure runway
-622	autoinfo.solo.encola	downwind runway
-623	autoinfo.solo.base	base runway
-624	autoinfo.solo.final	final runway
-625	autoinfo.solo.libre	clear of runway
-626	arco.comandante.tipo	Señores pasajeros, miren por la ventanilla: los bomberos del aeropuerto nos saludan con un arco de agua. Es mi primer vuelo con este avión, y así se celebra.
-627	arco.comandante.ruta	Señores pasajeros, ese arco de agua es para nosotros: estrenamos ruta, y los bomberos del aeropuerto nos dan la bienvenida.
-628	arco.comandante.jubilacion	Señores pasajeros, este aterrizaje es de despedida: con él cumplo las horas de toda una carrera, y los bomberos me saludan con un arco de agua, como a quien se jubila. Gracias por volar conmigo.
+102	comandante.descenso.hacia.yvytu-rape	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Yvytu Rape, la pista de la Granja Óga.
+103	comandante.descenso.hacia.tenerife-norte	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Tenerife Norte.
+104	comandante.descenso.hacia.tenerife-sur	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Tenerife Sur.
+105	comandante.descenso.hacia.gran-canaria	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Gran Canaria.
+106	comandante.descenso.hacia.lanzarote	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Lanzarote.
+107	comandante.descenso.hacia.fuerteventura	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Fuerteventura.
+108	comandante.descenso.hacia.la-palma	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia La Palma.
+109	comandante.descenso.hacia.el-hierro	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia El Hierro.
+110	comandante.descenso.hacia.la-gomera	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia La Gomera.
+111	comandante.minutos.h75	Vamos a aterrizar en más o menos una hora y cuarto.
+112	comandante.minutos.h90	Vamos a aterrizar en más o menos una hora y media.
+113	comandante.minutos.h105	Vamos a aterrizar en más o menos una hora y cuarenta y cinco.
+114	comandante.minutos.h120	Vamos a aterrizar en más o menos dos horas.
+115	comandante.cielo.despejado	Allá el cielo está despejado.
+116	comandante.cielo.nubes	Allá hay algunas nubes.
+117	comandante.cielo.nublado	Allá está nublado.
+118	comandante.cielo.lluvia	Allá está lloviendo.
+119	comandante.cielo.tormenta	Allá hay tormenta, así que el avión se puede mover un poco: con el cinturón bien puesto, tranquilos.
+120	comandante.cielo.niebla	Allá hay niebla.
+121	comandante.aproximacion	Tripulación, prepararse para el aterrizaje.
+122	comandante.descensoDeEmergencia	Tripulación, descenso de emergencia.
+123	comandante.alturaSegura	Tripulación, ya estamos a una altura segura.
+124	comandante.mascaras	Señores pasajeros, les habla la comandante. Pónganse la máscara de oxígeno sobre la nariz y la boca: primero la suya, y después ayuden a los demás. Vamos a bajar rápido a una altura donde se respira bien.
+125	comandante.yaSeRespira	Señores pasajeros, les habla la comandante. Ya estamos a una altura donde se respira bien: pueden quitarse la máscara. Vamos al aeropuerto más cercano. Gracias por la calma.
+126	comandante.bienvenida.local	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo. Hoy damos una vuelta por los alrededores y volvemos acá mismo.
+127	comandante.bienvenida.pettirossi	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Asunción.
+128	comandante.bienvenida.guarani	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Ciudad del Este.
+129	comandante.bienvenida.encarnacion	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Encarnación.
+130	comandante.bienvenida.concepcion	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Concepción.
+131	comandante.bienvenida.pedro-juan	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Pedro Juan Caballero.
+132	comandante.bienvenida.estigarribia	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Mariscal Estigarribia.
+133	comandante.bienvenida.ayolas	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Ayolas.
+134	comandante.bienvenida.pilar	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Pilar.
+135	comandante.bienvenida.yvytu-rape	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Yvytu Rape, la pista de la Granja Óga.
+136	comandante.bienvenida.tenerife-norte	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Tenerife Norte.
+137	comandante.bienvenida.tenerife-sur	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Tenerife Sur.
+138	comandante.bienvenida.gran-canaria	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Gran Canaria.
+139	comandante.bienvenida.lanzarote	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Lanzarote.
+140	comandante.bienvenida.fuerteventura	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Fuerteventura.
+141	comandante.bienvenida.la-palma	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a La Palma.
+142	comandante.bienvenida.el-hierro	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a El Hierro.
+143	comandante.bienvenida.la-gomera	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a La Gomera.
+144	comandante.llegada.pettirossi	Señores pasajeros, bienvenidos a Asunción. Este aeropuerto lleva el nombre de Silvio Pettirossi, que fue el primer paraguayo en volar — así que están en buen sitio para aterrizar. Gracias por acompañarnos.
+145	comandante.llegada.pettirossi~2	Bienvenidos a Asunción. Este campo está en Luque, así que técnicamente todavía no llegaron a la capital: les falta un puente. Gracias por volar con nosotros.
+146	comandante.llegada.pettirossi~3	Señores pasajeros, estamos en Asunción. Si van para el centro, el río Paraguay les va a quedar a la derecha todo el camino. Gracias por acompañarnos.
+147	comandante.llegada.pettirossi~4	Bienvenidos a Asunción. Silvio Pettirossi hacía acrobacias cuando volar era todavía cosa de valientes; nosotros hoy lo hicimos tranquilo. Gracias por venir.
+148	comandante.llegada.pettirossi~5	Señores pasajeros, Asunción. Acá al lado está el Ñu Guasú, que de arriba se ve verde y de abajo también. Gracias por volar con nosotros.
+149	comandante.llegada.guarani	Bienvenidos a Ciudad del Este. Si miran hacia el sur, por ahí andan las cataratas y tres países que se tocan en la misma esquina. Gracias por volar con nosotros.
+150	comandante.llegada.guarani~2	Señores pasajeros, bienvenidos a Ciudad del Este. Acá cerca el Paraná mueve una de las represas más grandes del mundo. Gracias por acompañarnos.
+151	comandante.llegada.guarani~3	Bienvenidos a Ciudad del Este. Desde este campo, cruzando el Puente de la Amistad, se está en Brasil en diez minutos. Gracias por volar con nosotros.
+152	comandante.llegada.guarani~4	Señores pasajeros, estamos en Ciudad del Este. Si oyen un ruido de fondo que no es el motor, son las cataratas. Gracias por venir.
+153	comandante.llegada.guarani~5	Bienvenidos a Ciudad del Este, en Alto Paraná. Tres países se tocan acá al lado, y cada uno con su bandera en la punta. Gracias por acompañarnos.
+154	comandante.llegada.encarnacion	Señores pasajeros, estamos en Encarnación, a la orilla del Paraná. Gracias por venir — y si se quedan para el carnaval, abríguense poco.
+155	comandante.llegada.encarnacion~2	Bienvenidos a Encarnación. Enfrente, al otro lado del Paraná, ya es Argentina: el puente se ve desde la ventanilla. Gracias por volar con nosotros.
+156	comandante.llegada.encarnacion~3	Señores pasajeros, estamos en Encarnación. A media hora de acá están las ruinas de Trinidad, que llevan ahí desde antes que existiera el avión. Gracias por venir.
+157	comandante.llegada.encarnacion~4	Bienvenidos a Encarnación, la perla del sur. Acá la playa es de río, y no por eso es menos playa. Gracias por acompañarnos.
+158	comandante.llegada.encarnacion~5	Señores pasajeros, Encarnación. Bajen despacio la escalera, que después del carnaval las piernas no siempre responden. Gracias por volar con nosotros.
+159	comandante.llegada.estigarribia	Bienvenidos a Mariscal Estigarribia, en pleno Chaco. Acá la pista es larguísima y el horizonte también. Gracias por volar con nosotros.
+160	comandante.llegada.estigarribia~2	Señores pasajeros, bienvenidos a Mariscal Estigarribia. Esta pista mide más de tres kilómetros: sobra avión para lo que sobra asfalto. Gracias por acompañarnos.
+161	comandante.llegada.estigarribia~3	Bienvenidos a Mariscal Estigarribia. Acá en el Chaco el aire se mueve poco y calienta mucho; tomen agua. Gracias por volar con nosotros.
+162	comandante.llegada.estigarribia~4	Señores pasajeros, estamos en el Chaco Boreal. Desde acá hasta la próxima esquina hay más kilómetros que casas. Gracias por venir.
+163	comandante.llegada.estigarribia~5	Bienvenidos a Mariscal Estigarribia. Al norte están las colonias, al sur el camino, y en medio esto: sitio. Gracias por acompañarnos.
+164	comandante.llegada.pedro-juan	Señores pasajeros, bienvenidos a Pedro Juan Caballero, en Amambay. Acá la frontera con Brasil pasa por el medio de la calle. Gracias por acompañarnos.
+165	comandante.llegada.pedro-juan~2	Bienvenidos a Pedro Juan Caballero. Si cruzan la avenida, ya están en Ponta Porã y en otro país, sin mostrar nada. Gracias por volar con nosotros.
+166	comandante.llegada.pedro-juan~3	Señores pasajeros, estamos en Amambay. Acá los cerros se levantan de golpe en medio del campo, como si los hubieran puesto a mano. Gracias por venir.
+167	comandante.llegada.pedro-juan~4	Bienvenidos a Pedro Juan Caballero. Cerro Corá queda acá cerca, y en ese parque se acabó la Guerra Grande. Gracias por acompañarnos.
+168	comandante.llegada.pedro-juan~5	Señores pasajeros, Pedro Juan Caballero. Dos países, una calle y un solo aeropuerto: éste. Gracias por volar con nosotros.
+169	comandante.llegada.concepcion	Señores pasajeros, bienvenidos a Concepción. Del otro lado del río Paraguay empieza el Chaco, y de acá para el norte el río es el camino. Gracias por volar con nosotros.
+170	comandante.llegada.concepcion~2	Bienvenidos a Concepción. Por este río bajaban los barcos a Asunción cuando no había otro camino al norte. Gracias por acompañarnos.
+171	comandante.llegada.concepcion~3	Señores pasajeros, estamos en Concepción. Enfrente, del otro lado del río Paraguay, ya es el Chaco: más de la mitad del país, y la parte donde vive menos gente. Gracias por venir.
+172	comandante.llegada.concepcion~4	Bienvenidos a Concepción, la perla del norte. Desde acá, río arriba, están Vallemí, Fuerte Olimpo y Bahía Negra. Gracias por volar con nosotros.
+173	comandante.llegada.concepcion~5	Señores pasajeros, Concepción. Doscientos kilómetros de Asunción en línea recta, y por el río bastantes más. Gracias por acompañarnos.
+174	comandante.llegada.ayolas	Señores pasajeros, bienvenidos a Ayolas. A veinte kilómetros está Yacyretá, la represa que el Paraguay comparte con la Argentina sobre el Paraná. Gracias por volar con nosotros.
+175	comandante.llegada.ayolas~2	Bienvenidos a Ayolas. Esta pista se hizo para la represa, y la cuida la Entidad Binacional Yacyretá. Gracias por acompañarnos.
+176	comandante.llegada.ayolas~3	Señores pasajeros, estamos en Ayolas, en Misiones. Del otro lado del Paraná ya es la Argentina: Ituzaingó, en Corrientes. Gracias por venir.
+177	comandante.llegada.ayolas~4	Bienvenidos a Ayolas. El pueblo lleva el nombre de Juan de Ayolas, uno de los primeros españoles que remontaron el Paraná y el Paraguay. Gracias por volar con nosotros.
+178	comandante.llegada.ayolas~5	Señores pasajeros, Ayolas. Acá nadie nos habló por la radio: esta pista no tiene torre, y se aterriza mirando. Gracias por acompañarnos.
+179	comandante.llegada.pilar	Señores pasajeros, bienvenidos a Pilar, la capital del Ñeembucú, a orillas del río Paraguay. Gracias por volar con nosotros.
+180	comandante.llegada.pilar~2	Bienvenidos a Pilar. Río abajo está Humaitá, la fortaleza de la Guerra Grande que cerraba el paso a los barcos. Gracias por acompañarnos.
+181	comandante.llegada.pilar~3	Señores pasajeros, estamos en el Ñeembucú: esteros, lagunas y cielo grande. Desde el aire se ve cuánta agua tiene esta tierra. Gracias por venir.
+182	comandante.llegada.pilar~4	Bienvenidos a Pilar. Esta pista mide mil doscientos metros y dieciocho de ancho: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.
+183	comandante.llegada.pilar~5	Señores pasajeros, Pilar. Del otro lado del río Paraguay ya es la Argentina. Gracias por acompañarnos.
+184	comandante.llegada.yvytu-rape	Bienvenidos a Yvytu Rape, la pista de la Granja Óga. Acá no hay cintas ni pasillos: se baja, se estira uno y ya está en casa. Gracias por volar con nosotros.
+185	comandante.llegada.yvytu-rape~2	Señores pasajeros, estamos en Yvytu Rape. El nombre quiere decir camino del viento, y hoy el viento nos dejó pasar. Gracias por acompañarnos.
+186	comandante.llegada.yvytu-rape~3	Bienvenidos a la pista de la Granja Óga. Cuidado al bajar, que acá el pasto se moja de noche. Gracias por volar con nosotros.
+187	comandante.llegada.yvytu-rape~4	Señores pasajeros, Yvytu Rape. Esto no tiene terminal, ni falta que hace: la casa está a cien metros. Gracias por venir.
+188	comandante.llegada.yvytu-rape~5	Bienvenidos a Yvytu Rape. Si ven animales cerca de la pista, no se preocupen: viven acá y nosotros somos las visitas. Gracias por acompañarnos.
+189	comandante.llegada.valle-cordillera	Señores pasajeros, bienvenidos al Valle de la Cordillera. Miren por la ventanilla antes de bajar, que esto de verde no se cansa. Gracias por venir.
+190	comandante.llegada.valle-cordillera~2	Bienvenidos al Valle de la Cordillera. Estas lomas no son montañas, pero desde el aire disimulan muy bien. Gracias por volar con nosotros.
+191	comandante.llegada.valle-cordillera~3	Señores pasajeros, estamos en el valle. Abajo hay río, y el río va para donde quiere. Gracias por venir.
+192	comandante.llegada.valle-cordillera~4	Bienvenidos al Valle de la Cordillera. Acá el verde tiene como seis colores distintos y todos se llaman verde. Gracias por acompañarnos.
+193	comandante.llegada.valle-cordillera~5	Señores pasajeros, el Valle de la Cordillera. Se aterriza mirando al campo, que es la mejor manera de aterrizar. Gracias por volar con nosotros.
+194	comandante.llegada.chaco	Bienvenidos a la Llanura del Chaco. Acá el cielo empieza en el suelo y no se acaba nunca. Gracias por volar con nosotros.
+195	comandante.llegada.chaco~2	Señores pasajeros, bienvenidos a la Llanura del Chaco. Acá no hay cuesta ninguna: se mire donde se mire, es recto. Gracias por acompañarnos.
+196	comandante.llegada.chaco~3	Bienvenidos al Chaco. Si buscan una referencia en el horizonte, la referencia es el horizonte. Gracias por volar con nosotros.
+197	comandante.llegada.chaco~4	Señores pasajeros, estamos en la llanura. De noche acá se ven estrellas que en la ciudad no existen. Gracias por venir.
+198	comandante.llegada.chaco~5	Bienvenidos a la Llanura del Chaco. Poca gente, mucho bicho y un cielo enorme: eso es todo, y es bastante. Gracias por acompañarnos.
+199	comandante.llegada.tenerife-norte	Señores pasajeros, bienvenidos a Tenerife Norte. Si al salir les recibe una nube, no se asusten: acá el mar de nubes llega hasta la puerta. Gracias por acompañarnos.
+200	comandante.llegada.tenerife-norte~2	Bienvenidos a Tenerife Norte. Estamos a más de seiscientos metros sobre el mar, así que acá arriba abriga un poco más. Gracias por volar con nosotros.
+201	comandante.llegada.tenerife-norte~3	Señores pasajeros, estamos en Los Rodeos. La Laguna queda acá al lado, y su casco viejo es Patrimonio de la Humanidad. Gracias por venir.
+202	comandante.llegada.tenerife-norte~4	Bienvenidos a Tenerife Norte. Durante medio siglo éste fue el único aeropuerto de la isla; el del sur es el hermano pequeño. Gracias por acompañarnos.
+203	comandante.llegada.tenerife-norte~5	Señores pasajeros, Tenerife Norte. Si el Teide se dejó ver en el camino, hoy tuvieron suerte. Gracias por volar con nosotros.
+204	comandante.llegada.tenerife-sur	Bienvenidos a Tenerife Sur. Acá abajo casi siempre hace sol y casi siempre sopla — las dos cosas a la vez. Gracias por volar con nosotros.
+205	comandante.llegada.tenerife-sur~2	Señores pasajeros, bienvenidos a Tenerife Sur. Este aeropuerto abrió a los pasajeros en octubre de 1978. Gracias por acompañarnos.
+206	comandante.llegada.tenerife-sur~3	Bienvenidos a Tenerife Sur, en Granadilla. Acá al lado, en El Médano, el viento se usa para navegar encima de una tabla. Gracias por volar con nosotros.
+207	comandante.llegada.tenerife-sur~4	Señores pasajeros, estamos en el sur de Tenerife. Esa montaña colorada que se ve desde la pista es justo eso: colorada. Gracias por venir.
+208	comandante.llegada.tenerife-sur~5	Bienvenidos a Tenerife Sur. Misma isla que el norte y otro clima: eso también es Canarias. Gracias por acompañarnos.
+209	comandante.llegada.gran-canaria	Señores pasajeros, bienvenidos a Gran Canaria. Dicen que esta isla tiene todos los climas del mundo en una tarde; ya nos contarán. Gracias por venir.
+210	comandante.llegada.gran-canaria~2	Bienvenidos a Gran Canaria. Este campo lo comparte la aviación civil con una base aérea, así que no se extrañen de los vecinos. Gracias por volar con nosotros.
+211	comandante.llegada.gran-canaria~3	Señores pasajeros, estamos en Gando. Al sur están las dunas de Maspalomas, que son arena de verdad y no de mentira. Gracias por venir.
+212	comandante.llegada.gran-canaria~4	Bienvenidos a Gran Canaria. A esta isla la llaman un continente en miniatura, y en una hora de coche se entiende por qué. Gracias por acompañarnos.
+213	comandante.llegada.gran-canaria~5	Señores pasajeros, Gran Canaria. Si se van al centro de la isla, lleven algo de abrigo: allá arriba no es playa. Gracias por volar con nosotros.
+214	comandante.llegada.lanzarote	Bienvenidos a Lanzarote. Esa tierra negra que ven no es sombra: es lava, y es más joven que casi todo lo demás. Gracias por volar con nosotros.
+215	comandante.llegada.lanzarote~2	Señores pasajeros, bienvenidos a Lanzarote. Este aeropuerto lleva el nombre de César Manrique, que se pasó la vida peleando para que la isla siguiera pareciéndose a sí misma. Gracias por acompañarnos.
+216	comandante.llegada.lanzarote~3	Bienvenidos a Lanzarote. En Timanfaya el suelo todavía está caliente a unos metros de profundidad. Gracias por volar con nosotros.
+217	comandante.llegada.lanzarote~4	Señores pasajeros, estamos en Lanzarote. Acá las viñas crecen en hoyos cavados en la ceniza, una por hoyo. Gracias por venir.
+218	comandante.llegada.lanzarote~5	Bienvenidos a Lanzarote. Los volcanes que ven estuvieron seis años seguidos en erupción, y de eso hace nada: el siglo dieciocho. Gracias por acompañarnos.
+219	comandante.llegada.fuerteventura	Señores pasajeros, bienvenidos a Fuerteventura. Acá el viento es el que manda, y por eso la arena cambia de sitio. Gracias por acompañarnos.
+220	comandante.llegada.fuerteventura~2	Bienvenidos a Fuerteventura. Ésta es la isla más vieja del archipiélago: lleva millones de años dejándose gastar por el viento. Gracias por volar con nosotros.
+221	comandante.llegada.fuerteventura~3	Señores pasajeros, estamos en Fuerteventura. Al norte, en Corralejo, hay un desierto de arena que se mueve solo. Gracias por venir.
+222	comandante.llegada.fuerteventura~4	Bienvenidos a Fuerteventura. Acá hay más cabras que gente, y el queso lo demuestra. Gracias por acompañarnos.
+223	comandante.llegada.fuerteventura~5	Señores pasajeros, Fuerteventura. Las playas de esta isla se miden en kilómetros, no en metros. Gracias por volar con nosotros.
+224	comandante.llegada.la-palma	Bienvenidos a La Palma. Acá arriba hay telescopios mirando el cielo, así que esta noche no miren la pantalla: miren para arriba. Gracias por volar con nosotros.
+225	comandante.llegada.la-palma~2	Señores pasajeros, bienvenidos a La Palma. A esta isla la llaman la isla bonita, y desde el aire no hay mucho que discutir. Gracias por acompañarnos.
+226	comandante.llegada.la-palma~3	Bienvenidos a La Palma. En el centro tiene una caldera enorme, y dentro caben barrancos, bosque y niebla. Gracias por volar con nosotros.
+227	comandante.llegada.la-palma~4	Señores pasajeros, estamos en La Palma. Hace poco un volcán cambió el mapa de esta isla; lo que ven es más nuevo que ustedes. Gracias por venir.
+228	comandante.llegada.la-palma~5	Bienvenidos a La Palma. Acá el cielo de noche está protegido por ley, para que se siga viendo. Gracias por acompañarnos.
+229	comandante.llegada.el-hierro	Señores pasajeros, bienvenidos a El Hierro. Durante siglos esta isla fue el final del mapa: desde acá, ya no había nada dibujado. Gracias por venir.
+230	comandante.llegada.el-hierro~2	Bienvenidos a El Hierro. Es la más pequeña y la más lejana, y llegar acá siempre tiene algo de hazaña. Gracias por volar con nosotros.
+231	comandante.llegada.el-hierro~3	Señores pasajeros, estamos en El Hierro. Durante siglos los mapas empezaban a contar los grados desde esta isla. Gracias por venir.
+232	comandante.llegada.el-hierro~4	Bienvenidos a El Hierro. Acá el viento y el agua le dan luz a la isla entera: se lo inventaron ellos. Gracias por acompañarnos.
+233	comandante.llegada.el-hierro~5	Señores pasajeros, El Hierro. Hay sabinas retorcidas por el viento que llevan así cientos de años y no se quejan. Gracias por volar con nosotros.
+234	comandante.llegada.la-gomera	Bienvenidos a La Gomera. Acá la gente se habla de un barranco a otro silbando, y se entiende todo. Gracias por volar con nosotros.
+235	comandante.llegada.la-gomera~2	Señores pasajeros, bienvenidos a La Gomera. El silbo con el que se hablan acá está reconocido por la Unesco, y no es un juego: es un idioma. Gracias por acompañarnos.
+236	comandante.llegada.la-gomera~3	Bienvenidos a La Gomera. Arriba, en Garajonay, hay un bosque de niebla que ya existía cuando Europa era otra cosa. Gracias por volar con nosotros.
+237	comandante.llegada.la-gomera~4	Señores pasajeros, estamos en La Gomera. De San Sebastián salió Colón para el último viaje antes de América. Gracias por venir.
+238	comandante.llegada.la-gomera~5	Bienvenidos a La Gomera. Esta isla es casi toda cuesta, así que lo llano que pisan ahora es raro. Gracias por acompañarnos.
+239	comandante.llegada.cuatro-vientos	Señores pasajeros, bienvenidos a Cuatro Vientos. Este es el aeródromo más antiguo de España y todavía trabaja: no se jubila nadie acá. Gracias por acompañarnos.
+240	comandante.llegada.cuatro-vientos~2	Bienvenidos a Cuatro Vientos. Acá se vuela desde mil novecientos once, y todavía no se han cansado. Gracias por volar con nosotros.
+241	comandante.llegada.cuatro-vientos~3	Señores pasajeros, estamos en Cuatro Vientos. Al lado hay un museo lleno de aviones que ya no vuelan y merecen que se los mire. Gracias por venir.
+242	comandante.llegada.cuatro-vientos~4	Bienvenidos a Cuatro Vientos. De este campo salió el avión que cruzó el Atlántico y le puso el nombre al sitio. Gracias por acompañarnos.
+243	comandante.llegada.cuatro-vientos~5	Señores pasajeros, Cuatro Vientos. Acá aprenden a volar los que después van a los grandes: buen sitio para aterrizar. Gracias por volar con nosotros.
+244	comandante.minutos.2	Vamos a aterrizar en unos dos minutos.
+245	comandante.minutos.3	Vamos a aterrizar en unos tres minutos.
+246	comandante.minutos.4	Vamos a aterrizar en unos cuatro minutos.
+247	comandante.minutos.5	Vamos a aterrizar en unos cinco minutos.
+248	comandante.minutos.10	Vamos a aterrizar en unos diez minutos.
+249	comandante.minutos.15	Vamos a aterrizar en unos quince minutos.
+250	comandante.minutos.20	Vamos a aterrizar en unos veinte minutos.
+251	comandante.minutos.25	Vamos a aterrizar en unos veinticinco minutos.
+252	comandante.minutos.30	Vamos a aterrizar en unos treinta minutos.
+253	comandante.minutos.35	Vamos a aterrizar en unos treinta y cinco minutos.
+254	comandante.minutos.40	Vamos a aterrizar en unos cuarenta minutos.
+255	comandante.minutos.45	Vamos a aterrizar en unos cuarenta y cinco minutos.
+256	comandante.minutos.50	Vamos a aterrizar en unos cincuenta minutos.
+257	comandante.minutos.55	Vamos a aterrizar en unos cincuenta y cinco minutos.
+258	comandante.minutos.60	Vamos a aterrizar en unos sesenta minutos.
+259	comandante.minutos.0	Vamos a aterrizar en unos cero minutos.
+260	comandante.previsto.vuelo.2	El vuelo va a durar unos dos minutos.
+261	comandante.previsto.vuelo.3	El vuelo va a durar unos tres minutos.
+262	comandante.previsto.vuelo.4	El vuelo va a durar unos cuatro minutos.
+263	comandante.previsto.vuelo.5	El vuelo va a durar unos cinco minutos.
+264	comandante.previsto.vuelo.10	El vuelo va a durar unos diez minutos.
+265	comandante.previsto.vuelo.15	El vuelo va a durar unos quince minutos.
+266	comandante.previsto.vuelo.20	El vuelo va a durar unos veinte minutos.
+267	comandante.previsto.vuelo.25	El vuelo va a durar unos veinticinco minutos.
+268	comandante.previsto.vuelo.30	El vuelo va a durar unos treinta minutos.
+269	comandante.previsto.vuelo.35	El vuelo va a durar unos treinta y cinco minutos.
+270	comandante.previsto.vuelo.40	El vuelo va a durar unos cuarenta minutos.
+271	comandante.previsto.vuelo.45	El vuelo va a durar unos cuarenta y cinco minutos.
+272	comandante.previsto.vuelo.50	El vuelo va a durar unos cincuenta minutos.
+273	comandante.previsto.vuelo.55	El vuelo va a durar unos cincuenta y cinco minutos.
+274	comandante.previsto.vuelo.60	El vuelo va a durar unos sesenta minutos.
+275	comandante.previsto.vuelo.0	El vuelo va a durar unos cero minutos.
+276	comandante.previsto.nivel.5	Vamos a volar a cinco mil pies.
+277	comandante.previsto.nivel.6	Vamos a volar a seis mil pies.
+278	comandante.previsto.nivel.7	Vamos a volar a siete mil pies.
+279	comandante.previsto.nivel.8	Vamos a volar a ocho mil pies.
+280	comandante.previsto.nivel.9	Vamos a volar a nueve mil pies.
+281	comandante.previsto.nivel.10	Vamos a volar a diez mil pies.
+282	comandante.previsto.nivel.11	Vamos a volar a once mil pies.
+283	comandante.previsto.nivel.12	Vamos a volar a doce mil pies.
+284	comandante.previsto.nivel.13	Vamos a volar a trece mil pies.
+285	comandante.previsto.nivel.14	Vamos a volar a catorce mil pies.
+286	comandante.previsto.nivel.15	Vamos a volar a quince mil pies.
+287	comandante.previsto.nivel.16	Vamos a volar a dieciséis mil pies.
+288	comandante.previsto.nivel.17	Vamos a volar a diecisiete mil pies.
+289	comandante.previsto.nivel.18	Vamos a volar a dieciocho mil pies.
+290	comandante.previsto.nivel.19	Vamos a volar a diecinueve mil pies.
+291	comandante.previsto.nivel.20	Vamos a volar a veinte mil pies.
+292	comandante.previsto.nivel.21	Vamos a volar a veintiún mil pies.
+293	comandante.previsto.nivel.22	Vamos a volar a veintidós mil pies.
+294	comandante.previsto.nivel.23	Vamos a volar a veintitrés mil pies.
+295	comandante.previsto.nivel.24	Vamos a volar a veinticuatro mil pies.
+296	comandante.previsto.nivel.25	Vamos a volar a veinticinco mil pies.
+297	comandante.previsto.nivel.26	Vamos a volar a veintiséis mil pies.
+298	comandante.previsto.nivel.27	Vamos a volar a veintisiete mil pies.
+299	comandante.previsto.nivel.28	Vamos a volar a veintiocho mil pies.
+300	comandante.previsto.nivel.29	Vamos a volar a veintinueve mil pies.
+301	comandante.temperatura.0	La temperatura es de cero grados.
+302	comandante.temperatura.1	La temperatura es de un grado.
+303	comandante.temperatura.2	La temperatura es de dos grados.
+304	comandante.temperatura.3	La temperatura es de tres grados.
+305	comandante.temperatura.4	La temperatura es de cuatro grados.
+306	comandante.temperatura.5	La temperatura es de cinco grados.
+307	comandante.temperatura.6	La temperatura es de seis grados.
+308	comandante.temperatura.7	La temperatura es de siete grados.
+309	comandante.temperatura.8	La temperatura es de ocho grados.
+310	comandante.temperatura.9	La temperatura es de nueve grados.
+311	comandante.temperatura.10	La temperatura es de diez grados.
+312	comandante.temperatura.11	La temperatura es de once grados.
+313	comandante.temperatura.12	La temperatura es de doce grados.
+314	comandante.temperatura.13	La temperatura es de trece grados.
+315	comandante.temperatura.14	La temperatura es de catorce grados.
+316	comandante.temperatura.15	La temperatura es de quince grados.
+317	comandante.temperatura.16	La temperatura es de dieciséis grados.
+318	comandante.temperatura.17	La temperatura es de diecisiete grados.
+319	comandante.temperatura.18	La temperatura es de dieciocho grados.
+320	comandante.temperatura.19	La temperatura es de diecinueve grados.
+321	comandante.temperatura.20	La temperatura es de veinte grados.
+322	comandante.temperatura.21	La temperatura es de veintiún grados.
+323	comandante.temperatura.22	La temperatura es de veintidós grados.
+324	comandante.temperatura.23	La temperatura es de veintitrés grados.
+325	comandante.temperatura.24	La temperatura es de veinticuatro grados.
+326	comandante.temperatura.25	La temperatura es de veinticinco grados.
+327	comandante.temperatura.26	La temperatura es de veintiséis grados.
+328	comandante.temperatura.27	La temperatura es de veintisiete grados.
+329	comandante.temperatura.28	La temperatura es de veintiocho grados.
+330	comandante.temperatura.29	La temperatura es de veintinueve grados.
+331	comandante.temperatura.30	La temperatura es de treinta grados.
+332	comandante.temperatura.31	La temperatura es de treinta y un grado.
+333	comandante.temperatura.32	La temperatura es de treinta y dos grados.
+334	comandante.temperatura.33	La temperatura es de treinta y tres grados.
+335	comandante.temperatura.34	La temperatura es de treinta y cuatro grados.
+336	comandante.temperatura.35	La temperatura es de treinta y cinco grados.
+337	comandante.temperatura.36	La temperatura es de treinta y seis grados.
+338	comandante.temperatura.37	La temperatura es de treinta y siete grados.
+339	comandante.temperatura.38	La temperatura es de treinta y ocho grados.
+340	comandante.temperatura.39	La temperatura es de treinta y nueve grados.
+341	comandante.temperatura.40	La temperatura es de cuarenta grados.
+342	comandante.temperatura.41	La temperatura es de cuarenta y un grado.
+343	comandante.temperatura.42	La temperatura es de cuarenta y dos grados.
+344	comandante.temperatura.43	La temperatura es de cuarenta y tres grados.
+345	comandante.temperatura.44	La temperatura es de cuarenta y cuatro grados.
+346	comandante.temperatura.45	La temperatura es de cuarenta y cinco grados.
+347	comandante.temperatura.menos1	La temperatura es de un grado bajo cero.
+348	comandante.temperatura.menos2	La temperatura es de dos grados bajo cero.
+349	comandante.temperatura.menos3	La temperatura es de tres grados bajo cero.
+350	comandante.temperatura.menos4	La temperatura es de cuatro grados bajo cero.
+351	comandante.temperatura.menos5	La temperatura es de cinco grados bajo cero.
+352	inicio.mama.hola	¡Hoy pilotás vos, mi amor! Yo voy acá, a tu lado. El avión te espera en cada paso, y si algo no sale, lo probamos otra vez.
+353	inicio.mama.motor	Primero, el motor. Apretá la llave que brilla y escuchá cómo se despierta.
+354	inicio.mama.motor.otra1	Buscá la llavecita que se mueve, mi vida. Apretala una vez, sin miedo.
+355	inicio.mama.motor.otra2	El motor se prende con la llave. Hacé como el dibujo: un toquecito, y listo.
+356	inicio.mama.motor.bien	¡Eso! Ese ruido es la hélice dando vueltas. Ya tenemos motor.
+357	inicio.mama.gas	Con el gas. Hacé como el dibujo y dale todo el gas: así la hélice tira con todas sus fuerzas.
+358	inicio.mama.gas.otra1	El gas es el motor con la flechita para arriba. Dale, empujalo hasta arriba del todo.
+359	inicio.mama.gas.otra2	Mirá el dibujo que brilla: ese es el gas. Dale más, mi amor, que el avión está esperando.
+360	inicio.mama.gas.bien	¡Muy bien! Yo te sostengo el gas. Mirá cómo corremos por la pista.
+361	inicio.mama.carrera	Todavía no. Un avión necesita mucha velocidad para que el aire lo levante. Yo te aviso.
+362	inicio.mama.despegar	¡Ahora! Para despegar, apretá la flecha de subir.
+363	inicio.mama.despegar.otra1	La flecha que apunta para arriba, la que brilla. Apretala y el avión levanta la nariz.
+364	inicio.mama.despegar.otra2	La de subir, mi amor, la que mira al cielo. Probá otra vez, sin apuro.
+365	inicio.mama.despegar.bien	¡Despegaste! Así lo hace un avión de verdad: primero corre, y después levanta la nariz.
+366	inicio.mama.izquierda	Los aviones no doblan como un auto: viran inclinando las alas. Apretá la flecha de la izquierda.
+367	inicio.mama.izquierda.otra1	La flecha de la izquierda, mi vida, la que brilla en el dibujo. Apretala y mirá el ala.
+368	inicio.mama.izquierda.otra2	Hacé como el dibujo: la flecha que va para la izquierda, y el ala de ese lado baja.
+369	inicio.mama.masRato1	¡Así! Un poquito más: dejala apretada hasta que el ala baje bien.
+370	inicio.mama.masRato2	Vas bien. Mantenela un ratito más, que el avión se inclina despacito.
+371	inicio.mama.izquierda.bien	¡Eso! ¿Ves cómo baja el ala de ese lado? Así se vira.
+372	inicio.mama.derecha	¡Dale! Ahora la flecha de la derecha, la que brilla.
+373	inicio.mama.derecha.otra1	La flecha de la derecha, mi amor, la del otro lado. Apretala y mirá cómo cambia el ala.
+374	inicio.mama.derecha.otra2	Hacé como el dibujo: la flecha que va para la derecha, y el avión vira para allá.
+375	inicio.mama.derecha.bien	¡Perfecto! A la izquierda y a la derecha: ya sabés virar.
+376	inicio.mama.nivelar	Enderezamos las alas. Hacé como el dibujo, despacito, hasta que el avión quede derecho como una mesa.
+377	inicio.mama.nivelar.otra1	Despacito, mi vida, hasta que las dos alas queden iguales, como tus brazos abiertos.
+378	inicio.mama.nivelar.otra2	Mirá el dibujo: un poquito para el otro lado, y soltá cuando el avión quede derecho.
+379	inicio.mama.nivelar.bien	¡Derechito! Las alas parejas: así se vuela tranquilo.
+380	inicio.mama.fin	¡Volaste vos, mi amor! Te ganaste tu primer sello del cuaderno. Ahora seguí volando, que el cielo es tuyo.
+381	inicio.mama.finOtra	¡Qué lindo vuelo, mi amor! Tu sello de este campo ya está en el cuaderno. Ahora seguí volando, que el cielo es tuyo.
+382	inicio.mama.aterrizar.hola	¡Hoy aterrizás vos, mi amor! En el aire el avión no se puede quedar quieto, así que yo lo llevo mientras te enseño.
+383	inicio.mama.aterrizar.gas	Vamos un poquito rápido para aterrizar. Hacé como el dibujo y dale un poquito menos de gas.
+384	inicio.mama.aterrizar.gas.otra1	El gas, mi vida, un poquito para abajo: así el motor afloja y el avión va más despacio.
+385	inicio.mama.aterrizar.gas.otra2	Mirá el dibujo que brilla: es el gas. Un toquecito para abajo, sin apuro.
+386	inicio.mama.aterrizar.gas.bien	¡Eso! ¿Escuchás cómo se calma el motor? Ya vamos a la velocidad justa para aterrizar.
+387	inicio.mama.aterrizar.gas.yo	Esta vez el gas lo bajo yo, mirá la palanca: un poquito nomás, y el motor se calma.
+388	inicio.mama.aterrizar.nariz	Con la nariz. Bajala un poquito, como en el dibujo, que apunte a la pista por adentro de los aros.
+389	inicio.mama.aterrizar.nariz.otra1	La nariz un poquito para abajo, mi amor, que mire la pista. El avión va por adentro de los aros.
+390	inicio.mama.aterrizar.nariz.otra2	Hacé como el dibujo: un toquecito para abajo, y la nariz apunta a la pista.
+391	inicio.mama.aterrizar.nariz.bien	¡Porque vamos justito por el caminito! Así se baja a una pista: despacito y derecho.
+392	inicio.mama.aterrizar.nariz.yo	Esta vez la nariz la bajo yo, mirá: un poquito nomás, y apunta a la pista.
+393	inicio.mama.aterrizar.aros	Son para aprender: dibujan el caminito para bajar a la pista. En los aeropuertos, ese caminito lo marcan unas luces al lado de la pista.
+394	inicio.mama.aterrizar.senda	Es que ya llegamos. Cuando estemos bajito, yo saco el gas y vos levantás la nariz, suave, para posarnos.
+395	inicio.mama.aterrizar.recogida	¡Ahora! Levantá la nariz un poquito, suave, suave.
+396	inicio.mama.aterrizar.recogida.bien	¡Aterrizaste! Primero las ruedas de atrás, suavecito, como lo hace un avión de verdad.
+397	inicio.mama.aterrizar.recogida.yo	¡Aterrizamos! Esta vez la nariz la levanté yo. La próxima, la levantás vos.
+398	inicio.mama.aterrizar.frenar	Con el freno, como en un auto. Apretá el freno del dibujo y yo te ayudo a parar.
+399	inicio.mama.aterrizar.frenar.otra1	El freno, mi vida, el dibujo que brilla. Apretalo y el avión se va parando.
+400	inicio.mama.aterrizar.frenar.otra2	Buscá el freno en el dibujo y apretalo una vez, sin miedo. La pista es larga.
+401	inicio.mama.aterrizar.frenar.bien	¡Muy bien! Mirá cómo frenamos, despacito y por el medio de la pista.
+402	inicio.mama.aterrizar.fin	¡Aterrizaste, mi amor! Te ganaste tu primer sello del cuaderno. Cuando quieras, volamos otra vez.
+403	inicio.mama.aterrizar.finOtra	¡Qué lindo aterrizaje, mi amor! El sello de este campo ya está en tu cuaderno. Cuando quieras, volamos otra vez.
+404	inicio.mama.pasaje.espera	Señores pasajeros, enseguida despegamos. Antes de entrar en la pista, siempre esperamos el permiso de la torre de control.
+405	inicio.mama.pasaje.nubes	Señores pasajeros, les habla la comandante. Para quienes vuelan hoy por primera vez: las nubes que pasamos al subir están hechas de agua, de millones de gotitas tan chiquitas y livianas que el aire las sostiene.
+406	inicio.mama.pasaje.reversa	Y para quienes volaron hoy por primera vez: ese ruido fuerte de los motores al aterrizar era para frenar. Los motores echan el aire hacia adelante, y eso frena el avión.
+407	inicio.mama.pasaje.ala	Señores pasajeros, para quienes vuelan hoy por primera vez: ¿cómo se sostiene en el aire un avión tan pesado? Las alas van un poquito inclinadas y empujan el aire hacia abajo, y el aire las empuja a ellas hacia arriba. Por eso hay que ir rápido.
+408	inicio.mama.pasaje.altoRapido	Y para quienes vuelan hoy por primera vez: ahora vamos más alto que la cumbre del Teide, y a más de quinientos kilómetros por hora, mucho más rápido que cualquier coche.
+409	inicio.mama.pasaje.bajando	Señores pasajeros, para quienes vuelan hoy por primera vez: para bajar no apagamos los motores. Los dejamos suavecito, y el avión va bajando poco a poco, como por un tobogán muy largo.
+410	comandante.bienvenida.saludo.pasajeros.dias	Buenos días, señores pasajeros. Les habla la comandante Jazlyn.
+411	comandante.bienvenida.saludo.pasajeros.tardes	Buenas tardes, señores pasajeros. Les habla la comandante Jazlyn.
+412	comandante.bienvenida.saludo.pasajeros.noches	Buenas noches, señores pasajeros. Les habla la comandante Jazlyn.
+413	comandante.bienvenida.saludo.cabina.dias	Muy buenos días desde la cabina de mando: les saluda la comandante Jazlyn.
+414	comandante.bienvenida.saludo.cabina.tardes	Muy buenas tardes desde la cabina de mando: les saluda la comandante Jazlyn.
+415	comandante.bienvenida.saludo.cabina.noches	Muy buenas noches desde la cabina de mando: les saluda la comandante Jazlyn.
+416	comandante.bienvenida.saludo.chicos.dias	Señoras y señores, y los más chicos de a bordo: ¡buenos días! Les habla la comandante Jazlyn.
+417	comandante.bienvenida.saludo.chicos.tardes	Señoras y señores, y los más chicos de a bordo: ¡buenas tardes! Les habla la comandante Jazlyn.
+418	comandante.bienvenida.saludo.chicos.noches	Señoras y señores, y los más chicos de a bordo: ¡buenas noches! Les habla la comandante Jazlyn.
+419	comandante.bienvenida.gracia.1	Señores pasajeros, les habla la comandante Jazlyn, desde la oficina con la mejor vista de todo el avión.
+420	comandante.bienvenida.gracia.2	Señores pasajeros, buenas: les habla la comandante Jazlyn. Ya revisamos todo, el avión está listo, y yo también.
+421	comandante.bienvenida.gracia.3	Señores pasajeros, les habla la comandante Jazlyn. Tengo el trabajo más lindo del mundo, y hoy me toca llevarlos a ustedes.
+422	comandante.bienvenida.a.local	Bienvenidos a bordo. Hoy damos una vuelta por los alrededores y volvemos acá mismo.
+423	comandante.bienvenida.a.pettirossi	Bienvenidos a bordo de este vuelo a Asunción.
+424	comandante.bienvenida.a.guarani	Bienvenidos a bordo de este vuelo a Ciudad del Este.
+425	comandante.bienvenida.a.encarnacion	Bienvenidos a bordo de este vuelo a Encarnación.
+426	comandante.bienvenida.a.concepcion	Bienvenidos a bordo de este vuelo a Concepción.
+427	comandante.bienvenida.a.pedro-juan	Bienvenidos a bordo de este vuelo a Pedro Juan Caballero.
+428	comandante.bienvenida.a.estigarribia	Bienvenidos a bordo de este vuelo a Mariscal Estigarribia.
+429	comandante.bienvenida.a.ayolas	Bienvenidos a bordo de este vuelo a Ayolas.
+430	comandante.bienvenida.a.pilar	Bienvenidos a bordo de este vuelo a Pilar.
+431	comandante.bienvenida.a.yvytu-rape	Bienvenidos a bordo de este vuelo a Yvytu Rape, la pista de la Granja Óga.
+432	comandante.bienvenida.a.tenerife-norte	Bienvenidos a bordo de este vuelo a Tenerife Norte.
+433	comandante.bienvenida.a.tenerife-sur	Bienvenidos a bordo de este vuelo a Tenerife Sur.
+434	comandante.bienvenida.a.gran-canaria	Bienvenidos a bordo de este vuelo a Gran Canaria.
+435	comandante.bienvenida.a.lanzarote	Bienvenidos a bordo de este vuelo a Lanzarote.
+436	comandante.bienvenida.a.fuerteventura	Bienvenidos a bordo de este vuelo a Fuerteventura.
+437	comandante.bienvenida.a.la-palma	Bienvenidos a bordo de este vuelo a La Palma.
+438	comandante.bienvenida.a.el-hierro	Bienvenidos a bordo de este vuelo a El Hierro.
+439	comandante.bienvenida.a.la-gomera	Bienvenidos a bordo de este vuelo a La Gomera.
+440	comandante.bienvenida.detalle.local	Bienvenidos a bordo. Hoy no vamos lejos: damos una vuelta para mirar todo desde arriba, y volvemos acá mismo.
+441	comandante.bienvenida.detalle.pettirossi	Bienvenidos a bordo: hoy los llevamos a Asunción, la capital, a orillas del río Paraguay.
+442	comandante.bienvenida.detalle.guarani	Bienvenidos a bordo: hoy los llevamos a Ciudad del Este, la segunda ciudad más grande del país.
+443	comandante.bienvenida.detalle.encarnacion	Bienvenidos a bordo: hoy los llevamos a Encarnación, la capital de Itapúa, a orillas del Paraná.
+444	comandante.bienvenida.detalle.concepcion	Bienvenidos a bordo: hoy los llevamos al norte, a Concepción, a orillas del río Paraguay.
+445	comandante.bienvenida.detalle.pedro-juan	Bienvenidos a bordo: hoy los llevamos a Pedro Juan Caballero, en la frontera con Brasil.
+446	comandante.bienvenida.detalle.estigarribia	Bienvenidos a bordo: hoy los llevamos a Mariscal Estigarribia, en pleno Chaco.
+447	comandante.bienvenida.detalle.ayolas	Bienvenidos a bordo: hoy los llevamos a Ayolas, al lado de la represa de Yacyretá.
+448	comandante.bienvenida.detalle.pilar	Bienvenidos a bordo: hoy los llevamos a Pilar, en el Ñeembucú, tierra de esteros.
+449	comandante.bienvenida.detalle.yvytu-rape	Bienvenidos a bordo: hoy los llevamos a Yvytu Rape, la pista de pasto de la Granja Óga.
+450	comandante.bienvenida.detalle.tenerife-norte	Bienvenidos a bordo: hoy los llevamos a Tenerife Norte, en La Laguna.
+451	comandante.bienvenida.detalle.tenerife-sur	Bienvenidos a bordo: hoy los llevamos a Tenerife Sur, en la isla del Teide.
+452	comandante.bienvenida.detalle.gran-canaria	Bienvenidos a bordo: hoy los llevamos a Gran Canaria, una isla casi redonda, con su cumbre en el medio.
+453	comandante.bienvenida.detalle.lanzarote	Bienvenidos a bordo: hoy los llevamos a Lanzarote, la isla de los volcanes.
+454	comandante.bienvenida.detalle.fuerteventura	Bienvenidos a bordo: hoy los llevamos a Fuerteventura, la isla más cerca de África.
+455	comandante.bienvenida.detalle.la-palma	Bienvenidos a bordo: hoy los llevamos a La Palma, la isla de los telescopios.
+456	comandante.bienvenida.detalle.el-hierro	Bienvenidos a bordo: hoy los llevamos a El Hierro, la isla que queda más al oeste de España.
+457	comandante.bienvenida.detalle.la-gomera	Bienvenidos a bordo: hoy los llevamos a La Gomera, la isla donde se habla silbando.
+458	comandante.bienvenida.cierre.disfruten	Relájense, pónganse cómodos y disfruten del vuelo.
+459	comandante.bienvenida.cierre.gracias	Gracias por volar con nosotros, y que tengan un lindo viaje.
+460	comandante.bienvenida.cierre.acomodense	Acomódense tranquilos, que en un ratito salimos.
+461	comandante.mitad.camino	Señores pasajeros, les habla otra vez la comandante: ya vamos por la mitad del camino.
+462	comandante.mitad.viaje	Señores pasajeros, les habla la comandante, para contarles cómo vamos: ya pasamos la mitad del viaje.
+463	comandante.mitad.parte	Les paso el último parte del tiempo en destino.
+464	comandante.chicos.primeraVez	Señores pasajeros, les habla la comandante. Un saludo especial para quien hoy vuela por primera vez: eso que se siente en la panza cuando el avión sube o baja es normal, y a todos nos pasó la primera vez.
+465	comandante.chicos.tripulacion	Señores pasajeros, les habla la comandante. Un saludo grande a los chicos que viajan hoy: desde ahora son parte de la tripulación, y les toca vigilar el cielo por la ventanilla.
+466	comandante.chicos.aterrizar	Señores pasajeros, les habla la comandante. Un saludo a los más chiquitos y a quien sube a un avión por primera vez: bienvenidos al cielo. Cuando bajemos, miren por la ventanilla cómo todo se va haciendo grande otra vez.
+467	comandante.curiosidad.alas	Señores pasajeros, algo para los que van en la ventanilla: si miran el ala, la van a ver doblada un poquito hacia arriba. Es el aire que nos sostiene, empujándola. Está hecha para eso, así que tranquilos.
+468	comandante.curiosidad.rayas	Señores pasajeros, un dato curioso de la comandante: las rayas blancas que dejan algunos aviones en el cielo son nubes. El vapor de agua que sale de los motores se congela con el frío, y queda dibujado ahí arriba.
+469	comandante.curiosidad.ventanilla	Señores pasajeros, un secreto de las ventanillas: muchas tienen un agujerito chiquito abajo. No es una falla: así el vidrio de afuera hace toda la fuerza, y el de adentro no se empaña.
+470	comandante.curiosidad.ingles	Señores pasajeros, un dato curioso de la comandante: el inglés es el idioma de la aviación. Un piloto de cualquier país puede hablar en inglés con la torre de cualquier aeropuerto internacional, y se entienden.
+471	comandante.curiosidad.llave	Señores pasajeros, un secreto de la cabina: los aviones no tienen llave para arrancar, como los autos. Se arrancan con botones, siguiendo una lista, paso por paso.
+472	comandante.curiosidad.viento	Señores pasajeros, ¿sabían que los aviones despegan y aterrizan de cara al viento? Con el viento de frente, el avión tiene que correr menos para que el aire lo levante, y le alcanza con menos pista.
+473	inicio.mama.pasaje.meneo	Señores pasajeros, les habla la comandante. Lo que notan es el aire de dentro de la nube, que sube y baja: es normal. Las alas están hechas para doblarse un poco, y por eso se mueven. Y por eso llevamos el cinturón abrochado.
+474	inicio.mama.pasaje.teide	Señores pasajeros, para quienes no lo conozcan: el Teide es el volcán de Tenerife, y con sus tres mil setecientos quince metros es la montaña más alta de España.
+475	inicio.mama.pasaje.menosGas	Para quienes vuelan hoy por primera vez: al poco de despegar quitamos un poco de gas, y los motores sonaron más bajito. Para subir no hace falta tanta fuerza como para despegar.
+476	inicio.mama.pasaje.masGas	Y un poco antes de tocar, los motores sonaron más fuerte: con las ruedas y los flaps fuera, el avión frena mucho, y hace falta más fuerza para no perder velocidad.
+477	inicio.mama.pasaje.vueltaEnPista	Señores pasajeros: dimos la vuelta en la pista porque las salidas hacia la terminal nos quedaron atrás, y más adelante no hay ninguna. Al final de la pista hay un ensanche para dar la vuelta.
+478	inicio.mama.pasaje.permisoDeVuelta	Para ir por la pista al revés hace falta permiso de la torre de control: mientras vamos por ella, nadie más puede aterrizar ni despegar.
+479	inicio.mama.pasaje.viento	Hoy el viento viene del noreste, y los aviones despegan, siempre que pueden, con el viento por delante: así suben antes. Por eso salimos hacia el este, y luego damos la vuelta hacia La Palma.
+480	inicio.mama.pasaje.mazo	Señores pasajeros: ese pueblo de la ladera que vieron por la izquierda al llegar es Villa de Mazo.
+481	comandante.turbulencia.sentados.moderada	Señores pasajeros, les habla la comandante. Más adelante hay turbulencia moderada: el avión se va a mover bastante un rato. Es normal, y el avión está hecho para esto. Sigan sentados, con el cinturón bien abrochado.
+482	comandante.turbulencia.moderada.sinTripulacion	Señores pasajeros, les habla la comandante. Más adelante hay turbulencia moderada: el avión se va a mover bastante un rato. Es normal, y el avión está hecho para esto. Vuelvan a su asiento, abróchense bien el cinturón y guarden lo que tengan suelto.
+483	comandante.turbulencia.ahora.moderada.sinTripulacion	Señores pasajeros, les habla la comandante. Estamos pasando por turbulencia moderada que no se veía venir: no sale en el radar. Es normal y el avión está hecho para esto. Vuelvan a su asiento y abróchense bien el cinturón.
+484	comandante.turbulencia.otraVez.moderada.sinTripulacion	Señores pasajeros, otra vez viene turbulencia, esta vez un poco más movida. Igual que antes: todos sentados y con el cinturón bien puesto.
+485	comandante.cinturones	Señores pasajeros, nos preparamos para aterrizar: comprueben que tienen el cinturón bien abrochado. En este avión no viaja tripulación de cabina, así que eso se lo pido yo. Gracias.
+486	comandante.sigue.pettirossi	Y para los que siguen viaje: este mismo avión sale después hacia Asunción.
+487	comandante.sigue.guarani	Y para los que siguen viaje: este mismo avión sale después hacia Ciudad del Este.
+488	comandante.sigue.encarnacion	Y para los que siguen viaje: este mismo avión sale después hacia Encarnación.
+489	comandante.sigue.concepcion	Y para los que siguen viaje: este mismo avión sale después hacia Concepción.
+490	comandante.sigue.pedro-juan	Y para los que siguen viaje: este mismo avión sale después hacia Pedro Juan Caballero.
+491	comandante.sigue.estigarribia	Y para los que siguen viaje: este mismo avión sale después hacia Mariscal Estigarribia.
+492	comandante.sigue.ayolas	Y para los que siguen viaje: este mismo avión sale después hacia Ayolas.
+493	comandante.sigue.pilar	Y para los que siguen viaje: este mismo avión sale después hacia Pilar.
+494	comandante.sigue.yvytu-rape	Y para los que siguen viaje: este mismo avión sale después hacia Yvytu Rape, la pista de la Granja Óga.
+495	comandante.sigue.tenerife-norte	Y para los que siguen viaje: este mismo avión sale después hacia Tenerife Norte.
+496	comandante.sigue.tenerife-sur	Y para los que siguen viaje: este mismo avión sale después hacia Tenerife Sur.
+497	comandante.sigue.gran-canaria	Y para los que siguen viaje: este mismo avión sale después hacia Gran Canaria.
+498	comandante.sigue.lanzarote	Y para los que siguen viaje: este mismo avión sale después hacia Lanzarote.
+499	comandante.sigue.fuerteventura	Y para los que siguen viaje: este mismo avión sale después hacia Fuerteventura.
+500	comandante.sigue.la-palma	Y para los que siguen viaje: este mismo avión sale después hacia La Palma.
+501	comandante.sigue.el-hierro	Y para los que siguen viaje: este mismo avión sale después hacia El Hierro.
+502	comandante.sigue.la-gomera	Y para los que siguen viaje: este mismo avión sale después hacia La Gomera.
+503	comandante.previsto.nivel.3	Vamos a volar a tres mil pies.
+504	comandante.previsto.nivel.4	Vamos a volar a cuatro mil pies.
+505	comandante.crucero~2	Señores pasajeros, les habla la comandante: ya llegamos a nuestra altura. Se apagó la señal del cinturón; si se quedan sentados, déjenselo puesto, flojito.
+506	comandante.crucero~3	Terminamos de subir, señores pasajeros. Pueden soltarse el cinturón para moverse un poco; sentados, mejor con el cinturón puestito.
+507	comandante.largo.bajada	Señores pasajeros, les habla nuevamente la comandante. En unos minutos empezamos a bajar.
+508	comandante.largo.hora.0545	En Asunción son las cinco y cuarenta y cinco de la mañana.
+509	comandante.largo.hora.0645	En Asunción son las seis y cuarenta y cinco de la mañana.
+510	comandante.largo.llegada.verano	Aquí son las seis y veinticinco de la mañana. Que tengan un muy lindo día.
+511	comandante.largo.llegada.invierno	Aquí son las siete y media de la mañana. Que tengan un muy lindo día.
+512	comandante.largo.luces	Señores pasajeros, vamos a bajar las luces, que para el cuerpo ya es de noche. Sentados, el cinturón siempre puesto.
+513	comandante.largo.bienvenida	Señores pasajeros, buenas noches, les habla la comandante Jazlyn. Ya cerramos las puertas: bienvenidos a bordo de este vuelo a Asunción.
+514	comandante.largo.vueloVerano	Vamos a volar once horas y cuarto, a unos once mil metros de altura y con algo de viento de cara. Llegamos a Asunción a las seis y veinticinco de la mañana, hora de allá.
+515	comandante.largo.vueloInvierno	Vamos a volar once horas y cuarto, a unos once mil metros de altura y con algo de viento de cara. Llegamos a Asunción a las siete y media de la mañana, hora de allá.
+516	comandante.largo.tresPilotos	Como el vuelo es largo, hoy vamos tres pilotos, y nos turnamos para descansar en unas camas que hay encima de la cabina de mando. Aunque descanse, sigo siendo la responsable del vuelo: si hace falta, me despiertan. Que tengan un buen vuelo.
+517	comandante.largo.cinturon	Señores pasajeros, seguimos subiendo, pero ya apagamos la luz del cinturón. Mientras estén sentados, manténganlo abrochado, por favor.
+518	piloto.solo.decimal	decimal
+519	cifra.0	zero
+520	cifra.1	one
+521	cifra.2	two
+522	cifra.3	three
+523	cifra.4	four
+524	cifra.5	five
+525	cifra.6	six
+526	cifra.7	seven
+527	cifra.8	eight
+528	cifra.9	niner
+529	fonetico.alfa	Alfa
+530	fonetico.bravo	Bravo
+531	fonetico.charlie	Charlie
+532	fonetico.delta	Delta
+533	fonetico.echo	Echo
+534	fonetico.foxtrot	Foxtrot
+535	fonetico.golf	Golf
+536	fonetico.hotel	Hotel
+537	fonetico.india	India
+538	fonetico.juliett	Juliett
+539	fonetico.kilo	Kilo
+540	fonetico.lima	Lima
+541	fonetico.mike	Mike
+542	fonetico.november	November
+543	fonetico.oscar	Oscar
+544	fonetico.papa	Papa
+545	fonetico.quebec	Quebec
+546	fonetico.romeo	Romeo
+547	fonetico.sierra	Sierra
+548	fonetico.tango	Tango
+549	fonetico.uniform	Uniform
+550	fonetico.victor	Victor
+551	fonetico.whiskey	Whiskey
+552	fonetico.xray	X-ray
+553	fonetico.yankee	Yankee
+554	fonetico.zulu	Zulu
+555	piloto.solo.descendToAltitude	descend to altitude
+556	altura.miles.1	one thousand
+557	altura.miles.2	two thousand
+558	altura.miles.3	three thousand
+559	altura.miles.4	four thousand
+560	altura.miles.5	five thousand
+561	altura.miles.6	six thousand
+562	altura.miles.7	seven thousand
+563	altura.miles.8	eight thousand
+564	altura.miles.9	niner thousand
+565	altura.cientos.1	one hundred
+566	altura.cientos.2	two hundred
+567	altura.cientos.3	three hundred
+568	altura.cientos.4	four hundred
+569	altura.cientos.5	five hundred
+570	altura.cientos.6	six hundred
+571	altura.cientos.7	seven hundred
+572	altura.cientos.8	eight hundred
+573	altura.cientos.9	niner hundred
+574	altura.feet	feet
+575	reglaje.qnh	QNH
+576	transpondedor.squawk	squawk
+577	piloto.solo.clearedTo	cleared to
+578	destino.pettirossi	Asunción
+579	destino.guarani	Guaraní
+580	destino.encarnacion	Encarnación
+581	destino.yvytu-rape	Yvytu Rape
+582	destino.concepcion	Concepción
+583	destino.pedro-juan	Pedro Juan Caballero
+584	destino.estigarribia	Mariscal Estigarribia
+585	destino.ayolas	Ayolas
+586	destino.pilar	Pilar
+587	destino.tenerife-norte	Tenerife Norte
+588	destino.tenerife-sur	Tenerife Sur
+589	destino.gran-canaria	Gran Canaria
+590	destino.lanzarote	Lanzarote
+591	destino.fuerteventura	Fuerteventura
+592	destino.la-palma	La Palma
+593	destino.el-hierro	El Hierro
+594	destino.la-gomera	La Gomera
+595	piloto.solo.cleared	cleared
+596	aproximacion.ils	ILS
+597	aproximacion.rnp	RNP
+598	aproximacion.approach	approach
+599	piloto.solo.runway	runway
+600	lado.left	left
+601	lado.right	right
+602	autoinfo.solo.traffic	traffic
+603	autoinfo.solo.alineando	lining up for departure runway
+604	autoinfo.solo.encola	downwind runway
+605	autoinfo.solo.base	base runway
+606	autoinfo.solo.final	final runway
+607	autoinfo.solo.libre	clear of runway
+608	arco.comandante.tipo	Señores pasajeros, miren por la ventanilla: los bomberos del aeropuerto nos saludan con un arco de agua. Es mi primer vuelo con este avión, y así se celebra.
+609	arco.comandante.ruta	Señores pasajeros, ese arco de agua es para nosotros: estrenamos ruta, y los bomberos del aeropuerto nos dan la bienvenida.
+610	arco.comandante.jubilacion	Señores pasajeros, este aterrizaje es de despedida: con él cumplo las horas de toda una carrera, y los bomberos me saludan con un arco de agua, como a quien se jubila. Gracias por volar conmigo.
+611	comandante.descenso.hacia.coronel-oviedo	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Coronel Oviedo.
+612	comandante.descenso.hacia.villarrica	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Villarrica.
+613	comandante.bienvenida.coronel-oviedo	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Coronel Oviedo.
+614	comandante.bienvenida.villarrica	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Villarrica.
+615	comandante.llegada.coronel-oviedo	Señores pasajeros, bienvenidos a Coronel Oviedo, la capital de Caaguazú. Gracias por volar con nosotros.
+616	comandante.llegada.coronel-oviedo~2	Bienvenidos a Coronel Oviedo. Acá se cruzan la ruta de Asunción a Ciudad del Este y la que baja al Guairá. Gracias por acompañarnos.
+617	comandante.llegada.coronel-oviedo~3	Señores pasajeros, Coronel Oviedo. Esta pista no tiene torre: se aterriza mirando y avisando por la radio. Gracias por venir.
+618	comandante.llegada.villarrica	Señores pasajeros, bienvenidos a Villarrica, la capital del Guairá. Gracias por volar con nosotros.
+619	comandante.llegada.villarrica~2	Bienvenidos a Villarrica. Al este se ve la cordillera del Ybytyruzú, y en ella el Tres Kandú, el cerro más alto del país. Gracias por acompañarnos.
+620	comandante.llegada.villarrica~3	Señores pasajeros, Villarrica. Aterrizamos en una pista de tierra: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.
+621	comandante.bienvenida.a.coronel-oviedo	Bienvenidos a bordo de este vuelo a Coronel Oviedo.
+622	comandante.bienvenida.a.villarrica	Bienvenidos a bordo de este vuelo a Villarrica.
+623	comandante.bienvenida.detalle.coronel-oviedo	Bienvenidos a bordo: hoy los llevamos a Coronel Oviedo, donde se cruzan los caminos del centro del país.
+624	comandante.bienvenida.detalle.villarrica	Bienvenidos a bordo: hoy los llevamos a Villarrica, al pie de la cordillera del Ybytyruzú.
+625	comandante.sigue.coronel-oviedo	Y para los que siguen viaje: este mismo avión sale después hacia Coronel Oviedo.
+626	comandante.sigue.villarrica	Y para los que siguen viaje: este mismo avión sale después hacia Villarrica.
+627	destino.coronel-oviedo	Coronel Oviedo
+628	destino.villarrica	Villarrica

@@ -164,8 +164,6 @@ Pedro Juan Caballero
 Mariscal Estigarribia
 Ayolas
 Pilar
-Coronel Oviedo
-Villarrica
 ascienda a dos mil pies
 ascienda a tres mil pies
 deviation right of route approved, advise clear of weather
@@ -217,3 +215,5 @@ cleared
 ILS
 RNP
 approach
+Coronel Oviedo
+Villarrica
