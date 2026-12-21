@@ -306,17 +306,24 @@ con avioneta.
   tocó a 235 y 247 m del umbral, en la zona de toma, a 0,0 m del eje y a 0,88 y
   0,95 m/s, y rodó y aparcó en el puesto de Villarrica.
 
-### Lo que queda abierto
+### La vuelta recalculada en Coronel Oviedo, por la 03
 
-- **Coronel Oviedo, aterrizando por la 03, la vuelta recalculada.** La única
-  calle sale de la pista en ángulo recto a 911 m del umbral, y la prueba de
-  rodaje para el avión a 881: treinta metros antes, cinco más de los que el
-  plan pide para tomar una salida (`HUECO_PARA_GIRAR`). Con el radio de giro
-  de la avioneta y del bimotor, el plan no la toma de frente: pasa la boca,
-  da un lazo sobre la pista y vuelve a ella; y recalculando desde dentro del
-  lazo, remonta 70 m, diez más de los que la prueba deja
-  (`rodar-por-el-asfalto.test.ts`, comprobación d). Es el plan y no el dato:
-  `HUECO_PARA_GIRAR` no cuenta el radio de giro de cada avión. No se toca aquí.
+La única calle sale de la pista en ángulo recto a 911 m del umbral, y la
+prueba de rodaje para el avión a 881, a ocho metros por segundo. Frenando
+como frena el plan (`FRENADA_PARA_SALIR`) hasta el paso de viraje, hacen
+falta unos cuarenta metros, así que esa boca no se toma por delante: el plan
+pasa, da media vuelta en la pista y vuelve a ella, que es lo de verdad. La
+prueba recalculaba la raya desde cada punto de esa vuelta **con los mismos
+ocho metros por segundo**, también al volver de la media vuelta, y a esa
+velocidad una media vuelta de seis metros de radio es una ge de lado: no se
+puede ir así. Con esa velocidad, volviendo hacia la boca tampoco se tomaba,
+y la raya daba otra media vuelta setenta metros más atrás
+(`rodar-por-el-asfalto.test.ts`, comprobación d). El juego no lo hacía:
+recalcula con la velocidad que lleva el avión.
+
+`PlanDeVuelo.recalcularDesde` admite ahora la velocidad del avión en ese
+punto, y la prueba, después de la media vuelta, recalcula a paso de viraje,
+que es lo más que se lleva saliendo de ella. Los veintidós campos, en verde.
 
 Y las teselas de las tres rutas nuevas, en `RUTAS_DE_PARAGUAY` y bajadas con
 `ortofoto-a-teselas.mjs --fuente s2`: 1.316 que faltaban (41 a z12, 313 a z13
