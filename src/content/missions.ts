@@ -1051,8 +1051,8 @@ export const CRUZAR_LA_CUMBRE: Mission = {
  * adelante a la izquierda.** Medido en el parche de relieve
  * (`data/terrain/parches/ybytyruzu.bin`, Copernicus a 30 m), lo que pasa de
  * cuatrocientos metros empieza a la latitud de Villarrica y sigue veinte
- * kilómetros al sur: un frente de norte a sur a once o doce kilómetros al
- * este de la recta, con la cresta oeste de 566 a 693 m y, detrás, al
+ * kilómetros al sur: un frente de norte a sur a unos quince kilómetros al
+ * este de Villarrica, con la cresta oeste de 566 a 693 m y, detrás, al
  * sudeste, el macizo del Tres Kandú, 829 m en el relieve. Así que al salir
  * la cresta se ve a 37° a la izquierda del morro —entre las diez y las once—,
  * a veintinueve kilómetros, y va girando hacia la izquierda: a los dieciséis
