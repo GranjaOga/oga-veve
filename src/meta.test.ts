@@ -15,7 +15,7 @@ import { describe, expect, it } from "vitest";
 import html from "../index.html?raw";
 import llms from "../public/llms.txt?raw";
 import robots from "../public/robots.txt?raw";
-import { CORREO, GRANJA } from "./ui/pie-de-los-creditos";
+import { CODIGO, CORREO, GRANJA } from "./ui/pie-de-los-creditos";
 
 /**
  * **Dónde vive: granjaoga.com/oga-veve/**, desde el 19 de septiembre de 2026.
@@ -107,9 +107,9 @@ describe("lo que le decimos a una máquina", () => {
 
   it("y la licencia del código, que es otra que la del juego", () => {
     // El código es Apache-2.0; el juego —arte, voces, marcas— no. Ver
-    // LICENSE-CONTENIDO.md. Sin repositorio mientras se muda.
+    // LICENSE-CONTENIDO.md. Y el repositorio, en la organización de la granja.
     expect(String(codigo["license"])).toContain("LICENSE-2.0");
-    expect(codigo["codeRepository"]).toBeUndefined();
+    expect(codigo["codeRepository"]).toBe(CODIGO);
     expect((codigo["targetProduct"] as { "@id": string })["@id"]).toBe(juego["@id"]);
   });
 
@@ -191,9 +191,9 @@ describe("el pie sin JavaScript", () => {
     expect(sinJs).toContain(`href="mailto:${CORREO}"`);
   });
 
-  it("y dice la licencia del código, sin enlace mientras el repositorio se muda", () => {
+  it("y dice la licencia del código, con su repositorio", () => {
     expect(sinJs).toContain("Código libre bajo Apache-2.0");
-    expect(sinJs).not.toContain("github.com");
+    expect(sinJs).toContain(`href="${CODIGO}"`);
   });
 
   /*
@@ -233,10 +233,11 @@ describe("llms.txt", () => {
     expect(llms).toContain("OurAirports");
   });
 
-  it("y quién lo publica, sin direcciones que ya no valen", () => {
+  it("y quién lo publica, con el repositorio de ahora y sin el de antes", () => {
     expect(llms).toContain("Granja Óga");
     expect(llms).toContain("hola@granjaoga.com");
-    expect(llms).not.toContain("github.com");
+    expect(llms).toContain(CODIGO);
+    expect(llms.match(/github\.com\/[^/\s]+/g) ?? []).toEqual(["github.com/GranjaOga"]);
   });
 });
 

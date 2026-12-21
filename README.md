@@ -17,8 +17,8 @@ Para desarrollar: `npm install && npm run dev`.
 > grabadas, un vuelo largo de Madrid a Asunción por capítulos y cuatro
 > peldaños de edad. Funciona **sin conexión** a partir de la segunda visita.
 >
-> Falta el multijugador, entre otras cosas. Lo que falta está en los issues
-> del repositorio.
+> Falta el multijugador, entre otras cosas. Lo que falta está en los
+> [issues](https://github.com/GranjaOga/oga-veve/issues).
 
 Producto de **[Granja Óga](https://granjaoga.com/)**, que lo publica con su
 marca. **Gratis, para quien quiera usarlo.** Las rutas son de

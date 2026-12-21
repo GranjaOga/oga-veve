@@ -8790,6 +8790,25 @@ button.motor__tecla::after {
   color: rgb(228 226 218 / 0.85);
 }
 
+.pie__enlace {
+  color: var(--ocre);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pie__enlace:focus-visible,
+.pie__enlace:active {
+  color: var(--terracota-tinta);
+  text-decoration: underline;
+}
+
+@media (hover: hover) {
+  .pie__enlace:hover {
+    color: var(--terracota-tinta);
+    text-decoration: underline;
+  }
+}
+
 .pie__marca {
   display: flex;
   align-items: center;

@@ -14,6 +14,7 @@
  */
 
 import { t } from "../i18n";
+import { CODIGO } from "./pie-de-los-creditos";
 import logotipo from "../assets/granja-oga.svg";
 
 /**
@@ -160,8 +161,8 @@ export function marca(): string {
 
 /**
  * El pie de las pantallas de antes de volar: quién lo hace —la marca, que ya
- * lleva a la web de la granja—, desde dónde y con qué licencia. El código va
- * sin enlace mientras el repositorio se muda y no tiene su dirección nueva.
+ * lleva a la web de la granja—, desde dónde y con qué licencia, que lleva al
+ * código.
  */
 export function pie(): string {
   return `
@@ -171,7 +172,7 @@ export function pie(): string {
       <span>Granja Óga</span>
     </a>
     <span class="pie__hecho">${t("pie.hecho")}</span>
-    <span class="pie__codigo">${t("pie.codigo")}</span>
+    <a class="pie__enlace" href="${CODIGO}" rel="noopener">${t("pie.codigo")}</a>
     <span class="pie__promesa">${t("pie.promesa")}</span>
   </footer>`;
 }

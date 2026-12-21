@@ -4185,7 +4185,7 @@ function medirElHangar() {
   const hangar = document.querySelector(".hangar");
   const caja = (el) => {
     // Los letreros, por su texto: la caja de un título va de lado a lado.
-    if (el.matches(".hangar__marca, .hangar__pregunta, .hangar__reposo, .pie__hecho, .pie__codigo, .pie__promesa, .ajuste__titulo")) {
+    if (el.matches(".hangar__marca, .hangar__pregunta, .hangar__reposo, .pie__hecho, .pie__promesa, .ajuste__titulo")) {
       const r = document.createRange();
       r.selectNodeContents(el);
       return r.getBoundingClientRect();
@@ -4195,7 +4195,7 @@ function medirElHangar() {
   const piezas = [
     ...hangar.querySelectorAll(
       ".marca, .hangar__marca, .hangar__pregunta, .hangar__reposo, .ficha, .ajuste__titulo, .idioma, .mundo, .pizarra-boton, " +
-        ".pie__marca, .pie__hecho, .pie__codigo, .pie__promesa, .paso, .hangar__despegar",
+        ".pie__marca, .pie__hecho, .pie__enlace, .pie__promesa, .paso, .hangar__despegar",
     ),
   ].filter((el) => {
     if (el.closest("[hidden]")) return false;

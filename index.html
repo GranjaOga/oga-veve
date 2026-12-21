@@ -219,8 +219,8 @@
       licencias: el juego —su arte, sus voces, sus marcas— no es Apache-2.0,
       ver LICENSE-CONTENIDO.md; el código sí. Los dos los hace y los publica
       Granja Óga, que es el tercer nodo: el mismo `@id` que da su web, para
-      que un buscador sepa que es la misma. Sin `codeRepository` mientras el
-      repositorio se muda y no tiene su dirección nueva. Pasado por el
+      que un buscador sepa que es la misma. El código vive en la organización
+      de la granja en GitHub. Pasado por el
       vocabulario de schema.org entero, tipo por tipo y propiedad por
       propiedad.
     -->
@@ -280,6 +280,7 @@
             "author": { "@id": "https://granjaoga.com/#organization" },
             "programmingLanguage": "TypeScript",
             "license": "https://www.apache.org/licenses/LICENSE-2.0",
+            "codeRepository": "https://github.com/GranjaOga/oga-veve",
             "targetProduct": { "@id": "https://granjaoga.com/oga-veve/#juego" }
           }
         ]
@@ -582,8 +583,8 @@
             JavaScript que los traiga; los de verdad están en
             src/ui/pie-de-los-creditos.ts y meta.test.ts mira que esto diga lo
             mismo. Sin puntos medios entre los datos: cada uno en su elemento
-            y el hueco lo pone el gap de la caja. El código, sin enlace
-            mientras el repositorio se muda y no tiene su dirección nueva.
+            y el hueco lo pone el gap de la caja. El código lleva a su
+            repositorio, en la organización de la granja.
           -->
           <footer
             style="margin-top:28px;padding-top:12px;border-top:1px solid rgba(228,226,218,.16);font-size:15px;color:#c9c5b6"
@@ -597,7 +598,9 @@
               >
             </p>
             <p style="margin:0;display:flex;flex-wrap:wrap;gap:4px 18px">
-              <span>Código libre bajo Apache-2.0</span>
+              <a href="https://github.com/GranjaOga/oga-veve" style="color:#f2b96e"
+                >Código libre bajo Apache-2.0</a
+              >
             </p>
           </footer>
         </div>
