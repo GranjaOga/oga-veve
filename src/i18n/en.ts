@@ -329,6 +329,29 @@ export const EN: Dictionary = {
   "mission.cruzar.tripulacion.meneo": "Turbulence in the lee, below the inversion. Moving away from the slope.",
   "mission.cruzar.tripulacion.salio": "Clear of the turbulence. Calm air.",
   "mission.cruzar.tripulacion.cierre": "On the ground at Tenerife South. Island crossing complete.",
+  "mission.yerba.name": "Yerba to market",
+  "mision.yerba.villarrica": "Land at Villarrica",
+  "mission.yerba.presenta":
+    "Today we're taking yerba from Coronel Oviedo to the market in Villarrica: fifty kilos, tied down in the back. It's close, and we fly looking outside. You'll see a long ridge ahead on the left: that's the Ybytyruzú. Villarrica is on the plain, before the ridge.",
+  "mission.yerba.presenta.corta": "To Villarrica",
+  "mission.yerba.adelante":
+    "See that long ridge, ahead on the left? That's the Ybytyruzú, the highest in the country. Keep it there, ahead on the left, and you're on your way to Villarrica.",
+  "mission.yerba.adelante.corta": "The ridge",
+  "mission.yerba.izquierda":
+    "Now the ridge is right off your left: we're nearly there. Look ahead for the dirt strip, just before the town.",
+  "mission.yerba.izquierda.corta": "Nearly there!",
+  "mission.yerba.delante":
+    "The ridge is straight ahead now: we drifted towards it. Villarrica is to your right. Turn gently until the ridge is ahead on your left again.",
+  "mission.yerba.delante.corta": "To the right",
+  "mission.yerba.cierre":
+    "We made it to Villarrica with the yerba! You flew looking outside, with the ridge for company. That's how you fly between towns: by recognising what you see.",
+  "mission.yerba.cierre.corta": "We made it!",
+  "mission.yerba.tripulacion.presenta":
+    "Yerba cargo to Villarrica, fifty kilos in the baggage area. Visual navigation, with the Ybytyruzú as reference.",
+  "mission.yerba.tripulacion.adelante": "Ybytyruzú at eleven o'clock. Heading for Villarrica.",
+  "mission.yerba.tripulacion.izquierda": "Ybytyruzú at nine o'clock. Villarrica ahead.",
+  "mission.yerba.tripulacion.delante": "Ybytyruzú dead ahead. Villarrica to the right, correcting.",
+  "mission.yerba.tripulacion.cierre": "On the ground at Villarrica. Yerba cargo delivered.",
 
   "mission.gigantes.name": "Water giants",
   "mision.gigantes.itaipu": "Photo of Itaipú, from the river",

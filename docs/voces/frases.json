@@ -28159,5 +28159,145 @@
     "idioma": "en",
     "texto": "Villarrica",
     "para": "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"
+  },
+  {
+    "id": "mission.yerba.presenta",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "Hoy llevamos yerba de Coronel Oviedo al mercado de Villarrica: cincuenta kilos, bien amarrados atrás. Es cerquita y se va mirando afuera. Vas a ver una sierra larga adelante, a la izquierda: es el Ybytyruzú. Villarrica está en el llano, antes de la sierra.",
+    "para": "misión La yerba al mercado, la instructora: al empezar en Coronel Oviedo: la yerba al mercado de Villarrica, mirando afuera; la sierra adelante a la izquierda",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    }
+  },
+  {
+    "id": "mission.yerba.tripulacion.presenta",
+    "voz": "tierra",
+    "idioma": "es-PY",
+    "texto": "Carga de yerba a Villarrica, cincuenta kilos en la bodega. Navegación visual, con el Ybytyruzú de referencia.",
+    "para": "misión La yerba al mercado, la voz de tierra, en el peldaño de cabina: al empezar en Coronel Oviedo: la yerba al mercado de Villarrica, mirando afuera; la sierra adelante a la izquierda",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.85
+    }
+  },
+  {
+    "id": "mission.yerba.adelante",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "¿Ves esa sierra larga, adelante a la izquierda? Es el Ybytyruzú, la más alta del país. Llevala ahí, adelante a la izquierda, y vas bien para Villarrica.",
+    "para": "misión La yerba al mercado, la instructora: volando, con la sierra adelante a la izquierda y Villarrica delante: qué es esa sierra y dónde llevarla",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    }
+  },
+  {
+    "id": "mission.yerba.tripulacion.adelante",
+    "voz": "tierra",
+    "idioma": "es-PY",
+    "texto": "Ybytyruzú a las once. Rumbo a Villarrica.",
+    "para": "misión La yerba al mercado, la voz de tierra, en el peldaño de cabina: volando, con la sierra adelante a la izquierda y Villarrica delante: qué es esa sierra y dónde llevarla",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.85
+    }
+  },
+  {
+    "id": "mission.yerba.izquierda",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "Ahora la sierra quedó justo a tu izquierda: ya estamos llegando. Buscá adelante la pista de tierra, justo antes del pueblo.",
+    "para": "misión La yerba al mercado, la instructora: volando, con la sierra ya a la izquierda: se está llegando, buscar la pista antes del pueblo",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.8
+    }
+  },
+  {
+    "id": "mission.yerba.tripulacion.izquierda",
+    "voz": "tierra",
+    "idioma": "es-PY",
+    "texto": "Ybytyruzú a las nueve. Villarrica adelante.",
+    "para": "misión La yerba al mercado, la voz de tierra, en el peldaño de cabina: volando, con la sierra ya a la izquierda: se está llegando, buscar la pista antes del pueblo",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.85
+    }
+  },
+  {
+    "id": "mission.yerba.delante",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "La sierra quedó justo adelante: nos fuimos para su lado. Villarrica está a tu derecha. Girá despacito hasta tener la sierra otra vez adelante a la izquierda.",
+    "para": "misión La yerba al mercado, la instructora: volando, con la sierra justo delante y Villarrica a la derecha: cómo se vuelve, con calma",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.8
+    }
+  },
+  {
+    "id": "mission.yerba.tripulacion.delante",
+    "voz": "tierra",
+    "idioma": "es-PY",
+    "texto": "Ybytyruzú al frente. Villarrica a la derecha, corregimos.",
+    "para": "misión La yerba al mercado, la voz de tierra, en el peldaño de cabina: volando, con la sierra justo delante y Villarrica a la derecha: cómo se vuelve, con calma",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.85
+    }
+  },
+  {
+    "id": "mission.yerba.cierre",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "¡Llegamos a Villarrica con la yerba! Viniste mirando afuera, con la sierra de compañera. Así se vuela entre pueblos: reconociendo lo que se ve.",
+    "para": "misión La yerba al mercado, la instructora: en Villarrica: la yerba llegó, se vino mirando afuera con la sierra de compañera",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.9
+    }
+  },
+  {
+    "id": "mission.yerba.tripulacion.cierre",
+    "voz": "tierra",
+    "idioma": "es-PY",
+    "texto": "En Villarrica. Carga de yerba entregada.",
+    "para": "misión La yerba al mercado, la voz de tierra, en el peldaño de cabina: en Villarrica: la yerba llegó, se vino mirando afuera con la sierra de compañera",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "use_speaker_boost": true,
+      "speed": 0.85
+    }
   }
 ]

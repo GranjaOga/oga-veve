@@ -1336,6 +1336,7 @@ import {
 } from "./flight/estima";
 import { EstimaDeLaMision, type SucesoDeLaEstimaDeLaMision } from "./missions/a-estima";
 import { CruceDeLaCumbre, type SucesoDeLaCumbre } from "./missions/cruzar";
+import { PilotajeDeLaSierra, type SucesoDelPilotaje } from "./missions/pilotaje";
 import { Brujula } from "./flight/brujula";
 import {
   ALTURA_DE_LA_BRUJULA,
@@ -4665,12 +4666,33 @@ export class Game {
      */
     if (this.practica?.ejercicio.id === "regreso-pesado")
       return { pasajeros: cargaDelRegreso(this.aircraft).pasajeros, llenos: false };
-    const hoja = this.hojaDeEsteAvion();
+    const hoja = this.conLaBodegaDeLaMision(this.hojaDeEsteAvion());
     if (this.practica?.averia.que !== "carga") return hoja;
     const t = centradoDeSuTipo(this.aircraft);
     if (!t) return hoja;
     const base: Hoja = hoja ?? { pasajeros: pasajerosDeSuFicha(this.aircraft), llenos: false };
     return { ...base, reparto: repartoDelEjercicio(t, repartoQueVale(t, base.pasajeros, base.reparto)) };
+  }
+
+  /**
+   * **Y con lo que la misión lleva en la bodega**, amarrado: la yerba de
+   * Villarrica. Va en la primera bodega del avión que tiene hoja de centrado,
+   * como pone sus maletas el ejercicio de la carga suelta, y solo si la hoja
+   * no lleva ya nada en las bodegas: lo que se cargó a mano en el hangar
+   * manda. Sin hoja de centrado no hay bodega donde ponerla. Ver
+   * `Mission.bodega`.
+   */
+  private conLaBodegaDeLaMision(hoja: Hoja | null): Hoja | null {
+    const kg = this.missions.active?.bodega;
+    const t = centradoDeSuTipo(this.aircraft);
+    if (!kg || !t || !t.bodegas.length) return hoja;
+    const base: Hoja = hoja ?? { pasajeros: pasajerosDeSuFicha(this.aircraft), llenos: false };
+    const r = repartoQueVale(t, base.pasajeros, base.reparto);
+    if ((r.bodegas ?? []).some((b) => b > 0)) return base;
+    return {
+      ...base,
+      reparto: { filas: r.filas, bodegas: t.bodegas.map((_, i) => (i === 0 ? kg : 0)), amarradas: t.bodegas.map(() => true) },
+    };
   }
 
   /**
@@ -6410,6 +6432,11 @@ export class Game {
    * aire. Ver `llevarElCruceDeLaMision`.
    */
   private cruceDeLaMision: CruceDeLaCumbre | null = null;
+  /**
+   * **Lo que se ve de la sierra en una misión de navegar mirando afuera**.
+   * Ver `llevarElPilotajeDeLaMision`.
+   */
+  private pilotajeDeLaMision: PilotajeDeLaSierra | null = null;
   /** Si la estima de la misión tiene el GPS escondido: lo que se apagó, se devuelve. */
   private gpsDeLaMisionApagado = false;
   /**
@@ -12055,6 +12082,7 @@ export class Game {
     this.ponerLaNiebla();
     this.empezarLaEstimaDeLaMision();
     this.cruceDeLaMision = null;
+    this.pilotajeDeLaMision = null;
     this.ponerALaGente();
     this.hud.setMissionProgress(this.missions.progress);
     this.contarLaMision();
@@ -17210,6 +17238,7 @@ export class Game {
       this.ponerLaNiebla();
       this.empezarLaEstimaDeLaMision();
       this.cruceDeLaMision = null;
+      this.pilotajeDeLaMision = null;
       this.hud.setMissionProgress(this.missions.progress);
       this.contarLaMision();
       this.updateMissionMarker();
@@ -48840,6 +48869,7 @@ export class Game {
       this.ponerLaNiebla();
       this.empezarLaEstimaDeLaMision();
       this.cruceDeLaMision = null;
+      this.pilotajeDeLaMision = null;
       this.ponerALaGente();
       this.hud.setMissionProgress(null);
       this.hud.flash(t("mission.none"), 3);
@@ -48850,6 +48880,7 @@ export class Game {
       this.ponerLaNiebla();
       this.empezarLaEstimaDeLaMision();
       this.cruceDeLaMision = null;
+      this.pilotajeDeLaMision = null;
       this.ponerALaGente();
       this.hud.setMissionProgress(this.missions.progress);
       this.hud.flash(t("mission.started", { name: t(mission.nameKey) }), 4);
@@ -48891,6 +48922,7 @@ export class Game {
     this.llevarLaCarga(dt);
     this.llevarLaEstimaDeLaMision(dt);
     this.llevarElCruceDeLaMision(dt);
+    this.llevarElPilotajeDeLaMision(dt);
     // El que había antes de mirar: si era un mirador y se cumple, es la foto.
     const antes = this.missions.current;
     const event = this.missions.update(this.flight.state, {
@@ -49225,6 +49257,45 @@ export class Game {
     if (suceso.que === "cruce" && suceso.camino !== "bajo") this.decirDeLaMision(suceso.camino === "arriba" ? c.arriba : c.lado);
     if (suceso.que === "meneo") this.decirDeLaMision(c.meneo);
     if (suceso.que === "salio") this.decirDeLaMision(c.salio);
+  }
+
+  /**
+   * **Un paso de navegar mirando afuera**: dónde queda la sierra desde el
+   * morro, y el destino. Ver `missions/pilotaje.ts`.
+   */
+  private llevarElPilotajeDeLaMision(dt: number): void {
+    const mision = this.missions.active;
+    const p = mision?.pilotaje;
+    if (!mision || !p) return;
+    if (!this.pilotajeDeLaMision) {
+      const campo = mision.destino ? this.campoPorId(mision.destino) : null;
+      if (!campo) return;
+      this.pilotajeDeLaMision = new PilotajeDeLaSierra(p.sierra, { x: campo.x, z: campo.z });
+    }
+    const s = this.flight.state;
+    const sucesos = this.pilotajeDeLaMision.paso(
+      { x: s.position.x, z: s.position.z, rumbo: s.heading, enElAire: !s.onGround && s.heightAboveGround > 15 },
+      dt,
+      this.missions.finished,
+    );
+    for (const suceso of sucesos) this.atenderALaSierra(suceso);
+  }
+
+  private atenderALaSierra(suceso: SucesoDelPilotaje): void {
+    if (import.meta.env.DEV)
+      this.loDeLaMision.push({
+        que: `sierra:${suceso.que}:${Math.round(suceso.distancia)}:${Math.round(suceso.marcacion)}:${Math.round(suceso.destino)}`,
+        quien: "sierra",
+        cuando: Math.round(this.relojDelJuego * 10) / 10,
+      });
+    const p = this.missions.active?.pilotaje;
+    if (p) this.decirDeLaMision(p[suceso.que]);
+  }
+
+  /** Lo que se vio de la sierra, para el banco: cada cuadro dicho, con su distancia y sus marcaciones. */
+  get pilotajeParaBanco(): readonly SucesoDelPilotaje[] | null {
+    const p = this.pilotajeDeLaMision;
+    return p ? [...p.vistos] : null;
   }
 
   /** Lo del cruce de la cumbre, para el banco: los caminos, lo más que sacudió y si se explicó el meneo. */

@@ -2866,6 +2866,8 @@ export function abrirLaVentanaDePruebas(juego: Game): void {
     mision: () => juego.misionParaBanco,
     /** El cruce de la cumbre: los caminos por los que se cruzó la raya, lo más que sacudió y si se explicó el meneo. */
     cruce: () => juego.cruceParaBanco,
+    /** Lo que se vio de la sierra en «La yerba al mercado»: cada cuadro dicho, con su distancia y sus marcaciones. */
+    pilotaje: () => juego.pilotajeParaBanco,
     /** Lo que sacuden aquí el salto de la capa de abajo y el rotor, σ_w en m/s. */
     sacudeLaLadera: () => ({ salto: juego.saltoAhora, rotor: juego.rotorAhora }),
     /**

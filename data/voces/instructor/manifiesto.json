@@ -2027,6 +2027,26 @@
       "ms": 1057,
       "h": "8cba38644b"
     },
+    "mission.yerba.adelante": {
+      "ms": 9707,
+      "h": "f71cf05468"
+    },
+    "mission.yerba.cierre": {
+      "ms": 8007,
+      "h": "3daa6efd1d"
+    },
+    "mission.yerba.delante": {
+      "ms": 10307,
+      "h": "f71e7dd91c"
+    },
+    "mission.yerba.izquierda": {
+      "ms": 7407,
+      "h": "d59fa806ed"
+    },
+    "mission.yerba.presenta": {
+      "ms": 16907,
+      "h": "efedd22c7b"
+    },
     "motivo.alto": {
       "ms": 801,
       "h": "e9e432493d"
@@ -8044,6 +8064,21 @@
     ],
     "destino.villarrica": [
       "destino.villarrica"
+    ],
+    "mission.yerba.presenta": [
+      "mission.yerba.presenta"
+    ],
+    "mission.yerba.adelante": [
+      "mission.yerba.adelante"
+    ],
+    "mission.yerba.izquierda": [
+      "mission.yerba.izquierda"
+    ],
+    "mission.yerba.delante": [
+      "mission.yerba.delante"
+    ],
+    "mission.yerba.cierre": [
+      "mission.yerba.cierre"
     ]
   }
 }

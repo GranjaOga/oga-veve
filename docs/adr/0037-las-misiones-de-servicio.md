@@ -3,7 +3,8 @@
 Fecha: 2026-12-19
 Estado: aceptado · recoge las decisiones de H278 y H279, que solo estaban en
 el código, y añade la enmienda H291, el traslado con reloj, la H317, «El
-Chaco a estima», y la H320, «Cruzar la cumbre»
+Chaco a estima», la H320, «Cruzar la cumbre», y la H323, «La yerba al
+mercado»
 
 ## Contexto
 
@@ -713,3 +714,285 @@ bote de 0,3 s, 307 m pasado el umbral.
 - **El JAZ 20** con este día: diecisiete nudos de través en Los Rodeos pasan
   de sus quince demostrados.
 
+## Enmienda H323 (21-12-2026): «La yerba al mercado»
+
+La segunda del issue #29: «Coronel Oviedo a Villarrica, con el Ybytyruzú de
+pared a la izquierda». Los dos campos entraron con la H321 del ADR 0010, con
+el parche de relieve de la cordillera. Es `LA_YERBA_AL_MERCADO` en
+`content/missions.ts`, con la lógica en `missions/pilotaje.ts`, y se cumple
+como las demás de servicio: aterrizando.
+
+### Lo que se enseña: navegar mirando afuera
+
+Veinticinco kilómetros entre dos campos de interior, sin radioayudas ni
+torre en ninguno de los dos. Lo que hace un piloto de verdad en un tramo así
+es lo que el *Pilot's Handbook of Aeronautical Knowledge* llama *pilotage*:
+«navigation by reference to landmarks or checkpoints» (FAA-H-8083-25C,
+cap. 16, «Navigation», apartado «Pilotage»). Las referencias buenas son las
+que se ven de lejos y no se confunden —una sierra, una carretera, un pueblo—,
+y lo que se lee de ellas es **dónde quedan respecto del morro**, que en la
+cabina se dice con el reloj: «a las once», «a las nueve». Una referencia que
+corre a lo largo del camino, como esta sierra, sirve para el tramo entero:
+mientras siga donde tiene que estar, se va bien; si se corre hacia el
+morro, uno se está yendo hacia ella.
+
+### La ruta y la sierra, medidas
+
+Medido sobre los datos del juego: los orígenes de los dos campos con
+`dondeCae`, el relieve fino del parche (`data/terrain/parches/ybytyruzu.bin`,
+Copernicus a 30 m) y las vías de OpenStreetMap de `data/cities/`.
+
+- **La recta**: 25,2 km al 189° verdadero, de 152 m a 140; Villarrica, el
+  centro de su pista, en (−3.887; 24.908) del mundo de Coronel Oviedo.
+- **La sierra**: lo que pasa de cuatrocientos metros empieza a la latitud de
+  Villarrica y sigue veinte kilómetros al sur. Su cara oeste es un frente de
+  norte a sur a unos quince kilómetros al este de Villarrica; su cresta oeste,
+  de 566 a 693 m; y detrás, al sudeste, el macizo del **Tres Kandú, 829 m**
+  en el relieve (842 en la ficha de Wikipedia; ADR 0010, H321). Entre la
+  recta y la sierra, nada de cuatrocientos metros en los diez kilómetros del
+  lado este: llano.
+- **La carretera**: la ruta de Coronel Oviedo a Villarrica, una troncal en
+  OpenStreetMap, corre al oeste de la recta, a cinco kilómetros al salir y a
+  cuatro y medio a mitad; entra en Villarrica por el nornoroeste.
+
+Y lo que sale, que **no es lo que decía el issue**: por la recta, la sierra
+no va de pared a la izquierda. **Va adelante a la izquierda**, y se va
+corriendo hacia el costado mientras se avanza. La cresta más cercana, desde
+el morro, con el avión en la recta:
+
+| Por la recta | La cresta, desde el morro | A cuánto | El cuadro de la misión |
+| --- | --- | --- | --- |
+| al salir de Coronel Oviedo | 37° a la izquierda | 29,3 km | adelante a la izquierda |
+| km 5 | 43° | 25,5 km | adelante a la izquierda |
+| km 10 | 52° | 22,1 km | adelante a la izquierda |
+| km 15 | 64° | 19,5 km | adelante a la izquierda |
+| km 16 | 67° | 19,1 km | a la izquierda |
+| km 20 | 75° | 17,8 km | a la izquierda |
+| sobre Villarrica | 77° | 16,6 km | (a cinco kilómetros del campo ya no se dice nada: se busca la pista) |
+
+Así que la pared a la izquierda llega **al llegar**, no por el camino: la
+sierra empieza donde acaba la ruta. Se resuelve con lo que hay, sin mover la
+sierra: la misión enseña a leer la sierra donde se ve —a las once al salir,
+a las nueve al llegar—, que es lo que hace un piloto con una referencia que
+no va pegada al camino. Y lo que se ve **por encima del horizonte** es poco:
+desde mil quinientos pies sobre el campo, con la caída del horizonte y la de
+la curvatura, la cresta asoma medio grado al salir y, al llegar, de medio
+grado en la punta norte a casi uno en el Tres Kandú, a lo largo de unos
+cuarenta grados del lado izquierdo. Una línea larga y baja, no una pared.
+
+### El día: un mediodía de diciembre en el Guairá
+
+`DICIEMBRE_EN_EL_GUAIRA`, `METAR SGOV 211500Z 03008KT 9999 SCT035 32/21
+Q1010`, que la misión trae (`Mission.dia`) como «Cruzar la cumbre». La DINAC
+da para Villarrica, en diciembre, 33 °C de máxima media, 22 de mínima y un
+68,6 % de humedad (es.wikipedia, «Villarrica (Paraguay)», tabla del clima,
+con fuente «Dirección Nacional de Aeronáutica Civil 2017»). Al mediodía, 32
+con el rocío a 21; nubes de buen tiempo a tres mil quinientos pies; y el
+viento del nordeste de casi todo el año, del 030 a ocho nudos, el de los dos
+escenarios (`vientoDominante`). Ni Coronel Oviedo ni Villarrica dan partes:
+esto es un día normal escrito en el formato de uno, con el indicador del
+campo de salida, que es donde se lee.
+
+### La yerba, y lo que pesa
+
+**Cien paquetes de medio kilo, cincuenta kilos**, amarrados en la bodega 1
+del 172, que admite 120 lb, 54 kg (POH del 172R, p. 2-7; ver `centrado.ts`).
+Es `Mission.bodega`, y el juego la pone **como pone sus maletas el ejercicio
+de la carga suelta**: en la primera bodega de la hoja del avión que tiene
+hoja de centrado, amarrada, y solo si la hoja no lleva ya nada en las
+bodegas (`conLaBodegaDeLaMision` en `game.ts`). Pesa y corre el centro como
+cualquier bulto de esa bodega, con la cuenta de siempre. Las otras misiones
+llevan una radio o una nevera, que son carga frágil y no se pesan; la yerba
+es lo contrario: pesa y no se rompe. No es carga frágil, y nada se dibuja
+roto.
+
+Lo que sale, con la gente de su ficha —quien pilota y una persona al lado— y
+el combustible del plan (32,6 kg: el tramo, la vuelta a Coronel Oviedo de
+alternativo, la maniobra y la reserva):
+
+| | Sin la yerba | Con la yerba |
+| --- | --- | --- |
+| Sin combustible | 911 kg | 961 kg (la ficha dice 964) |
+| Al soltar frenos | 944 kg (2.080 lb) | 994 kg (2.191 lb), de 2.450 que admite |
+| El centro | estación 39,2 | estación 42,0, dentro de 37,4–47,3 |
+
+Con la yerba, el 172 pesa casi lo que su ficha, que ya contaba unos kilos
+más que la gente: lo que se vuela no cambia de carácter, se corre un poco el
+centro hacia la cola, como con cualquier bulto atrás.
+
+### Lo que hace la misión, y lo que no
+
+- **En tierra**, la presentación con su tarjeta (`yerba-camino`), en los
+  cuatro peldaños: el camino como se vuela, con el morro hacia arriba —el
+  campo de salida abajo, el de llegada arriba, la raya del camino con la
+  avioneta— y la sierra a la izquierda, más alta hacia delante. Con el morro
+  arriba, la izquierda del dibujo es la de quien vuela.
+- **En vuelo, tres cuadros**, por lo que se ve y no por una regla
+  (`cuadroDe`): la marcación de la cresta más cercana desde el morro y la del
+  destino.
+  - **Adelante a la izquierda**: la sierra entre 20° y 65° a la izquierda, a
+    menos de 30 km, y Villarrica delante (±40°). Es el camino bueno visto
+    desde la cabina; se dice qué es esa sierra y dónde llevarla.
+  - **A la izquierda**: la sierra entre 65° y 115°, Villarrica todavía por
+    delante (±60°). Es lo que se ve al llegar; se dice que se está llegando y
+    que se busque la pista de tierra, antes del pueblo.
+  - **Delante**: la sierra a menos de 15° del morro y a menos de 12 km, y
+    Villarrica a la derecha, a más de 40°. Es irse hacia la sierra, y se
+    cuenta cómo se vuelve, con calma: girar despacito hasta tenerla otra vez
+    adelante a la izquierda. Nada castiga.
+  - Cada cuadro tiene que durar tres segundos **con el morro quieto**, a
+    menos de un grado por segundo de giro: un viraje normal gira tres y barre
+    los treinta grados de «delante» en diez segundos, y pasar la sierra por
+    delante al virar no es irse hacia ella. Cada uno se dice una vez por
+    vuelo, y a menos de cinco kilómetros de Villarrica ya no se dice nada.
+- **Se cumple aterrizando en Villarrica**, en el círculo de 600 m que abarca
+  los 969 de pista, también tras una frustrada: la pista es de tierra y
+  corta, y una frustrada se felicita como en todas (`vuelo.frustrada`). Sin
+  `gentle`.
+
+| Peldaño | Se ve | Se oye |
+| --- | --- | --- |
+| Guyrami | La tarjeta del camino al empezar; en vuelo, el monte a la izquierda (`hito-montana-izquierda`) o el pueblo a la derecha (`hito-ciudad-derecha`), y la pista al llegar. Solo dibujo. | La instructora: la presentación, cada cuadro una vez y el cierre. |
+| Tukã | Lo mismo, con una palabra: «A Villarrica», «La sierra», «¡Llegando!», «A la derecha», «¡Llegamos!». | Igual. |
+| Taguato | Lo mismo con la frase entera en la tarjeta. | Igual. |
+| Taguato Ruvicha | Lo mismo; lo de la voz de tierra, escrito en la tira de la radio. | La voz de tierra paraguaya, con el reloj de cabina: «Ybytyruzú a las once. Rumbo a Villarrica.» |
+
+### Los aviones
+
+A Villarrica van la avioneta y el biplano (`cabe.ts`, H321). El biplano es
+el fumigador: una plaza y la tolva para el producto, sin sitio para bultos y
+sin hoja de carga en la que ponerlos. **Queda el JAZ 20**, que es el avión
+que llevaría la yerba (`Mission.aeronaves`).
+
+### Las frases
+
+Diez, grabadas y al final del guion sin renumerar (`DE_LA_YERBA` en
+`scripts/frases-para-grabar.mjs`, detrás de los campos que entraron después,
+que ya tenían su número; y la misión fuera del bucle general de las de
+misión, como las demás de servicio): cinco de la instructora —la
+presentación, los tres cuadros y el cierre— y cinco de la voz de tierra para
+el peldaño de cabina. En castellano paraguayo y en inglés; el guaraní, como
+las demás. Las de la instructora, de 15,1 a 17,9 caracteres por segundo, y
+las de tierra, de 13,2 a 15,3. Con la velocidad de las otras de servicio
+(0,9), el cuadro de «a la izquierda» y el de «delante» salían a 18,3 y 18,7,
+por encima de los 18 de la instructora: se apartaron y se regrabaron más
+despacio (0,8), con los mismos ajustes de la voz, y quedaron a 16,6 y 15,2.
+La voz de tierra, a 0,85, cayó dentro a la primera. Ninguna nombra lo que no
+se ve (`lo-que-se-nombra.test.ts`): la sierra, el pueblo y la pista están
+fuera, en el paisaje.
+
+### Lo que se prueba sin navegador
+
+`content/la-yerba-al-mercado.test.ts`:
+
+- la misión está en la lista y se ofrece en Coronel Oviedo al JAZ 20, y no al
+  biplano ni sin avión, aunque los dos quepan en las dos pistas; acaba
+  aterrizando en Villarrica, que se monta con el vuelo, y el círculo abarca
+  los dos umbrales; la recta, 25,2 km al 189°;
+- la cresta, sobre el relieve del parche, de más de 560 m, con el Tres Kandú
+  lo más alto, y llano entre la recta y la sierra;
+- **por la recta, la sierra adelante a la izquierda al salir —de 20° a 65°, a
+  más de 25 km— y a la izquierda al final, a menos de 20**, nunca delante, y
+  girando siempre hacia la izquierda;
+- el día, del 030 a 8 kt y 32 °C, el viento de los dos escenarios;
+- la yerba en la bodega 1, bajo su rótulo; el 172 con ella pesa sin
+  combustible casi su ficha, sale por debajo de su peso máximo y con el
+  centro dentro;
+- **volada con un piloto de cinemática**: por la recta, «adelante» y
+  «a la izquierda», y nada más; yéndose a la punta norte de la sierra,
+  «delante», y volviendo hacia Villarrica, «a la izquierda»; un viraje que
+  barre la sierra por delante no dice «delante»; en tierra, nada; cada
+  cuadro una vez; cumplida, nada;
+- las frases, en castellano paraguayo y en inglés, con su dibujo.
+
+Fallan sin el cambio: no encuentran `missions/pilotaje`. Y lo que mira todas
+las misiones, todas las frases y todos los dibujos, en verde: 41 ficheros y
+934 pruebas, entre ellas `audio/por-grabar.test.ts`, `flight/puntos-ciegos.test.ts`,
+`flight/lo-que-se-nombra.test.ts`, `ui/dibujos.test.ts`, las de `content/`,
+`missions/` e `i18n/`, la hoja de carga y el centrado, y las de los dos campos.
+
+### Lo medido en el juego
+
+`scripts/ver-la-yerba-al-mercado.mjs`, en el puerto 5696, con la Intel por
+ANGLE (`OGA_GPU=1`), el JAZ 20 en Taguató, la misión puesta y el reloj por
+cuatro: las frases duran lo que duran. El banco mira en tierra la tarjeta y
+lo que pesa el 172; coloca el avión encima de Coronel Oviedo a mil
+quinientos pies sobre el campo (603 m), con el morro en la recta y el
+automático, y lo deja volar hasta cinco kilómetros de Villarrica, apuntando
+kilómetro a kilómetro dónde ve la sierra desde el morro; después lo posa en
+la pista de Villarrica, parado.
+
+**Por la recta, 9 de 9**, sin errores en la página:
+
+- En tierra, la tarjeta del camino (`yerba-camino`) con la presentación de la
+  instructora, y el avión con la yerba: **961,0 kg sin combustible**, 994 al
+  soltar frenos con sus 33 kg del plan, y el centro 7,1 cm más atrás que el
+  de su ficha.
+- El día llega: el viento del 030 a ocho nudos, con el morro en el rumbo de
+  la recta, aparta el avión hacia el oeste —el automático lleva el rumbo, no
+  la derrota—: medio kilómetro en veinte, 0,50 km como mucho.
+- La sierra, desde el morro, como en la cuenta de Node: a 29,2 km y 37° al
+  salir; a 22,3 km y 53° en el km 10; a 19,8 km y 65° en el km 15; a
+  18,3 km y 75° en el km 20.
+- **Los cuadros**: «adelante» al salir (29,2 km, −37°, Villarrica a 0°) y «a
+  la izquierda» en el km 15,4 (19,7 km, −66°, Villarrica a −3°), y nada más;
+  los dos los dijo la instructora.
+- Posado en Villarrica, la misión se cumple y la instructora dice el cierre.
+
+**Yéndose a la sierra, 8 de 8**, en Guyrami (`OGA_DESVIO=1`): ocho
+kilómetros por la recta y de ahí derecho a la punta norte de la sierra
+hasta nueve kilómetros de ella, y luego a Villarrica.
+
+- «Adelante» al salir, como por la recta. Al girar hacia la sierra (km 8 a
+  9) no se dijo nada: el morro se movía. Con el morro quieto en ella,
+  **«delante» a 11,9 km de la sierra**, justo por el morro, con Villarrica a
+  91° a la derecha y el avión a casi nueve kilómetros de la recta. Y girando
+  hacia Villarrica, **«a la izquierda»**, con la sierra a 7,8 km y 111° y
+  Villarrica a 14°. Lo dijo todo la instructora, y la misión se cerró al
+  posarse.
+- En Guyrami, la tarjeta de la presentación, solo el dibujo.
+
+**Lo que se ve desde la cabina** (capturas de la vista de cabina, con la
+Intel): al salir, a la izquierda del montante, una línea larga, baja y azulada
+con cuatro o cinco lomas sobre el horizonte, desvaída por la calima: es la
+sierra a 29 km, y se distingue. Delante, el llano verde y rojizo con sus
+caminos de tierra. Y en el km 15,4, al decirse «a la izquierda», girando la
+cabeza a la izquierda desde la cabina: la sierra entera de lado a lado del
+horizonte, larga y baja detrás del llano y del monte del arroyo, con el
+montante del ala a la izquierda.
+
+**Por la recta en el peldaño de cabina, 9 de 9**, en Taguató Ruvicha: los
+mismos dos cuadros, en el mismo sitio (29,2 km y −37°; 19,6 km y −66°), y
+todo lo dijo la voz de tierra, escrito en la tira de la radio: «Ybytyruzú a
+las nueve. Villarrica adelante.» La tarjeta de la presentación, en tierra,
+con su dibujo y la tira de la radio con la frase.
+
+Y **`verificar-voces`, 130 de 130**: el pack y su manifiesto dicen lo mismo,
+con las diez piezas nuevas en disco y en el manifiesto de cada voz.
+
+Y **el vuelo entero, aterrizando de verdad**:
+`OGA_MISION=la-yerba-al-mercado node scripts/verificar-vuelo-entero.mjs
+coronel-oviedo guyrami 3 jaz-20 villarrica`, en el mismo puerto y con la
+misma orden de la tarjeta gráfica (el banco no escribe cuál le tocó), con el
+día de la misión. El banco arranca, rueda, despega de la 03 y pasa a la final
+de Villarrica, así que el camino no lo vuela y los cuadros de la sierra no
+salen: los mide el banco de arriba. **77 de 77** comprobaciones y seis sin
+medir —las de siempre en un vuelo sin historia ni torre, y las dos de la
+aguja, que con una misión lleva a su objetivo—. La primera final quedó
+larga para 969 m y el piloto del banco **se fue al aire**, felicitado
+(`vuelo.frustrada`, y el galón de la frustrada); en la segunda tocó a 258 m
+del umbral, en la zona de toma, a 0,0 m del eje y a 1,01 m/s, pesando 0,99 t
+con la yerba. La misión, **cumplida, 2 de 2**, con la presentación y el
+cierre de la instructora.
+
+
+### Lo que no hace
+
+- **La sierra de pared a la izquierda por el camino**, porque no lo está: la
+  misión la enseña donde se ve.
+- **La carretera** no tiene frase: corre a cinco kilómetros a la derecha de
+  la recta y se ve en la foto, pero la referencia que enseña la misión es la
+  sierra, que se reconoce desde el despegue.
+- **El hangar no enseña la yerba** en la hoja de carga: se pone en vuelo,
+  como las maletas del ejercicio de la carga suelta. Pesa en el vuelo y en
+  las cuentas que lo preguntan (`avionConPeso`), no en la barra del hangar.

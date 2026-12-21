@@ -99,6 +99,26 @@
       "ms": 3107,
       "h": "c68cf48847"
     },
+    "mission.yerba.tripulacion.adelante": {
+      "ms": 3107,
+      "h": "2da36af17d"
+    },
+    "mission.yerba.tripulacion.cierre": {
+      "ms": 2924,
+      "h": "816f7ea857"
+    },
+    "mission.yerba.tripulacion.delante": {
+      "ms": 3807,
+      "h": "1b4a22c2c6"
+    },
+    "mission.yerba.tripulacion.izquierda": {
+      "ms": 3107,
+      "h": "88c1e3b446"
+    },
+    "mission.yerba.tripulacion.presenta": {
+      "ms": 7107,
+      "h": "bbae0ec860"
+    },
     "tierra.empujamos": {
       "ms": 5107,
       "h": "f225fff78c"
@@ -184,6 +204,21 @@
     ],
     "mission.traslado.tripulacion.rio": [
       "mission.traslado.tripulacion.rio"
+    ],
+    "mission.yerba.tripulacion.adelante": [
+      "mission.yerba.tripulacion.adelante"
+    ],
+    "mission.yerba.tripulacion.cierre": [
+      "mission.yerba.tripulacion.cierre"
+    ],
+    "mission.yerba.tripulacion.delante": [
+      "mission.yerba.tripulacion.delante"
+    ],
+    "mission.yerba.tripulacion.izquierda": [
+      "mission.yerba.tripulacion.izquierda"
+    ],
+    "mission.yerba.tripulacion.presenta": [
+      "mission.yerba.tripulacion.presenta"
     ],
     "tierra.empujamos": [
       "tierra.empujamos"
