@@ -366,6 +366,34 @@ export const ES_PY = {
   "mission.cruzar.tripulacion.meneo": "Turbulencia a sotavento, debajo de la inversión. Nos apartamos de la ladera.",
   "mission.cruzar.tripulacion.salio": "Fuera de la turbulencia. Aire tranquilo.",
   "mission.cruzar.tripulacion.cierre": "En Tenerife Sur. Cruce de la isla, completado.",
+  /*
+   * «La yerba al mercado» (#29, H323): de Coronel Oviedo a Villarrica mirando
+   * afuera, con la sierra del Ybytyruzú de referencia. Ver
+   * `LA_YERBA_AL_MERCADO` en `content/missions.ts`.
+   */
+  "mission.yerba.name": "La yerba al mercado",
+  "mision.yerba.villarrica": "Aterrizar en Villarrica",
+  "mission.yerba.presenta":
+    "Hoy llevamos yerba de Coronel Oviedo al mercado de Villarrica: cincuenta kilos, bien amarrados atrás. Es cerquita y se va mirando afuera. Vas a ver una sierra larga adelante, a la izquierda: es el Ybytyruzú. Villarrica está en el llano, antes de la sierra.",
+  "mission.yerba.presenta.corta": "A Villarrica",
+  "mission.yerba.adelante":
+    "¿Ves esa sierra larga, adelante a la izquierda? Es el Ybytyruzú, la más alta del país. Llevala ahí, adelante a la izquierda, y vas bien para Villarrica.",
+  "mission.yerba.adelante.corta": "La sierra",
+  "mission.yerba.izquierda":
+    "Ahora la sierra quedó justo a tu izquierda: ya estamos llegando. Buscá adelante la pista de tierra, justo antes del pueblo.",
+  "mission.yerba.izquierda.corta": "¡Llegando!",
+  "mission.yerba.delante":
+    "La sierra quedó justo adelante: nos fuimos para su lado. Villarrica está a tu derecha. Girá despacito hasta tener la sierra otra vez adelante a la izquierda.",
+  "mission.yerba.delante.corta": "A la derecha",
+  "mission.yerba.cierre":
+    "¡Llegamos a Villarrica con la yerba! Viniste mirando afuera, con la sierra de compañera. Así se vuela entre pueblos: reconociendo lo que se ve.",
+  "mission.yerba.cierre.corta": "¡Llegamos!",
+  "mission.yerba.tripulacion.presenta":
+    "Carga de yerba a Villarrica, cincuenta kilos en la bodega. Navegación visual, con el Ybytyruzú de referencia.",
+  "mission.yerba.tripulacion.adelante": "Ybytyruzú a las once. Rumbo a Villarrica.",
+  "mission.yerba.tripulacion.izquierda": "Ybytyruzú a las nueve. Villarrica adelante.",
+  "mission.yerba.tripulacion.delante": "Ybytyruzú al frente. Villarrica a la derecha, corregimos.",
+  "mission.yerba.tripulacion.cierre": "En Villarrica. Carga de yerba entregada.",
 
   "mission.gigantes.name": "Gigantes de agua",
   "mision.gigantes.itaipu": "La foto de Itaipú, desde el río",
