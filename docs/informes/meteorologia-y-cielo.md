@@ -74,4 +74,4 @@ Todo instrumento es diegético: manga, humo, aves, halo, y la radio de la abuela
 - feat(niebla): niebla matinal modulada por distancia al río y hora, capa de stratus sobre la niebla exponencial actual; misión «espera o desvíate al alterno».
 - feat(clima-real): modo «clima de hoy» consumiendo viento, nubosidad y fase lunar de la API de clima.granjaoga.com.
 
-Óga Veve · Oksigenia SL / Granja Óga · gratis a perpetuidad para la educación paraguaya
+Óga Veve · Granja Óga · gratis a perpetuidad para la educación paraguaya

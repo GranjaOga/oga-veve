@@ -121,7 +121,7 @@ describe("las ilustraciones", () => {
 
   it("todas están en CREDITOS.md, con su original y lo que se les hizo", () => {
     const creditos = fs.readFileSync("CREDITOS.md", "utf8");
-    expect(creditos).toContain("Ilustraciones: Oksigenia SL, con licencia de uso de su proveedor");
+    expect(creditos).toContain("Ilustraciones: Granja Óga, con licencia de uso de su proveedor");
     for (const clave of claves) {
       const r = RECETAS[clave]!;
       const fila = creditos.split("\n").find((l) => l.includes(`\`${CARPETA}/${clave}.webp\``));

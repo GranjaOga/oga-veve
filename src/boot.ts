@@ -77,7 +77,7 @@ if (!directo) {
 }
 
 /*
- * **Y el panel de accesibilidad de Oksigenia**, con la primera pantalla ya
+ * **Y el panel de accesibilidad**, con la primera pantalla ya
  * pintada: son veinte kilobytes que no deben llegar antes que ella. Vigila y
  * no abre: sale con la pantalla de pilotos o con el hangar, y en el vuelo no
  * está. Ver `ui/panel-de-acceso.ts`.

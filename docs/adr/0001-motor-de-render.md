@@ -6,7 +6,7 @@
 
 El juego se juega en la web de Granja Óga, sin descarga, en el navegador de
 una tablet, de un portátil de colegio y de un móvil. Además es el escaparate
-técnico público de Oksigenia SL, y a medio plazo puede venderse.
+técnico público de Granja Óga, y a medio plazo puede venderse.
 
 ## Decisión
 

@@ -107,7 +107,7 @@ describe("el aparato lo recuerda, no el perfil", () => {
     expect(leerVolumen().mudo).toBe(true);
   });
 
-  it("en la clave que comparten las ayudas de Oksigenia, como ganancia", () => {
+  it("en la clave que comparten las ayudas con voz del mismo origen, como ganancia", () => {
     guardarVolumen(conPosicion(0.5));
     expect(memoria.get(CLAVE_DEL_APARATO)).toBe("0.25");
     // Y lo que dejó allí otra ayuda con voz se oye igual aquí.

@@ -2,21 +2,20 @@
 
 > Simulador de vuelo para navegador, gratis y sin instalar, para quien quiera
 > volar. Empieza a los cuatro años, antes de saber leer. Los vuelos van por
-> rutas de Paraguay y de las islas Canarias.
+> rutas de Paraguay, de las islas Canarias y de Madrid.
 
-Producto de Oksigenia SL, publicado bajo la marca Granja Óga.
-Código libre bajo Apache-2.0. Contenido, © Oksigenia SL, libre para todo uso sin
+Lo hace y lo publica Granja Óga (Coronel Oviedo, Paraguay).
+Código libre bajo Apache-2.0. Contenido, © Granja Óga, libre para todo uso sin
 ánimo de lucro.
 
 ## Qué es
 
-Un simulador de vuelo que funciona en el navegador, sin instalar y **sin
-conexión a partir de la segunda visita**. Se vuela sobre aeródromos reales
-de Paraguay —Silvio Pettirossi en Asunción, Guaraní en Ciudad del Este,
-Encarnación, Concepción, Pilar, Ayolas, Pedro Juan Caballero, Mariscal
-Estigarribia en el Chaco y un campo de estancia— y sobre los ocho
-aeropuertos de Canarias, de un aeropuerto a otro, con el relieve medido de
-Copernicus y del IGN y ortofotos públicas, no con un mapa inventado.
+Un simulador de vuelo que funciona en el navegador del ordenador, de la tablet
+o del teléfono, sin instalar y **sin conexión a partir de la segunda visita**.
+Se vuela de un aeródromo real a otro, con el relieve medido de Copernicus y
+del IGN y ortofotos públicas, no con un mapa inventado: del puesto de
+estacionamiento a la pista siguiendo la raya verde, despegue, circuito de
+tráfico, aproximación con PAPI y aterrizaje o aproximación frustrada.
 
 No es un juego de aviones: es un simulador que enseña. La regla que lo
 gobierna es «seguridad, seguridad, seguridad — a partir de ahí, todo lo demás
@@ -24,13 +23,44 @@ es aprendizaje», y de ahí salen las decisiones que lo hacen distinto:
 renunciar a un aterrizaje y volver a intentarlo **puntúa igual que aterrizar**,
 porque en la aviación de verdad esa es la maniobra que salva.
 
+## Dónde se vuela
+
+- **Paraguay, once campos**: Silvio Pettirossi (Asunción), Guaraní (Ciudad
+  del Este), Encarnación, Concepción, Pilar, Ayolas, Coronel Oviedo,
+  Villarrica, Pedro Juan Caballero, Mariscal Estigarribia en el Chaco y
+  Yvytu Rape, la pista de pasto de Granja Óga.
+- **Canarias, los ocho aeropuertos**: Tenerife Norte, Tenerife Sur, Gran
+  Canaria, Lanzarote, Fuerteventura, La Palma, El Hierro y La Gomera.
+- **Madrid**: Cuatro Vientos, y Barajas como salida del vuelo largo de Madrid
+  a Asunción, que se hace por capítulos.
+- **Cinco mundos dibujados** para empezar sin mapa: el Valle de la
+  Cordillera, la Llanura del Chaco, la Isla Yvyty, el Desierto Yvyku'ity y el
+  Glaciar Ro'yrupa.
+
+Ocho aviones, de la avioneta de escuela al reactor de pasaje, con la torre,
+la cabina y la tripulación con sus voces grabadas.
+
+## Qué se hace
+
+- **Aprendé con Jazlyn**: Jazlyn le enseña a volar a Ara paso a paso, de
+  arrancar el motor a frenar en la pista, con el avión esperando en cada uno.
+- **Viajá con Jazlyn**: el primer vuelo de pasaje de Ara, de Tenerife Norte a
+  La Palma, con Jazlyn de comandante hablando por la megafonía.
+- **Misiones**, dieciocho: Tu primer vuelo, La vuelta al valle, El traslado,
+  Ver el río, Seguir el río, A las lomas, La creciente, La niebla, Traslado a
+  Asunción, Sangre para Concepción, El Chaco a estima, Gigantes de agua, Las
+  misiones jesuíticas, Salir al mar, A Anaga, A la cumbre, Cruzar la cumbre y
+  Rescate en Teno.
+- **El cuaderno de vuelo**, con las horas, los sellos de cada campo y el
+  grado que sale de ahí.
+
 ## Para quién
 
 Cuatro peldaños, del que no sabe leer al que lee instrumentos:
 
 - **Guyrami (4-6)**: ni una palabra escrita. Dibujos, colores, una raya verde
   en el suelo que seguir y una voz que dice qué toca.
-- **Tukã (7-9)**: aparecen las primeras palabras.
+- **Tukã (7-9)**: el dibujo y una palabra.
 - **Taguato (10-13)**: entran los números y los instrumentos.
 - **Taguato Ruvicha (14+)**: la cabina completa, con los cantos de altura y
   la fraseología aeronáutica de verdad.
@@ -38,13 +68,14 @@ Cuatro peldaños, del que no sabe leer al que lee instrumentos:
 ## El compromiso
 
 **Gratis para siempre para todo uso sin ánimo de lucro**, para cualquiera y en
-cualquier país: sin registro y sin pagar nada. Está escrito en
-LICENSE-CONTENIDO.md y en la pantalla de créditos del propio juego, que es donde
-lo puede leer cualquiera.
+cualquier país: sin registro y sin pagar nada. Está escrito en la licencia
+del contenido y en la pantalla de créditos del propio juego, que es donde lo
+puede leer cualquiera.
 
-Y sin datos personales: no hay cuentas, ni correo, ni nombres. Un perfil es un
-bicho y un color —*Tero Rojo*, *Jaguareté Azul*—, y todo lo que se guarda vive
-en el navegador de quien juega. Lo que no se recoge no se puede perder.
+Y sin datos personales: no hay cuentas, ni correo, ni nombres, ni analítica.
+Un perfil es un bicho y un color —*Tero Rojo*, *Jaguareté Azul*—, y todo lo
+que se guarda vive en el navegador de quien juega. Lo que no se recoge no se
+puede perder.
 
 ## Idiomas
 
@@ -54,8 +85,8 @@ traduce nunca: reconocerlo es parte de lo que se aprende.
 ## Enlaces
 
 - Jugar: https://granjaoga.com/oga-veve/
-- Código y backlog: https://github.com/OksigeniaSL/oga-veve
-- Oksigenia SL: https://oksigenia.com
+- Granja Óga: https://granjaoga.com/
+- Contacto: hola@granjaoga.com
 
 ## Datos y licencias de origen
 

@@ -28,9 +28,8 @@ llegue lejos es parte de lo que se busca: las rutas enseñan esos sitios a quien
   «distribuir», porque ya no hay una institución dentro de la que distribuir.
 - **Un colegio de pago que lo usa sin cobrar por él entra.** El ánimo de lucro se mide en el juego, no en quien lo usa;
   si no, la concesión dejaría fuera a media enseñanza del mundo.
-- **Las marcas salen de la lista del contenido.** No se ceden, y no se escribe que son de Oksigenia SL: OKSIGENIA está
-  registrada a nombre de los socios (`shared/marcas/oksigenia.md` en hq). El © de la SL queda para el diseño, los textos y
-  el contenido.
+- **Las marcas salen de la lista del contenido.** No se ceden, y no se escribe a nombre de quién están registradas. El
+  © queda para el diseño, los textos y el contenido.
 
 ## Consecuencias
 

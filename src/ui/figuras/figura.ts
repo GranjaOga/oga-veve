@@ -5,7 +5,7 @@
  * Son dibujos de manual de vuelo antiguo —tinta azul sobre crema, llamadas en
  * rojo, el instrumento cortado— que se tocan: se arrastra el avión por la
  * senda, se da gas, se sube, se gira el volante, se bajan los flaps. Los hizo
- * el director de arte de Oksigenia; aquí viven como módulos del juego, con sus
+ * el director de arte del juego; aquí viven como módulos del juego, con sus
  * palabras sacadas del diccionario y su hoja de estilo bajo su propia clase.
  *
  * ## Solo viven abiertas

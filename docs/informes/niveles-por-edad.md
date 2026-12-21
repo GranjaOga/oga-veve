@@ -1,6 +1,6 @@
 # Cuatro aves, un avión
 
-*Oksigenia SL · Granja Óga · Óga Veve — documento de diseño · agosto 2026*
+*Granja Óga · Óga Veve — documento de diseño · agosto 2026*
 
 > Informe de diseño de agosto de 2026, uno de los ocho que recoge la [visión del proyecto](../vision.md) en su sección 10. Se conserva tal como se escribió; lo que el juego ha decidido después manda sobre lo que aquí se propone.
 

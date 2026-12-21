@@ -5,7 +5,7 @@
 ## Contexto
 
 Tres objetivos que en principio se estorban: que el repositorio sea escaparate
-público de Oksigenia SL, que el juego se pueda vender, y que sea gratuito para
+público de Granja Óga, que el juego se pueda vender, y que sea gratuito para
 la educación paraguaya.
 
 ## Decisión
@@ -25,7 +25,7 @@ un tercero que quisiera una versión cerrada.
 
 ### Contenido: propietario
 
-Arte, audio, escenarios, personajes y marcas son © Oksigenia SL. Es lo que
+Arte, audio, escenarios, personajes y marcas son © Granja Óga. Es lo que
 hace vendible al producto y lo que distingue a Granja Óga. Un motor lo copia
 cualquiera; el mundo, no.
 

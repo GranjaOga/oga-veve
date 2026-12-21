@@ -38,7 +38,7 @@ const vuelo = (id: string, delPlan: number, peldano: VueloDeLaHoja["peldano"]): 
 
 /*
  * `setLocale` le pone el idioma a la página, y aquí no hay página: se le da una
- * de mentira para ponerlo, como en `pie-de-oksigenia.test.ts`.
+ * de mentira para ponerlo, como en `pie-de-los-creditos.test.ts`.
  */
 beforeAll(() => {
   vi.stubGlobal("document", { documentElement: {} });

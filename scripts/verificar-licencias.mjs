@@ -136,7 +136,7 @@ console.log(
 );
 
 if (graves.length) {
-  console.log("  Las salidas, y las tres son de Oksigenia:\n");
+  console.log("  Las salidas, y las tres son de Granja Óga:\n");
   console.log("    1. Conseguir la licencia del proveedor y anotarla aquí.");
   console.log("    2. Cambiar a una fuente cuya licencia sí sirva.");
   console.log("    3. Quitar la imagen del árbol y volar sobre el relieve");

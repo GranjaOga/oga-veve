@@ -16,7 +16,7 @@
  */
 import { writeFileSync } from "node:fs";
 
-const AGENTE = "oga-veve/0.1 (+https://github.com/OksigeniaSL/oga-veve)";
+const AGENTE = "oga-veve/0.1 (+https://granjaoga.com/oga-veve/)";
 
 const HUECOS = [
   {

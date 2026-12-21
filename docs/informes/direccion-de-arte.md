@@ -113,4 +113,4 @@ Presupuesto: vertex colors son cero KB de texturas; la flota entera ronda 250–
 5.  **Color · Sistema de telas por bioma:** formalizar la rampa de seis valores + acento en `scenarios.ts`, con test automático de contraste avioneta-terreno, y dos escenarios nuevos (Ybytyruzú, glaciar).
 6.  **Momento · El lapachal:** ladera rosa señalizada en Valle de la Cordillera con partículas de pétalos económicas y misión del tutor que lleva hasta ella.
 
-Óga Veve · Oksigenia SL / Granja Óga · Dirección de arte «Mundo Tejido» · agosto 2026
+Óga Veve · Granja Óga · Dirección de arte «Mundo Tejido» · agosto 2026

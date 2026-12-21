@@ -39,8 +39,8 @@ ella se lo debe a él. Esa regla gobierna este juego entero.
 
 ## Desarrollo
 
-**Óga Veve** es un producto de **Oksigenia SL**, publicado bajo la marca
-**Granja Óga** (Coronel Oviedo, Paraguay).
+**Óga Veve** es un producto de **Granja Óga** (Coronel Oviedo, Paraguay), y
+se publica con su marca.
 
 ## Datos geográficos
 
@@ -416,8 +416,8 @@ es nuestro, con su licencia; lo que es nuestro, con quién lo hizo.
 | AIP Paraguay, AMDT AIRAC 02/2026, cartas de aproximación visual de AD 2.1 a 2.5 (leídas el 25-NOV-2026) | DINAC | Lo mismo para Asunción, Guaraní, Mariscal Estigarribia, Pedro Juan Caballero y Encarnación | **Hechos de una publicación oficial** |
 | OACI, Doc 9157, *Manual de diseño de aeródromos*, parte 4, cap. 8, y Anexo 14, 5.3.8 | OACI | Cómo se reglan y se leen el PAPI y el APAPI: los ángulos de cada luz, la más alta junto a la pista, y dónde van; y dónde van y a qué ritmo destellan las luces de identificación de umbral (`src/world/aproximacion.ts`) | **Hechos de una publicación oficial**: se citan, no se reproduce ninguna figura |
 | Barlow Semi Condensed y Barlow Condensed | Jeremy Tribby, de Google Fonts (github.com/google/fonts, carpetas `ofl/barlowsemicondensed` y `ofl/barlowcondensed`) | Las letras de la carta, recortadas y dentro del paquete (`src/assets/letras/`, con su `OFL.txt`; `scripts/letras-de-la-carta.sh`); y el «RESCATE» del costado del helicóptero, hecho malla desde la misma letra en `modelos/jaz-super-puma.py`, como la matrícula del botalón del JAZ 45 Chahã en `modelos/jaz-uh-1h.py` | **SIL Open Font License 1.1** |
-| La hoja de estilo de la carta: tokens, símbolos (`src/ui/carta/simbolos/`) y grano del papel (`src/assets/carta/papel.webp`) | Oksigenia SL (dirección de arte de Oksigenia), sobre la carta 1:500 000 de ENAIRE hoja GC 2025 | Los colores, la rampa, los símbolos de aeródromo, la rosa, el avión en planta y el papel | Propio (Oksigenia SL) |
-| Los símbolos de las radioayudas (`src/ui/carta/simbolos/radioayuda-*.svg`) | Oksigenia SL, siguiendo el Anexo 4 de la OACI, Apéndice 2 | El VOR, el DME, el VOR/DME, el NDB y la pluma del localizador del ILS, en el calco de la radio de la ficha y del plano | Propio (Oksigenia SL); el Anexo 4 se sigue como estándar, no se copia ninguna figura |
+| La hoja de estilo de la carta: tokens, símbolos (`src/ui/carta/simbolos/`) y grano del papel (`src/assets/carta/papel.webp`) | Granja Óga (dirección de arte del juego), sobre la carta 1:500 000 de ENAIRE hoja GC 2025 | Los colores, la rampa, los símbolos de aeródromo, la rosa, el avión en planta y el papel | Propio (Granja Óga) |
+| Los símbolos de las radioayudas (`src/ui/carta/simbolos/radioayuda-*.svg`) | Granja Óga, siguiendo el Anexo 4 de la OACI, Apéndice 2 | El VOR, el DME, el VOR/DME, el NDB y la pluma del localizador del ILS, en el calco de la radio de la ficha y del plano | Propio (Granja Óga); el Anexo 4 se sigue como estándar, no se copia ninguna figura |
 
 La atribución de WorldCover va también en la pantalla de créditos del juego,
 que es donde la pide su licencia.
@@ -505,7 +505,7 @@ OpenStreetMap. En `src/world/resplandor-de-ciudades.ts` y
 | [Vite](https://vitejs.dev)                     | Bundler y servidor de desarrollo | MIT        |
 | [TypeScript](https://www.typescriptlang.org)   | Lenguaje                         | Apache-2.0 |
 | [Vitest](https://vitest.dev)                   | Tests                            | MIT        |
-| [@oksigenia/access-panel](https://github.com/OksigeniaSL/oksigenia-web-libs/tree/main/packages/access-panel) 0.12.0, de Oksigenia SL | El panel de accesibilidad `<oksigenia-access-panel>` de la pantalla de pilotos y del hangar, que llevan todas las webs de Oksigenia. Vendorizado tal cual en `public/vendor/oksigenia-access-panel.js` (su `dist/web-component.js` sin el mapa de fuentes), con su licencia al lado; sin dependencias y sin ninguna petición a terceros. Ver `src/ui/panel-de-acceso.ts` | MIT        |
+| El panel de accesibilidad `<oga-access-panel>`, 0.12.0 | El de la pantalla de pilotos y del hangar. No es de terceros: es código del juego, en `public/oga-access-panel.js`, sin dependencias y sin ninguna petición a terceros. Ver `src/ui/panel-de-acceso.ts` | Apache-2.0, la del juego |
 | [Anatomy](https://github.com/wheresryan22/anatomy), de Ryan | La hoja de estilo isométrica (`iso.css`) que va dentro del CSS de la figura del PAPI (`src/ui/figuras/papi.css`, bajo `.fig-papi`), y la fórmula de su proyección isométrica (`isometrica` en `src/ui/figuras/figura.ts`). Con su generador isométrico se dibujaron el PAPI, el velocímetro, el altímetro y los mandos | MIT        |
 | [Three.js Cinematic Skill](https://github.com/michaelheina/threejs-cinematic-skill-for-agents) (`036ee2a`), de Michael Heina | Dos piezas adaptadas, no copiadas tal cual. El color del sol sacado de su altura: la integración de la transmitancia por una atmósfera esférica y el color relativo al sol de referencia, de `sunTransmittance` y `setSun` en su `example/last-autumn-on-earth/src/core.js`, en `src/world/luz-del-sol.ts`, con las constantes de la atmósfera de referencia de Bruneton (2017). Y la bruma por distancia y del color de su dirección, sustituyendo los trozos de niebla de three.js para todos los materiales, de «Atmosphere chunk» en su `references/sky-clouds-atmosphere.md`, en `src/world/niebla.ts`. Ver el ADR 0035 | MIT        |
 
@@ -560,13 +560,13 @@ Y el de la Three.js Cinematic Skill, igual:
 ## Assets artísticos
 
 El terreno, el aeródromo y la ciudad se generan por código, y son originales
-de Oksigenia SL. Y las aeronaves también, las seis.
+de Granja Óga. Y las aeronaves también, las seis.
 
 ### El logotipo de Granja Óga
 
 `src/assets/granja-oga.svg` y `src/assets/granja-oga.png` son el logotipo de
-**Granja Óga**, la marca bajo la que se publica este juego. Son de **Oksigenia
-SL**, que es quien publica, así que no hay licencia de terceros que respetar:
+**Granja Óga**, que es quien hace y publica este juego, así que no hay
+licencia de terceros que respetar:
 hay una marca que respetar.
 
 Y eso no es menos exigente. Un logotipo no se recolorea, no se recorta, no se
@@ -610,7 +610,7 @@ criterio de arriba:
   en grande se lee naranja. Lo que distingue un avión de otro es la silueta,
   no la pintura. Ver `CASA` y `LIBREA` en `src/flight/aircraft.ts`.
 
-El motivo es de Oksigenia SL, como la marca de la que sale, y va con ella:
+El motivo es de Granja Óga, como la marca de la que sale, y va con ella:
 contenido propietario, ver `LICENSE-CONTENIDO.md`. El código que lo pinta,
 `src/world/librea.ts`, es Apache-2.0 como el resto.
 
@@ -746,7 +746,7 @@ El plano sirvió para medir y no entra en el juego. Dónde va la matrícula y de
 alto lo dice el LAR 45 (45.205), el reglamento regional de la OACI para
 Sudamérica, leído en la presentación del SRVSOP de 2011.
 
-Son obra de Oksigenia SL y van bajo la licencia del proyecto, Apache-2.0. Los
+Son obra de Granja Óga y van bajo la licencia del proyecto, Apache-2.0. Los
 únicos nombres que no son libres dentro de los guiones son del juego:
 `asiento`, del que sale el sitio de los ojos, y `g1000_display`, que es el
 material con el que el juego encuentra las pantallas del panel. Y los dos
@@ -762,7 +762,7 @@ helicópteros, el JAZ 45 Chahã (`uh-1h-*.webp`) y el JAZ 70 Kirikiri'i
 mismos modelos de arriba**, cargados y vestidos por el juego —los colores de su ficha, el motivo
 de la cola y la firma de Granja Óga— y fotografiados con `npm run retratos`
 (`scripts/hacer-retratos.mjs` y `scripts/retratos.html`), que pone la luz, la
-cámara y la sombra. Son de Oksigenia SL como los modelos, bajo Apache-2.0, y
+cámara y la sombra. Son de Granja Óga como los modelos, bajo Apache-2.0, y
 llevan dentro la librea de la casa, que es contenido propietario: ver el
 apartado del logotipo.
 
@@ -778,9 +778,9 @@ se rehicieron.
 en el hangar: el chingolo (*Zonotrichia capensis*) de Guyrami, el tucán grande
 (*Ramphastos toco*) de Tukã, el taguató común (*Rupornis magnirostris*) de
 Taguato y la harpía (*Harpia harpyja*) de Taguato Ruvicha. Son **dibujos
-propios de Oksigenia SL**, hechos para esto en estilo de guía de campo antigua
+propios de Granja Óga**, hechos para esto en estilo de guía de campo antigua
 y pasados a vector plano, en un medallón con el papel y las tintas de la carta.
-Como el resto del arte original, son contenido de Oksigenia SL y no van con el
+Como el resto del arte original, son contenido de Granja Óga y no van con el
 código bajo Apache-2.0: ver `LICENSE-CONTENIDO.md`.
 
 Para la especie, el plumaje y las proporciones se miraron estas fotos de
@@ -801,7 +801,7 @@ tamaños, un catamarán rápido en dos y un trimarán— y el turbohélice regio
 de ala alta y cola en T que se cruza en ruta **se montan por código**, como la
 fábrica de aeronaves: `src/world/barcos.ts` y
 `src/world/aviones-de-las-islas.ts`. No hay fichero de modelo ni textura, así
-que no hay licencia de terceros: son de Oksigenia SL, bajo Apache-2.0.
+que no hay licencia de terceros: son de Granja Óga, bajo Apache-2.0.
 
 Son **tipos, no barcos ni aviones concretos**, y por la misma regla de las
 marcas que está más abajo: ni el nombre, ni el logotipo, ni la librea de
@@ -821,7 +821,7 @@ agua, el corral, el alambrado, el camino, el tajamar, los árboles y el ganado
 que rodean la pista de Granja Óga **se montan por código**, en
 `src/world/granja.ts`: cajas, conos y poliedros con el color en cada vértice.
 No hay fichero de modelo ni textura, así que no hay licencia de terceros: son
-de Oksigenia SL, bajo Apache-2.0.
+de Granja Óga, bajo Apache-2.0.
 
 La granja es inventada, como el aeródromo, pero lo que tiene es lo de una
 granja de San Pedro y en su sitio: mangos, naranjos, pindós, karanday, timbós
@@ -846,19 +846,19 @@ en el juego: solo sirven para que el modelo sea como es el sitio.
 
 | Fichero | Qué es | De quién | Licencia | Referencias |
 | ------- | ------ | -------- | -------- | ----------- |
-| `public/assets/sitios/faro-de-teno.glb` | El faro de Punta de Teno: la torre de 1978 —de hormigón, cilíndrica y de 20 m, con el zócalo blanco, las franjas roja, blanca y roja, el fuste blanco, las dos galerías con barandilla, la linterna acristalada, la cúpula blanca y la veleta— y, pegado al oeste, el faro de 1897: la casa encalada de una planta en torno a su patio, con las esquinas y los marcos de piedra oscura, y en el centro de su fachada oeste la torre de piedra sin pintar, de unos 8 m, con su linterna octogonal. Las alturas y los diámetros están medidos sobre las fotos contra los 20 m de la torre, con su margen; la planta de la casa vieja, sobre la ortofoto PNOA, porque OpenStreetMap solo trae la torre nueva. Va a la cota del MDT05 a cinco metros al pie de la torre, 29 m: el relieve fino de Punta de Teno (data/terrain/parches/teno.bin), a veinte, alisa el promontorio, y lo que falta lo pone un peñasco de lava bajo la explanada. Su luz de noche es la publicada: tres destellos blancos cada 20 s, con las fases de la ficha | Oksigenia SL, sobre la planta de OpenStreetMap (vía 570082211), la ortofoto PNOA y el MDT05 del PNOA-LiDAR | Propio (Oksigenia SL). Planta y luz: © colaboradores de OpenStreetMap, ODbL 1.0. Ortofoto PNOA y MDT05 del PNOA-LiDAR © Instituto Geográfico Nacional de España, CC BY 4.0 | Wikimedia Commons: «Faro de Teno - Tenerife 01», «Faro de Teno - Tenerife 02» y «Faro de Teno - Tenerife 03» (H. Zell, CC BY-SA 3.0), «Punta de Teno Lighthouse» y «Lighthouses at Punta de Teno» (Dreizung, CC BY-SA 4.0) y «Faro de punta Teno» (Yerie2017, CC BY-SA 4.0); en.wikipedia, «Punta de Teno Lighthouse» (torre de 20 m, dos galerías, luz a 60 m sobre el mar y 18 millas; la vieja, de 8 m, pegada al lado del mar de la casa) y es.wikipedia, «Faro de Punta de Teno» (torre vieja de 7,62 m con linterna octogonal de 1,8 m; linterna nueva de 2,4 m; GpD(1+2)B 20s, L 0,3 oc 8,3 L 0,3 oc 2,5 L 0,3 oc 8,3) |
-| `public/assets/sitios/palacio.glb` | El Palacio de López: su cuerpo en E con el pórtico, sus dos plantas y la torre central. Las alturas no tienen fuente abierta: están medidas sobre la foto de frente, con su margen. Va de rosado térreo con molduras blancas, el color de después de la restauración de 2022-2023 (ABC Color, octubre de 2022). Ocupa el hueco que la ciudad sorteada deja en su manzana (data/cities/huecos.json) | Oksigenia SL, sobre la planta de OpenStreetMap (vía 957263953) | Propio (Oksigenia SL). Planta: © colaboradores de OpenStreetMap, ODbL 1.0 | Wikimedia Commons: «Gran Palacio Nacional de Paraguay» (FF MM, CC BY-SA 4.0), «Palacio de Lopez from above» (Cmasi, CC BY-SA 4.0) y «Palacio de los Lopez, Asunción PAR» (Stefano Vigorelli, CC0); el color, de ABC Color, «Restauración del Palacio de López terminaría en abril de 2023», 14 de octubre de 2022 |
-| `public/assets/sitios/monday.glb` | Los Saltos del Monday: el río a sus alturas, los saltos por sus bordes, la garganta y la bruma, sobre el parche fino de Itaipú | Oksigenia SL, sobre la planta de OpenStreetMap (el salto, nodo 4218536799; el agua, vía 27915373; los bordes, vías 543393748 y 759671262), el parche de relieve del juego y su mosaico | Propio (Oksigenia SL). Planta: © colaboradores de OpenStreetMap, ODbL 1.0. Relieve: «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» | Wikimedia Commons: «Salto Monday Paraguay» (Garcia.dennis, CC BY-SA 4.0), «Saltos del Monday» (Cverascuderi, CC BY-SA 4.0) y «Saltos del Monday - panoramio» (Rodney Damián, CC BY-SA 3.0); es.wikipedia, «Cataratas del Monday» (unos 40 m de alto y 120 de ancho) |
-| `public/assets/sitios/muchachos.glb` | El Observatorio del Roque de los Muchachos: sus cúpulas, edificios y reflectores gamma, sobre su cresta. La cúpula del GTC está medida sobre su foto, con unos 5 m de margen; las demás cúpulas, los reflectores y los demás edificios son de esquema. Lleva su propio suelo del MDT05 alrededor de los edificios, donde el relieve lejano queda más de 2 m por debajo: ahí no hay parche de relieve fino, así que no hay dos suelos | Oksigenia SL, sobre las plantas de OpenStreetMap (79 vías del observatorio) y el MDT05 del PNOA-LiDAR | Propio (Oksigenia SL). Plantas: © colaboradores de OpenStreetMap, ODbL 1.0. Suelo: MDT05 del PNOA-LiDAR © Instituto Geográfico Nacional de España, CC BY 4.0 | Wikimedia Commons: «Roque de los Muchachos - ORM - GTC» y «Roque de los Muchachos - ORM - ATC - WHT - DOT - LT - SST - GOTO - INT - JKT» (H. Zell, CC BY-SA 3.0) y «La Palma - El Paso - Caldera de Taburiente + Roque de los Muchachos Observatory (Roque de Los Muchachos) 01 ies» (Frank Vincentz, CC BY-SA 3.0) |
-| `public/assets/sitios/amistad.glb` | El Puente de la Amistad entre Ciudad del Este y Foz do Iguaçu: el arco bajo el tablero, sus montantes, los pilones de las orillas y los vanos laterales. Los 78 m de altura que da Wikipedia no se alcanzan sobre el agua: el tablero va a unos 58 m sobre el río, medido sobre una foto y por verificar. Se apoya en el río a 102 m y en las barrancas del relieve fino del cañón del Paraná (data/terrain/parches/itaipu.bin) | Oksigenia SL, sobre la planta de OpenStreetMap (vías 875801163 y 875833703) y el suelo del Copernicus DEM GLO-30 | Propio (Oksigenia SL). Planta: © colaboradores de OpenStreetMap, ODbL 1.0. Suelo: «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» | Wikimedia Commons: «Puente de la Amistad (panoramica)» (Diode, CC BY-SA 3.0), «Ponte da Amizade» (Pedro Nardi, CC BY 4.0) y «Ciudad del Este puente de la Amistad» (Ekem, CC BY-SA 3.0); es.wikipedia, «Puente Internacional de la Amistad» (552,4 m, arco de 303 m, 2 × 108,7 m entre los pilones de las orillas) |
-| `public/assets/sitios/izana.glb` | El Observatorio del Teide en Izaña: sus torres, edificios y cúpulas. La torre del VTT es de esquema y está por verificar (OpenStreetMap le da doce plantas), y el ancho de la torre de THEMIS también es de esquema | Oksigenia SL, sobre las plantas y alturas de OpenStreetMap (30 vías del observatorio) y el MDT05 del PNOA-LiDAR | Propio (Oksigenia SL). Plantas: © colaboradores de OpenStreetMap, ODbL 1.0. Suelo: MDT05 del PNOA-LiDAR © Instituto Geográfico Nacional de España, CC BY 4.0 | Wikimedia Commons: «Parque nacional del Teide, Observatorio Izaña desde el Teide, Tenerife, España, 2015» y «Observatorio del Teide, cúpula de acero, Tenerife, España, 2015» (Benjamín Núñez González, CC BY-SA 4.0) y «At Tenerife 2020 698» (Mike Peel, CC BY-SA 4.0); la torre de THEMIS, de V. Bommier, A. Gelly y F. Douet, «THÉMIS: a calibration-free solar telescope», arXiv 2607.08240 |
-| `public/assets/sitios/nublo.glb` | El Roque Nublo, La Rana y su meseta. El modelo pone la meseta y la roca, y el relieve fino del Roque Nublo (data/terrain/parches/roque-nublo.bin) se aparta debajo de ellas, para que no haya dos rocas | Oksigenia SL, sobre el MDT05 del PNOA-LiDAR | Propio (Oksigenia SL). Relieve: MDT05 del PNOA-LiDAR © Instituto Geográfico Nacional de España, CC BY 4.0. Puntos: © colaboradores de OpenStreetMap, ODbL 1.0 | Wikimedia Commons: «ROQUE DE NUBLO 9 mayo 2015 ES7010019» (Pepadelosmares, CC BY-SA 3.0 es), «Roque Nublo 01» y «Roque Nublo - Gran Canaria» (H. Zell, CC BY-SA 3.0); es.wikipedia, «Monumento natural del Roque Nublo», y en.wikipedia, «Roque Nublo» (cima a 1 813 m, 80 m sobre su base) |
-| `public/assets/sitios/agando.glb` | El Roque de Agando y su peana. La forma de pan de azúcar entre el pie de las paredes (1.120 m) y la cima está corregida a partir de las fotos y queda por verificar con un modelo de superficie fino. El modelo pone la roca y el relieve fino del roque (data/terrain/parches/roque-agando.bin) se aparta debajo de ella, para que no haya dos rocas | Oksigenia SL, sobre el MDT05 del PNOA-LiDAR | Propio (Oksigenia SL). Relieve: MDT05 del PNOA-LiDAR © Instituto Geográfico Nacional de España, CC BY 4.0. Punto: © colaboradores de OpenStreetMap, ODbL 1.0 | Wikimedia Commons, de dronepicr, CC BY 2.0: «The Roque de Agando in the Garajonay National Park, La Gomera (48293817366)» y «Blick aus dem Süden auf Roque de Agando im Nationalpark Garajonay auf La Gomera, Spanien (48293905522)»; y «Roque Agando, Parque nacional de Garajonay, La Gomera, España, 2012-12-14, DD 01» (Diego Delso, CC BY-SA 3.0); es.wikipedia, «Roque de Agando» (cima a 1 246,7 m) |
-| `public/assets/sitios/trinidad.glb` | Las ruinas de la misión de La Santísima Trinidad de Paraná: los muros sin techo de la iglesia mayor, el claustro, la iglesia primitiva con su campanario, la casa de padres y las tiras de casas. Los altos de los muros no tienen fuente abierta: están medidos sobre las fotos, con su margen, y se corrigen cuando la haya. Va sobre la loma de verdad, a 159 m: el relieve fino de Trinidad (data/terrain/parches/trinidad.bin) | Oksigenia SL, sobre las plantas de OpenStreetMap (vías 129913306, 129913316, 129913320, 160070464, 160070466, 129913310 a 129913315, 129913317 a 129913319 y 159534437) | Propio (Oksigenia SL). Plantas: © colaboradores de OpenStreetMap, ODbL 1.0 | Wikimedia Commons, todas de Josep M. Gracia, CC BY-SA 4.0: «General view of the Jesuit mission of La Santísima Trinidad de Paraná, Paraguay», «Facade of the new church at La Santísima Trinidad de Paraná, Paraguay», «Bell tower of the old church at La Santísima Trinidad de Paraná, Paraguay», «Rear of the church and workshop ruins at La Santísima Trinidad de Paraná, Paraguay» y «Main nave of the new church at La Santísima Trinidad de Paraná, Paraguay» |
-| `public/assets/sitios/auditorio.glb` | El Auditorio de Tenerife (la ala, la concha de la sala y su base) y las dos Torres de Santa Cruz. El alto del edificio de la sala no tiene fuente abierta: está medido sobre una foto desde el mar, con un margen de unos metros, y se corrige cuando la haya | Oksigenia SL, sobre las plantas de OpenStreetMap (vías 38313227, 672037473 y 672037472), la ortofoto PNOA y el MDT05 del PNOA-LiDAR | Propio (Oksigenia SL). Plantas: © colaboradores de OpenStreetMap, ODbL 1.0. Ortofoto PNOA y MDT05 del PNOA-LiDAR © Instituto Geográfico Nacional de España, CC BY 4.0 | Wikimedia Commons: «Auditorio de Tenerife (sea side)» (Mar del Sur, CC BY-SA 3.0), «Auditorio de Tenerife, Canarias, España, 2015» (Benjamín Núñez González, CC BY-SA 4.0), «Auditorio Nord 02» (Koppchen, CC BY 3.0) y «Torres de Santa Cruz, Santa Cruz de Tenerife, España, 2012-12-15, DD 01» (Diego Delso, CC BY-SA 3.0); es.wikipedia, «Auditorio de Tenerife» (la sobrecubierta: 60 m de base, 100 m en planta, 40 m de alto, trencadís blanco) y «Torres de Santa Cruz» (120 m) |
-| `public/assets/sitios/itaipu.glb` | La represa de Itaipú: la presa principal con la central, el ala curva, el aliviadero con sus tres canales y el dique de la margen izquierda. Asoma entera sobre el relieve fino del cañón del Paraná (el parche `data/terrain/parches/itaipu.bin`): el río al pie, a unos 105 m, y el embalse a 220 | Oksigenia SL, sobre la planta de OpenStreetMap (vías 32236291, 428443544, 32303023, 262637862, 32303021 y 428251279) y las alturas del Copernicus DEM GLO-30 | Propio (Oksigenia SL). Planta: © colaboradores de OpenStreetMap, ODbL 1.0. Alturas: «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» | Wikimedia Commons: «Itaipu Aerea» (International Hydropower Association, CC BY 2.0), «Itaipu Dam, aerial photograph» (acediscovery, CC BY 4.0), «Vista Aerea Itaipu» (IHA Central Office, CC BY 2.0) e «Itaipu Décembre 2007 - Conduites d'Eau» (Martin St-Amant, CC BY 3.0); en.wikipedia, «Itaipu Dam» (coronación a 225 m, 20 grupos, aliviadero de 14 compuertas y tres canales) |
-| `public/assets/sitios/puente-remanso.glb` | El puente Remanso sobre el río Paraguay: la viga de canto variable con su vano central, las pilas dobles del canal y las de los accesos. El reparto de los vanos a lo largo del eje y las alturas no tienen fuente abierta: están medidos sobre una foto, con un margen de unos metros, y se corrigen cuando la haya | Oksigenia SL, sobre la planta de OpenStreetMap (polígono 791153661) y el suelo del Copernicus DEM GLO-30 | Propio (Oksigenia SL). Planta: © colaboradores de OpenStreetMap, ODbL 1.0. Suelo y orillas: «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» | Wikimedia Commons: «Puente Remanso 133» (Cmasi, CC BY-SA 4.0) y «Mariano Roque Alonso, Paraguay - panoramio» (LUIS MILTOS, CC BY-SA 3.0); es.wikipedia, «Puente Remanso» (hormigón pretensado, cajón de canto variable, voladizos sucesivos, vanos de 60 + 85 + 170 + 85 + 70 m) |
-| `public/assets/sitios/puente-encarnacion.glb` | El puente San Roque González de Santa Cruz entre Encarnación y Posadas: el tablero de carretera y tren, el viaducto con sus pilas, el tramo atirantado con sus dos pilonos en A y sus tirantes, y el viaducto del tren en Posadas. La altura del tablero (unos 100 m sobre el mar) y la de los pilonos (unos 166 m) no tienen fuente abierta: están medidas sobre la foto de Falk2, con un margen de unos metros, y se corrigen cuando la haya | Oksigenia SL, sobre la planta de OpenStreetMap (polígono 315098676, vías 437180653, 23632469, 527503149, 527503150 y 89669106, y los pilonos, nodos 3211892940 y 624127331) | Propio (Oksigenia SL). Planta: © colaboradores de OpenStreetMap, ODbL 1.0. Suelo de la orilla: «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» | Wikimedia Commons: «J30 992 Puente interncional, Schrägseilüberbau» (Falk2, CC BY-SA 4.0), dos vistas aéreas de 1996 desde el Cessna 150 LV-LLB (Horacio Cambeiro, CC BY 4.0) y «Costanera de Posadas (visto desde edificio, año 2025)» (Horacio Cambeiro, CC BY-SA 4.0); en.wikipedia, «San Roque González de Santa Cruz Bridge» (2 550 m, vano mayor de 330 m, tramo atirantado de 570 m, viaducto de 1 595 m, 18 m de ancho) |
+| `public/assets/sitios/faro-de-teno.glb` | El faro de Punta de Teno: la torre de 1978 —de hormigón, cilíndrica y de 20 m, con el zócalo blanco, las franjas roja, blanca y roja, el fuste blanco, las dos galerías con barandilla, la linterna acristalada, la cúpula blanca y la veleta— y, pegado al oeste, el faro de 1897: la casa encalada de una planta en torno a su patio, con las esquinas y los marcos de piedra oscura, y en el centro de su fachada oeste la torre de piedra sin pintar, de unos 8 m, con su linterna octogonal. Las alturas y los diámetros están medidos sobre las fotos contra los 20 m de la torre, con su margen; la planta de la casa vieja, sobre la ortofoto PNOA, porque OpenStreetMap solo trae la torre nueva. Va a la cota del MDT05 a cinco metros al pie de la torre, 29 m: el relieve fino de Punta de Teno (data/terrain/parches/teno.bin), a veinte, alisa el promontorio, y lo que falta lo pone un peñasco de lava bajo la explanada. Su luz de noche es la publicada: tres destellos blancos cada 20 s, con las fases de la ficha | Granja Óga, sobre la planta de OpenStreetMap (vía 570082211), la ortofoto PNOA y el MDT05 del PNOA-LiDAR | Propio (Granja Óga). Planta y luz: © colaboradores de OpenStreetMap, ODbL 1.0. Ortofoto PNOA y MDT05 del PNOA-LiDAR © Instituto Geográfico Nacional de España, CC BY 4.0 | Wikimedia Commons: «Faro de Teno - Tenerife 01», «Faro de Teno - Tenerife 02» y «Faro de Teno - Tenerife 03» (H. Zell, CC BY-SA 3.0), «Punta de Teno Lighthouse» y «Lighthouses at Punta de Teno» (Dreizung, CC BY-SA 4.0) y «Faro de punta Teno» (Yerie2017, CC BY-SA 4.0); en.wikipedia, «Punta de Teno Lighthouse» (torre de 20 m, dos galerías, luz a 60 m sobre el mar y 18 millas; la vieja, de 8 m, pegada al lado del mar de la casa) y es.wikipedia, «Faro de Punta de Teno» (torre vieja de 7,62 m con linterna octogonal de 1,8 m; linterna nueva de 2,4 m; GpD(1+2)B 20s, L 0,3 oc 8,3 L 0,3 oc 2,5 L 0,3 oc 8,3) |
+| `public/assets/sitios/palacio.glb` | El Palacio de López: su cuerpo en E con el pórtico, sus dos plantas y la torre central. Las alturas no tienen fuente abierta: están medidas sobre la foto de frente, con su margen. Va de rosado térreo con molduras blancas, el color de después de la restauración de 2022-2023 (ABC Color, octubre de 2022). Ocupa el hueco que la ciudad sorteada deja en su manzana (data/cities/huecos.json) | Granja Óga, sobre la planta de OpenStreetMap (vía 957263953) | Propio (Granja Óga). Planta: © colaboradores de OpenStreetMap, ODbL 1.0 | Wikimedia Commons: «Gran Palacio Nacional de Paraguay» (FF MM, CC BY-SA 4.0), «Palacio de Lopez from above» (Cmasi, CC BY-SA 4.0) y «Palacio de los Lopez, Asunción PAR» (Stefano Vigorelli, CC0); el color, de ABC Color, «Restauración del Palacio de López terminaría en abril de 2023», 14 de octubre de 2022 |
+| `public/assets/sitios/monday.glb` | Los Saltos del Monday: el río a sus alturas, los saltos por sus bordes, la garganta y la bruma, sobre el parche fino de Itaipú | Granja Óga, sobre la planta de OpenStreetMap (el salto, nodo 4218536799; el agua, vía 27915373; los bordes, vías 543393748 y 759671262), el parche de relieve del juego y su mosaico | Propio (Granja Óga). Planta: © colaboradores de OpenStreetMap, ODbL 1.0. Relieve: «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» | Wikimedia Commons: «Salto Monday Paraguay» (Garcia.dennis, CC BY-SA 4.0), «Saltos del Monday» (Cverascuderi, CC BY-SA 4.0) y «Saltos del Monday - panoramio» (Rodney Damián, CC BY-SA 3.0); es.wikipedia, «Cataratas del Monday» (unos 40 m de alto y 120 de ancho) |
+| `public/assets/sitios/muchachos.glb` | El Observatorio del Roque de los Muchachos: sus cúpulas, edificios y reflectores gamma, sobre su cresta. La cúpula del GTC está medida sobre su foto, con unos 5 m de margen; las demás cúpulas, los reflectores y los demás edificios son de esquema. Lleva su propio suelo del MDT05 alrededor de los edificios, donde el relieve lejano queda más de 2 m por debajo: ahí no hay parche de relieve fino, así que no hay dos suelos | Granja Óga, sobre las plantas de OpenStreetMap (79 vías del observatorio) y el MDT05 del PNOA-LiDAR | Propio (Granja Óga). Plantas: © colaboradores de OpenStreetMap, ODbL 1.0. Suelo: MDT05 del PNOA-LiDAR © Instituto Geográfico Nacional de España, CC BY 4.0 | Wikimedia Commons: «Roque de los Muchachos - ORM - GTC» y «Roque de los Muchachos - ORM - ATC - WHT - DOT - LT - SST - GOTO - INT - JKT» (H. Zell, CC BY-SA 3.0) y «La Palma - El Paso - Caldera de Taburiente + Roque de los Muchachos Observatory (Roque de Los Muchachos) 01 ies» (Frank Vincentz, CC BY-SA 3.0) |
+| `public/assets/sitios/amistad.glb` | El Puente de la Amistad entre Ciudad del Este y Foz do Iguaçu: el arco bajo el tablero, sus montantes, los pilones de las orillas y los vanos laterales. Los 78 m de altura que da Wikipedia no se alcanzan sobre el agua: el tablero va a unos 58 m sobre el río, medido sobre una foto y por verificar. Se apoya en el río a 102 m y en las barrancas del relieve fino del cañón del Paraná (data/terrain/parches/itaipu.bin) | Granja Óga, sobre la planta de OpenStreetMap (vías 875801163 y 875833703) y el suelo del Copernicus DEM GLO-30 | Propio (Granja Óga). Planta: © colaboradores de OpenStreetMap, ODbL 1.0. Suelo: «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» | Wikimedia Commons: «Puente de la Amistad (panoramica)» (Diode, CC BY-SA 3.0), «Ponte da Amizade» (Pedro Nardi, CC BY 4.0) y «Ciudad del Este puente de la Amistad» (Ekem, CC BY-SA 3.0); es.wikipedia, «Puente Internacional de la Amistad» (552,4 m, arco de 303 m, 2 × 108,7 m entre los pilones de las orillas) |
+| `public/assets/sitios/izana.glb` | El Observatorio del Teide en Izaña: sus torres, edificios y cúpulas. La torre del VTT es de esquema y está por verificar (OpenStreetMap le da doce plantas), y el ancho de la torre de THEMIS también es de esquema | Granja Óga, sobre las plantas y alturas de OpenStreetMap (30 vías del observatorio) y el MDT05 del PNOA-LiDAR | Propio (Granja Óga). Plantas: © colaboradores de OpenStreetMap, ODbL 1.0. Suelo: MDT05 del PNOA-LiDAR © Instituto Geográfico Nacional de España, CC BY 4.0 | Wikimedia Commons: «Parque nacional del Teide, Observatorio Izaña desde el Teide, Tenerife, España, 2015» y «Observatorio del Teide, cúpula de acero, Tenerife, España, 2015» (Benjamín Núñez González, CC BY-SA 4.0) y «At Tenerife 2020 698» (Mike Peel, CC BY-SA 4.0); la torre de THEMIS, de V. Bommier, A. Gelly y F. Douet, «THÉMIS: a calibration-free solar telescope», arXiv 2607.08240 |
+| `public/assets/sitios/nublo.glb` | El Roque Nublo, La Rana y su meseta. El modelo pone la meseta y la roca, y el relieve fino del Roque Nublo (data/terrain/parches/roque-nublo.bin) se aparta debajo de ellas, para que no haya dos rocas | Granja Óga, sobre el MDT05 del PNOA-LiDAR | Propio (Granja Óga). Relieve: MDT05 del PNOA-LiDAR © Instituto Geográfico Nacional de España, CC BY 4.0. Puntos: © colaboradores de OpenStreetMap, ODbL 1.0 | Wikimedia Commons: «ROQUE DE NUBLO 9 mayo 2015 ES7010019» (Pepadelosmares, CC BY-SA 3.0 es), «Roque Nublo 01» y «Roque Nublo - Gran Canaria» (H. Zell, CC BY-SA 3.0); es.wikipedia, «Monumento natural del Roque Nublo», y en.wikipedia, «Roque Nublo» (cima a 1 813 m, 80 m sobre su base) |
+| `public/assets/sitios/agando.glb` | El Roque de Agando y su peana. La forma de pan de azúcar entre el pie de las paredes (1.120 m) y la cima está corregida a partir de las fotos y queda por verificar con un modelo de superficie fino. El modelo pone la roca y el relieve fino del roque (data/terrain/parches/roque-agando.bin) se aparta debajo de ella, para que no haya dos rocas | Granja Óga, sobre el MDT05 del PNOA-LiDAR | Propio (Granja Óga). Relieve: MDT05 del PNOA-LiDAR © Instituto Geográfico Nacional de España, CC BY 4.0. Punto: © colaboradores de OpenStreetMap, ODbL 1.0 | Wikimedia Commons, de dronepicr, CC BY 2.0: «The Roque de Agando in the Garajonay National Park, La Gomera (48293817366)» y «Blick aus dem Süden auf Roque de Agando im Nationalpark Garajonay auf La Gomera, Spanien (48293905522)»; y «Roque Agando, Parque nacional de Garajonay, La Gomera, España, 2012-12-14, DD 01» (Diego Delso, CC BY-SA 3.0); es.wikipedia, «Roque de Agando» (cima a 1 246,7 m) |
+| `public/assets/sitios/trinidad.glb` | Las ruinas de la misión de La Santísima Trinidad de Paraná: los muros sin techo de la iglesia mayor, el claustro, la iglesia primitiva con su campanario, la casa de padres y las tiras de casas. Los altos de los muros no tienen fuente abierta: están medidos sobre las fotos, con su margen, y se corrigen cuando la haya. Va sobre la loma de verdad, a 159 m: el relieve fino de Trinidad (data/terrain/parches/trinidad.bin) | Granja Óga, sobre las plantas de OpenStreetMap (vías 129913306, 129913316, 129913320, 160070464, 160070466, 129913310 a 129913315, 129913317 a 129913319 y 159534437) | Propio (Granja Óga). Plantas: © colaboradores de OpenStreetMap, ODbL 1.0 | Wikimedia Commons, todas de Josep M. Gracia, CC BY-SA 4.0: «General view of the Jesuit mission of La Santísima Trinidad de Paraná, Paraguay», «Facade of the new church at La Santísima Trinidad de Paraná, Paraguay», «Bell tower of the old church at La Santísima Trinidad de Paraná, Paraguay», «Rear of the church and workshop ruins at La Santísima Trinidad de Paraná, Paraguay» y «Main nave of the new church at La Santísima Trinidad de Paraná, Paraguay» |
+| `public/assets/sitios/auditorio.glb` | El Auditorio de Tenerife (la ala, la concha de la sala y su base) y las dos Torres de Santa Cruz. El alto del edificio de la sala no tiene fuente abierta: está medido sobre una foto desde el mar, con un margen de unos metros, y se corrige cuando la haya | Granja Óga, sobre las plantas de OpenStreetMap (vías 38313227, 672037473 y 672037472), la ortofoto PNOA y el MDT05 del PNOA-LiDAR | Propio (Granja Óga). Plantas: © colaboradores de OpenStreetMap, ODbL 1.0. Ortofoto PNOA y MDT05 del PNOA-LiDAR © Instituto Geográfico Nacional de España, CC BY 4.0 | Wikimedia Commons: «Auditorio de Tenerife (sea side)» (Mar del Sur, CC BY-SA 3.0), «Auditorio de Tenerife, Canarias, España, 2015» (Benjamín Núñez González, CC BY-SA 4.0), «Auditorio Nord 02» (Koppchen, CC BY 3.0) y «Torres de Santa Cruz, Santa Cruz de Tenerife, España, 2012-12-15, DD 01» (Diego Delso, CC BY-SA 3.0); es.wikipedia, «Auditorio de Tenerife» (la sobrecubierta: 60 m de base, 100 m en planta, 40 m de alto, trencadís blanco) y «Torres de Santa Cruz» (120 m) |
+| `public/assets/sitios/itaipu.glb` | La represa de Itaipú: la presa principal con la central, el ala curva, el aliviadero con sus tres canales y el dique de la margen izquierda. Asoma entera sobre el relieve fino del cañón del Paraná (el parche `data/terrain/parches/itaipu.bin`): el río al pie, a unos 105 m, y el embalse a 220 | Granja Óga, sobre la planta de OpenStreetMap (vías 32236291, 428443544, 32303023, 262637862, 32303021 y 428251279) y las alturas del Copernicus DEM GLO-30 | Propio (Granja Óga). Planta: © colaboradores de OpenStreetMap, ODbL 1.0. Alturas: «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» | Wikimedia Commons: «Itaipu Aerea» (International Hydropower Association, CC BY 2.0), «Itaipu Dam, aerial photograph» (acediscovery, CC BY 4.0), «Vista Aerea Itaipu» (IHA Central Office, CC BY 2.0) e «Itaipu Décembre 2007 - Conduites d'Eau» (Martin St-Amant, CC BY 3.0); en.wikipedia, «Itaipu Dam» (coronación a 225 m, 20 grupos, aliviadero de 14 compuertas y tres canales) |
+| `public/assets/sitios/puente-remanso.glb` | El puente Remanso sobre el río Paraguay: la viga de canto variable con su vano central, las pilas dobles del canal y las de los accesos. El reparto de los vanos a lo largo del eje y las alturas no tienen fuente abierta: están medidos sobre una foto, con un margen de unos metros, y se corrigen cuando la haya | Granja Óga, sobre la planta de OpenStreetMap (polígono 791153661) y el suelo del Copernicus DEM GLO-30 | Propio (Granja Óga). Planta: © colaboradores de OpenStreetMap, ODbL 1.0. Suelo y orillas: «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» | Wikimedia Commons: «Puente Remanso 133» (Cmasi, CC BY-SA 4.0) y «Mariano Roque Alonso, Paraguay - panoramio» (LUIS MILTOS, CC BY-SA 3.0); es.wikipedia, «Puente Remanso» (hormigón pretensado, cajón de canto variable, voladizos sucesivos, vanos de 60 + 85 + 170 + 85 + 70 m) |
+| `public/assets/sitios/puente-encarnacion.glb` | El puente San Roque González de Santa Cruz entre Encarnación y Posadas: el tablero de carretera y tren, el viaducto con sus pilas, el tramo atirantado con sus dos pilonos en A y sus tirantes, y el viaducto del tren en Posadas. La altura del tablero (unos 100 m sobre el mar) y la de los pilonos (unos 166 m) no tienen fuente abierta: están medidas sobre la foto de Falk2, con un margen de unos metros, y se corrigen cuando la haya | Granja Óga, sobre la planta de OpenStreetMap (polígono 315098676, vías 437180653, 23632469, 527503149, 527503150 y 89669106, y los pilonos, nodos 3211892940 y 624127331) | Propio (Granja Óga). Planta: © colaboradores de OpenStreetMap, ODbL 1.0. Suelo de la orilla: «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» | Wikimedia Commons: «J30 992 Puente interncional, Schrägseilüberbau» (Falk2, CC BY-SA 4.0), dos vistas aéreas de 1996 desde el Cessna 150 LV-LLB (Horacio Cambeiro, CC BY 4.0) y «Costanera de Posadas (visto desde edificio, año 2025)» (Horacio Cambeiro, CC BY-SA 4.0); en.wikipedia, «San Roque González de Santa Cruz Bridge» (2 550 m, vano mayor de 330 m, tramo atirantado de 570 m, viaducto de 1 595 m, 18 m de ancho) |
 
 Por la regla de las marcas de más abajo, un sitio se modela **sin rótulos, sin
 logotipos y sin la librea de nadie**: la forma de una presa o de un puente es
@@ -870,7 +870,7 @@ Las bandadas —una malla de ave con cuerpo, cola y dos alas partidas, y una uve
 de dos triángulos para las de lejos—, la furgoneta del servicio de fauna con su
 rotativo y el cetrero **se montan por código**, en `src/world/bandadas-dibujo.ts`
 y `src/world/fauna-del-aeropuerto.ts`. No hay fichero de modelo ni textura, así
-que no hay licencia de terceros: son de Oksigenia SL, bajo Apache-2.0.
+que no hay licencia de terceros: son de Granja Óga, bajo Apache-2.0.
 
 Lo que sí es de verdad es **qué especie vuela en cada sitio, a qué altura y
 qué aeropuerto tiene cetrería**. Son hechos, no obra de nadie, y la fuente de
@@ -919,7 +919,7 @@ Las trece figuras que se tocan en la ventana de explicación —el PAPI, el
 pitot con su velocímetro, el altímetro, los mandos, los flaps, el
 turbohélice, el turbofán, el motor de pistones, el tren fijo, el tren que
 se recoge, el tren de los E-Jets, las luces y el plato oscilante del Super
-Puma (`src/ui/figuras/`)— son **figuras propias**: las dibujó Oksigenia SL, desde su
+Puma (`src/ui/figuras/`)— son **figuras propias**: las dibujó Granja Óga, desde su
 dirección de arte, con cara de manual de vuelo antiguo y las tintas y letras
 de la carta, y van con el código bajo Apache-2.0. Lo único de fuera es lo
 que dice el software de terceros, arriba: la hoja isométrica de Anatomy (MIT)
@@ -986,14 +986,14 @@ módulo:
   capítulo 9, «Hovering» (por qué quedarse quieto es lo más difícil), y
   capítulos 2 y 3 (el par, los pedales antipar y el efecto suelo). Se cita
   **sin el logotipo de la FAA**, que sugeriría un aval que no tenemos. Los
-  dibujos de las fichas y de la tarjeta son de Oksigenia SL, hechos por código
+  dibujos de las fichas y de la tarjeta son de Granja Óga, hechos por código
   sobre la silueta del helicóptero de `src/ui/dibujos-del-helicoptero.ts`; las
   cifras —cuánto cuesta abajo y arriba, cuánto se va el morro— las da el
   modelo, con la fórmula de Cheeseman y Bennett para el suelo.
 
 ### Las ilustraciones
 
-**Ilustraciones: Oksigenia SL, con licencia de uso de su proveedor.**
+**Ilustraciones: Granja Óga, con licencia de uso de su proveedor.**
 
 Son los dibujos de cuento del juego, todos de la misma colección: Jazlyn a los
 mandos de cada avión de la flota, cada avión por fuera con los colores de la
@@ -1003,7 +1003,7 @@ vuelo** —el oído, las máscaras, la nube de cerca…— y la torre de «Luz v
 hablando por radio, y **las veinticinco de las historias de la
 ventanilla**, una por historia, que dibujan lo que cuenta cada una mientras
 la comandante —o la instructora, en avioneta— la cuenta. Como el resto del
-arte original, son contenido de Oksigenia SL y no van con el código bajo
+arte original, son contenido de Granja Óga y no van con el código bajo
 Apache-2.0: ver `LICENSE-CONTENIDO.md`.
 
 Las de las historias sustituyen desde el 19 de octubre de 2026 a las fotos de
@@ -1031,17 +1031,17 @@ asientos, que es la de otro avión; y las versiones cuadradas de Ara durmiendo
 y soñando, que no tienen hueco.
 
 **Las dos del JAZ 50 Tujuju** (15-11-2026), como las del Super Puma de abajo,
-las pintó Oksigenia para su tarjeta, en el estilo de las de la flota, y son contenido de
-Oksigenia SL. Ninguna lleva una letra. La de fuera lo pinta despegando de la
+se pintaron para su tarjeta, en el estilo de las de la flota, y son contenido de
+Granja Óga. Ninguna lleva una letra. La de fuera lo pinta despegando de la
 pista de pasto de la granja, con dos tuyuyús abajo, el pájaro de su nombre; la
 de dentro, con Jazlyn llevando la mano a las palancas que cuelgan del techo,
 sin pedestal, como en su cabina del juego. Como referencia de forma se usaron
 las capturas del modelo y de la cabina del juego y la foto del C-GVKI de Bidgee
 (Wikimedia Commons, CC BY-SA 3.0 AU), solo para mirar: no entra nada de ella.
 
-**Las dos del Super Puma** son de otra mano: las pintó Oksigenia para su
-tarjeta, en el estilo de las de la flota y con la pintura de su muestra, y como
-el resto del arte original son contenido de Oksigenia SL. Ninguna lleva una
+**Las dos del Super Puma** son de otra mano: se pintaron para su tarjeta, en
+el estilo de las de la flota y con la pintura de su muestra, y como el resto
+del arte original son contenido de Granja Óga. Ninguna lleva una
 letra. La de fuera (11-11-2026) va con el morro a la derecha, para que se vea
 el costado derecho, el del rotor de cola, la puerta y la grúa; como referencia
 de forma se usaron el plano de tres vistas del AS 332 de Jetijones (CC BY 3.0)
@@ -1151,7 +1151,7 @@ disponible para descargar" no es una licencia.
 
 Las seiscientas veintisiete frases del juego —instructor, comandante,
 tripulación de cabina, cantos de cabina, las dos torres, el otro avión de la
-radio, Ara y la persona de tierra— están **generadas con ElevenLabs** en la cuenta de Oksigenia SL, a
+radio, Ara y la persona de tierra— están **generadas con ElevenLabs** en la cuenta del juego, a
 partir de los guiones de `docs/voces/`, que los escribe el propio juego.
 
 Las voces **no son de nadie**: cada una se diseñó en la cuenta a partir de una
@@ -1182,8 +1182,8 @@ pega y se nota en cuanto suenan seguidas.
 inyecta por entorno —`ELEVENLABS_API_KEY`, sin `VITE_` delante, que la metería
 en el paquete del navegador— y el guion no la imprime nunca.
 
-**Y el uso comercial, resuelto.** Oksigenia SL tiene contratado el plan
-**Creator** de ElevenLabs, que es de pago, y eso es lo que decide el asunto. Sus
+**Y el uso comercial, resuelto.** La cuenta con la que se generan tiene
+contratado el plan **Creator** de ElevenLabs, que es de pago, y eso es lo que decide el asunto. Sus
 condiciones, comprobadas en el sitio el 13 de septiembre de 2026:
 
 - Los términos de uso, apartado 1(c): «if you access or use our Services through
@@ -1208,10 +1208,10 @@ fichero.
 
 ## La música
 
-**Música de embarque: Oksigenia SL, con licencia de uso de su proveedor.**
+**Música de embarque: Granja Óga, con licencia de uso de su proveedor.**
 
-**La canción del simulador: «Luz verde», de Granja Óga: Oksigenia SL, con
-licencia de uso de su proveedor.** Entera está en
+**La canción del simulador: «Luz verde», de Granja Óga, con licencia de uso
+de su proveedor.** Entera está en
 <https://youtu.be/nxC1d03iqyw>, enlazada desde la pantalla de créditos con un
 enlace y no con un vídeo incrustado, para que en el juego no entre el
 reproductor de fuera con sus cookies. Su letra sale del propio simulador: las
@@ -1229,10 +1229,10 @@ Canarias, con timple.
 
 | fichero                        | qué es                                   | origen y licencia |
 | ------------------------------ | ---------------------------------------- | ----------------- |
-| `crudo/musica/paraguay.mp3`    | el original de la de Paraguay            | Oksigenia SL, con licencia de uso de su proveedor |
-| `crudo/musica/canarias.mp3`    | el original de la de Canarias            | Oksigenia SL, con licencia de uso de su proveedor |
+| `crudo/musica/paraguay.mp3`    | el original de la de Paraguay            | Granja Óga, con licencia de uso de su proveedor |
+| `crudo/musica/canarias.mp3`    | el original de la de Canarias            | Granja Óga, con licencia de uso de su proveedor |
 | `src/assets/musica/paraguay.*`, `canarias.*` | el bucle horneado que baja el juego, en Opus y AAC | de los dos de arriba |
-| `crudo/musica/luz-verde.mp3`   | «Luz verde», la canción entera (3:12)    | Oksigenia SL, con licencia de uso de su proveedor |
+| `crudo/musica/luz-verde.mp3`   | «Luz verde», la canción entera (3:12)    | Granja Óga, con licencia de uso de su proveedor |
 | `src/assets/musica/luz-verde.*` | el trozo horneado que baja el juego, en Opus y AAC | del de arriba |
 
 Entre el original y lo horneado hay un comando, `scripts/hacer-musica.mjs`:
@@ -1241,7 +1241,7 @@ para que la vuelta no tenga salto; para la canción, corta el trozo en la pausa
 más callada junto a cada corte apuntado y le pone su fundido de entrada y de
 salida. Todo en mono, igualado con las voces, en Opus y en AAC. El
 justificante de la licencia no va al repositorio: lleva datos personales y
-vive con los papeles de Oksigenia.
+vive con los demás papeles, fuera de aquí.
 
 ## Los ruidos
 
@@ -1293,16 +1293,6 @@ truenos, con licencia verificable y nada más: **dominio público, CC0 o CC
 BY**, con la dirección de donde se bajó, el autor, la licencia y la fecha
 anotados aquí antes de subirlo. «Estaba para descargar» no es una licencia,
 igual que con el arte.
-
-## Los iconos de las redes
-
-Los iconos de las redes de Oksigenia, en el pie de la página y de los
-créditos, son los del pie común de las webs de Oksigenia (el de jepyso.com).
-El de LinkedIn es «linkedin-in» de **Font Awesome Free** (© Fonticons, Inc.),
-con licencia **CC BY 4.0** (`https://fontawesome.com/license/free`), copiado
-en línea en `src/ui/pie-de-oksigenia.ts` y en el `<noscript>` de `index.html`,
-sin pedirlo a ninguna CDN. Cada logotipo es marca de su red y se usa solo para
-enlazar a la cuenta de Oksigenia en ella.
 
 ## Nombres de aeronaves y marcas registradas
 

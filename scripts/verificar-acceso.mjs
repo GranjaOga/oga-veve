@@ -1,8 +1,7 @@
 /**
  * ¿Está esto al nivel del resto de la casa? (WCAG 2.2 AA)
  *
- * Ateneo, Ksiopea, Xpresiva y BenthosView declaran AA, y el panel de
- * accesibilidad de Oksigenia está publicado. Óga Veve lo decía de palabra.
+ * Óga Veve decía de palabra que cumplía AA.
  *
  * Un simulador de vuelo no va a ser jugable sin visión, y no pasa nada: la
  * meta no es esa. La meta es que **todo lo que rodea al vuelo** —menús,
@@ -411,7 +410,7 @@ async function auditar(page, donde, encierra = null, pide = AA) {
         let a = document.activeElement;
         /*
          * **Y si el foco está dentro de una sombra, el que lo tiene es el de
-         * dentro.** El panel de accesibilidad de Oksigenia es un elemento con
+         * dentro.** El panel de accesibilidad es un elemento con
          * su propia sombra: el documento ve el foco en el anfitrión, que no
          * cambia de aspecto, y el botón que se marca es el de dentro. Mirando
          * el anfitrión, el banco lo daba por «sin marca» con la marca puesta.

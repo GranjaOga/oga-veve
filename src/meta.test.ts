@@ -15,7 +15,7 @@ import { describe, expect, it } from "vitest";
 import html from "../index.html?raw";
 import llms from "../public/llms.txt?raw";
 import robots from "../public/robots.txt?raw";
-import { CORREO, OKSIGENIA, REDES, SELLO } from "./ui/pie-de-oksigenia";
+import { CORREO, GRANJA } from "./ui/pie-de-los-creditos";
 
 /**
  * **Dónde vive: granjaoga.com/oga-veve/**, desde el 19 de septiembre de 2026.
@@ -91,13 +91,25 @@ describe("lo que le decimos a una máquina", () => {
     expect(String(juego["description"])).toContain("sin registro y sin datos personales");
   });
 
-  it("y quién lo hace, con su código y su licencia cada uno", () => {
-    expect((juego["author"] as { name: string }).name).toBe("Oksigenia SL");
-    // El código es Apache-2.0 y tiene repositorio; el juego —arte, voces,
-    // marcas— no. Ver LICENSE-CONTENIDO.md.
-    expect(codigo["codeRepository"]).toContain("github.com/OksigeniaSL/oga-veve");
+  it("y quién lo hace: la granja, por su `@id`, en el juego y en el código", () => {
+    const granja = nodos.find((n) => n["@type"] === "Organization")!;
+    expect(granja["@id"]).toBe("https://granjaoga.com/#organization");
+    expect(granja["name"]).toBe("Granja Óga");
+    expect(granja["url"]).toBe(GRANJA);
+    expect(granja["email"]).toBe(CORREO);
+    for (const quien of [juego["author"], juego["publisher"], codigo["author"]]) {
+      expect(quien).toEqual({ "@id": "https://granjaoga.com/#organization" });
+    }
+    // Y nadie más, ni con otro nombre ni con cuentas en las redes.
+    expect(nodos.filter((n) => n["@type"] === "Organization")).toHaveLength(1);
+    expect(html).not.toContain('"sameAs"');
+  });
+
+  it("y la licencia del código, que es otra que la del juego", () => {
+    // El código es Apache-2.0; el juego —arte, voces, marcas— no. Ver
+    // LICENSE-CONTENIDO.md. Sin repositorio mientras se muda.
     expect(String(codigo["license"])).toContain("LICENSE-2.0");
-    expect(String(juego["license"])).toContain("LICENSE-CONTENIDO");
+    expect(codigo["codeRepository"]).toBeUndefined();
     expect((codigo["targetProduct"] as { "@id": string })["@id"]).toBe(juego["@id"]);
   });
 
@@ -163,32 +175,25 @@ describe("lo que necesita un buscador", () => {
 });
 
 /**
- * **El pie de Oksigenia, donde lo leen sin ejecutar nada.**
+ * **El pie de los créditos, donde lo leen sin ejecutar nada.**
  *
  * El `<noscript>` lo lleva escrito a mano, porque ahí no hay módulo que
- * importar, y los créditos lo pintan desde `ui/pie-de-oksigenia.ts`. Dos
+ * importar, y los créditos lo pintan desde `ui/pie-de-los-creditos.ts`. Dos
  * copias de lo mismo se separan el día que cambia una; esto mira que la de a
  * mano diga lo que dice la de verdad.
  */
-describe("el pie de Oksigenia sin JavaScript", () => {
+describe("el pie sin JavaScript", () => {
   const sinJs = /<noscript>([\s\S]*?)<\/noscript>/.exec(html)?.[1] ?? "";
 
-  it("firma, da el correo y lleva al sello de su dominio", () => {
-    expect(sinJs).toContain("Óga Veve, un producto de Oksigenia");
-    expect(sinJs).toContain(`href="${OKSIGENIA}"`);
+  it("firma con la granja y da su correo", () => {
+    expect(sinJs).toContain("Óga Veve, de Granja Óga");
+    expect(sinJs).toContain(`href="${GRANJA}"`);
     expect(sinJs).toContain(`href="mailto:${CORREO}"`);
-    // El sello es el del dominio donde vive el juego, no uno puesto a mano.
-    expect(SELLO).toBe(
-      `https://checker.oksigenia.com/sello/${new URL(LA_DE_VERDAD).hostname}/`,
-    );
-    expect(sinJs).toContain(`href="${SELLO}"`);
-    // Texto de producto: con voseo, como el resto del bloque.
-    expect(sinJs).toContain("Comprobá la seguridad de esta web");
   });
 
-  it("y conserva la marca con la que sale y el código abierto", () => {
-    expect(sinJs).toContain('href="https://granjaoga.com/"');
-    expect(sinJs).toContain('href="https://github.com/OksigeniaSL/oga-veve"');
+  it("y dice la licencia del código, sin enlace mientras el repositorio se muda", () => {
+    expect(sinJs).toContain("Código libre bajo Apache-2.0");
+    expect(sinJs).not.toContain("github.com");
   });
 
   /*
@@ -208,20 +213,8 @@ describe("el pie de Oksigenia sin JavaScript", () => {
     }
   });
 
-  it("y las redes, las mismas que los créditos, en el mismo orden y con su nombre", () => {
-    const lista = /<ul\s+class="redes"[\s\S]*?<\/ul>/.exec(sinJs)?.[0] ?? "";
-    expect(lista).toContain('aria-label="Oksigenia en las redes"');
-    const enlaces = [...lista.matchAll(/<a\s([^>]*)>/g)].map((m) => m[1] ?? "");
-    expect(enlaces.map((a) => /href="([^"]+)"/.exec(a)?.[1])).toEqual(
-      REDES.map((red) => red.url),
-    );
-    REDES.forEach((red, i) => {
-      expect(enlaces[i]).toContain(`aria-label="Oksigenia en ${red.nombre}"`);
-      expect(enlaces[i]).toContain('rel="me"');
-      // Y el mismo dibujo, que va en línea: ni un icono pedido fuera.
-      expect(lista).toContain(`d="${red.d}"`);
-    });
-    expect(lista).not.toMatch(/<img|src=/);
+  it("y sin la fila de redes ni sus `rel=\"me\"`", () => {
+    expect(sinJs).not.toMatch(/class="redes"|rel="me"|<svg/);
   });
 });
 
@@ -240,8 +233,10 @@ describe("llms.txt", () => {
     expect(llms).toContain("OurAirports");
   });
 
-  it("y dónde está el código", () => {
-    expect(llms).toContain("github.com/OksigeniaSL/oga-veve");
+  it("y quién lo publica, sin direcciones que ya no valen", () => {
+    expect(llms).toContain("Granja Óga");
+    expect(llms).toContain("hola@granjaoga.com");
+    expect(llms).not.toContain("github.com");
   });
 });
 

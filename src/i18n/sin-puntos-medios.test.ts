@@ -1,7 +1,7 @@
 /**
  * **Sin datos unidos con puntos medios.** «Pilar · Ñeembucú», «pide 1200 m ·
  * hay 900 m»: unir datos con « · » es una de las huellas de hecho con IA de la
- * norma común de Oksigenia (hq, `shared/forma-de-trabajar.md`, 29-11-2026), y
+ * norma común de la casa (hq, `shared/forma-de-trabajar.md`, 29-11-2026), y
  * el DESIGN.md no pide ninguna. Cada dato va en su elemento, con el hueco
  * puesto por la hoja, o la frase se dice como se diría: «Pilar, Ñeembucú».
  *

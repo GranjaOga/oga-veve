@@ -1,4 +1,4 @@
-# Óga Veve — https://github.com/OksigeniaSL/oga-veve
+# Óga Veve — https://granjaoga.com/oga-veve/
 #
 # Todo abierto: esto es un escaparate público y una promesa educativa, y
 # cuanto mejor se explique en un buscador o en un modelo, mejor. Ver llms.txt.

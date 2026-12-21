@@ -1,6 +1,6 @@
 # DESIGN.md · Óga Veve
 
-Simulador de vuelo para navegador, de Oksigenia SL con la marca Granja Óga, para niños desde los cuatro años —que
+Simulador de vuelo para navegador, de Granja Óga, para niños desde los cuatro años —que
 todavía no leen— y para adultos que quieren volar sin manual. Se lee antes de tocar una pantalla, una tarjeta, un
 dibujo o una voz. Escrito el 31 de octubre de 2026 con los valores que el código tenía ese día: si el código y este
 fichero discrepan, se mira por qué y se corrige el que esté mal.
@@ -8,7 +8,7 @@ fichero discrepan, se mira por qué y se corrige el que esté mal.
 Lo que no se repite aquí y se lee en su sitio: las reglas del proyecto en [AGENTS.md](AGENTS.md) (se juega sin saber
 leer, los rótulos aeronáuticos no se traducen, lo que se enseña es real, el test Ña Emy, nada de telemetría), las
 decisiones con su porqué en [docs/adr/](docs/adr/), la procedencia y la licencia de cada recurso en
-[CREDITOS.md](CREDITOS.md), y las normas comunes de Oksigenia sobre marca, textos, experiencia de uso y comprobación
+[CREDITOS.md](CREDITOS.md), y las normas comunes de la casa sobre marca, textos, experiencia de uso y comprobación
 de interfaces.
 
 ## 1. Atmósfera e identidad
@@ -34,7 +34,7 @@ avión. Las dudas las resuelve la regla de las tres eses de [AGENTS.md](AGENTS.m
 castiga y la calma se enseña.
 
 Lo que no es: el diorama de la isla (que solo queda de ambiente), las caras de dibujo animado, el neón de arcade ni la
-pantalla roja. Ningún otro proyecto de Oksigenia lleva carta, sellos ni manual de vuelo.
+pantalla roja. Ningún otro proyecto de la casa lleva carta, sellos ni manual de vuelo.
 
 ### La escalera de edades
 
@@ -593,9 +593,9 @@ nada.
   en la tarjeta del tiempo de antes de salir («No volver a explicar», desde la segunda vez; pedido el 27 de octubre
   de 2026), en la pantalla de las teclas y en el panel del final del vuelo, con un solo módulo para las tres
   (`src/flight/explicacion-al-abrir.ts`) y un solo botón (`src/ui/no-volver-a-explicar.ts`).
-- **No: las huellas de «hecho con IA»** de la norma común de Oksigenia (29 de noviembre de 2026): datos unidos con
+- **No: las huellas de «hecho con IA»** de la norma común de la casa (29 de noviembre de 2026): datos unidos con
   puntos medios, la franja de color a un lado de una tarjeta, `text-wrap: balance` en un párrafo. «Pilar · Ñeembucú»
-  pasó a «Pilar, Ñeembucú» y la firma del pie, a «Óga Veve, un producto de Oksigenia». **Sí:** cada dato en su
+  pasó a «Pilar, Ñeembucú» y la firma del pie, a «Óga Veve, de Granja Óga». **Sí:** cada dato en su
   elemento y el hueco puesto por la hoja (`gap`), o la frase dicha como se diría; y en cabina, como en una de verdad:
   el ATIS en sus grupos, como se imprime, y una acción de la pantalla de motores con el mando a la izquierda, su
   posición a la derecha y la fila de puntos en medio («THR LEVER 1 ........ IDLE»). Lo vigila
@@ -810,7 +810,7 @@ canción −6, motor −6,5, ambiente −8 y música −18—. Cuando habla una 
 **El volumen, bajo de partida y del aparato** (`src/audio/volumen.ts`). Visto en aulas: veintiocho aparatos hablando a
 la vez y una voz que sale de golpe muy alta en la pizarra. La primera vez suena a un cuarto de ganancia —el deslizador a
 medio recorrido, −12 dB del tope— y lo elegido se guarda en el aparato (`oks-volumen`, la clave de las ayudas con voz de
-Oksigenia), no en el perfil: se ajusta una vez y no cambia con el piloto. El altavoz y su deslizador están siempre a la
+las otras páginas), no en el perfil: se ajusta una vez y no cambia con el piloto. El altavoz y su deslizador están siempre a la
 vista: abajo a la izquierda en el portátil y la tablet, y arriba, junto a los cuatro puntos, en el teléfono apaisado.
 
 **Una frase sin grabar es muda.** Hay navegadores sin voces del sistema, así que toda frase nueva se graba antes de
@@ -834,11 +834,11 @@ ponga alguien que lo hable.
   un mando que vibra puesto** —sin él no manda sobre nada—. Todos se aplican al momento, sin reiniciar el vuelo.
 - **El tacto es un canal más, nunca el único**: en el mando que vibra, el bataneo de la pérdida y el toque de las
   ruedas, suaves y cortos en los peldaños de abajo y enteros en el de cabina (`temblorDe` en `src/flight/escalera.ts`).
-- **Y el panel de accesibilidad de Oksigenia** (`<oksigenia-access-panel>`, `src/ui/panel-de-acceso.ts`), el de todas
-  las webs de la casa, arriba a la derecha en la pantalla de pilotos y en el hangar, y en ninguna pantalla de vuelo.
+- **Y el panel de accesibilidad** (`<oga-access-panel>`, `src/ui/panel-de-acceso.ts`), código del juego, arriba a la
+  derecha en la pantalla de pilotos y en el hangar, y en ninguna pantalla de vuelo.
   Ofrece lo que los siete ajustes no tienen —letra legible o para dislexia, interlineado, espaciado, alineado, enlaces,
   cursor y dianas grandes, foco— y no lo que ya tienen; sus efectos se quedan en esas dos pantallas, porque el HUD está
-  medido al píxel. Vendorizado y sin ninguna petición fuera.
+  medido al píxel. Servido tal cual y sin ninguna petición fuera.
 - Sin registro, sin datos personales y sin analítica de terceros.
 
 ## 11. De dónde sale cada cosa
