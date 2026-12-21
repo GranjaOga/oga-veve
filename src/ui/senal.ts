@@ -1739,6 +1739,21 @@ const CUMBRE_SALIR = icono(`
   <g transform="translate(12.2 -2.2) scale(0.46)">${AVION_DE_PERFIL}</g>
   <path d="M1.8 14.2 L3.6 16 L7 12.2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 `);
+/*
+ * ## La yerba al mercado (#29, H323)
+ *
+ * El camino visto como se vuela, con el morro hacia arriba: el campo de
+ * salida abajo, el de llegada arriba, la raya del camino entre los dos y la
+ * avioneta en ella, y la sierra a la izquierda, más alta hacia delante, que es
+ * donde queda el Ybytyruzú viniendo de Coronel Oviedo. Con el morro arriba,
+ * la izquierda del dibujo es la de quien vuela. Ver `missions/pilotaje.ts`.
+ */
+const YERBA_CAMINO = icono(`
+  <path class="senal__monte-seco" d="M1 17.4 L2.8 14.2 L4 15.2 L5.6 11 L6.8 12.2 L8.2 7.2 L9.4 8.6 L10.6 4.4 L12 8.2 L12 17.4 Z" />
+  <path d="M16.4 19.6 V6.8" ${trazoDelCamino()} stroke-dasharray="0.1 2.4" />
+  <circle cx="16.4" cy="21.2" r="1.5" /><circle cx="16.4" cy="5.2" r="1.5" />
+  <g transform="translate(16.4 13.2) scale(0.42) translate(-12 -12)">${FIGURA["avion"] ?? ""}</g>
+`);
 
 const NARIZ_ARRIBA = icono(`
   ${AVION_DE_PERFIL}
@@ -2822,6 +2837,7 @@ export const DIBUJOS = {
   "cumbre-por-el-lado": CUMBRE_POR_EL_LADO,
   "cumbre-meneo": CUMBRE_MENEO,
   "cumbre-salir": CUMBRE_SALIR,
+  "yerba-camino": YERBA_CAMINO,
   // «El altímetro miente»: la aguja que miente frente al cerro, la verdad y la rueda. Ver `el-altimetro-miente.ts`.
   "altimetro-miente": ALTIMETRO_MIENTE,
   "altimetro-verdad": ALTIMETRO_VERDAD,

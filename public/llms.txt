@@ -4,7 +4,7 @@
 > volar. Empieza a los cuatro años, antes de saber leer. Los vuelos van por
 > rutas de Paraguay, de las islas Canarias y de Madrid.
 
-Lo hace y lo publica Granja Óga (Coronel Oviedo, Paraguay).
+Lo hace y lo publica Granja Óga (Capiibary, Paraguay).
 Código libre bajo Apache-2.0. Contenido, © Granja Óga, libre para todo uso sin
 ánimo de lucro.
 
@@ -87,6 +87,7 @@ traduce nunca: reconocerlo es parte de lo que se aprende.
 - Jugar: https://granjaoga.com/oga-veve/
 - Granja Óga: https://granjaoga.com/
 - Contacto: hola@granjaoga.com
+- Código y backlog: https://github.com/GranjaOga/oga-veve
 
 ## Datos y licencias de origen
 

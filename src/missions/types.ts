@@ -204,6 +204,19 @@ export interface Mission {
    */
   cruce?: CruceDeLaMision;
   /**
+   * **Navegar mirando afuera**: la sierra que sirve de referencia y lo que se
+   * dice según dónde se la vea desde el morro —adelante a la izquierda, a la
+   * izquierda o justo delante—. Ver `missions/pilotaje.ts`.
+   */
+  pilotaje?: PilotajeDeLaMision;
+  /**
+   * **Lo que va en la bodega**, kg, amarrado: una carga que pesa y no se
+   * rompe, como la yerba. Se pone en la primera bodega de la hoja del avión
+   * que tiene hoja de centrado, si la hoja no lleva nada ahí, como pone sus
+   * maletas el ejercicio de la carga suelta. Ver `hojaConLaCarga` en `game.ts`.
+   */
+  bodega?: number;
+  /**
    * **El día de la misión**: el parte con el que se vuela, un METAR de
    * verdad, en su formato. Lo que se enseña depende del tiempo —sin viento en
    * la cumbre no hay salto que sentir—, y el parte de hoy podría traer la
@@ -225,6 +238,18 @@ export interface CruceDeLaMision {
   readonly meneo: DichoDeLaMision;
   /** Tras el meneo, arriba o sobre el mar y en calma. */
   readonly salio: DichoDeLaMision;
+}
+
+/** Lo que lleva una misión de navegar mirando afuera: ver `Mission.pilotaje`. */
+export interface PilotajeDeLaMision {
+  /** La cresta de la sierra, de punta a punta, en el mundo de salida. */
+  readonly sierra: readonly { readonly x: number; readonly z: number }[];
+  /** La sierra adelante a la izquierda y el destino delante: el camino bueno. */
+  readonly adelante: DichoDeLaMision;
+  /** La sierra a la izquierda, ya cerca: se está llegando. */
+  readonly izquierda: DichoDeLaMision;
+  /** La sierra justo delante y el destino a la derecha: cómo se vuelve. */
+  readonly delante: DichoDeLaMision;
 }
 
 /**

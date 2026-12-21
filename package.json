@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "Simulador de vuelo para navegador — volar sobre Paraguay. Producto de Granja Óga.",
   "license": "Apache-2.0",
+  "homepage": "https://granjaoga.com/oga-veve/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GranjaOga/oga-veve.git"
+  },
+  "bugs": "https://github.com/GranjaOga/oga-veve/issues",
   "private": false,
   "type": "module",
   "engines": {

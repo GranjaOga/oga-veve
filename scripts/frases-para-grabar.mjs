@@ -149,7 +149,7 @@ const HABLADOS = [
     /^ejercicio\.(?:tormenta|autorrotacion|estacionario|par|efecto-suelo|carga|morro|tren-de-morro|radio|fallo-de-radio|reventon|reventon-al-tomar|rueda|ave|parabrisas|amerizaje|cortante)\.|^ejercicio\.gps\.integOk$|^ejercicio\.simulador\.(?:conTiempo|bienDos)$/,
   ],
   // Menos la de Teno, que es nueva y va al final: ver `DE_LA_MISION_DE_TENO`.
-  ["mission", "instructor", "las misiones", /^mission\.(?:teno|creciente|niebla|traslado|gigantes|jesuiticas|sangre|chaco|cruzar)\.|^mission\.foto$/],
+  ["mission", "instructor", "las misiones", /^mission\.(?:teno|creciente|niebla|traslado|gigantes|jesuiticas|sangre|chaco|cruzar|yerba)\.|^mission\.foto$/],
   /*
    * Aquí estaba «la cuenta de la toma, en casa»: la instructora contando en
    * metros en los aviones sin radioaltímetro. Esa cuenta no existe en ninguna
@@ -4985,6 +4985,47 @@ const deUnCampoNuevo = new RegExp(`(?:^|\\.)(?:${CAMPOS_QUE_ENTRARON_DESPUES.joi
   const nuevas = filas.filter((f) => deUnCampoNuevo.test(f.id));
   const antes = filas.filter((f) => !deUnCampoNuevo.test(f.id));
   filas.splice(0, filas.length, ...antes, ...nuevas);
+}
+
+/*
+ * **Y «La yerba al mercado»** (21-12-2026, #29, H323): de Coronel Oviedo a
+ * Villarrica mirando afuera, con la sierra del Ybytyruzú de referencia. Como
+ * las demás de servicio: la instructora en los tres peldaños de abajo y la voz
+ * de tierra paraguaya en el de cabina. Va detrás de los campos que entraron
+ * después, que ya están grabados con su número: lo grabado no se renumera.
+ * Ver `LA_YERBA_AL_MERCADO` en `src/content/missions.ts`.
+ */
+const DE_LA_YERBA = [
+  ["presenta", "al empezar en Coronel Oviedo: la yerba al mercado de Villarrica, mirando afuera; la sierra adelante a la izquierda", { instructor: 0.9, tierra: 0.85 }],
+  ["adelante", "volando, con la sierra adelante a la izquierda y Villarrica delante: qué es esa sierra y dónde llevarla", { instructor: 0.9, tierra: 0.85 }],
+  ["izquierda", "volando, con la sierra ya a la izquierda: se está llegando, buscar la pista antes del pueblo", { instructor: 0.8, tierra: 0.85 }],
+  ["delante", "volando, con la sierra justo delante y Villarrica a la derecha: cómo se vuelve, con calma", { instructor: 0.8, tierra: 0.85 }],
+  ["cierre", "en Villarrica: la yerba llegó, se vino mirando afuera con la sierra de compañera", { instructor: 0.9, tierra: 0.85 }],
+];
+/*
+ * Con la velocidad de las otras de servicio, la instructora decía el cuadro de
+ * «a la izquierda» y el de «delante» a 18,3 y 18,7 caracteres por segundo,
+ * por encima de sus 15 a 18: se apartaron y se regrabaron más despacio, con
+ * los mismos ajustes de la voz.
+ */
+for (const [paso, para, despacio] of DE_LA_YERBA) {
+  for (const [id, voz, quien] of [
+    [`mission.yerba.${paso}`, "instructor", "la instructora"],
+    [`mission.yerba.tripulacion.${paso}`, "tierra", "la voz de tierra, en el peldaño de cabina"],
+  ]) {
+    const texto = es.get(id);
+    if (!texto || filas.some((f) => f.id === id)) continue;
+    const speed = despacio[voz];
+    filas.push({
+      id,
+      voz,
+      idioma: "es-PY",
+      texto,
+      para: `misión La yerba al mercado, ${quien}: ${para}`,
+      ...(speed ? { ajustes: { ...AJUSTES_DE_LA_VOZ, speed } } : {}),
+    });
+    total += texto.length;
+  }
 }
 
 /*

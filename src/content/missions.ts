@@ -1033,6 +1033,131 @@ export const CRUZAR_LA_CUMBRE: Mission = {
 };
 
 /*
+ * ## La yerba al mercado, de Coronel Oviedo a Villarrica
+ *
+ * La segunda del issue #29: «Coronel Oviedo a Villarrica, con el Ybytyruzú de
+ * pared a la izquierda». Ver la enmienda H323 del ADR 0037, que cuenta lo
+ * medido; aquí, lo que hace falta para leer los números.
+ *
+ * **Lo que se enseña es navegar mirando afuera.** Veinticinco kilómetros entre
+ * dos campos de interior sin radioayudas: lo que hace un piloto de verdad es
+ * volar con referencias del terreno, «navigation by reference to landmarks or
+ * checkpoints» (*Pilot's Handbook of Aeronautical Knowledge*, FAA-H-8083-25C,
+ * cap. 16, «Pilotage»). La referencia que corre a lo largo de este camino es
+ * la sierra, y lo que se lee de ella es dónde queda respecto del morro. Ver
+ * `missions/pilotaje.ts`.
+ *
+ * **La sierra no queda de pared a la izquierda en el camino recto: queda
+ * adelante a la izquierda.** Medido en el parche de relieve
+ * (`data/terrain/parches/ybytyruzu.bin`, Copernicus a 30 m), lo que pasa de
+ * cuatrocientos metros empieza a la latitud de Villarrica y sigue veinte
+ * kilómetros al sur: un frente de norte a sur a unos quince kilómetros al
+ * este de Villarrica, con la cresta oeste de 566 a 693 m y, detrás, al
+ * sudeste, el macizo del Tres Kandú, 829 m en el relieve. Así que al salir
+ * la cresta se ve a 37° a la izquierda del morro —entre las diez y las once—,
+ * a veintinueve kilómetros, y va girando hacia la izquierda: a los dieciséis
+ * kilómetros pasa de 65° y, sobre Villarrica, queda a 77°, a diecisiete. Nunca
+ * llega a ir al costado por el camino: llega a las nueve al llegar. No se ha
+ * movido nada: la misión enseña lo que se ve, que es lo que se aprende a leer.
+ *
+ * **Los puntos, en el mundo de Coronel Oviedo** (`dondeCae`, con la latitud
+ * media):
+ *
+ * - Villarrica, el centro de su pista: (−3.887; 24.908), a 25,2 km al 189°
+ *   verdadero. La pista mide 969 m; el círculo de seiscientos la abarca.
+ * - La cresta de la sierra, de norte a sur: su punta norte, 566 m, a la
+ *   latitud de Villarrica; la cresta oeste, 632, 693 y 628 m; y el Tres
+ *   Kandú, 829 m, donde el relieve lo pone, a un kilómetro de su nodo de
+ *   OpenStreetMap (ADR 0010, H321).
+ *
+ * **El día**: uno normal de diciembre en el Guairá, caluroso y con el viento
+ * del nordeste de casi todo el año. La DINAC da para Villarrica 33 °C de
+ * máxima media en diciembre, 22 de mínima y un 68,6 % de humedad (es.wikipedia,
+ * «Villarrica (Paraguay)», clima, con fuente DINAC 2017); al mediodía, 32 y
+ * el rocío a 21, unas nubes de buen tiempo a tres mil quinientos pies y ocho
+ * nudos del 030, el viento de los dos escenarios. Ni Coronel Oviedo ni
+ * Villarrica dan partes: éste es el día en el formato de uno.
+ *
+ * **La yerba**: cien paquetes de medio kilo, cincuenta kilos, amarrados en la
+ * bodega 1 del 172, que admite 120 lb, 54 kg (POH del 172R, p. 2-7). Pesa
+ * como pesa una carga en la hoja y mueve el centro como cualquier bulto de
+ * esa bodega. No se rompe: no es carga frágil, y nada se dibuja roto.
+ *
+ * **Los aviones**: a Villarrica van la avioneta y el biplano (H321). El
+ * biplano es el fumigador, de una plaza y con la tolva para el producto: no
+ * lleva bultos, y no tiene hoja de carga en la que ponerlos. Queda el JAZ 20.
+ */
+
+/** El centro de la pista de Villarrica, en el mundo de Coronel Oviedo. */
+export const VILLARRICA_DESDE_CORONEL_OVIEDO: Sitio = { x: -3887, z: 24908, radius: 600 };
+
+/**
+ * **La cresta del Ybytyruzú**, de norte a sur, en el mundo de Coronel Oviedo:
+ * lo más alto de cada tajada de dos kilómetros del parche, la cresta oeste y
+ * el Tres Kandú. Ver arriba.
+ */
+export const SIERRA_DEL_YBYTYRUZU: readonly { readonly x: number; readonly z: number }[] = [
+  { x: 13656, z: 25977 },
+  { x: 11550, z: 30837 },
+  { x: 13592, z: 33717 },
+  { x: 12718, z: 38997 },
+  { x: 24765, z: 42867 },
+];
+
+/** Un mediodía de diciembre en el Guairá: ver arriba. */
+export const DICIEMBRE_EN_EL_GUAIRA = "METAR SGOV 211500Z 03008KT 9999 SCT035 32/21 Q1010";
+
+/** La yerba, kg: cien paquetes de medio kilo. */
+export const YERBA_EN_LA_BODEGA = 50;
+
+export const LA_YERBA_AL_MERCADO: Mission = {
+  id: "la-yerba-al-mercado",
+  nameKey: "mission.yerba.name",
+  scenario: "coronel-oviedo",
+  destino: "villarrica",
+  dia: DICIEMBRE_EN_EL_GUAIRA,
+  aeronaves: ["jaz-20"],
+  bodega: YERBA_EN_LA_BODEGA,
+  pilotaje: {
+    sierra: SIERRA_DEL_YBYTYRUZU,
+    adelante: {
+      dibujo: "hito-montana-izquierda",
+      instructora: "mission.yerba.adelante",
+      corta: "mission.yerba.adelante.corta",
+      tripulacion: "mission.yerba.tripulacion.adelante",
+    },
+    izquierda: {
+      dibujo: "hito-montana-izquierda",
+      instructora: "mission.yerba.izquierda",
+      corta: "mission.yerba.izquierda.corta",
+      tripulacion: "mission.yerba.tripulacion.izquierda",
+    },
+    delante: {
+      dibujo: "hito-ciudad-derecha",
+      instructora: "mission.yerba.delante",
+      corta: "mission.yerba.delante.corta",
+      tripulacion: "mission.yerba.tripulacion.delante",
+    },
+  },
+  presenta: {
+    dibujo: "yerba-camino",
+    instructora: "mission.yerba.presenta",
+    corta: "mission.yerba.presenta.corta",
+    tripulacion: "mission.yerba.tripulacion.presenta",
+  },
+  cierra: {
+    dibujo: "pista-de-hoy",
+    instructora: "mission.yerba.cierre",
+    corta: "mission.yerba.cierre.corta",
+    tripulacion: "mission.yerba.tripulacion.cierre",
+  },
+  objectives: [
+    { kind: "takeoff" },
+    { kind: "land", sitio: VILLARRICA_DESDE_CORONEL_OVIEDO, rotulo: "mision.yerba.villarrica" },
+  ],
+};
+
+/*
  * ## Las misiones de mirador: los gigantes de agua y las misiones jesuíticas
  *
  * Dos del issue #29 que no tenían servicio, hechas con la mitad que pedía el
@@ -1242,6 +1367,7 @@ export const MISSIONS: readonly Mission[] = [
   A_LA_CUMBRE,
   TENO,
   CRUZAR_LA_CUMBRE,
+  LA_YERBA_AL_MERCADO,
 ];
 
 /**
