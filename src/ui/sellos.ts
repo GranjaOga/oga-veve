@@ -66,7 +66,7 @@ interface DeUnCampo {
 }
 
 /**
- * **Los veinte campos del juego**, por el `id` de su escenario.
+ * **Todos los campos del juego**, por el `id` de su escenario.
  *
  * Una entrada por escenario de `SCENARIOS`, y lo exige una prueba: un campo
  * nuevo sin su sello sería un sitio al que se vuela y que no queda en el
@@ -79,6 +79,8 @@ export const DE_CADA_CAMPO: Readonly<Record<string, DeUnCampo>> = {
   concepcion: { tinta: "py", paisaje: "barco" },
   ayolas: { tinta: "py", paisaje: "pez" },
   pilar: { tinta: "py", paisaje: "yacare" },
+  "coronel-oviedo": { tinta: "py", paisaje: "yerba" },
+  villarrica: { tinta: "py", paisaje: "ybytyruzu" },
   "pedro-juan": { tinta: "py", paisaje: "cerros" },
   estigarribia: { tinta: "py", paisaje: "borracho" },
   "yvytu-rape": { tinta: "py", paisaje: "vaca" },

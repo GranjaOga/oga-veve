@@ -4326,6 +4326,8 @@ const DE_LA_AUTOINFORMACION = [
   ]),
   ["instructor", "destino.ayolas", "Ayolas", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
   ["instructor", "destino.yvytu-rape", "Yvytu Rape", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
+  ["instructor", "destino.coronel-oviedo", "Coronel Oviedo", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
+  ["instructor", "destino.villarrica", "Villarrica", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
 ];
 for (const [voz, id, texto, para] of DE_LA_AUTOINFORMACION) {
   if (filas.some((f) => f.id === id && f.voz === voz)) continue;

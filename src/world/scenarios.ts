@@ -3215,10 +3215,11 @@ export const PILAR: Scenario = {
  *
  * La capital de Caaguazú está donde la ruta de Asunción a Ciudad del Este se
  * cruza con la que baja al Guairá, y el aeródromo de la DINAC queda al sur del
- * casco: mil quinientos metros de asfalto y treinta de ancho, la 03/21, de
- * día y con tiempo de ver (AIP, AD 3). Veinticinco kilómetros al sur está
- * Villarrica, con el Ybytyruzú de pared al este: el vuelo de la yerba al
- * mercado (#29) va de aquí para allá.
+ * casco: mil seiscientos metros de asfalto y treinta de ancho, la 03/21, de
+ * día y con tiempo de ver. El AD 3 dice mil quinientos, y la foto enseña las
+ * marcas de umbral a mil seiscientos: ver `umbrales-publicados.ts`.
+ * Veinticinco kilómetros al sur está Villarrica, con el Ybytyruzú de pared al
+ * este: el vuelo de la yerba al mercado (#29) va de aquí para allá.
  *
  * En la radio contesta la DINAC: el AD 3 le publica una frecuencia, la 122.6,
  * pero ninguna dependencia de tránsito aéreo, ni torre ni AFIS. Así que va
@@ -3238,7 +3239,7 @@ export const CORONEL_OVIEDO: Scenario = {
   reliefScale: 4.6,
   ridgeMix: 0.12,
   /*
-   * **Sin lámina de agua: no hay río que la dé.** En los veinte kilómetros de
+   * **Sin agua en el mapa fino: no hay río que la dé.** En los veinte kilómetros de
    * alrededor el relieve de Copernicus va de 113 a 244 metros, y por debajo de
    * cualquier cota lo que aparece son charcos sueltos en los bañados de los
    * arroyos del borde, nunca una cinta: con 120 hay trece trozos, y el mayor
@@ -3315,7 +3316,7 @@ export const VILLARRICA: Scenario = {
   reliefScale: 4.6,
   ridgeMix: 0.22,
   /*
-   * **Sin lámina de agua, por lo mismo que en Coronel Oviedo.** El relieve va
+   * **Sin agua en el mapa fino, por lo mismo que en Coronel Oviedo.** El relieve va
    * de 114 a 292 metros en los veinte kilómetros, y lo bajo son los esteros
    * del oeste y del sur, en charcos: con 124 hay treinta y seis trozos. La
    * laguna de al lado de la pista, la de OpenStreetMap, mide cien metros y no
@@ -3352,10 +3353,10 @@ export const VILLARRICA: Scenario = {
   aerodrome: conPlataformasCosidas(SGVR as unknown as Aerodrome),
   /*
    * A Coronel Oviedo, de vuelta con la yerba vendida, y a Asunción: 121 km,
-   * eje 108. Trece veces, 260 km.
+   * eje 108. Doce veces, 240 km.
    */
   destino: ["coronel-oviedo", "pettirossi"],
-  vecesLejos: 13,
+  vecesLejos: 12,
 };
 
 export const SCENARIOS: readonly Scenario[] = [

@@ -8654,6 +8654,34 @@
     }
   },
   {
+    "id": "comandante.descenso.hacia.coronel-oviedo",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Coronel Oviedo.",
+    "para": "la megafonía de cabina, para el pasaje",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.descenso.hacia.villarrica",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Villarrica.",
+    "para": "la megafonía de cabina, para el pasaje",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
     "id": "comandante.descenso.hacia.yvytu-rape",
     "voz": "comandante",
     "idioma": "es-PY",
@@ -9108,6 +9136,34 @@
     "voz": "comandante",
     "idioma": "es-PY",
     "texto": "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Pilar.",
+    "para": "la megafonía de cabina, para el pasaje",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.bienvenida.coronel-oviedo",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Coronel Oviedo.",
+    "para": "la megafonía de cabina, para el pasaje",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.bienvenida.villarrica",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Villarrica.",
     "para": "la megafonía de cabina, para el pasaje",
     "ajustes": {
       "stability": 0.35,
@@ -9794,6 +9850,90 @@
     "voz": "comandante",
     "idioma": "es-PY",
     "texto": "Señores pasajeros, Pilar. Del otro lado del río Paraguay ya es la Argentina. Gracias por acompañarnos.",
+    "para": "la megafonía de cabina, para el pasaje · otra forma de decirlo",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.llegada.coronel-oviedo",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, bienvenidos a Coronel Oviedo, la capital de Caaguazú. Gracias por volar con nosotros.",
+    "para": "la megafonía de cabina, para el pasaje",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.llegada.coronel-oviedo~2",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Bienvenidos a Coronel Oviedo. Acá se cruzan la ruta de Asunción a Ciudad del Este y la que baja al Guairá. Gracias por acompañarnos.",
+    "para": "la megafonía de cabina, para el pasaje · otra forma de decirlo",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.llegada.coronel-oviedo~3",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, Coronel Oviedo. Esta pista no tiene torre: se aterriza mirando y avisando por la radio. Gracias por venir.",
+    "para": "la megafonía de cabina, para el pasaje · otra forma de decirlo",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.llegada.villarrica",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, bienvenidos a Villarrica, la capital del Guairá. Gracias por volar con nosotros.",
+    "para": "la megafonía de cabina, para el pasaje",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.llegada.villarrica~2",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Bienvenidos a Villarrica. Al este se ve la cordillera del Ybytyruzú, y en ella el Tres Kandú, el cerro más alto del país. Gracias por acompañarnos.",
+    "para": "la megafonía de cabina, para el pasaje · otra forma de decirlo",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.llegada.villarrica~3",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, Villarrica. Aterrizamos en una pista de tierra: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.",
     "para": "la megafonía de cabina, para el pasaje · otra forma de decirlo",
     "ajustes": {
       "stability": 0.35,
@@ -13367,6 +13507,20 @@
     "voz": "torre",
     "idioma": "es",
     "texto": "Pilar",
+    "para": "el destino, en la autorización de la torre"
+  },
+  {
+    "id": "destino.coronel-oviedo",
+    "voz": "torre",
+    "idioma": "es",
+    "texto": "Coronel Oviedo",
+    "para": "el destino, en la autorización de la torre"
+  },
+  {
+    "id": "destino.villarrica",
+    "voz": "torre",
+    "idioma": "es",
+    "texto": "Villarrica",
     "para": "el destino, en la autorización de la torre"
   },
   {
@@ -19356,6 +19510,34 @@
     }
   },
   {
+    "id": "comandante.bienvenida.a.coronel-oviedo",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Bienvenidos a bordo de este vuelo a Coronel Oviedo.",
+    "para": "la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.bienvenida.a.villarrica",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Bienvenidos a bordo de este vuelo a Villarrica.",
+    "para": "la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
     "id": "comandante.bienvenida.a.yvytu-rape",
     "voz": "comandante",
     "idioma": "es-PY",
@@ -19598,6 +19780,34 @@
     "voz": "comandante",
     "idioma": "es-PY",
     "texto": "Bienvenidos a bordo: hoy los llevamos a Pilar, en el Ñeembucú, tierra de esteros.",
+    "para": "la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.bienvenida.detalle.coronel-oviedo",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Bienvenidos a bordo: hoy los llevamos a Coronel Oviedo, donde se cruzan los caminos del centro del país.",
+    "para": "la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.bienvenida.detalle.villarrica",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Bienvenidos a bordo: hoy los llevamos a Villarrica, al pie de la cordillera del Ybytyruzú.",
     "para": "la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá",
     "ajustes": {
       "stability": 0.35,
@@ -21504,6 +21714,34 @@
     }
   },
   {
+    "id": "comandante.sigue.coronel-oviedo",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Y para los que siguen viaje: este mismo avión sale después hacia Coronel Oviedo.",
+    "para": "el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.sigue.villarrica",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Y para los que siguen viaje: este mismo avión sale después hacia Villarrica.",
+    "para": "el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
     "id": "comandante.sigue.yvytu-rape",
     "voz": "comandante",
     "idioma": "es-PY",
@@ -21683,6 +21921,20 @@
     "voz": "instructor",
     "idioma": "es-PY",
     "texto": "¿Seguimos volando? Desde acá podemos ir hasta Pilar.",
+    "para": "el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar"
+  },
+  {
+    "id": "seguir.coronel-oviedo",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "¿Seguimos volando? Desde acá podemos ir hasta Coronel Oviedo.",
+    "para": "el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar"
+  },
+  {
+    "id": "seguir.villarrica",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "¿Seguimos volando? Desde acá podemos ir hasta Villarrica.",
     "para": "el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar"
   },
   {
@@ -25720,6 +25972,20 @@
     "para": "quien vuela colaciona la autorización: el destino"
   },
   {
+    "id": "destino.coronel-oviedo",
+    "voz": "comandante",
+    "idioma": "es",
+    "texto": "Coronel Oviedo",
+    "para": "quien vuela colaciona la autorización: el destino"
+  },
+  {
+    "id": "destino.villarrica",
+    "voz": "comandante",
+    "idioma": "es",
+    "texto": "Villarrica",
+    "para": "quien vuela colaciona la autorización: el destino"
+  },
+  {
     "id": "destino.tenerife-norte",
     "voz": "comandante",
     "idioma": "es",
@@ -26494,6 +26760,20 @@
     "voz": "instructor",
     "idioma": "en",
     "texto": "Yvytu Rape",
+    "para": "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"
+  },
+  {
+    "id": "destino.coronel-oviedo",
+    "voz": "instructor",
+    "idioma": "en",
+    "texto": "Coronel Oviedo",
+    "para": "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"
+  },
+  {
+    "id": "destino.villarrica",
+    "voz": "instructor",
+    "idioma": "en",
+    "texto": "Villarrica",
     "para": "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"
   },
   {

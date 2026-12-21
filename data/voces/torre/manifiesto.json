@@ -203,6 +203,10 @@
       "ms": 820,
       "h": "34388891b4"
     },
+    "destino.coronel-oviedo": {
+      "ms": 1180,
+      "h": "34ab35b624"
+    },
     "destino.encarnacion": {
       "ms": 844,
       "h": "fc01ee14fc"
@@ -226,6 +230,10 @@
     "destino.pilar": {
       "ms": 677,
       "h": "7793b66c50"
+    },
+    "destino.villarrica": {
+      "ms": 806,
+      "h": "44e0716edb"
     },
     "destino.yvytu-rape": {
       "ms": 987,
@@ -2614,6 +2622,12 @@
       "{c5}",
       "torre.solo.cleared",
       "{aproximacion}"
+    ],
+    "destino.coronel-oviedo": [
+      "destino.coronel-oviedo"
+    ],
+    "destino.villarrica": [
+      "destino.villarrica"
     ]
   }
 }

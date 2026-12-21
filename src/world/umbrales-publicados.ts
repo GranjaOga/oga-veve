@@ -136,15 +136,19 @@ export const UMBRALES: Readonly<Record<string, Readonly<Record<string, UmbralPub
   SGAY: { "02": { desplazado: 0, lda: 1850, tora: 1850 }, "20": { desplazado: 0, lda: 1850, tora: 1850 } },
   /*
    * Coronel Oviedo, también solo en el AD 3: «1500X30», asfalto, sin
-   * distancias declaradas. OpenStreetMap dibuja 1.601 m de asfalto entre las
-   * dos puntas y el AIP no da las coordenadas de los umbrales, así que no se
-   * sabe dónde sobran los cien: la pista se dibuja como está y se despacha con
-   * lo publicado, que es lo que cuenta para decidir qué avión va.
-   *
-   * Villarrica no está: no sale en ningún AIP, y sin distancias publicadas
-   * cuenta el largo de su pista. Ver `campoDe`.
+   * distancias declaradas ni coordenadas de umbral. Y aquí manda lo medido,
+   * como la cota de Ayolas: OpenStreetMap dibuja 1.601 m entre las dos
+   * puntas, y en la foto de Sentinel-2 (8,6 m por píxel) las marcas de umbral
+   * blancas están en esas dos puntas, con los dos pares de la zona de toma a
+   * unos 150 y 300 m de cada una —los de una pista de 1.600 m—. La pista que
+   * se pinta y se usa es esa; los 1.500 del AD 3 no casan con ninguna marca.
    */
-  SGOV: { "03": { desplazado: 0, lda: 1500, tora: 1500 }, "21": { desplazado: 0, lda: 1500, tora: 1500 } },
+  SGOV: { "03": { desplazado: 0, lda: 1600, tora: 1600 }, "21": { desplazado: 0, lda: 1600, tora: 1600 } },
+  /*
+   * Villarrica no sale en ningún AIP. Sin distancias publicadas, las de la
+   * pista de OpenStreetMap entera, sin nada desplazado, como Ayolas.
+   */
+  SGVR: { "17": { desplazado: 0, lda: 969, tora: 969 }, "35": { desplazado: 0, lda: 969, tora: 969 } },
   /*
    * Barajas, de la ficha AD 2-LEMD leída el 9 de noviembre de 2026 (en vigor
    * desde el 29 de octubre). 2.12: «THR RWY 18R displaced 814 m», «32L

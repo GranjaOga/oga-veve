@@ -187,6 +187,10 @@
       "ms": 2452,
       "h": "a5132bd771"
     },
+    "comandante.bienvenida.a.coronel-oviedo": {
+      "ms": 2676,
+      "h": "a4f4e27c6b"
+    },
     "comandante.bienvenida.a.el-hierro": {
       "ms": 2233,
       "h": "3429b38458"
@@ -247,6 +251,10 @@
       "ms": 2483,
       "h": "171b02ccee"
     },
+    "comandante.bienvenida.a.villarrica": {
+      "ms": 2515,
+      "h": "e37c7814b3"
+    },
     "comandante.bienvenida.a.yvytu-rape": {
       "ms": 3907,
       "h": "f43da82e52"
@@ -271,6 +279,10 @@
       "ms": 5607,
       "h": "8936659d56"
     },
+    "comandante.bienvenida.coronel-oviedo": {
+      "ms": 6107,
+      "h": "7f89952593"
+    },
     "comandante.bienvenida.detalle.ayolas": {
       "ms": 4807,
       "h": "af0129ac0a"
@@ -278,6 +290,10 @@
     "comandante.bienvenida.detalle.concepcion": {
       "ms": 5107,
       "h": "a866c48b1d"
+    },
+    "comandante.bienvenida.detalle.coronel-oviedo": {
+      "ms": 5107,
+      "h": "3b83f6e262"
     },
     "comandante.bienvenida.detalle.el-hierro": {
       "ms": 5507,
@@ -338,6 +354,10 @@
     "comandante.bienvenida.detalle.tenerife-sur": {
       "ms": 4207,
       "h": "1e08912a8f"
+    },
+    "comandante.bienvenida.detalle.villarrica": {
+      "ms": 5107,
+      "h": "75d8013ac0"
     },
     "comandante.bienvenida.detalle.yvytu-rape": {
       "ms": 4607,
@@ -455,6 +475,10 @@
       "ms": 6207,
       "h": "d15520ee0d"
     },
+    "comandante.bienvenida.villarrica": {
+      "ms": 5807,
+      "h": "e68718383e"
+    },
     "comandante.bienvenida.yvytu-rape": {
       "ms": 7307,
       "h": "84f0266a5e"
@@ -551,6 +575,10 @@
       "ms": 5007,
       "h": "6f035ecf7c"
     },
+    "comandante.descenso.hacia.coronel-oviedo": {
+      "ms": 5107,
+      "h": "f5b7154777"
+    },
     "comandante.descenso.hacia.el-hierro": {
       "ms": 4707,
       "h": "2cafeab314"
@@ -610,6 +638,10 @@
     "comandante.descenso.hacia.tenerife-sur": {
       "ms": 5207,
       "h": "a4df34dd2c"
+    },
+    "comandante.descenso.hacia.villarrica": {
+      "ms": 4707,
+      "h": "c290832499"
     },
     "comandante.descenso.hacia.yvytu-rape": {
       "ms": 6407,
@@ -742,6 +774,18 @@
     "comandante.llegada.concepcion~5": {
       "ms": 7307,
       "h": "cc49829609"
+    },
+    "comandante.llegada.coronel-oviedo": {
+      "ms": 4907,
+      "h": "5fe13d254c"
+    },
+    "comandante.llegada.coronel-oviedo~2": {
+      "ms": 7207,
+      "h": "83fce8eb34"
+    },
+    "comandante.llegada.coronel-oviedo~3": {
+      "ms": 6607,
+      "h": "4470e4104d"
     },
     "comandante.llegada.cuatro-vientos": {
       "ms": 8807,
@@ -1063,6 +1107,18 @@
       "ms": 7707,
       "h": "ca8cceabed"
     },
+    "comandante.llegada.villarrica": {
+      "ms": 5607,
+      "h": "1cfe84bde0"
+    },
+    "comandante.llegada.villarrica~2": {
+      "ms": 8107,
+      "h": "00e46939e9"
+    },
+    "comandante.llegada.villarrica~3": {
+      "ms": 8207,
+      "h": "996b8df2bb"
+    },
     "comandante.llegada.yvytu-rape": {
       "ms": 9707,
       "h": "fd8a9c6d4c"
@@ -1379,6 +1435,10 @@
       "ms": 4107,
       "h": "247098890c"
     },
+    "comandante.sigue.coronel-oviedo": {
+      "ms": 4407,
+      "h": "7c94fb351e"
+    },
     "comandante.sigue.el-hierro": {
       "ms": 3907,
       "h": "9b44a7f494"
@@ -1434,6 +1494,10 @@
     "comandante.sigue.tenerife-sur": {
       "ms": 4507,
       "h": "b06fdf028a"
+    },
+    "comandante.sigue.villarrica": {
+      "ms": 4007,
+      "h": "01a9634e05"
     },
     "comandante.sigue.yvytu-rape": {
       "ms": 5907,
@@ -1731,6 +1795,10 @@
       "ms": 781,
       "h": "6972e713ca"
     },
+    "destino.coronel-oviedo": {
+      "ms": 1070,
+      "h": "24e6a46288"
+    },
     "destino.el-hierro": {
       "ms": 760,
       "h": "595edb1b54"
@@ -1786,6 +1854,10 @@
     "destino.tenerife-sur": {
       "ms": 803,
       "h": "2f8e29ed4f"
+    },
+    "destino.villarrica": {
+      "ms": 728,
+      "h": "07ec9c4354"
     },
     "destino.yvytu-rape": {
       "ms": 966,
@@ -4413,6 +4485,60 @@
     ],
     "arco.comandante.jubilacion": [
       "arco.comandante.jubilacion"
+    ],
+    "comandante.descenso.hacia.coronel-oviedo": [
+      "comandante.descenso.hacia.coronel-oviedo"
+    ],
+    "comandante.descenso.hacia.villarrica": [
+      "comandante.descenso.hacia.villarrica"
+    ],
+    "comandante.bienvenida.coronel-oviedo": [
+      "comandante.bienvenida.coronel-oviedo"
+    ],
+    "comandante.bienvenida.villarrica": [
+      "comandante.bienvenida.villarrica"
+    ],
+    "comandante.llegada.coronel-oviedo": [
+      "comandante.llegada.coronel-oviedo"
+    ],
+    "comandante.llegada.coronel-oviedo~2": [
+      "comandante.llegada.coronel-oviedo~2"
+    ],
+    "comandante.llegada.coronel-oviedo~3": [
+      "comandante.llegada.coronel-oviedo~3"
+    ],
+    "comandante.llegada.villarrica": [
+      "comandante.llegada.villarrica"
+    ],
+    "comandante.llegada.villarrica~2": [
+      "comandante.llegada.villarrica~2"
+    ],
+    "comandante.llegada.villarrica~3": [
+      "comandante.llegada.villarrica~3"
+    ],
+    "comandante.bienvenida.a.coronel-oviedo": [
+      "comandante.bienvenida.a.coronel-oviedo"
+    ],
+    "comandante.bienvenida.a.villarrica": [
+      "comandante.bienvenida.a.villarrica"
+    ],
+    "comandante.bienvenida.detalle.coronel-oviedo": [
+      "comandante.bienvenida.detalle.coronel-oviedo"
+    ],
+    "comandante.bienvenida.detalle.villarrica": [
+      "comandante.bienvenida.detalle.villarrica"
+    ],
+    "comandante.sigue.coronel-oviedo": [
+      "comandante.sigue.coronel-oviedo"
+    ],
+    "comandante.sigue.villarrica": [
+      "comandante.sigue.villarrica"
+    ],
+    "destino.coronel-oviedo": [
+      "destino.coronel-oviedo"
+    ],
+    "destino.villarrica": [
+      "destino.villarrica"
     ]
   }
 }

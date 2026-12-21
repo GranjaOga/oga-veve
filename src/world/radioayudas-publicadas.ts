@@ -359,6 +359,12 @@ export const RADIOAYUDAS: Readonly<Record<string, RadioayudasDelCampo>> = {
     // La lista de cabotaje (AD 3) no tiene apartado de radioayudas.
     sinNinguna: "AD 3: NIL",
   },
+  // Coronel Oviedo, también solo en el AD 3: ver SGAY.
+  SGOV: {
+    fuente: [PY, "AD 3.1-1", "18 APR 2024"],
+    ayudas: [],
+    sinNinguna: "AD 3: NIL",
+  },
 };
 
 // ── De la página a la carta ────────────────────────────────────────────────

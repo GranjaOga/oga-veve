@@ -6,18 +6,18 @@
   "servicio": "https://tiles.maps.eox.at/wmts",
   "capa": "s2cloudless-2025_3857",
   "esquina": {
-    "col": 347,
+    "col": 348,
     "fila": 584
   },
   "origen": {
     "lat": -25.7414,
     "lon": -56.4454
   },
-  "tamanoM": 260000,
+  "tamanoM": 240000,
   "zoom": 10,
   "metrosPorPixel": 137.703,
   "pixeles": {
-    "ancho": 2304,
+    "ancho": 1792,
     "alto": 2048
   },
   "huecos": 0,

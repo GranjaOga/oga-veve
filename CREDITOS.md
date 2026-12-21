@@ -271,9 +271,11 @@ aeródromo, con la cita.
 
 De la AMDT AIRAC 02/2026 (el paquete `AMDT_AIRAC_02_2026.rar`, bajado y leído
 el 21 de diciembre de 2026) salen además Coronel Oviedo y Villarrica. De
-Coronel Oviedo, la lista de cabotaje (AD 3): la 03/21 de 1.500 × 30 m de
-asfalto, de día y en condiciones visuales, sin servicio de tránsito aéreo y
-con la frecuencia «FX 122.6 MHZ» en sus observaciones. Villarrica no está en
+Coronel Oviedo, la lista de cabotaje (AD 3): la 03/21 de asfalto y treinta
+metros de ancho, de día y en condiciones visuales, sin servicio de tránsito
+aéreo y con la frecuencia «FX 122.6 MHZ» en sus observaciones. El largo que
+publica, 1.500 m, no se usa: las marcas de umbral de la foto de Sentinel-2
+están a 1.600 m, en las puntas de OpenStreetMap. Villarrica no está en
 el AD 3 ni en el AD 2: del AIP sale solo su indicador de lugar, SGVR, en el
 GEN 2.4; la pista y el perímetro son los de OpenStreetMap, y su cota, la del
 relieve.

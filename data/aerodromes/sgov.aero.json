@@ -6,7 +6,7 @@
     "osm": "overpass",
     "extracted": "2026-12-21",
     "ourairports": "39563",
-    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README. Los dos puestos de estacionamiento están puestos a mano sobre la plataforma, a lo largo de su eje y apartados de la calle que la cruza: OpenStreetMap no trae ninguno para este aeródromo y sin puestos no hay de dónde salir ni a dónde volver. Van marcados «manual». · El ancho, del AIP Paraguay de la DINAC (AD 3, lista de aeródromos para vuelo de cabotaje, AMDT AIRAC 02/2026): «1500X30», asfalto; OpenStreetMap dibuja 1.601 m entre las dos puntas y no se sabe dónde sobran los cien, así que la pista va como está y se despacha con los 1.500 publicados (`umbrales-publicados.ts`). · Sin torre: el AD 3 no le da dependencia de tránsito aéreo, solo «FX 122.6 MHZ» en sus observaciones, así que va marcado «sinTorre». · Y la cota medida: ni OurAirports ni el AIP traen cota de umbral, y Copernicus GLO-30 bajo el eje da 152 m en el umbral 03 y 142 en el 21. El campo, la del punto más alto. OurAirports da 487 ft (148 m), que casa con la mediana bajo el eje; el AD 3, «**141» en la columna de pies, que solo casa en metros y con la punta baja. Ver `COTAS_MEDIDAS` en `scripts/osm-a-aerodromo.mjs`."
+    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README. Los dos puestos de estacionamiento están puestos a mano sobre la plataforma, a lo largo de su eje y apartados de la calle que la cruza: OpenStreetMap no trae ninguno para este aeródromo y sin puestos no hay de dónde salir ni a dónde volver. Van marcados «manual». · El ancho, del AIP Paraguay de la DINAC (AD 3, lista de aeródromos para vuelo de cabotaje, AMDT AIRAC 02/2026): «1500X30», asfalto. El largo, el medido: OpenStreetMap dibuja 1.601 m entre las dos puntas, y en la foto de Sentinel-2 las marcas de umbral están en esas dos puntas, con la zona de toma a 150 y 300 m de cada una; los 1.500 del AD 3 no casan con ninguna marca (`umbrales-publicados.ts`). · El punto de espera, a 75 m del eje de pista por la calle que llega a ella, que es lo del Anexo 14 (tabla 3-2) para una pista de vuelo visual de clave 3; el derivado caía a 90. Marcado «manual». · Sin torre: el AD 3 no le da dependencia de tránsito aéreo, solo «FX 122.6 MHZ» en sus observaciones, así que va marcado «sinTorre». · Y la cota medida: ni OurAirports ni el AIP traen cota de umbral, y Copernicus GLO-30 bajo el eje da 152 m en el umbral 03 y 142 en el 21. El campo, la del punto más alto. OurAirports da 487 ft (148 m), que casa con la mediana bajo el eje; el AD 3, «**141» en la columna de pies, que solo casa en metros y con la punta baja. Ver `COTAS_MEDIDAS` en `scripts/osm-a-aerodromo.mjs`."
   },
   "origin": {
     "lat": -25.517347,
@@ -182,12 +182,13 @@
   "holdingPositions": [
     {
       "xy": [
-        -49.8,
-        51
+        -36.6,
+        43.7
       ],
       "ref": null,
       "runway": "03/21",
-      "source": "derivado"
+      "source": "manual",
+      "manual": true
     }
   ],
   "windsocks": [],
