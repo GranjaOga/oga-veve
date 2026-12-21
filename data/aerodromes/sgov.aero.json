@@ -1,0 +1,177 @@
+{
+  "id": "SGOV",
+  "name": "Coronel Oviedo National Airport",
+  "source": {
+    "osm": "overpass",
+    "extracted": "2026-12-21",
+    "ourairports": "39563",
+    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README."
+  },
+  "origin": {
+    "lat": -25.517347,
+    "lon": -56.406555
+  },
+  "elevationM": 148.4,
+  "runways": [
+    {
+      "ref": "03/21",
+      "widthM": null,
+      "surface": "asphalt",
+      "lit": false,
+      "centerline": [
+        [
+          -405.9,
+          -793
+        ],
+        [
+          358.3,
+          613.6
+        ]
+      ],
+      "thresholds": {
+        "21": {
+          "xy": [
+            358.3,
+            613.6
+          ],
+          "elevM": null,
+          "headingTrue": 209,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        },
+        "03": {
+          "xy": [
+            -405.9,
+            -793
+          ],
+          "elevM": null,
+          "headingTrue": 29,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        }
+      },
+      "markings": null,
+      "magneticVariation": 1
+    }
+  ],
+  "taxiways": [
+    {
+      "ref": null,
+      "kind": "taxiway",
+      "widthM": null,
+      "path": [
+        [
+          -232.7,
+          112
+        ],
+        [
+          -200.5,
+          172.5
+        ]
+      ]
+    },
+    {
+      "ref": null,
+      "kind": "taxiway",
+      "widthM": null,
+      "path": [
+        [
+          29.1,
+          7.6
+        ],
+        [
+          -216.4,
+          142.6
+        ]
+      ]
+    }
+  ],
+  "aprons": [
+    {
+      "surface": "concrete",
+      "polygon": [
+        [
+          -203.6,
+          183.1
+        ],
+        [
+          -148.8,
+          153.2
+        ],
+        [
+          -189.1,
+          79.3
+        ],
+        [
+          -243.9,
+          109.2
+        ],
+        [
+          -203.6,
+          183.1
+        ]
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "kind": "terminal",
+      "heightM": null,
+      "polygon": [
+        [
+          -249.9,
+          175.2
+        ],
+        [
+          -235.2,
+          167.2
+        ],
+        [
+          -246.9,
+          145.9
+        ],
+        [
+          -261.5,
+          154.5
+        ],
+        [
+          -257.8,
+          161.7
+        ],
+        [
+          -259.7,
+          162.9
+        ],
+        [
+          -255.8,
+          170.3
+        ],
+        [
+          -253.4,
+          169.2
+        ],
+        [
+          -249.9,
+          175.2
+        ]
+      ]
+    }
+  ],
+  "helipads": [],
+  "parkingPositions": [],
+  "holdingPositions": [
+    {
+      "xy": [
+        -49.8,
+        51
+      ],
+      "ref": null,
+      "runway": "03/21",
+      "source": "derivado"
+    }
+  ],
+  "windsocks": [],
+  "visualAids": []
+}

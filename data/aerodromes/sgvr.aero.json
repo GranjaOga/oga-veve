@@ -1,0 +1,68 @@
+{
+  "id": "SGVR",
+  "name": "Aeropuerto de Villarrica",
+  "source": {
+    "osm": "overpass",
+    "extracted": "2026-12-21",
+    "ourairports": null,
+    "aMano": "Villarrica no está en OurAirports ni en el AD 3 del AIP de la DINAC. El indicador SGVR es el del GEN 2.4 (AMDT NR 43, 23-IV-2025); el perímetro y la pista, los de OpenStreetMap (way 260087554 y way 167429786).",
+    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README."
+  },
+  "origin": {
+    "lat": -25.7414,
+    "lon": -56.4454
+  },
+  "elevationM": null,
+  "runways": [
+    {
+      "ref": "17/35",
+      "widthM": null,
+      "surface": "unpaved",
+      "lit": false,
+      "centerline": [
+        [
+          -214.3,
+          436.4
+        ],
+        [
+          228.5,
+          -425.1
+        ]
+      ],
+      "thresholds": {
+        "17": {
+          "xy": [
+            -214.3,
+            436.4
+          ],
+          "elevM": null,
+          "headingTrue": 153,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        },
+        "35": {
+          "xy": [
+            228.5,
+            -425.1
+          ],
+          "elevM": null,
+          "headingTrue": 333,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        }
+      },
+      "markings": null,
+      "magneticVariation": 17
+    }
+  ],
+  "taxiways": [],
+  "aprons": [],
+  "buildings": [],
+  "helipads": [],
+  "parkingPositions": [],
+  "holdingPositions": [],
+  "windsocks": [],
+  "visualAids": []
+}

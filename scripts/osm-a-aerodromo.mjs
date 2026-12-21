@@ -154,6 +154,60 @@ const COTAS_MEDIDAS = {
 };
 
 /**
+ * **Los campos que OurAirports no tiene**, con lo poco que hace falta para
+ * extraerlos: dónde está el perímetro en OpenStreetMap y de dónde sale el
+ * indicativo.
+ *
+ * Existe por Villarrica. El campo está en OpenStreetMap —un perímetro con su
+ * nombre y una pista de tierra dentro— y en ninguna otra fuente que se pueda
+ * leer: ni en OurAirports ni en la lista de cabotaje del AIP (AD 3). Lo que
+ * sí trae el AIP es el indicador de lugar, en el GEN 2.4, y ese es el que se
+ * usa: no se inventa uno. El perímetro no lleva `icao` en OpenStreetMap, así
+ * que se pide por su identificador, y el origen es su centro.
+ *
+ * Y la pista no trae `ref`: el designador sale de su rumbo, como el que se
+ * pinta en una de verdad. Ver `refPorElRumbo`.
+ */
+const FICHAS_A_MANO = {
+  SGVR: {
+    osm: "way(id:260087554)",
+    name: "Aeropuerto de Villarrica",
+    latitude_deg: -25.7414,
+    longitude_deg: -56.4454,
+    fuente:
+      "Villarrica no está en OurAirports ni en el AD 3 del AIP de la DINAC. El indicador SGVR es " +
+      "el del GEN 2.4 (AMDT NR 43, 23-IV-2025); el perímetro y la pista, los de OpenStreetMap " +
+      "(way 260087554 y way 167429786).",
+  },
+};
+
+/**
+ * **El designador de una pista que no lo trae**, sacado de su rumbo.
+ *
+ * Es la regla del Anexo 14: el número pintado es el rumbo magnético de la
+ * aproximación en decenas de grado. Con la declinación del modelo magnético
+ * mundial (WMM2025) en el sitio, que en el centro del Paraguay está entre
+ * quince y dieciséis grados al oeste, y un rumbo que no caiga en la raya entre
+ * dos números, sale el mismo con cualquiera de las dos.
+ */
+const DECLINACION_OESTE = { SGVR: 15.6 };
+function refPorElRumbo(eje, icao) {
+  const dec = DECLINACION_OESTE[icao];
+  if (dec === undefined || eje.length < 2) return "";
+  const [a, b] = [eje[0], eje[eje.length - 1]];
+  const verdadero = (Math.atan2(b[0] - a[0], b[1] - a[1]) * 180) / Math.PI;
+  const magnetico = (((verdadero + dec) % 360) + 360) % 360;
+  const uno = Math.round(magnetico / 10) % 36 || 36;
+  const otro = ((uno + 18 - 1) % 36) + 1;
+  const dos = (n) => String(n).padStart(2, "0");
+  const [menor, mayor] = uno < otro ? [uno, otro] : [otro, uno];
+  process.stdout.write(
+    `  (la pista no trae ref: ${verdadero.toFixed(1)}° verdaderos y ${dec}° W dan la ${dos(menor)}/${dos(mayor)})\n`,
+  );
+  return `${dos(menor)}/${dos(mayor)}`;
+}
+
+/**
  * El relieve medido del escenario que tiene este aeródromo en el centro, si lo
  * hay: el mismo `.bin` de `data/terrain` que carga el juego. Se reconoce por
  * su origen, que `copernicus-a-relieve.mjs` copia del aeródromo.
@@ -291,8 +345,11 @@ const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
  * elemento, así que no hace falta una segunda pasada. Con `body` y no con
  * `tags`, que deja fuera los miembros de las relaciones: ver `anillos`.
  */
+const perimetro = (icao) =>
+  FICHAS_A_MANO[icao]?.osm ?? `nwr["aeroway"="aerodrome"]["icao"="${icao}"]`;
+
 const consultaArea = (icao) => `[out:json][timeout:180];
-nwr["aeroway"="aerodrome"]["icao"="${icao}"];
+${perimetro(icao)};
 map_to_area->.a;
 (nwr(area.a)["aeroway"~"${COSAS}"];
  nwr(area.a)["building"];
@@ -306,7 +363,7 @@ out body geom;`;
  * se busca alrededor.
  */
 const consultaCerca = (icao) => `[out:json][timeout:120];
-nwr["aeroway"="aerodrome"]["icao"="${icao}"];
+${perimetro(icao)};
 (nwr["aeroway"~"${COSAS}"](around:2500);
  nwr["building"](around:1200);
  nwr["man_made"~"${APARATOS}"](around:1800);
@@ -545,7 +602,26 @@ async function construir(icao, pistas, aeropuertos) {
     elementos = datos.elements ?? [];
   }
 
-  const ficha = aeropuertos.find((a) => a.ident === icao);
+  /*
+   * **Y el indicativo no siempre es la clave de OurAirports.** Coronel
+   * Oviedo está allí como `PY-0002`, con SGOV en `icao_code` y en
+   * `gps_code`: buscado solo por `ident`, el campo «no estaba». Se busca por
+   * las tres, y las pistas, por la clave de verdad de la ficha.
+   */
+  const aMano = FICHAS_A_MANO[icao];
+  const ficha =
+    aeropuertos.find((a) => a.ident === icao) ??
+    aeropuertos.find((a) => a.icao_code === icao || a.gps_code === icao) ??
+    (aMano && {
+      id: null,
+      ident: icao,
+      name: aMano.name,
+      latitude_deg: aMano.latitude_deg,
+      longitude_deg: aMano.longitude_deg,
+      elevation_ft: "",
+    });
+  if (aMano) process.stdout.write(`  sin OurAirports: ${aMano.fuente}\n`);
+  const clave = ficha?.ident ?? icao;
   /*
    * **Y un campo que no está en OurAirports no mata la tirada.**
    *
@@ -573,8 +649,9 @@ async function construir(icao, pistas, aeropuertos) {
 
   const runways = pistasCosidas(de("runway")).map((w) => {
     const eje = camino(w, proj);
-    const suyas = pistas.filter((p) => p.airport_ident === icao);
-    const ref = w.tags.ref || refPorLasPuntas(eje, suyas, proj);
+    const suyas = pistas.filter((p) => p.airport_ident === clave);
+    const ref =
+      w.tags.ref || refPorLasPuntas(eje, suyas, proj) || refPorElRumbo(eje, icao);
     const [a, b] = ref.split("/");
     const suya =
       suyas.find((r) => `${r.le_ident}/${r.he_ident}` === ref) ?? suyas[0];
@@ -626,7 +703,22 @@ async function construir(icao, pistas, aeropuertos) {
       const p = suyas.find(
         (r) => r.le_ident === designador || r.he_ident === designador,
       );
-      if (!p) return null;
+      /*
+       * Sin fila de pista en OurAirports —Coronel Oviedo y Villarrica—, el
+       * umbral es la punta del eje de OpenStreetMap, sin cota: la pone
+       * después `COTAS_OFICIALES` o `COTAS_MEDIDAS`, o la del campo.
+       */
+      if (!p)
+        return puntas[designador]
+          ? {
+              xy: puntas[designador],
+              elevM: null,
+              headingTrue: rumboDelEje(designador),
+              displacedM: 0,
+              papi: null,
+              approachLights: null,
+            }
+          : null;
       const lado = p.le_ident === designador ? "le" : "he";
       const lat = num(p[`${lado}_latitude_deg`]);
       const lon = num(p[`${lado}_longitude_deg`]);
@@ -732,7 +824,7 @@ async function construir(icao, pistas, aeropuertos) {
   const CUANTO_SE_PERDONA = 60;
   const aMetros = (pies) => (pies === null ? null : redondear(pies * 0.3048));
   const umbrales = pistas
-    .filter((p) => p.airport_ident === icao)
+    .filter((p) => p.airport_ident === clave)
     .flatMap((p) => [num(p.le_elevation_ft), num(p.he_elevation_ft)])
     .filter((v) => v !== null);
   const deLaFicha = num(ficha.elevation_ft);
@@ -801,6 +893,7 @@ async function construir(icao, pistas, aeropuertos) {
       osm: "overpass",
       extracted: new Date().toISOString().slice(0, 10),
       ourairports: ficha.id,
+      ...(aMano ? { aMano: aMano.fuente } : {}),
       note: "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README.",
     },
     origin: { lat: lat0, lon: lon0 },
