@@ -49,6 +49,28 @@ export const PAISAJES = {
              M20.5 17.6 h0.1 M5.5 21.5 h0.1 M7.5 21.5 h0.1
              M2 28 Q6 25.5 10 28 Q14 25.5 18 28 Q22 25.5 26 28 Q30 25.5 34 28 Q36 26.5 38 28
              M6 33 Q12 30.5 18 33 M24 33 Q30 30.5 36 33" />`,
+  /*
+   * Villarrica: la cordillera del Ybytyruzú vista desde el oeste, que es como se ve desde la pista: larga, con la cara
+   * de poniente en cantil y la cumbre, el Tres Kandú, hacia el sur, que mirando al este cae a la derecha. No es un cono
+   * ni una loma: es una sierra larga con pared.
+   */
+  ybytyruzu: `
+    <path class="estampa__tinte" d="M2 30 V29 Q5 28.5 7 27 L8.5 18 Q9.5 16 12 16 Q14.5 15 16.5 17 Q19 15 22 14
+             Q25 10.5 27.5 12.5 Q31 15 33 17 Q36 20 38 24 V30 Z" />
+    <path d="M2 29 Q5 28.5 7 27 L8.5 18 Q9.5 16 12 16 Q14.5 15 16.5 17 Q19 15 22 14 Q25 10.5 27.5 12.5 Q31 15 33 17
+             Q36 20 38 24 M2 30 H38 M8.2 27.5 L9.4 19.5 M10.6 27.5 L11.6 18.5 M13 27.5 L13.8 19
+             M4 36 Q15 33 27 36" />`,
+  /*
+   * Coronel Oviedo: una rama de yerba mate (Ilex paraguariensis), con las hojas alternas y aovadas y los frutos chicos
+   * junto al tallo: la carga del vuelo que sale de aquí hacia Villarrica, «La yerba al mercado».
+   */
+  yerba: `
+    <path class="estampa__tinte" d="M20 30 Q11 31 8 24 Q15 21.5 20 30 Z M21 22 Q30 24 33 17 Q26 14.5 21 22 Z
+             M20 15 Q12 16 9 10 Q16 7.5 20 15 Z M21 8 Q26 9 29 4 Q24 2.5 21 8 Z" />
+    <path d="M20 37 Q19 24 21 3 M20 30 Q11 31 8 24 Q15 21.5 20 30 M21 22 Q30 24 33 17 Q26 14.5 21 22
+             M20 15 Q12 16 9 10 Q16 7.5 20 15 M21 8 Q26 9 29 4 Q24 2.5 21 8
+             M19.5 29 L10 24.5 M21.5 21.5 L31 17.5 M19.5 14.5 L11 10.3 M21.5 7.5 L27.5 4.3
+             M22 26 h0.1 M23.3 27 h0.1 M18 19 h0.1 M16.8 20 h0.1" />`,
   /* Pedro Juan Caballero: los cerros de Cerro Corá. */
   cerros: `
     <path class="estampa__tinte" d="M2 34 Q8 15 16 24 Q23 9 31 21 Q35 27 38 34 Z" />

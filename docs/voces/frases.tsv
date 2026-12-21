@@ -791,6 +791,8 @@ comandante	comandante/comandante.descenso.hacia.pedro-juan.ogg	es-PY	Señores pa
 comandante	comandante/comandante.descenso.hacia.estigarribia.ogg	es-PY	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Mariscal Estigarribia.	la megafonía de cabina, para el pasaje
 comandante	comandante/comandante.descenso.hacia.ayolas.ogg	es-PY	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Ayolas.	la megafonía de cabina, para el pasaje
 comandante	comandante/comandante.descenso.hacia.pilar.ogg	es-PY	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Pilar.	la megafonía de cabina, para el pasaje
+comandante	comandante/comandante.descenso.hacia.coronel-oviedo.ogg	es-PY	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Coronel Oviedo.	la megafonía de cabina, para el pasaje
+comandante	comandante/comandante.descenso.hacia.villarrica.ogg	es-PY	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Villarrica.	la megafonía de cabina, para el pasaje
 comandante	comandante/comandante.descenso.hacia.yvytu-rape.ogg	es-PY	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Yvytu Rape, la pista de la Granja Óga.	la megafonía de cabina, para el pasaje
 comandante	comandante/comandante.descenso.hacia.tenerife-norte.ogg	es-PY	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Tenerife Norte.	la megafonía de cabina, para el pasaje
 comandante	comandante/comandante.descenso.hacia.tenerife-sur.ogg	es-PY	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Tenerife Sur.	la megafonía de cabina, para el pasaje
@@ -824,6 +826,8 @@ comandante	comandante/comandante.bienvenida.pedro-juan.ogg	es-PY	Señores pasaje
 comandante	comandante/comandante.bienvenida.estigarribia.ogg	es-PY	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Mariscal Estigarribia.	la megafonía de cabina, para el pasaje
 comandante	comandante/comandante.bienvenida.ayolas.ogg	es-PY	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Ayolas.	la megafonía de cabina, para el pasaje
 comandante	comandante/comandante.bienvenida.pilar.ogg	es-PY	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Pilar.	la megafonía de cabina, para el pasaje
+comandante	comandante/comandante.bienvenida.coronel-oviedo.ogg	es-PY	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Coronel Oviedo.	la megafonía de cabina, para el pasaje
+comandante	comandante/comandante.bienvenida.villarrica.ogg	es-PY	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Villarrica.	la megafonía de cabina, para el pasaje
 comandante	comandante/comandante.bienvenida.yvytu-rape.ogg	es-PY	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Yvytu Rape, la pista de la Granja Óga.	la megafonía de cabina, para el pasaje
 comandante	comandante/comandante.bienvenida.tenerife-norte.ogg	es-PY	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Tenerife Norte.	la megafonía de cabina, para el pasaje
 comandante	comandante/comandante.bienvenida.tenerife-sur.ogg	es-PY	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Tenerife Sur.	la megafonía de cabina, para el pasaje
@@ -873,6 +877,12 @@ comandante	comandante/comandante.llegada.pilar~2.ogg	es-PY	Bienvenidos a Pilar. 
 comandante	comandante/comandante.llegada.pilar~3.ogg	es-PY	Señores pasajeros, estamos en el Ñeembucú: esteros, lagunas y cielo grande. Desde el aire se ve cuánta agua tiene esta tierra. Gracias por venir.	la megafonía de cabina, para el pasaje · otra forma de decirlo
 comandante	comandante/comandante.llegada.pilar~4.ogg	es-PY	Bienvenidos a Pilar. Esta pista mide mil doscientos metros y dieciocho de ancho: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.	la megafonía de cabina, para el pasaje · otra forma de decirlo
 comandante	comandante/comandante.llegada.pilar~5.ogg	es-PY	Señores pasajeros, Pilar. Del otro lado del río Paraguay ya es la Argentina. Gracias por acompañarnos.	la megafonía de cabina, para el pasaje · otra forma de decirlo
+comandante	comandante/comandante.llegada.coronel-oviedo.ogg	es-PY	Señores pasajeros, bienvenidos a Coronel Oviedo, la capital de Caaguazú. Gracias por volar con nosotros.	la megafonía de cabina, para el pasaje
+comandante	comandante/comandante.llegada.coronel-oviedo~2.ogg	es-PY	Bienvenidos a Coronel Oviedo. Acá se cruzan la ruta de Asunción a Ciudad del Este y la que baja al Guairá. Gracias por acompañarnos.	la megafonía de cabina, para el pasaje · otra forma de decirlo
+comandante	comandante/comandante.llegada.coronel-oviedo~3.ogg	es-PY	Señores pasajeros, Coronel Oviedo. Esta pista no tiene torre: se aterriza mirando y avisando por la radio. Gracias por venir.	la megafonía de cabina, para el pasaje · otra forma de decirlo
+comandante	comandante/comandante.llegada.villarrica.ogg	es-PY	Señores pasajeros, bienvenidos a Villarrica, la capital del Guairá. Gracias por volar con nosotros.	la megafonía de cabina, para el pasaje
+comandante	comandante/comandante.llegada.villarrica~2.ogg	es-PY	Bienvenidos a Villarrica. Al este se ve la cordillera del Ybytyruzú, y en ella el Tres Kandú, el cerro más alto del país. Gracias por acompañarnos.	la megafonía de cabina, para el pasaje · otra forma de decirlo
+comandante	comandante/comandante.llegada.villarrica~3.ogg	es-PY	Señores pasajeros, Villarrica. Aterrizamos en una pista de tierra: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.	la megafonía de cabina, para el pasaje · otra forma de decirlo
 comandante	comandante/comandante.llegada.yvytu-rape.ogg	es-PY	Bienvenidos a Yvytu Rape, la pista de la Granja Óga. Acá no hay cintas ni pasillos: se baja, se estira uno y ya está en casa. Gracias por volar con nosotros.	la megafonía de cabina, para el pasaje
 comandante	comandante/comandante.llegada.yvytu-rape~2.ogg	es-PY	Señores pasajeros, estamos en Yvytu Rape. El nombre quiere decir camino del viento, y hoy el viento nos dejó pasar. Gracias por acompañarnos.	la megafonía de cabina, para el pasaje · otra forma de decirlo
 comandante	comandante/comandante.llegada.yvytu-rape~3.ogg	es-PY	Bienvenidos a la pista de la Granja Óga. Cuidado al bajar, que acá el pasto se moja de noche. Gracias por volar con nosotros.	la megafonía de cabina, para el pasaje · otra forma de decirlo
@@ -1320,6 +1330,8 @@ torre	torre/destino.pedro-juan.ogg	es	Pedro Juan Caballero	el destino, en la aut
 torre	torre/destino.estigarribia.ogg	es	Mariscal Estigarribia	el destino, en la autorización de la torre
 torre	torre/destino.ayolas.ogg	es	Ayolas	el destino, en la autorización de la torre
 torre	torre/destino.pilar.ogg	es	Pilar	el destino, en la autorización de la torre
+torre	torre/destino.coronel-oviedo.ogg	es	Coronel Oviedo	el destino, en la autorización de la torre
+torre	torre/destino.villarrica.ogg	es	Villarrica	el destino, en la autorización de la torre
 torre-canarias	torre-canarias/destino.tenerife-norte.ogg	es	Tenerife Norte	el destino, en la autorización de la torre
 torre-canarias	torre-canarias/destino.tenerife-sur.ogg	es	Tenerife Sur	el destino, en la autorización de la torre
 torre-canarias	torre-canarias/destino.gran-canaria.ogg	es	Gran Canaria	el destino, en la autorización de la torre
@@ -1850,6 +1862,8 @@ comandante	comandante/comandante.bienvenida.a.pedro-juan.ogg	es-PY	Bienvenidos a
 comandante	comandante/comandante.bienvenida.a.estigarribia.ogg	es-PY	Bienvenidos a bordo de este vuelo a Mariscal Estigarribia.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
 comandante	comandante/comandante.bienvenida.a.ayolas.ogg	es-PY	Bienvenidos a bordo de este vuelo a Ayolas.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
 comandante	comandante/comandante.bienvenida.a.pilar.ogg	es-PY	Bienvenidos a bordo de este vuelo a Pilar.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
+comandante	comandante/comandante.bienvenida.a.coronel-oviedo.ogg	es-PY	Bienvenidos a bordo de este vuelo a Coronel Oviedo.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
+comandante	comandante/comandante.bienvenida.a.villarrica.ogg	es-PY	Bienvenidos a bordo de este vuelo a Villarrica.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
 comandante	comandante/comandante.bienvenida.a.yvytu-rape.ogg	es-PY	Bienvenidos a bordo de este vuelo a Yvytu Rape, la pista de la Granja Óga.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
 comandante	comandante/comandante.bienvenida.a.tenerife-norte.ogg	es-PY	Bienvenidos a bordo de este vuelo a Tenerife Norte.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
 comandante	comandante/comandante.bienvenida.a.tenerife-sur.ogg	es-PY	Bienvenidos a bordo de este vuelo a Tenerife Sur.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
@@ -1868,6 +1882,8 @@ comandante	comandante/comandante.bienvenida.detalle.pedro-juan.ogg	es-PY	Bienven
 comandante	comandante/comandante.bienvenida.detalle.estigarribia.ogg	es-PY	Bienvenidos a bordo: hoy los llevamos a Mariscal Estigarribia, en pleno Chaco.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
 comandante	comandante/comandante.bienvenida.detalle.ayolas.ogg	es-PY	Bienvenidos a bordo: hoy los llevamos a Ayolas, al lado de la represa de Yacyretá.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
 comandante	comandante/comandante.bienvenida.detalle.pilar.ogg	es-PY	Bienvenidos a bordo: hoy los llevamos a Pilar, en el Ñeembucú, tierra de esteros.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
+comandante	comandante/comandante.bienvenida.detalle.coronel-oviedo.ogg	es-PY	Bienvenidos a bordo: hoy los llevamos a Coronel Oviedo, donde se cruzan los caminos del centro del país.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
+comandante	comandante/comandante.bienvenida.detalle.villarrica.ogg	es-PY	Bienvenidos a bordo: hoy los llevamos a Villarrica, al pie de la cordillera del Ybytyruzú.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
 comandante	comandante/comandante.bienvenida.detalle.yvytu-rape.ogg	es-PY	Bienvenidos a bordo: hoy los llevamos a Yvytu Rape, la pista de pasto de la Granja Óga.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
 comandante	comandante/comandante.bienvenida.detalle.tenerife-norte.ogg	es-PY	Bienvenidos a bordo: hoy los llevamos a Tenerife Norte, en La Laguna.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
 comandante	comandante/comandante.bienvenida.detalle.tenerife-sur.ogg	es-PY	Bienvenidos a bordo: hoy los llevamos a Tenerife Sur, en la isla del Teide.	la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá
@@ -2020,6 +2036,8 @@ comandante	comandante/comandante.sigue.pedro-juan.ogg	es-PY	Y para los que sigue
 comandante	comandante/comandante.sigue.estigarribia.ogg	es-PY	Y para los que siguen viaje: este mismo avión sale después hacia Mariscal Estigarribia.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
 comandante	comandante/comandante.sigue.ayolas.ogg	es-PY	Y para los que siguen viaje: este mismo avión sale después hacia Ayolas.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
 comandante	comandante/comandante.sigue.pilar.ogg	es-PY	Y para los que siguen viaje: este mismo avión sale después hacia Pilar.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
+comandante	comandante/comandante.sigue.coronel-oviedo.ogg	es-PY	Y para los que siguen viaje: este mismo avión sale después hacia Coronel Oviedo.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
+comandante	comandante/comandante.sigue.villarrica.ogg	es-PY	Y para los que siguen viaje: este mismo avión sale después hacia Villarrica.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
 comandante	comandante/comandante.sigue.yvytu-rape.ogg	es-PY	Y para los que siguen viaje: este mismo avión sale después hacia Yvytu Rape, la pista de la Granja Óga.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
 comandante	comandante/comandante.sigue.tenerife-norte.ogg	es-PY	Y para los que siguen viaje: este mismo avión sale después hacia Tenerife Norte.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
 comandante	comandante/comandante.sigue.tenerife-sur.ogg	es-PY	Y para los que siguen viaje: este mismo avión sale después hacia Tenerife Sur.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
@@ -2037,6 +2055,8 @@ instructor	instructor/seguir.pedro-juan.ogg	es-PY	¿Seguimos volando? Desde acá
 instructor	instructor/seguir.estigarribia.ogg	es-PY	¿Seguimos volando? Desde acá podemos ir hasta Mariscal Estigarribia.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
 instructor	instructor/seguir.ayolas.ogg	es-PY	¿Seguimos volando? Desde acá podemos ir hasta Ayolas.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
 instructor	instructor/seguir.pilar.ogg	es-PY	¿Seguimos volando? Desde acá podemos ir hasta Pilar.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
+instructor	instructor/seguir.coronel-oviedo.ogg	es-PY	¿Seguimos volando? Desde acá podemos ir hasta Coronel Oviedo.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
+instructor	instructor/seguir.villarrica.ogg	es-PY	¿Seguimos volando? Desde acá podemos ir hasta Villarrica.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
 instructor	instructor/seguir.yvytu-rape.ogg	es-PY	¿Seguimos volando? Desde acá podemos ir hasta Yvytu Rape, la pista de la Granja Óga.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
 instructor	instructor/seguir.tenerife-norte.ogg	es-PY	¿Seguimos volando? Desde acá podemos ir hasta Tenerife Norte.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar
 instructor	instructor/seguir.tenerife-sur.ogg	es-PY	¿Seguimos volando? Desde acá podemos ir hasta Tenerife Sur.	el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar

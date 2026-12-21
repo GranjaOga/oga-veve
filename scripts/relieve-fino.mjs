@@ -252,6 +252,24 @@ export const PARCHES = [
     dibujo: 90,
     fuente: "copernicus",
   },
+  {
+    /*
+     * La cordillera del Ybytyruzú, la pared al este del vuelo de Coronel
+     * Oviedo a Villarrica. Queda fuera de los veinte kilómetros finos de los
+     * dos campos, y el horizonte, a casi setecientos metros por muestra, deja
+     * el Tres Kandú en 809 m en vez de 842 y los cantiles de su cara oeste en
+     * una loma. El recuadro coge la sierra entera, de Melgarejo al Akatí.
+     */
+    id: "ybytyruzu",
+    nombre: "La cordillera del Ybytyruzú",
+    lat: -25.84,
+    lon: -56.215,
+    ancho: 22000,
+    alto: 30000,
+    paso: 30,
+    dibujo: 90,
+    fuente: "copernicus",
+  },
 ];
 
 /**

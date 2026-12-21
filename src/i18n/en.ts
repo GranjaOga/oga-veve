@@ -366,6 +366,8 @@ export const EN: Dictionary = {
   "scenario.concepcion.name": "Concepción, the north",
   "scenario.ayolas.name": "Ayolas, Yacyretá",
   "scenario.pilar.name": "Pilar, Ñeembucú",
+  "scenario.coronelOviedo.name": "Coronel Oviedo, Caaguazú",
+  "scenario.villarrica.name": "Villarrica, Guairá",
   "scenario.valle.name": "Cordillera Valley",
   "scenario.pettirossi.name": "Silvio Pettirossi",
   "scenario.yvytu.name": "Yvytu Rape, Granja Óga",
@@ -975,6 +977,8 @@ export const EN: Dictionary = {
   "comandante.bienvenida.a.estigarribia": "Welcome aboard this flight to Mariscal Estigarribia.",
   "comandante.bienvenida.a.ayolas": "Welcome aboard this flight to Ayolas.",
   "comandante.bienvenida.a.pilar": "Welcome aboard this flight to Pilar.",
+  "comandante.bienvenida.a.coronel-oviedo": "Welcome aboard this flight to Coronel Oviedo.",
+  "comandante.bienvenida.a.villarrica": "Welcome aboard this flight to Villarrica.",
   "comandante.bienvenida.a.yvytu-rape":
     "Welcome aboard this flight to Yvytu Rape, the Granja Óga airstrip.",
   "comandante.bienvenida.a.tenerife-norte": "Welcome aboard this flight to Tenerife North.",
@@ -1003,6 +1007,10 @@ export const EN: Dictionary = {
     "Welcome aboard: today we're flying you to Ayolas, next to the Yacyretá dam.",
   "comandante.bienvenida.detalle.pilar":
     "Welcome aboard: today we're flying you to Pilar, in Ñeembucú, the land of wetlands.",
+  "comandante.bienvenida.detalle.coronel-oviedo":
+    "Welcome aboard: today we're flying you to Coronel Oviedo, where the roads of central Paraguay meet.",
+  "comandante.bienvenida.detalle.villarrica":
+    "Welcome aboard: today we're flying you to Villarrica, at the foot of the Ybytyruzú range.",
   "comandante.bienvenida.detalle.yvytu-rape":
     "Welcome aboard: today we're flying you to Yvytu Rape, the Granja Óga grass airstrip.",
   "comandante.bienvenida.detalle.tenerife-norte":
@@ -1341,6 +1349,10 @@ export const EN: Dictionary = {
     "And for those continuing with us: this same aircraft goes on next to Ayolas.",
   "comandante.sigue.pilar":
     "And for those continuing with us: this same aircraft goes on next to Pilar.",
+  "comandante.sigue.coronel-oviedo":
+    "And for those continuing with us: this same aircraft goes on next to Coronel Oviedo.",
+  "comandante.sigue.villarrica":
+    "And for those continuing with us: this same aircraft goes on next to Villarrica.",
   "comandante.sigue.yvytu-rape":
     "And for those continuing with us: this same aircraft goes on next to Yvytu Rape, the Granja Óga airstrip.",
   "comandante.sigue.tenerife-norte":
@@ -1369,6 +1381,8 @@ export const EN: Dictionary = {
   "seguir.estigarribia": "Shall we keep flying? From here we can go on to Mariscal Estigarribia.",
   "seguir.ayolas": "Shall we keep flying? From here we can go on to Ayolas.",
   "seguir.pilar": "Shall we keep flying? From here we can go on to Pilar.",
+  "seguir.coronel-oviedo": "Shall we keep flying? From here we can go on to Coronel Oviedo.",
+  "seguir.villarrica": "Shall we keep flying? From here we can go on to Villarrica.",
   "seguir.yvytu-rape": "Shall we keep flying? From here we can go on to Yvytu Rape, the Granja Óga airstrip.",
   "seguir.tenerife-norte": "Shall we keep flying? From here we can go on to Tenerife North.",
   "seguir.tenerife-sur": "Shall we keep flying? From here we can go on to Tenerife South.",
@@ -2837,6 +2851,10 @@ export const EN: Dictionary = {
     "Ladies and gentlemen, this is your captain again. We're starting our descent into Ayolas.",
   "comandante.descenso.hacia.pilar":
     "Ladies and gentlemen, this is your captain again. We're starting our descent into Pilar.",
+  "comandante.descenso.hacia.coronel-oviedo":
+    "Ladies and gentlemen, this is your captain again. We're starting our descent into Coronel Oviedo.",
+  "comandante.descenso.hacia.villarrica":
+    "Ladies and gentlemen, this is your captain again. We're starting our descent into Villarrica.",
   "comandante.descenso.hacia.yvytu-rape":
     "Ladies and gentlemen, this is your captain again. We're starting our descent into Yvytu Rape, the Granja Óga airstrip.",
   "comandante.descenso.hacia.tenerife-norte":

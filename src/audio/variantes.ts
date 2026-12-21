@@ -221,6 +221,14 @@ export const VARIANTES: Partial<Record<TranslationKey, readonly string[]>> = {
     "Bienvenidos a Pilar. Esta pista mide mil doscientos metros y dieciocho de ancho: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.",
     "Señores pasajeros, Pilar. Del otro lado del río Paraguay ya es la Argentina. Gracias por acompañarnos.",
   ],
+  "comandante.llegada.coronel-oviedo": [
+    "Bienvenidos a Coronel Oviedo. Acá se cruzan la ruta de Asunción a Ciudad del Este y la que baja al Guairá. Gracias por acompañarnos.",
+    "Señores pasajeros, Coronel Oviedo. Esta pista no tiene torre: se aterriza mirando y avisando por la radio. Gracias por venir.",
+  ],
+  "comandante.llegada.villarrica": [
+    "Bienvenidos a Villarrica. Al este se ve la cordillera del Ybytyruzú, y en ella el Tres Kandú, el cerro más alto del país. Gracias por acompañarnos.",
+    "Señores pasajeros, Villarrica. Aterrizamos en una pista de tierra: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.",
+  ],
   "comandante.llegada.yvytu-rape": [
     "Señores pasajeros, estamos en Yvytu Rape. El nombre quiere decir camino del viento, y hoy el viento nos dejó pasar. Gracias por acompañarnos.",
     "Bienvenidos a la pista de la Granja Óga. Cuidado al bajar, que acá el pasto se moja de noche. Gracias por volar con nosotros.",

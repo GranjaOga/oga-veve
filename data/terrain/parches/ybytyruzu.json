@@ -1,0 +1,15 @@
+{
+  "id": "ybytyruzu",
+  "nombre": "La cordillera del Ybytyruzú",
+  "fuente": "Copernicus DEM GLO-30",
+  "atribucion": "© DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "sur": -25.9748981,
+  "norte": -25.7051019,
+  "oeste": -56.3249152,
+  "este": -56.1050848,
+  "filas": 1001,
+  "columnas": 734,
+  "dibujo": 90,
+  "minM": 130,
+  "maxM": 829
+}

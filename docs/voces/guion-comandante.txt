@@ -99,6 +99,8 @@ Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia 
 Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Mariscal Estigarribia.
 Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Ayolas.
 Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Pilar.
+Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Coronel Oviedo.
+Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Villarrica.
 Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Yvytu Rape, la pista de la Granja Óga.
 Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Tenerife Norte.
 Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Tenerife Sur.
@@ -132,6 +134,8 @@ Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo 
 Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Mariscal Estigarribia.
 Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Ayolas.
 Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Pilar.
+Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Coronel Oviedo.
+Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Villarrica.
 Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Yvytu Rape, la pista de la Granja Óga.
 Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Tenerife Norte.
 Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Tenerife Sur.
@@ -181,6 +185,12 @@ Bienvenidos a Pilar. Río abajo está Humaitá, la fortaleza de la Guerra Grande
 Señores pasajeros, estamos en el Ñeembucú: esteros, lagunas y cielo grande. Desde el aire se ve cuánta agua tiene esta tierra. Gracias por venir.
 Bienvenidos a Pilar. Esta pista mide mil doscientos metros y dieciocho de ancho: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.
 Señores pasajeros, Pilar. Del otro lado del río Paraguay ya es la Argentina. Gracias por acompañarnos.
+Señores pasajeros, bienvenidos a Coronel Oviedo, la capital de Caaguazú. Gracias por volar con nosotros.
+Bienvenidos a Coronel Oviedo. Acá se cruzan la ruta de Asunción a Ciudad del Este y la que baja al Guairá. Gracias por acompañarnos.
+Señores pasajeros, Coronel Oviedo. Esta pista no tiene torre: se aterriza mirando y avisando por la radio. Gracias por venir.
+Señores pasajeros, bienvenidos a Villarrica, la capital del Guairá. Gracias por volar con nosotros.
+Bienvenidos a Villarrica. Al este se ve la cordillera del Ybytyruzú, y en ella el Tres Kandú, el cerro más alto del país. Gracias por acompañarnos.
+Señores pasajeros, Villarrica. Aterrizamos en una pista de tierra: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.
 Bienvenidos a Yvytu Rape, la pista de la Granja Óga. Acá no hay cintas ni pasillos: se baja, se estira uno y ya está en casa. Gracias por volar con nosotros.
 Señores pasajeros, estamos en Yvytu Rape. El nombre quiere decir camino del viento, y hoy el viento nos dejó pasar. Gracias por acompañarnos.
 Bienvenidos a la pista de la Granja Óga. Cuidado al bajar, que acá el pasto se moja de noche. Gracias por volar con nosotros.
@@ -428,6 +438,8 @@ Bienvenidos a bordo de este vuelo a Pedro Juan Caballero.
 Bienvenidos a bordo de este vuelo a Mariscal Estigarribia.
 Bienvenidos a bordo de este vuelo a Ayolas.
 Bienvenidos a bordo de este vuelo a Pilar.
+Bienvenidos a bordo de este vuelo a Coronel Oviedo.
+Bienvenidos a bordo de este vuelo a Villarrica.
 Bienvenidos a bordo de este vuelo a Yvytu Rape, la pista de la Granja Óga.
 Bienvenidos a bordo de este vuelo a Tenerife Norte.
 Bienvenidos a bordo de este vuelo a Tenerife Sur.
@@ -446,6 +458,8 @@ Bienvenidos a bordo: hoy los llevamos a Pedro Juan Caballero, en la frontera con
 Bienvenidos a bordo: hoy los llevamos a Mariscal Estigarribia, en pleno Chaco.
 Bienvenidos a bordo: hoy los llevamos a Ayolas, al lado de la represa de Yacyretá.
 Bienvenidos a bordo: hoy los llevamos a Pilar, en el Ñeembucú, tierra de esteros.
+Bienvenidos a bordo: hoy los llevamos a Coronel Oviedo, donde se cruzan los caminos del centro del país.
+Bienvenidos a bordo: hoy los llevamos a Villarrica, al pie de la cordillera del Ybytyruzú.
 Bienvenidos a bordo: hoy los llevamos a Yvytu Rape, la pista de pasto de la Granja Óga.
 Bienvenidos a bordo: hoy los llevamos a Tenerife Norte, en La Laguna.
 Bienvenidos a bordo: hoy los llevamos a Tenerife Sur, en la isla del Teide.
@@ -491,6 +505,8 @@ Y para los que siguen viaje: este mismo avión sale después hacia Pedro Juan Ca
 Y para los que siguen viaje: este mismo avión sale después hacia Mariscal Estigarribia.
 Y para los que siguen viaje: este mismo avión sale después hacia Ayolas.
 Y para los que siguen viaje: este mismo avión sale después hacia Pilar.
+Y para los que siguen viaje: este mismo avión sale después hacia Coronel Oviedo.
+Y para los que siguen viaje: este mismo avión sale después hacia Villarrica.
 Y para los que siguen viaje: este mismo avión sale después hacia Yvytu Rape, la pista de la Granja Óga.
 Y para los que siguen viaje: este mismo avión sale después hacia Tenerife Norte.
 Y para los que siguen viaje: este mismo avión sale después hacia Tenerife Sur.
@@ -584,6 +600,8 @@ Pedro Juan Caballero
 Mariscal Estigarribia
 Ayolas
 Pilar
+Coronel Oviedo
+Villarrica
 Tenerife Norte
 Tenerife Sur
 Gran Canaria

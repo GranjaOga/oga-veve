@@ -448,6 +448,10 @@ export const RUTAS_DE_PARAGUAY: readonly (readonly [string, string])[] = [
   ["SGME", "SGCO"],
   ["SGAS", "SGPI"],
   ["SGAS", "SGAY"],
+  // Los dos campos de la yerba (ADR 0010, enmienda H321), entre ellos y con Asunción.
+  ["SGAS", "SGOV"],
+  ["SGAS", "SGVR"],
+  ["SGOV", "SGVR"],
   ["SGES", "SGOG"],
   ["SGES", "SGEN"],
   ["SGES", "SGPJ"],

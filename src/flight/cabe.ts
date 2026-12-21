@@ -62,7 +62,7 @@ import type { AircraftConfig } from "./aircraft";
 import type { Scenario } from "../world/scenarios";
 import { pistaQueNecesita } from "./carrera";
 import { GIRO_DE_MORRO } from "./fdm";
-import type { Superficie } from "../world/superficie";
+import { esDura, type Superficie } from "../world/superficie";
 import { umbralPublicado } from "../world/umbrales-publicados";
 import { bomberosDe, seMiranLosBomberos } from "../world/bomberos-publicados";
 import { categoriaQueAcepta } from "./bomberos";
@@ -196,9 +196,8 @@ export function cabeEn(a: AircraftConfig, campo: Campo): Veredicto {
  */
 export function campoDe(escenario: Scenario): Campo {
   const pista = escenario.aerodrome?.runways[0];
-  const blanda = /grass|dirt|gravel|earth|sand|ground/i.test(
-    pista?.surface ?? "",
-  );
+  // Sin fichero, dura, como dice `esDura`: un escenario inventado.
+  const blanda = !esDura(pista?.surface ?? "asphalt");
   /*
    * Las distancias declaradas de sus cabeceras, del AIP: la mejor de cada
    * una, que es la de la cabecera más favorable en aire en calma. Ver la

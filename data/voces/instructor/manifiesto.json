@@ -227,6 +227,14 @@
       "ms": 628,
       "h": "78bd143d23"
     },
+    "destino.coronel-oviedo": {
+      "ms": 997,
+      "h": "6b86e39abd"
+    },
+    "destino.villarrica": {
+      "ms": 676,
+      "h": "e61e73f8ce"
+    },
     "destino.yvytu-rape": {
       "ms": 888,
       "h": "a3c5968926"
@@ -2231,6 +2239,10 @@
       "ms": 3005,
       "h": "99c2007940"
     },
+    "seguir.coronel-oviedo": {
+      "ms": 3407,
+      "h": "e561535f08"
+    },
     "seguir.el-hierro": {
       "ms": 3107,
       "h": "1c9eb0d8c9"
@@ -2286,6 +2298,10 @@
     "seguir.tenerife-sur": {
       "ms": 2847,
       "h": "ffde97ac3b"
+    },
+    "seguir.villarrica": {
+      "ms": 3507,
+      "h": "662f1f4dcb"
     },
     "seguir.yvytu-rape": {
       "ms": 4607,
@@ -8016,6 +8032,18 @@
     ],
     "mission.cruzar.cierre": [
       "mission.cruzar.cierre"
+    ],
+    "seguir.coronel-oviedo": [
+      "seguir.coronel-oviedo"
+    ],
+    "seguir.villarrica": [
+      "seguir.villarrica"
+    ],
+    "destino.coronel-oviedo": [
+      "destino.coronel-oviedo"
+    ],
+    "destino.villarrica": [
+      "destino.villarrica"
     ]
   }
 }
