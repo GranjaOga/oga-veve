@@ -1675,6 +1675,71 @@ const TIRAR = icono(`
  */
 const AVION_DE_PERFIL = `<path d="M3.6 16.4 L12.8 13.6 L16.6 11.4 a1.6 1.6 0 0 1 2 2.4
            L16 15.9 L12 19.6 H9.9 L10.8 16.4 L5.8 17.8 Z" />`;
+/*
+ * ## Cruzar la cumbre (#29, H320)
+ *
+ * La isla, el viento y los tres caminos, sin una palabra. Los caminos se
+ * distinguen por el trazo y no por el color: el de arriba, una onda lisa; el
+ * del lado, una curva redonda por el mar; el de abajo, en zigzag, que es como
+ * se dibuja algo que se menea. El viento, la flecha de arriba que baja de
+ * través, del lado de la isla por el que llega el alisio. Ver
+ * `missions/cruzar.ts`.
+ */
+const trazoDelCamino = (ancho = 1.5): string =>
+  `fill="none" stroke="currentColor" stroke-width="${ancho}" stroke-linecap="round" stroke-linejoin="round"`;
+/** El viento del alisio, del nordeste: la flecha que entra por arriba a la derecha. */
+const ALISIO_EN_LA_ISLA = `<path d="M23.4 0.8 L21 3.2" ${trazoDelCamino()} />
+  <path d="M19.6 4.6 L20 1.8 L22.4 4.2 Z" />`;
+/** La isla vista desde arriba: la falda, con la cumbre en medio. */
+const ISLA_DESDE_ARRIBA = `<path class="senal__monte-seco" d="M5.6 6.4 Q9.6 3.6 14.2 5.4 Q18.4 7.4 17.4 12.4 Q16.6 17.6 11.6 19.2 Q6.4 20.4 4.6 15.6 Q3 10.4 5.6 6.4 Z" />
+  <path d="M9 10.6 L10.8 8.2 L12.6 10.6 Z" />`;
+/** Los dos campos: el de salida arriba y el de llegada abajo, dos puntos llenos. */
+const LOS_DOS_CAMPOS = `<circle cx="14.6" cy="4.6" r="1.4" /><circle cx="6.4" cy="21" r="1.4" />`;
+const CUMBRE_TRES_CAMINOS = icono(`
+  ${ISLA_DESDE_ARRIBA}
+  ${ALISIO_EN_LA_ISLA}
+  <path d="M14.6 4.6 Q10.4 5.4 9.6 9.4 Q9 12.6 7.4 13.8 Q5.6 15.4 5.8 18 Q6 19.6 6.4 21" ${trazoDelCamino()} />
+  <path d="M14.6 4.6 Q21.8 9 20.4 16 Q19 22.6 6.4 21" ${trazoDelCamino()} stroke-dasharray="0.1 2.4" />
+  <path d="M14.6 4.6 L16 7.6 L14.6 9 L16 11.2 L14.2 12.6 L15 14.8 L12.6 15.8 L12.6 18 L10 18 L8.8 20 L6.4 21" ${trazoDelCamino(1.1)} />
+  ${LOS_DOS_CAMPOS}
+`);
+/** La cumbre de canto, el viento por la izquierda y la falda de abajo del viento a la derecha. */
+const CUMBRE_DE_CANTO = `<path class="senal__monte-seco" d="M1 22 L9.4 11 L11.4 12.6 L13 10.4 L22.8 22 Z" />
+  <path d="M0.8 6.2 h4.2" ${trazoDelCamino()} />
+  <path d="M6.4 6.2 L3.8 4.6 L3.8 7.8 Z" />`;
+/** Por arriba: el avión encima de la cumbre, sobre una onda lisa. */
+const CUMBRE_POR_ARRIBA = icono(`
+  ${CUMBRE_DE_CANTO}
+  <path d="M7.4 7.8 Q10.6 5.4 13.8 7.8 Q17 10 20.2 7.4 Q21.6 6.4 23.2 6.8" ${trazoDelCamino()} />
+  <g transform="translate(6.6 -5.2) scale(0.5)">${AVION_DE_PERFIL}</g>
+`);
+/** Por el lado: la isla desde arriba y el avión rodeándola por el mar, con sus olas. */
+const CUMBRE_POR_EL_LADO = icono(`
+  ${ISLA_DESDE_ARRIBA}
+  ${ALISIO_EN_LA_ISLA}
+  <path d="M14.6 4.6 Q21.8 9 20.4 16 Q19 22.6 6.4 21" ${trazoDelCamino()} />
+  <path d="M0.8 22.4 q1 -0.8 2 0 t2 0 M15.6 22.6 q1 -0.8 2 0 t2 0" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.6" />
+  <g transform="translate(20.4 14.4) rotate(160) scale(0.42) translate(-12 -12)">${FIGURA["avion"] ?? ""}</g>
+  ${LOS_DOS_CAMPOS}
+`);
+/** El meneo: bajo, por la falda de abajo del viento, con el remolino del aire y las rayas que tiemblan. */
+const REMOLINO = `<path d="M17.2 17.4 a2.6 2.2 0 1 1 2.4 -2.6 a1.4 1.2 0 1 1 -1.6 1" ${trazoDelCamino(1.2)} />`;
+const CUMBRE_MENEO = icono(`
+  ${CUMBRE_DE_CANTO}
+  <path d="M12.6 8.4 Q15.8 9.4 17.6 13.6" ${trazoDelCamino()} stroke-dasharray="1.4 1.2" />
+  ${REMOLINO}
+  <g transform="translate(11.4 3.2) scale(0.42)">${AVION_DE_PERFIL}</g>
+  <path d="M12.4 8.4 l-1 -1 M20.4 7.2 l1 -1 M13.4 13.2 l-1 1 M20.8 11 l1.2 0.4" ${trazoDelCamino(1)} />
+`);
+/** Salir: el avión que sube y se aparta del remolino, con la marca de bien hecho. */
+const CUMBRE_SALIR = icono(`
+  ${CUMBRE_DE_CANTO}
+  ${REMOLINO}
+  <path d="M16.6 12 Q18.6 8 22.4 6.2" ${trazoDelCamino()} />
+  <g transform="translate(12.2 -2.2) scale(0.46)">${AVION_DE_PERFIL}</g>
+  <path d="M1.8 14.2 L3.6 16 L7 12.2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+`);
+
 const NARIZ_ARRIBA = icono(`
   ${AVION_DE_PERFIL}
   <path d="M19.6 8.6 V4.2 M17.4 6.4 L19.6 3.8 L21.8 6.4" fill="none"
@@ -2751,6 +2816,12 @@ export const DIBUJOS = {
   "estima-a-la-izquierda": estima("izquierda"),
   "estima-delante": estima("delante"),
   "estima-detras": estima("detras"),
+  // «Cruzar la cumbre»: la isla con el viento y los tres caminos, por arriba, por el lado, el meneo y salir de él. Ver `missions/cruzar.ts`.
+  "cumbre-tres-caminos": CUMBRE_TRES_CAMINOS,
+  "cumbre-por-arriba": CUMBRE_POR_ARRIBA,
+  "cumbre-por-el-lado": CUMBRE_POR_EL_LADO,
+  "cumbre-meneo": CUMBRE_MENEO,
+  "cumbre-salir": CUMBRE_SALIR,
   // «El altímetro miente»: la aguja que miente frente al cerro, la verdad y la rueda. Ver `el-altimetro-miente.ts`.
   "altimetro-miente": ALTIMETRO_MIENTE,
   "altimetro-verdad": ALTIMETRO_VERDAD,
@@ -3111,6 +3182,8 @@ export class Senal {
    * cola y vuelve sola en cuanto lo urgente se apaga.
    */
   private enEspera: (() => void) | null = null;
+  /** El dibujo de la que espera turno en `enEspera`, para poder quitarla de la cola. Ver `olvidarLaQueEspera`. */
+  private dibujoEnEspera = "";
   private accion: (() => void) | null = null;
 
   /**
@@ -3303,11 +3376,16 @@ export class Senal {
      * La orden no se pierde: se pone en cola. Ver `enEspera`.
      */
     if (prioridad < this.prioridad && this.queda > 0) {
-      if (espera)
+      if (espera) {
         this.enEspera = () => this.mostrar(dibujo, texto, letra, opciones);
+        this.dibujoEnEspera = dibujo;
+      }
       return;
     }
-    if (!espera) this.enEspera = null;
+    if (!espera) {
+      this.enEspera = null;
+      this.dibujoEnEspera = "";
+    }
     this.prioridad = prioridad;
     this.actual = dibujo;
     this.queda = opciones.segundos ?? 6;
@@ -3356,6 +3434,29 @@ export class Senal {
   }
 
   /**
+   * **Quita de la cola la que espera turno, si es esa**, sin tocar la que está
+   * puesta.
+   *
+   * La cola guarda una orden que llegó tapada por algo más importante, y la
+   * pone al apagarse lo de encima. Pero una orden que espera puede dejar de ser
+   * verdad mientras espera: la llave de «arrancá el motor», en cola detrás de
+   * la presentación de una misión, con el motor ya arrancado por la tecla.
+   * Saldría al acabar la presentación pidiendo arrancar un motor en marcha.
+   * Quien sabe que ya no vale —el anuncio de la fase siguiente— la quita de
+   * aquí. Ver `decirDeLaMision` en `game.ts`.
+   */
+  olvidarLaQueEspera(dibujo: string): void {
+    if (this.dibujoEnEspera !== dibujo) return;
+    this.enEspera = null;
+    this.dibujoEnEspera = "";
+  }
+
+  /** El dibujo de la que espera turno, o `""` si no hay ninguna. */
+  get enCola(): string {
+    return this.dibujoEnEspera;
+  }
+
+  /**
    * Quita lo que haya, sea lo que sea.
    *
    * Para cuando el vuelo se acaba de golpe: con un percance, la tarjeta que
@@ -3367,6 +3468,7 @@ export class Senal {
     this.queda = 0;
     this.prioridad = 0;
     this.enEspera = null;
+    this.dibujoEnEspera = "";
     if (this.caja) this.caja.hidden = true;
     this.actual = "";
     this.alCambiar();
@@ -3396,6 +3498,7 @@ export class Senal {
       // Y si algo se quedó esperando turno, ahora es su turno.
       const vuelve = this.enEspera;
       this.enEspera = null;
+      this.dibujoEnEspera = "";
       vuelve?.();
     }
   }

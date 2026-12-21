@@ -82,6 +82,13 @@ async function tiempoPedido(esc: Scenario): Promise<Meteo> {
   }
 
   /*
+   * **Y la misión que trae su día**, como el de «Cruzar la cumbre»: lo que
+   * enseña depende del tiempo —sin viento en la cumbre no hay salto que
+   * sentir— y el parte de hoy podría traer la calma. Lo pedido a mano en la
+   * dirección va por delante. Ver `Mission.dia`.
+   */
+  if (mision?.dia && mision.scenario === esc.id) return { ...(leerMetar(mision.dia) ?? deCasa), fuente: "mano" };
+  /*
    * **El ejercicio de la tormenta trae su tarde**: el día de siempre del sitio
    * —su viento, sin techo que tape ni agua encima del campo— con la tormenta
    * aislada en el camino, que la pone el ejercicio. A mano, como el de

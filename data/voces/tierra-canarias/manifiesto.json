@@ -3,6 +3,30 @@
   "voz": "tierra-canarias",
   "idioma": "es-PY",
   "piezas": {
+    "mission.cruzar.tripulacion.arriba": {
+      "ms": 3207,
+      "h": "58a3c8966f"
+    },
+    "mission.cruzar.tripulacion.cierre": {
+      "ms": 3107,
+      "h": "581ff717b0"
+    },
+    "mission.cruzar.tripulacion.lado": {
+      "ms": 3207,
+      "h": "c08abe9440"
+    },
+    "mission.cruzar.tripulacion.meneo": {
+      "ms": 5307,
+      "h": "9f068dba8f"
+    },
+    "mission.cruzar.tripulacion.presenta": {
+      "ms": 9207,
+      "h": "353a9f76e9"
+    },
+    "mission.cruzar.tripulacion.salio": {
+      "ms": 2217,
+      "h": "46aef4e7a1"
+    },
     "mission.teno.tripulacion.bajan": {
       "ms": 3807,
       "h": "340ce1dacb"
@@ -53,6 +77,24 @@
     }
   },
   "recetas": {
+    "mission.cruzar.tripulacion.arriba": [
+      "mission.cruzar.tripulacion.arriba"
+    ],
+    "mission.cruzar.tripulacion.cierre": [
+      "mission.cruzar.tripulacion.cierre"
+    ],
+    "mission.cruzar.tripulacion.lado": [
+      "mission.cruzar.tripulacion.lado"
+    ],
+    "mission.cruzar.tripulacion.meneo": [
+      "mission.cruzar.tripulacion.meneo"
+    ],
+    "mission.cruzar.tripulacion.presenta": [
+      "mission.cruzar.tripulacion.presenta"
+    ],
+    "mission.cruzar.tripulacion.salio": [
+      "mission.cruzar.tripulacion.salio"
+    ],
     "mission.teno.tripulacion.bajan": [
       "mission.teno.tripulacion.bajan"
     ],
