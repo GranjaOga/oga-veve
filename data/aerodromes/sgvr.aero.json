@@ -1,22 +1,23 @@
 {
   "id": "SGVR",
   "name": "Aeropuerto de Villarrica",
+  "sinTorre": true,
   "source": {
     "osm": "overpass",
     "extracted": "2026-12-21",
     "ourairports": null,
     "aMano": "Villarrica no está en OurAirports ni en el AD 3 del AIP de la DINAC. El indicador SGVR es el del GEN 2.4 (AMDT NR 43, 23-IV-2025); el perímetro y la pista, los de OpenStreetMap (way 260087554 y way 167429786).",
-    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README."
+    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README. Villarrica no está en OurAirports ni en las listas de aeródromos del AIP Paraguay (AD 2 y AD 3, AMDT AIRAC 02/2026); el indicador SGVR es el del GEN 2.4. De OpenStreetMap salen el perímetro (way 260087554) y la pista (way 167429786, `surface=unpaved`, sin `ref` ni ancho). · El designador, 17/35, sale del rumbo del eje, 152,8° verdaderos, con la declinación del modelo magnético mundial (WMM2025, 15,6° W): ver `refPorElRumbo`. · El ancho no lo da ninguna fuente y la foto de Sentinel-2, a diez metros por píxel, no lo resuelve: van 18 m, el mínimo del Anexo 14 para la pista más pequeña, como la de la granja. · La plataforma, los dos puestos, la calle y el punto de espera están puestos a mano: OpenStreetMap no trae nada de eso, y su perímetro tiene un saliente al este de la mitad de la pista, adonde llega el «Acceso al Aeropuerto» (way 258567929). Ahí va una explanada de tierra de 60 × 43 m, los puestos en ella, la calle hasta el eje por donde entra el acceso, y la espera a 30 m del eje, que es lo del Anexo 14 (tabla 3-2) para una pista de vuelo visual de clave 1 o 2. · Sin torre: no tiene dependencia de tránsito aéreo ni frecuencia publicada. · La cota, la medida: Copernicus GLO-30 bajo el eje, 133 m en el umbral 17 y 140 en el 35. Todo lo puesto a mano va marcado «manual»."
   },
   "origin": {
     "lat": -25.7414,
     "lon": -56.4454
   },
-  "elevationM": null,
+  "elevationM": 140,
   "runways": [
     {
       "ref": "17/35",
-      "widthM": null,
+      "widthM": 18,
       "surface": "unpaved",
       "lit": false,
       "centerline": [
@@ -35,7 +36,7 @@
             -214.3,
             436.4
           ],
-          "elevM": null,
+          "elevM": 133,
           "headingTrue": 153,
           "displacedM": 0,
           "papi": null,
@@ -46,7 +47,7 @@
             228.5,
             -425.1
           ],
-          "elevM": null,
+          "elevM": 140,
           "headingTrue": 333,
           "displacedM": 0,
           "papi": null,
@@ -54,15 +55,88 @@
         }
       },
       "markings": null,
-      "magneticVariation": 17
+      "magneticVariation": 17,
+      "manual": true
     }
   ],
-  "taxiways": [],
-  "aprons": [],
+  "taxiways": [
+    {
+      "ref": null,
+      "kind": "taxiway",
+      "widthM": 10,
+      "path": [
+        [
+          36.0,
+          19.4
+        ],
+        [
+          7.6,
+          4.8
+        ]
+      ],
+      "manual": true
+    }
+  ],
+  "aprons": [
+    {
+      "surface": "ground",
+      "polygon": [
+        [
+          21.8,
+          47.0
+        ],
+        [
+          49.3,
+          -6.4
+        ],
+        [
+          87.5,
+          13.3
+        ],
+        [
+          60.1,
+          66.6
+        ],
+        [
+          21.8,
+          47.0
+        ]
+      ],
+      "manual": true
+    }
+  ],
   "buildings": [],
   "helipads": [],
-  "parkingPositions": [],
-  "holdingPositions": [],
+  "parkingPositions": [
+    {
+      "ref": "1",
+      "xy": [
+        50.5,
+        41.5
+      ],
+      "manual": true
+    },
+    {
+      "ref": "2",
+      "xy": [
+        62.4,
+        18.3
+      ],
+      "manual": true
+    }
+  ],
+  "holdingPositions": [
+    {
+      "xy": [
+        34.2,
+        18.5
+      ],
+      "ref": null,
+      "runway": "17/35",
+      "source": "manual",
+      "manual": true
+    }
+  ],
   "windsocks": [],
   "visualAids": []
 }

@@ -1,21 +1,22 @@
 {
   "id": "SGOV",
   "name": "Coronel Oviedo National Airport",
+  "sinTorre": true,
   "source": {
     "osm": "overpass",
     "extracted": "2026-12-21",
     "ourairports": "39563",
-    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README."
+    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README. Los dos puestos de estacionamiento están puestos a mano sobre la plataforma, a lo largo de su eje y apartados de la calle que la cruza: OpenStreetMap no trae ninguno para este aeródromo y sin puestos no hay de dónde salir ni a dónde volver. Van marcados «manual». · El ancho, del AIP Paraguay de la DINAC (AD 3, lista de aeródromos para vuelo de cabotaje, AMDT AIRAC 02/2026): «1500X30», asfalto; OpenStreetMap dibuja 1.601 m entre las dos puntas y no se sabe dónde sobran los cien, así que la pista va como está y se despacha con los 1.500 publicados (`umbrales-publicados.ts`). · Sin torre: el AD 3 no le da dependencia de tránsito aéreo, solo «FX 122.6 MHZ» en sus observaciones, así que va marcado «sinTorre». · Y la cota medida: ni OurAirports ni el AIP traen cota de umbral, y Copernicus GLO-30 bajo el eje da 152 m en el umbral 03 y 142 en el 21. El campo, la del punto más alto. OurAirports da 487 ft (148 m), que casa con la mediana bajo el eje; el AD 3, «**141» en la columna de pies, que solo casa en metros y con la punta baja. Ver `COTAS_MEDIDAS` en `scripts/osm-a-aerodromo.mjs`."
   },
   "origin": {
     "lat": -25.517347,
     "lon": -56.406555
   },
-  "elevationM": 148.4,
+  "elevationM": 152,
   "runways": [
     {
       "ref": "03/21",
-      "widthM": null,
+      "widthM": 30,
       "surface": "asphalt",
       "lit": false,
       "centerline": [
@@ -34,7 +35,7 @@
             358.3,
             613.6
           ],
-          "elevM": null,
+          "elevM": 142,
           "headingTrue": 209,
           "displacedM": 0,
           "papi": null,
@@ -45,7 +46,7 @@
             -405.9,
             -793
           ],
-          "elevM": null,
+          "elevM": 152,
           "headingTrue": 29,
           "displacedM": 0,
           "papi": null,
@@ -160,7 +161,24 @@
     }
   ],
   "helipads": [],
-  "parkingPositions": [],
+  "parkingPositions": [
+    {
+      "ref": "1",
+      "xy": [
+        -207.6,
+        110.5
+      ],
+      "manual": true
+    },
+    {
+      "ref": "2",
+      "xy": [
+        -184.3,
+        153.4
+      ],
+      "manual": true
+    }
+  ],
   "holdingPositions": [
     {
       "xy": [

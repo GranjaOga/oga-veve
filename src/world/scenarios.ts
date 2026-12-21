@@ -45,6 +45,8 @@ import SGEN from "../../data/aerodromes/sgen.aero.json";
 import SGCO from "../../data/aerodromes/sgco.aero.json";
 import SGAY from "../../data/aerodromes/sgay.aero.json";
 import SGPI from "../../data/aerodromes/sgpi.aero.json";
+import SGOV from "../../data/aerodromes/sgov.aero.json";
+import SGVR from "../../data/aerodromes/sgvr.aero.json";
 import type { Ciudad } from "./ciudad";
 import type { ParcheDeRelieve } from "./parches-de-relieve";
 import type { Lago } from "./lagos";
@@ -1409,6 +1411,8 @@ export const PETTIROSSI: Scenario = {
     "estigarribia",
     "pilar",
     "ayolas",
+    "coronel-oviedo",
+    "villarrica",
   ],
   vecesLejos: 34,
 };
@@ -3205,6 +3209,155 @@ export const PILAR: Scenario = {
   vecesLejos: 20,
 };
 
+/**
+ * **Coronel Oviedo: el cruce de caminos del centro, y la yerba que sale de
+ * él.**
+ *
+ * La capital de Caaguazú está donde la ruta de Asunción a Ciudad del Este se
+ * cruza con la que baja al Guairá, y el aeródromo de la DINAC queda al sur del
+ * casco: mil quinientos metros de asfalto y treinta de ancho, la 03/21, de
+ * día y con tiempo de ver (AIP, AD 3). Veinticinco kilómetros al sur está
+ * Villarrica, con el Ybytyruzú de pared al este: el vuelo de la yerba al
+ * mercado (#29) va de aquí para allá.
+ *
+ * En la radio contesta la DINAC: el AD 3 le publica una frecuencia, la 122.6,
+ * pero ninguna dependencia de tránsito aéreo, ni torre ni AFIS. Así que va
+ * como Ayolas, sin nadie que autorice: ver `Aerodrome.sinTorre`.
+ */
+export const CORONEL_OVIEDO: Scenario = {
+  id: "coronel-oviedo",
+  // El centro del país, como Asunción: norte y nordeste casi todo el año.
+  vientoDominante: { vientoDe: 30, vientoKt: 8, techoM: 1500, temp: 28 },
+  nameKey: "scenario.coronelOviedo.name",
+  pais: "py",
+  seed: 19310903,
+  size: 20000,
+  segments: 384,
+  // La red por si falta el relieve medido: lomas suaves, sin sierras.
+  reliefHeight: 200,
+  reliefScale: 4.6,
+  ridgeMix: 0.12,
+  /*
+   * **Sin lámina de agua: no hay río que la dé.** En los veinte kilómetros de
+   * alrededor el relieve de Copernicus va de 113 a 244 metros, y por debajo de
+   * cualquier cota lo que aparece son charcos sueltos en los bañados de los
+   * arroyos del borde, nunca una cinta: con 120 hay trece trozos, y el mayor
+   * no pasa de cuatro kilómetros.
+   *
+   * Así que la lámina es la del río que sí hay en el mundo: el Paraguay, a
+   * ciento diez kilómetros al oeste, en el borde del horizonte, a los 56 m de
+   * Asunción. Con cien, que deja el mapa fino seco igual, se inundaba un
+   * tercio del horizonte: todo lo que baja de cien hacia el río.
+   */
+  waterLevel: 56,
+  riverWidth: 0,
+  // Los colores sobre lo medido: de los arroyos, a 113, a las lomas, a 244.
+  bands: [
+    { from: 112, colour: 0x3d6b44 },
+    { from: 125, colour: 0x55854c },
+    { from: 138, colour: 0x6f9a55 },
+    { from: 155, colour: 0x8fa961 },
+    { from: 180, colour: 0xb5a878 },
+    { from: 215, colour: 0xa89688 },
+  ],
+  water: 0x55738a,
+  fill: 0x55854c,
+  sky: { horizon: 0xe6ecf2, zenith: 0x4d92d6 },
+  fog: { colour: 0xd8e3ec, density: 0.000055 },
+  /*
+   * La 03 de casa: la plataforma está al oeste de la mitad norte de la pista,
+   * y con el viento del nordeste de casi todo el año se sale de cara a él.
+   */
+  runway: pistaDe(SGOV as unknown as Aerodrome, "03"),
+  /*
+   * **Un grado, el que hace que el número pintado y la brújula digan lo
+   * mismo**: la 03 corre a 29° verdaderos y la cabecera pone 03. Es la
+   * convención de Los Rodeos y de Ayolas; la declinación de hoy (WMM2025) es
+   * de quince grados y medio al oeste, y el número de esta pista es de cuando
+   * el norte magnético estaba mucho más al este.
+   */
+  magneticVariation: 1,
+  aerodrome: conPlataformasCosidas(SGOV as unknown as Aerodrome),
+  /*
+   * **A Villarrica, que es el vuelo de la yerba, y a Asunción.** Ninguno de
+   * los dos es de línea —aquí no la hay—: es lo que vuela un campo así, la
+   * aviación general del centro del país. Villarrica, a 25 km casi al sur;
+   * Asunción, a 116 km, eje 112. Con trece veces el mundo mide 260 km y deja
+   * los dos dentro con sitio para la aproximación, y el Ybytyruzú entero.
+   */
+  destino: ["villarrica", "pettirossi"],
+  vecesLejos: 13,
+};
+
+/**
+ * **Villarrica: la pista de tierra al pie del Ybytyruzú.**
+ *
+ * Novecientos y pico metros de tierra al norte de la ciudad, sin calles de
+ * rodaje, sin plataforma y sin nadie en la radio. No sale en la lista de
+ * cabotaje del AIP ni en OurAirports: lo que hay es el perímetro y la pista en
+ * OpenStreetMap y el indicador de lugar, SGVR, en el GEN 2.4. Al este, a
+ * quince kilómetros, se levanta la cordillera del Ybytyruzú, la más alta del
+ * país; viniendo de Coronel Oviedo, de pared a la izquierda.
+ *
+ * Es una pista de avioneta: ni el turbohélice ni el reactor ruedan por
+ * tierra. Ver `cabe.ts`.
+ */
+export const VILLARRICA: Scenario = {
+  id: "villarrica",
+  vientoDominante: { vientoDe: 30, vientoKt: 8, techoM: 1500, temp: 28 },
+  nameKey: "scenario.villarrica.name",
+  pais: "py",
+  seed: 15700514,
+  size: 20000,
+  segments: 384,
+  // La red por si falta el relieve medido: el llano y la sierra al este.
+  reliefHeight: 500,
+  reliefScale: 4.6,
+  ridgeMix: 0.22,
+  /*
+   * **Sin lámina de agua, por lo mismo que en Coronel Oviedo.** El relieve va
+   * de 114 a 292 metros en los veinte kilómetros, y lo bajo son los esteros
+   * del oeste y del sur, en charcos: con 124 hay treinta y seis trozos. La
+   * laguna de al lado de la pista, la de OpenStreetMap, mide cien metros y no
+   * se ve en una rejilla de cincuenta. La lámina, la del río Paraguay en el
+   * borde oeste del horizonte, a los 56 m de Asunción, como en Coronel Oviedo.
+   */
+  waterLevel: 56,
+  riverWidth: 0,
+  // Los colores sobre lo medido: del estero, a 114, al pie del Ybytyruzú, y
+  // la sierra, que en el horizonte llega a los 809 del Tres Kandú.
+  bands: [
+    { from: 112, colour: 0x3d6b44 },
+    { from: 125, colour: 0x55854c },
+    { from: 140, colour: 0x6f9a55 },
+    { from: 165, colour: 0x8fa961 },
+    { from: 220, colour: 0xb5a878 },
+    { from: 400, colour: 0xa89688 },
+  ],
+  water: 0x55738a,
+  fill: 0x55854c,
+  sky: { horizon: 0xe6ecf2, zenith: 0x4d92d6 },
+  fog: { colour: 0xd8e3ec, density: 0.000055 },
+  /*
+   * La 35, de cara al viento del nordeste de casi todo el año.
+   */
+  runway: pistaDe(SGVR as unknown as Aerodrome, "35"),
+  /*
+   * **Dieciséis grados, la declinación de hoy**: la pista no trae número en
+   * ninguna fuente, así que su designador sale de su rumbo con la del modelo
+   * magnético mundial (WMM2025, 15,6° W), y con la misma declinación el HDG
+   * y el número dicen lo mismo. Ver `refPorElRumbo` en el extractor.
+   */
+  magneticVariation: 16,
+  aerodrome: conPlataformasCosidas(SGVR as unknown as Aerodrome),
+  /*
+   * A Coronel Oviedo, de vuelta con la yerba vendida, y a Asunción: 121 km,
+   * eje 108. Trece veces, 260 km.
+   */
+  destino: ["coronel-oviedo", "pettirossi"],
+  vecesLejos: 13,
+};
+
 export const SCENARIOS: readonly Scenario[] = [
   VALLE_CORDILLERA,
   CHACO,
@@ -3218,6 +3371,8 @@ export const SCENARIOS: readonly Scenario[] = [
   CONCEPCION,
   AYOLAS,
   PILAR,
+  CORONEL_OVIEDO,
+  VILLARRICA,
   /*
    * **Los dos que faltaban entraron el día que el rodaje supo parar a mitad de
    * calle.**

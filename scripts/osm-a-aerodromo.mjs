@@ -151,6 +151,31 @@ const COTAS_MEDIDAS = {
       "SGAY, medida: Copernicus GLO-30 bajo el eje, 77 m en el umbral 02 y 75 en el 20 " +
       "(SRTM da 74 y 73). El AIP (AD 3) y OurAirports dicen 68, siete metros por debajo de la pista.",
   },
+  /*
+   * Coronel Oviedo: ni OurAirports ni el AIP traen cota de umbral, y la pista
+   * cae diez metros de una punta a otra. El campo, la del punto más alto de la
+   * pista, que es la definición de la OACI. OurAirports da 487 ft (148 m),
+   * que casa con la mediana bajo el eje; el AD 3, «**141» en la columna de
+   * pies, que en pies serían 43 m y en metros es la punta baja.
+   */
+  SGOV: {
+    campoM: 152,
+    umbralesM: { "03": 152, "21": 142 },
+    fuente:
+      "SGOV, medida: Copernicus GLO-30 bajo el eje, 152 m en el umbral 03 y 142 en el 21 (mediana 147). " +
+      "OurAirports da 148 m de campo; el AD 3, «**141» en la columna de pies, que solo casa en metros y con la punta baja.",
+  },
+  /*
+   * Villarrica: ninguna fuente publica su cota. Va la del relieve, y el campo,
+   * la de la punta alta.
+   */
+  SGVR: {
+    campoM: 140,
+    umbralesM: { "17": 133, "35": 140 },
+    fuente:
+      "SGVR, medida: Copernicus GLO-30 bajo el eje, 133 m en el umbral 17 y 140 en el 35. " +
+      "No hay otra: el campo no está en OurAirports ni en el AIP.",
+  },
 };
 
 /**
@@ -191,6 +216,20 @@ const FICHAS_A_MANO = {
  * dos números, sale el mismo con cualquiera de las dos.
  */
 const DECLINACION_OESTE = { SGVR: 15.6 };
+
+/**
+ * **El ancho de la pista**, donde ninguna de las dos fuentes lo trae y otra
+ * sí, en metros y con su fuente. OpenStreetMap casi nunca lo etiqueta, y en
+ * los campos sin fila de pista en OurAirports no hay de dónde sacarlo.
+ */
+const ANCHOS = {
+  SGOV: {
+    "03/21": {
+      anchoM: 30,
+      fuente: "AIP Paraguay (DINAC), AD 3, lista de aeródromos para vuelo de cabotaje: «1500X30».",
+    },
+  },
+};
 function refPorElRumbo(eje, icao) {
   const dec = DECLINACION_OESTE[icao];
   if (dec === undefined || eje.length < 2) return "";
@@ -746,7 +785,7 @@ async function construir(icao, pistas, aeropuertos) {
       widthM: w.tags.width
         ? Number(w.tags.width)
         : anchoPies === null
-          ? null
+          ? (ANCHOS[icao]?.[ref]?.anchoM ?? null)
           : redondear(anchoPies * 0.3048),
       surface: w.tags.surface ?? suya?.surface ?? null,
       lit: w.tags.lit === "yes" || suya?.lighted === "1",

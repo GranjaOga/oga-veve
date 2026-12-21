@@ -1,0 +1,25 @@
+{
+  "id": "coronel-oviedo",
+  "encuadre": "horizonte",
+  "fuente": "Sentinel-2 cloudless · EOX IT Services, sobre datos Copernicus/ESA",
+  "licencia": "CC BY-NC-SA 4.0 · EOX s2cloudless, uso no comercial —juego gratuito, de código abierto y sin fines de lucro—. Consultado 2026-09-12 en cloudless.eox.at/documentation/license",
+  "servicio": "https://tiles.maps.eox.at/wmts",
+  "capa": "s2cloudless-2025_3857",
+  "esquina": {
+    "col": 347,
+    "fila": 583
+  },
+  "origen": {
+    "lat": -25.517347,
+    "lon": -56.406555
+  },
+  "tamanoM": 260000,
+  "zoom": 10,
+  "metrosPorPixel": 137.962,
+  "pixeles": {
+    "ancho": 2304,
+    "alto": 2048
+  },
+  "huecos": 0,
+  "exposicion": 0.98
+}
