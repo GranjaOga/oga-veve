@@ -23,6 +23,8 @@
  *   que enlaza dinac.gov.py en «AIP PARAGUAY», leído el mismo día.
  * - **Ayolas** solo sale en el AD 3, la lista de cabotaje, que no publica
  *   frecuencias: va vacío, y la ficha lo dice así en vez de inventar una.
+ * - **Coronel Oviedo** también sale solo en el AD 3, y ahí sí trae una, la de
+ *   sus observaciones. **Villarrica** no sale en ningún AIP: no está.
  * - **Yvytu Rape** es la pista de Granja Óga y no sale en ningún AIP: no está.
  *
  * ## Lo que se ha dejado fuera, y lo que no se ha tocado
@@ -420,5 +422,19 @@ export const RADIO: Readonly<Record<string, RadioPublicada>> = {
   SGAY: {
     fuente: ["AIP Paraguay, DINAC", "AD 3.1-3", "02 NOV 2023"],
     servicios: [],
+  },
+  /*
+   * Coronel Oviedo, también solo en el AD 3: en sus observaciones, «FX 122.6
+   * MHZ.», sin servicio ni indicativo. No es una torre ni un AFIS —la lista
+   * dice «Servicio AFIS» donde lo hay, como en San Pedro—, así que va como lo
+   * imprime, con «FX» de servicio, y el campo va sin torre.
+   */
+  SGOV: {
+    fuente: ["AIP Paraguay, DINAC", "AD 3.1-1", "18 APR 2024"],
+    servicios: [
+      { servicio: "FX", indicativo: null, frecuencias: [
+        { tal: "122.6 MHZ", cifra: "122.6", mhz: 122.6, horario: "HJ" },
+      ] },
+    ],
   },
 };

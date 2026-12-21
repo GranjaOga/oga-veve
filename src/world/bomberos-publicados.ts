@@ -95,6 +95,10 @@ export const BOMBEROS: Readonly<Record<string, BomberosPublicados>> = {
   SGPI: { categoria: 0 },
   // Solo en el AD 3, sin bomberos y reservada a los aviones de Yacyretá.
   SGAY: { categoria: 0 },
+  // Solo en el AD 3, «NO INFO» y sin servicio de salvamento: como Ayolas.
+  SGOV: { categoria: 0 },
+  // En ningún AIP: una pista de tierra municipal, sin bomberos.
+  SGVR: { categoria: 0 },
   // La pista de la granja: no sale en ningún AIP, y es privada.
   SGOG: { categoria: 0, privada: true },
 };

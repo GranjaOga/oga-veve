@@ -608,3 +608,21 @@
 608	arco.comandante.tipo	Señores pasajeros, miren por la ventanilla: los bomberos del aeropuerto nos saludan con un arco de agua. Es mi primer vuelo con este avión, y así se celebra.
 609	arco.comandante.ruta	Señores pasajeros, ese arco de agua es para nosotros: estrenamos ruta, y los bomberos del aeropuerto nos dan la bienvenida.
 610	arco.comandante.jubilacion	Señores pasajeros, este aterrizaje es de despedida: con él cumplo las horas de toda una carrera, y los bomberos me saludan con un arco de agua, como a quien se jubila. Gracias por volar conmigo.
+611	comandante.descenso.hacia.coronel-oviedo	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Coronel Oviedo.
+612	comandante.descenso.hacia.villarrica	Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Villarrica.
+613	comandante.bienvenida.coronel-oviedo	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Coronel Oviedo.
+614	comandante.bienvenida.villarrica	Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Villarrica.
+615	comandante.llegada.coronel-oviedo	Señores pasajeros, bienvenidos a Coronel Oviedo, la capital de Caaguazú. Gracias por volar con nosotros.
+616	comandante.llegada.coronel-oviedo~2	Bienvenidos a Coronel Oviedo. Acá se cruzan la ruta de Asunción a Ciudad del Este y la que baja al Guairá. Gracias por acompañarnos.
+617	comandante.llegada.coronel-oviedo~3	Señores pasajeros, Coronel Oviedo. Esta pista no tiene torre: se aterriza mirando y avisando por la radio. Gracias por venir.
+618	comandante.llegada.villarrica	Señores pasajeros, bienvenidos a Villarrica, la capital del Guairá. Gracias por volar con nosotros.
+619	comandante.llegada.villarrica~2	Bienvenidos a Villarrica. Al este se ve la cordillera del Ybytyruzú, y en ella el Tres Kandú, el cerro más alto del país. Gracias por acompañarnos.
+620	comandante.llegada.villarrica~3	Señores pasajeros, Villarrica. Aterrizamos en una pista de tierra: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.
+621	comandante.bienvenida.a.coronel-oviedo	Bienvenidos a bordo de este vuelo a Coronel Oviedo.
+622	comandante.bienvenida.a.villarrica	Bienvenidos a bordo de este vuelo a Villarrica.
+623	comandante.bienvenida.detalle.coronel-oviedo	Bienvenidos a bordo: hoy los llevamos a Coronel Oviedo, donde se cruzan los caminos del centro del país.
+624	comandante.bienvenida.detalle.villarrica	Bienvenidos a bordo: hoy los llevamos a Villarrica, al pie de la cordillera del Ybytyruzú.
+625	comandante.sigue.coronel-oviedo	Y para los que siguen viaje: este mismo avión sale después hacia Coronel Oviedo.
+626	comandante.sigue.villarrica	Y para los que siguen viaje: este mismo avión sale después hacia Villarrica.
+627	destino.coronel-oviedo	Coronel Oviedo
+628	destino.villarrica	Villarrica

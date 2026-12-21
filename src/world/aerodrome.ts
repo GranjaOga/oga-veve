@@ -712,6 +712,16 @@ const COLORES: Record<string, ColorRepresentation> = {
   grass: 0x8a8f58,
   /** Las calles y la plataforma de un campo de hierba. Ver `createAerodrome`. */
   "hierba-segada": 0x717c46,
+  /*
+   * **Y la tierra de una pista de tierra**, la colorada del interior del
+   * Paraguay, apisonada. Sin ella la de Villarrica, que OpenStreetMap da como
+   * `unpaved`, salía del gris del asfalto: una pista de aeropuerto en medio
+   * del campo. Lo que la distingue del potrero es el color de la tierra
+   * pelada, que es como se ve una de verdad desde la final.
+   */
+  tierra: 0x8d6a4e,
+  /** Las calles y la plataforma de un campo de tierra, más gastadas. */
+  "tierra-pisada": 0x7f6652,
 };
 
 /** ¿Está este punto a menos de `margen` metros del asfalto de una pista? */
@@ -985,7 +995,9 @@ function sobreElAsfalto(
 const PINTURA = 0xd8d6cd;
 
 const color = (superficie: string | null): ColorRepresentation =>
-  COLORES[superficie ?? "asphalt"] ?? COLORES.asphalt!;
+  COLORES[superficie ?? "asphalt"] ??
+  // Lo blando que no tiene color propio —`unpaved`, `dirt`, `ground`—, de tierra.
+  (esDura(superficie) ? COLORES.asphalt! : COLORES.tierra!);
 
 /**
  * Una cinta de pavimento a partir de un eje y una anchura.
@@ -1434,12 +1446,14 @@ export function createAerodrome(
    * que es lo que las distingue de ella.
    */
   const deHierba = !esDura(principal?.surface);
+  // Y en uno de tierra, de tierra: ver `tierra` en `COLORES`.
+  const blandoDeAqui = principal?.surface === "grass" ? "hierba-segada" : "tierra-pisada";
   for (const calle of aero.taxiways) {
     // La que es solo una raya en la losa no tiene asfalto suyo que tender.
     if (calle.soloPintada) continue;
     for (const trozo of cortarEnLaPista(calle.path)) {
       anotar(
-        deHierba ? "hierba-segada" : "rodadura",
+        deHierba ? blandoDeAqui : "rodadura",
         cinta(trozo, calle.widthM ?? ANCHO_RODADURA, cota),
       );
     }
@@ -1453,7 +1467,7 @@ export function createAerodrome(
     const blanda =
       deHierba && (!plataforma.surface || !esDura(plataforma.surface));
     anotar(
-      blanda ? "hierba-segada" : "concrete",
+      blanda ? blandoDeAqui : "concrete",
       desdePoligono(plataforma.polygon, cota, LADO_DE_PLATAFORMA),
     );
   }
@@ -3325,8 +3339,13 @@ function marcas(
    * metros, y con eso se ve dónde empieza, dónde acaba y por dónde va. Se vio
    * en cuanto existió el primer campo de hierba: «esas líneas de pintura de la
    * pista, ¿están bien?» No lo estaban.
+   *
+   * Y tampoco una de tierra, que es lo mismo: no hay pintura que aguante en
+   * ella, y el Anexo 14 pide balizas de borde en la pista sin pavimentar que
+   * no se distingue del terreno de alrededor. Villarrica salía con números y
+   * barras de umbral pintados sobre la tierra.
    */
-  if (pista.surface === "grass") return balizas(pista, altura);
+  if (!esDura(pista.surface)) return balizas(pista, altura);
   const [[nombreA, a], [nombreB, b]] = umbrales as [
     [string, Umbral],
     [string, Umbral],

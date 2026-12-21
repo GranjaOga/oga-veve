@@ -5245,6 +5245,9 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
    */
   const senalero = {
   visto: false,
+  /** Lo más que duró en pantalla la tarjeta de un gesto que ya no se hace, s, y cuál. */
+  fantasma: { segundos: 0, que: "" },
+  fantasmaDesde: null,
   /** La seña que hacía al girar la llave. Ver la etapa «apagar». */
   alApagar: null,
   /** Y dónde estaba el avión entonces. Ver la etapa «apagar». */
@@ -5826,6 +5829,8 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
    * 29). Ver `celebrarLosSellosSiToca` en `game.ts`.
    */
   const tapaSellos = { t: null, despacio: 0, libre: 0, hueco: 0, huecoMasLargo: 0, voz: {}, tarjeta: {} };
+  /** Y con el motor apagado, mientras el final espera a los sellos: muestras cada medio segundo. */
+  const tapaSellosApagado = { muestras: 0, libres: 0, por: {} };
   /** La velocidad indicada y el gas al tocar, y la de referencia, m/s. */
   let alTocar = null;
   /**
@@ -7688,6 +7693,21 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
       if (sen?.grupo?.visible && colgado === globalThis.__raiz) {
         senalero.visto = true;
         if (sen.gestoDeAhora) senalero.gestos.add(sen.gestoDeAhora);
+        /*
+         * Y la tarjeta de un gesto que ya no hace: el «alto», con prioridad y
+         * sin caducar, se quedaba puesto con el señalero pidiendo frenos,
+         * calzos y cortar motores, y tapaba los sellos con el motor apagado.
+         */
+        const otra =
+          sen.gestoDeAhora &&
+          tarjeta?.queda === Infinity &&
+          tarjeta.dibujo?.startsWith("senalero-") &&
+          tarjeta.dibujo !== `senalero-${sen.gestoDeAhora}`;
+        if (otra) {
+          senalero.fantasmaDesde ??= t;
+          if (t - senalero.fantasmaDesde > senalero.fantasma.segundos)
+            senalero.fantasma = { segundos: t - senalero.fantasmaDesde, que: `${tarjeta.dibujo} con el gesto ${sen.gestoDeAhora}` };
+        } else senalero.fantasmaDesde = null;
       } else if (sen?.comoVa) {
         const v = sen.comoVa;
         /*
@@ -10945,8 +10965,21 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
    * avión apagado en el puesto, medio minuto como mucho: se le da ese medio
    * minuto y un poco. Ver `terminarAlCelebrar`.
    */
-  for (let i = 0; i < 350 && o.fase() === "apagado" && !o.finDeVuelo(); i++)
+  /*
+   * Y qué los tapa mientras espera, por lo que dice el juego: rodando lo mira
+   * `tapaSellos` con la boca y la tarjeta; apagado no lo miraba nada, y en
+   * Asunción, de Coronel Oviedo con el JAZ 40, el final esperó su medio
+   * minuto sin celebrar ninguno y sin decir por qué.
+   */
+  for (let i = 0; i < 350 && o.fase() === "apagado" && !o.finDeVuelo(); i++) {
+    const sellos = o.sellos?.();
+    if (i % 5 === 0 && (sellos?.porCelebrar ?? []).length) {
+      tapaSellosApagado.muestras++;
+      for (const q of sellos.queLosTapa ?? []) tapaSellosApagado.por[q] = (tapaSellosApagado.por[q] ?? 0) + 1;
+      if (!(sellos.queLosTapa ?? []).length) tapaSellosApagado.libres++;
+    }
     await new Promise((r) => setTimeout(r, 100));
+  }
 
   /*
    * **Y lo que el juego enseña en el campo de llegada, que es de allí.** La
@@ -11028,6 +11061,7 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
     gafas: o.gafas?.() ?? null,
     sellos: o.sellos?.() ?? null,
     tapaSellos,
+    tapaSellosApagado,
     segundos: +t.toFixed(1),
     // Y hasta dónde llegaba el presupuesto, que crece con la segunda frustrada: ver `tope`.
     tope: tope(),
@@ -11199,6 +11233,7 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
       alApagar: senalero.alApagar,
       alApagarComo: senalero.alApagarComo,
       masCerca: Math.round(senalero.masCerca),
+      fantasma: senalero.fantasma,
     },
     verBackTaxi: (() => {
       const v = [...verBackTaxi];
@@ -13161,6 +13196,20 @@ if (vuelo.enBici) {
         (vuelo.senalero.alApagarComo ? ` · ${vuelo.senalero.alApagarComo}` : ""),
       "«llegaste, apagá el motor» antes que el señalero (captura 128)",
     );
+  /*
+   * **Y la tarjeta es la del gesto que hace**, no la de uno de antes: la
+   * tarjeta solo repite lo que se ve. Con un segundo de margen para el
+   * fotograma en que cambia.
+   */
+  if (vuelo.senalero?.visto)
+    comprobar(
+      "y la tarjeta del señalero es la del gesto que hace",
+      (vuelo.senalero.fantasma?.segundos ?? 0) <= 1,
+      vuelo.senalero.fantasma?.segundos
+        ? `${vuelo.senalero.fantasma.que}, ${vuelo.senalero.fantasma.segundos.toFixed(1)} s`
+        : "siempre la suya",
+      "el «alto» puesto con el motor ya apagado tapó los sellos (Coronel Oviedo a Asunción, tanda 149)",
+    );
 }
 
 /*
@@ -13903,6 +13952,14 @@ function loQueTapoLosSellos(tapa) {
     (Object.keys(tapa.tarjeta).length ? ` · con tarjeta: ${lista(tapa.tarjeta)}` : "")
   );
 }
+function loQueTapoLosSellosApagado(tapa) {
+  if (!tapa?.muestras) return "";
+  const por = Object.entries(tapa.por)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k, v]) => `${k} ${(v / 2).toFixed(1)} s`)
+    .join(", ");
+  return ` · apagado, esperando el final ${(tapa.muestras / 2).toFixed(1)} s: libres ${(tapa.libres / 2).toFixed(1)} s${por ? ` · lo tapó: ${por}` : ""}`;
+}
 if (vuelo.toco > 0) {
   const sellos = vuelo.sellos;
   const celebrados = sellos?.celebrados ?? [];
@@ -13919,7 +13976,9 @@ if (vuelo.toco > 0) {
       ? celebrados
           .map((c) => `${c.sello} ${c.enTierra ? "en tierra" : "EN EL AIRE"} a ${c.porElSuelo.toFixed(1)} m/s`)
           .join(" · ") + loQueTapoLosSellos(vuelo.tapaSellos)
-      : `ninguno celebrado; por celebrar: ${sellos?.porCelebrar?.join(", ") || "ninguno"}` + loQueTapoLosSellos(vuelo.tapaSellos),
+      : `ninguno celebrado; por celebrar: ${sellos?.porCelebrar?.join(", ") || "ninguno"}` +
+        loQueTapoLosSellos(vuelo.tapaSellos) +
+        loQueTapoLosSellosApagado(vuelo.tapaSellosApagado),
     "una tarjeta y una voz en mitad de una maniobra enseñan que volar es el trámite entre premios",
   );
 }

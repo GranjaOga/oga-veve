@@ -4326,6 +4326,8 @@ const DE_LA_AUTOINFORMACION = [
   ]),
   ["instructor", "destino.ayolas", "Ayolas", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
   ["instructor", "destino.yvytu-rape", "Yvytu Rape", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
+  ["instructor", "destino.coronel-oviedo", "Coronel Oviedo", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
+  ["instructor", "destino.villarrica", "Villarrica", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
 ];
 for (const [voz, id, texto, para] of DE_LA_AUTOINFORMACION) {
   if (filas.some((f) => f.id === id && f.voz === voz)) continue;
@@ -4964,6 +4966,25 @@ for (const [paso, para, despacio] of DE_CRUZAR_LA_CUMBRE) {
     });
     total += texto.length;
   }
+}
+
+/*
+ * **Y los campos que entraron después de grabar el guion, al final de cada
+ * voz.** Las frases de cada campo —la bienvenida, la bajada, la llegada, el
+ * vuelo siguiente, su nombre para la torre y la autoinformación— salen de
+ * bucles por campo, y un campo nuevo metía las suyas en medio: con Coronel
+ * Oviedo y Villarrica (H321), la comandante se renumeraba desde la 101, la
+ * torre desde la 166 y la instructora desde la 813. Lo grabado conserva su
+ * número (ver `puntos-ciegos.test.ts`), así que las de un campo nuevo se
+ * llevan detrás de todo, en el orden en que salían. El campo que entre
+ * después se añade a la lista.
+ */
+const CAMPOS_QUE_ENTRARON_DESPUES = ["coronel-oviedo", "villarrica"];
+const deUnCampoNuevo = new RegExp(`(?:^|\\.)(?:${CAMPOS_QUE_ENTRARON_DESPUES.join("|")})(?:~\\d+)?$`);
+{
+  const nuevas = filas.filter((f) => deUnCampoNuevo.test(f.id));
+  const antes = filas.filter((f) => !deUnCampoNuevo.test(f.id));
+  filas.splice(0, filas.length, ...antes, ...nuevas);
 }
 
 /*

@@ -1740,5 +1740,11 @@
     "{c5}",
     "torre.solo.cleared",
     "{aproximacion}"
+  ],
+  "destino.coronel-oviedo": [
+    "destino.coronel-oviedo"
+  ],
+  "destino.villarrica": [
+    "destino.villarrica"
   ]
 }

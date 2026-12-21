@@ -1,5 +1,5 @@
 /**
- * **Por el asfalto y no por la pista: los dieciocho campos, todos los puestos.**
+ * **Por el asfalto y no por la pista: los veinte campos, todos los puestos.**
  *
  * La raya verde cruzó el césped muchas veces, y cada vez se arregló en un
  * sitio: el paso de la pista, el cosido de las calles, el enganche, la recta
@@ -37,7 +37,7 @@
  *   avión que cabe en el campo, desde cada punto de espera que el plan
  *   considera.
  *
- * Con `OGA_TABLA=1` imprime la tabla de los dieciocho campos.
+ * Con `OGA_TABLA=1` imprime la tabla de los veinte campos.
  */
 
 import { describe, expect, it } from "vitest";
@@ -46,7 +46,7 @@ import { PlanDeVuelo } from "./plan-de-vuelo";
 import { AIRCRAFT, type AircraftConfig } from "../flight/aircraft";
 import { cabeEn, campoDe } from "../flight/cabe";
 import { pistaNecesariaHoy } from "../flight/carrera";
-import { esDeLinea } from "../flight/velocidades-en-tierra";
+import { esDeLinea, velocidadesEnTierra } from "../flight/velocidades-en-tierra";
 import { construirGrafo, LEJOS_DE_LA_PARED, type Grafo } from "./rodaje";
 import { enEjesDePista } from "./rumbo";
 import { SCENARIOS, conViento, type Scenario } from "./scenarios";
@@ -147,6 +147,16 @@ const SIN_PARALELA: Readonly<Record<string, Listado>> = {
       "Sin back-taxi por lo estrecha: se despega desde la boca.",
     cabeceras: [5, 185],
   },
+  "coronel-oviedo": {
+    porque: "Una sola calle, que llega a la pista a 911 m de la cabecera 03 y a 690 de la 21.",
+    cabeceras: [29, 209],
+  },
+  villarrica: {
+    porque:
+      "Pista de tierra sin calles en OpenStreetMap: la de la plataforma, puesta a mano, llega a media " +
+      "pista, por donde llega el acceso. Dieciocho metros de ancho: sin back-taxi, se despega desde la boca.",
+    cabeceras: [153, 333],
+  },
   estigarribia: {
     porque: "Una sola calle, a 550 m de la cabecera 19: por la 01 se remonta casi toda la pista.",
     cabeceras: [178, 358],
@@ -199,6 +209,14 @@ const VUELTA_POR_LA_PISTA: Readonly<Record<string, Listado>> = {
       "La única calle llega a la pista a 680 m de la punta sur y a 830 de la norte: por la 02 " +
       "queda antes de mitad de pista, y por la 20, justo donde para el avión.",
     cabeceras: [5, 185],
+  },
+  "coronel-oviedo": {
+    porque: "Aterrizando por la 21, la única calle queda a 690 m del umbral, detrás de donde para el avión.",
+    cabeceras: [209],
+  },
+  villarrica: {
+    porque: "La única calle, a media pista de 969 m, queda detrás de donde para el avión por las dos cabeceras.",
+    cabeceras: [153, 333],
   },
   estigarribia: { porque: "Aterrizando por la 19, la única calle queda a 550 m del umbral.", cabeceras: [178] },
   "pedro-juan": { porque: "La única calle, a media pista, queda detrás de donde para el avión.", cabeceras: [14, 194] },
@@ -944,10 +962,26 @@ function mirarLaVuelta(
   // Recalculando, solo desde la parada de siempre: las otras miran la salida.
   if (fraccion !== undefined) return;
   const L = largo(vuelta);
+  /*
+   * **Pasada la media vuelta, a paso de viraje.** El avión para la prueba a
+   * ocho metros por segundo, y con eso se recalculaba desde cualquier punto
+   * de la raya. Pero una media vuelta en la pista es de seis metros de radio,
+   * y a ocho metros por segundo eso es una ge de lado: quien vuelve por la
+   * pista hacia la boca que pasó viene de darla, y no lleva más que lo de un
+   * viraje. Con los ocho de antes, en Coronel Oviedo por la 03 —una sola
+   * salida, en ángulo recto, treinta metros por delante de donde se para—, la
+   * boca no se podía tomar ni volviendo hacia ella, y la raya recalculada
+   * daba otra media vuelta setenta metros más atrás.
+   */
+  const deVuelta = (rumbo: number) => Math.cos(rumbo - h) < 0;
+  const viraje = velocidadesEnTierra(avion).viraje;
   for (let s = 10; s < L - 30; s += CADA) {
     const p = aLosMetros(vuelta, s);
     const antes = plan.vecesQueSePusoLaRuta;
-    const otra = [...plan.recalcularDesde(p, rumboEn(vuelta, s), "a-plataforma")];
+    const rumbo = rumboEn(vuelta, s);
+    const otra = [
+      ...plan.recalcularDesde(p, rumbo, "a-plataforma", deVuelta(rumbo) ? Math.min(8, viraje) : undefined),
+    ];
     const dr = `${dv} recalculando a ${s.toFixed(0)} m`;
     if (plan.vecesQueSePusoLaRuta === antes) {
       mal("(d) vuelta sin ruta al recalcular", dr, "");
@@ -967,9 +1001,9 @@ const tabla: string[] = [];
 const ENTORNO =
   (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
 
-describe("por el asfalto y no por la pista, en los dieciocho campos", () => {
-  it("son dieciocho", () => {
-    expect(CAMPOS.length).toBe(18);
+describe("por el asfalto y no por la pista, en los veinte campos", () => {
+  it("son veinte", () => {
+    expect(CAMPOS.length).toBe(20);
   });
 
   for (const esc0 of CAMPOS) {

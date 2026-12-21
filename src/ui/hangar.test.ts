@@ -130,8 +130,8 @@ describe("los destinos que no caben", () => {
      * dos campos de más de tres kilómetros —Ciudad del Este y Mariscal
      * Estigarribia— y a ninguno más. **Con la regla de los bomberos, a
      * ninguno**: Ciudad del Este es de la categoría 7 y Estigarribia no tiene,
-     * y un avión de la 9 pide la 8 como poco. Los ocho se ven apagados, con
-     * su porqué —la pista corta en cinco, los bomberos en tres— y el avión que
+     * y un avión de la 9 pide la 8 como poco. Los diez se ven apagados, con
+     * su porqué —la pista corta en siete, los bomberos en tres— y el avión que
      * sí iría. Ningún 747 vuela dentro de Paraguay. Ver `flight/bomberos.ts`.
      * Encarnación pasó de la pista a los bomberos cuando el grande llevó la Vr
      * de su peso: pide 1.869 de sus 2.000, y sus bomberos son de la 7 (ADR
@@ -143,11 +143,13 @@ describe("los destinos que no caben", () => {
     expect(fuera.map((f) => f.destino.id).sort()).toEqual([
       "ayolas",
       "concepcion",
+      "coronel-oviedo",
       "encarnacion",
       "estigarribia",
       "guarani",
       "pedro-juan",
       "pilar",
+      "villarrica",
       "yvytu-rape",
     ]);
     expect(

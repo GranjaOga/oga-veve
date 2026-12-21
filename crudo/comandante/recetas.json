@@ -1967,5 +1967,59 @@
   ],
   "arco.comandante.jubilacion": [
     "arco.comandante.jubilacion"
+  ],
+  "comandante.descenso.hacia.coronel-oviedo": [
+    "comandante.descenso.hacia.coronel-oviedo"
+  ],
+  "comandante.descenso.hacia.villarrica": [
+    "comandante.descenso.hacia.villarrica"
+  ],
+  "comandante.bienvenida.coronel-oviedo": [
+    "comandante.bienvenida.coronel-oviedo"
+  ],
+  "comandante.bienvenida.villarrica": [
+    "comandante.bienvenida.villarrica"
+  ],
+  "comandante.llegada.coronel-oviedo": [
+    "comandante.llegada.coronel-oviedo"
+  ],
+  "comandante.llegada.coronel-oviedo~2": [
+    "comandante.llegada.coronel-oviedo~2"
+  ],
+  "comandante.llegada.coronel-oviedo~3": [
+    "comandante.llegada.coronel-oviedo~3"
+  ],
+  "comandante.llegada.villarrica": [
+    "comandante.llegada.villarrica"
+  ],
+  "comandante.llegada.villarrica~2": [
+    "comandante.llegada.villarrica~2"
+  ],
+  "comandante.llegada.villarrica~3": [
+    "comandante.llegada.villarrica~3"
+  ],
+  "comandante.bienvenida.a.coronel-oviedo": [
+    "comandante.bienvenida.a.coronel-oviedo"
+  ],
+  "comandante.bienvenida.a.villarrica": [
+    "comandante.bienvenida.a.villarrica"
+  ],
+  "comandante.bienvenida.detalle.coronel-oviedo": [
+    "comandante.bienvenida.detalle.coronel-oviedo"
+  ],
+  "comandante.bienvenida.detalle.villarrica": [
+    "comandante.bienvenida.detalle.villarrica"
+  ],
+  "comandante.sigue.coronel-oviedo": [
+    "comandante.sigue.coronel-oviedo"
+  ],
+  "comandante.sigue.villarrica": [
+    "comandante.sigue.villarrica"
+  ],
+  "destino.coronel-oviedo": [
+    "destino.coronel-oviedo"
+  ],
+  "destino.villarrica": [
+    "destino.villarrica"
   ]
 }

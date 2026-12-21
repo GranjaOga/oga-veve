@@ -215,3 +215,5 @@ cleared
 ILS
 RNP
 approach
+Coronel Oviedo
+Villarrica

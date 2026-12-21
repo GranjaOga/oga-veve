@@ -1460,6 +1460,7 @@ import {
 import {
   esDeNoche,
   esMomentoDeCelebrar,
+  type MomentoDeCelebrar,
   ganarSello,
   leerSellos,
   MedidorDeSellos,
@@ -19861,11 +19862,13 @@ export class Game {
     readonly ganados: readonly Sello[];
     readonly porCelebrar: readonly Sello[];
     readonly celebrados: readonly { sello: Sello; enTierra: boolean; porElSuelo: number }[];
+    readonly queLosTapa: readonly string[];
   } {
     return {
       ganados: leerSellos(),
       porCelebrar: sellosPorCelebrar(),
       celebrados: [...this.sellosCelebrados],
+      queLosTapa: this.queTapaLosSellos(),
     };
   }
 
@@ -19960,29 +19963,7 @@ export class Game {
     }
     if (!this.haySellosPorCelebrar) return;
     const s = this.flight.state;
-    const puesta = this.hud.senal.puesto;
-    if (
-      !esMomentoDeCelebrar({
-        enTierra: s.onGround,
-        porElSuelo: s.groundSpeed,
-        rodando: SE_CELEBRAN_LAS_GAFAS,
-        enEscena: this.inicio !== null || this.dePasaje,
-        percance: this.percance !== null,
-        vueloTerminado: this.vueloTerminado,
-        gafasPorCelebrar: this.gafasPorCelebrar,
-        // Cualquiera de las bocas, como en `mirarLasUves`: un suceso, una voz.
-        alguienHabla:
-          !BOCA.libre ||
-          this.instructor.hablando ||
-          this.torre.hablando ||
-          this.otroAvion.hablando ||
-          this.comandante.hablando ||
-          this.tripulacion.hablando ||
-          this.maquina.ocupada,
-        tarjetaQueImporta: puesta.prioridad > 0 && puesta.queda > 0,
-      })
-    )
-      return;
+    if (!esMomentoDeCelebrar(this.momentoDeCelebrar())) return;
     const cual = sellosPorCelebrar()[0];
     if (!cual) {
       this.haySellosPorCelebrar = false;
@@ -20005,6 +19986,58 @@ export class Game {
     if (this.instructor.vozDe(clave)) this.instructor.decir(t(clave), clave);
     // Que se vea entero antes del siguiente.
     this.esperaEntreSellos = SE_QUEDA_EL_ARO * 2 + 1;
+  }
+
+  /** Cómo está todo para celebrar un sello ahora. Ver `esMomentoDeCelebrar`. */
+  private momentoDeCelebrar(): MomentoDeCelebrar {
+    const s = this.flight.state;
+    const puesta = this.hud.senal.puesto;
+    return {
+      enTierra: s.onGround,
+      porElSuelo: s.groundSpeed,
+      rodando: SE_CELEBRAN_LAS_GAFAS,
+      enEscena: this.inicio !== null || this.dePasaje,
+      percance: this.percance !== null,
+      vueloTerminado: this.vueloTerminado,
+      gafasPorCelebrar: this.gafasPorCelebrar,
+      // Cualquiera de las bocas, como en `mirarLasUves`: un suceso, una voz.
+      alguienHabla:
+        !BOCA.libre ||
+        this.instructor.hablando ||
+        this.torre.hablando ||
+        this.otroAvion.hablando ||
+        this.comandante.hablando ||
+        this.tripulacion.hablando ||
+        this.maquina.ocupada,
+      tarjetaQueImporta: puesta.prioridad > 0 && puesta.queda > 0,
+    };
+  }
+
+  /**
+   * **Qué tapa ahora la celebración**, por su nombre, para los bancos: cada
+   * condición de `esMomentoDeCelebrar` que no se cumple, y quién habla o qué
+   * tarjeta hay. El banco ya lo miraba rodando, con la boca y la tarjeta; con
+   * el motor apagado, que es cuando el final espera a los sellos, no miraba
+   * nada, y un «ninguno celebrado» no decía qué los tapó.
+   */
+  private queTapaLosSellos(): string[] {
+    const m = this.momentoDeCelebrar();
+    const r: string[] = [];
+    if (!m.enTierra) r.push("en el aire");
+    if (m.porElSuelo >= m.rodando) r.push("rápido");
+    if (m.enEscena) r.push("escena");
+    if (m.percance) r.push("percance");
+    if (m.vueloTerminado) r.push("vuelo terminado");
+    if (m.gafasPorCelebrar) r.push("gafas");
+    if (!BOCA.libre) r.push("boca");
+    if (this.instructor.hablando) r.push("instructora");
+    if (this.torre.hablando) r.push("torre");
+    if (this.otroAvion.hablando) r.push("otro avión");
+    if (this.comandante.hablando) r.push("comandante");
+    if (this.tripulacion.hablando) r.push("tripulación");
+    if (this.maquina.ocupada) r.push("máquina");
+    if (m.tarjetaQueImporta) r.push(`tarjeta ${this.hud.senal.puesto.dibujo}`);
+    return r;
   }
 
   /**
@@ -34724,7 +34757,17 @@ export class Game {
     )
       this.tarjetaDelSenalero(enPantalla);
     if (enPantalla !== this.gestoEnPantalla) {
-      if (enPantalla === null) this.quitarLaTarjetaDelSenalero(this.gestoEnPantalla);
+      /*
+       * **Y la del gesto de antes se quita también al cambiar a otro**, no
+       * solo al dejar de verse. El «alto» va con prioridad y no caduca; el
+       * «frenos» que viene detrás, sin ella, así que se quedaba en cola y la
+       * pantalla seguía con el «alto» mientras el señalero pedía frenos,
+       * calzos y cortar motores: un fantasma que da órdenes. Y como es una
+       * tarjeta que importa, tapaba los sellos con el motor ya apagado, todo
+       * el medio minuto que el final los espera: de Coronel Oviedo a Asunción
+       * con el JAZ 40, cuatro sellos sin celebrar. Ver `queTapaLosSellos`.
+       */
+      this.quitarLaTarjetaDelSenalero(this.gestoEnPantalla);
       this.gestoEnPantalla = enPantalla;
       if (enPantalla) {
         /*

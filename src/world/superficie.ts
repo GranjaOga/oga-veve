@@ -61,7 +61,14 @@ export const TRAQUETEO: Record<Superficie, number> = {
   campo: 3,
 };
 
-/** ¿Está pavimentada esta superficie, según lo que dice el fichero? */
+/**
+ * ¿Está pavimentada esta superficie, según lo que dice el fichero?
+ *
+ * Con `unpaved` y `compacted`, que es como OpenStreetMap etiqueta una pista
+ * de tierra cuando no dice de qué tierra: la de Villarrica salía dura, y el
+ * reactor se ofrecía para ella. La misma lista que `materialDe` en
+ * `firme.ts`, y que `campoDe` en `cabe.ts`, que ahora pregunta aquí.
+ */
 export function esDura(surface: string | null | undefined): boolean {
   if (!surface) return true;
   const s = surface.toLowerCase();
@@ -71,7 +78,9 @@ export function esDura(surface: string | null | undefined): boolean {
     s.includes("gravel") ||
     s.includes("earth") ||
     s.includes("sand") ||
-    s.includes("ground")
+    s.includes("ground") ||
+    s.includes("unpaved") ||
+    s.includes("compacted")
   );
 }
 

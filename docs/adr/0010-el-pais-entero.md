@@ -1,7 +1,8 @@
 # 0010 — El país entero
 
 Fecha: 2026-09-27
-Estado: aceptado · revisa el ancho del mundo del ADR 0007
+Estado: aceptado · revisa el ancho del mundo del ADR 0007 · enmienda H321,
+Coronel Oviedo y Villarrica
 
 ## Contexto
 
@@ -163,6 +164,170 @@ PNOA. Es la vara con la que se mide qué es caro.
    Mundos de 500 km (Ayolas, 25 veces) y 400 km (Pilar, 20), dentro de lo
    medido aquí; y Asunción ya no se ensancha, porque los dos caen dentro de
    sus 748 km.
+
+## Enmienda H321 (21-12-2026): Coronel Oviedo y Villarrica
+
+Los dos campos de «La yerba al mercado» (#29), la misión que va de uno a otro
+con la cordillera del Ybytyruzú de pared a la izquierda. Ninguno de los dos
+estaba en el juego, y los dos entran con la receta de Ayolas y Pilar: el
+extractor de siempre, lo que falta del AIP de la DINAC (el paquete de la AMDT
+AIRAC 02/2026, leído el 21 de diciembre) y del relieve medido, y lo puesto a
+mano marcado «manual» con su fuente.
+
+### De dónde sale cada dato
+
+| | Coronel Oviedo (SGOV) | Villarrica (SGVR) |
+|---|---|---|
+| ficha | OurAirports `PY-0002`, con SGOV en `icao_code` | ninguna: ni OurAirports ni el AD 2 o el AD 3 |
+| indicador | el de OurAirports y el AIP | el del GEN 2.4 del AIP, «Villarrica SGVR» |
+| perímetro y pista | OpenStreetMap, way 163424971 y 671699030 | OpenStreetMap, way 260087554 y 167429786 |
+| pista | 03/21, asfalto, 30 m de ancho (AD 3) y 1.600 de largo (medido) | 17/35 por su rumbo, tierra, 969 m |
+| umbrales | las puntas del eje de OSM | las puntas del eje de OSM |
+| cota | Copernicus: 152 m en el 03 y 142 en el 21 | Copernicus: 133 m en el 17 y 140 en el 35 |
+| radio | sin dependencia ATS; «FX 122.6 MHZ» | nada publicado |
+| a mano | dos puestos en la plataforma | plataforma, dos puestos, calle y espera |
+
+Lo que costó en el extractor, y queda en él para la próxima vez:
+
+- **OurAirports guarda a Coronel Oviedo como `PY-0002`.** El extractor
+  buscaba el campo solo por `ident` y no lo encontraba; ahora busca también
+  por `icao_code` y `gps_code`. Y sin fila de pista en OurAirports los
+  umbrales salían `null`: ahora son las puntas del eje de OpenStreetMap, sin
+  cota hasta casarla.
+- **Villarrica no está en OurAirports**, y su perímetro de OpenStreetMap no
+  lleva `icao`. Va en `FICHAS_A_MANO`: el perímetro se pide por su
+  identificador y el origen es su centro. El indicativo no se inventa: es el
+  indicador de lugar del GEN 2.4.
+- **La pista de Villarrica no trae `ref`.** El número se saca de su rumbo como
+  se pinta uno de verdad: 152,8° verdaderos con los 15,6° W del modelo
+  magnético mundial (WMM2025) dan 168°, la 17. Con cualquier declinación
+  entre doce y veintidós grados sale el mismo. Y el escenario lleva esa
+  declinación, dieciséis, para que el HDG y el número digan lo mismo.
+- **El ancho de Coronel Oviedo**, que no trae ni OSM ni OurAirports, sale del
+  AD 3 («1500X30»), en una tabla nueva, `ANCHOS`.
+- **Y el largo, el medido, no el del AD 3.** OpenStreetMap dibuja 1.601 m
+  entre las dos puntas y el AIP publica 1.500 sin las coordenadas de los
+  umbrales. La foto de Sentinel-2 lo decide: a lo largo del eje, a 8,6 m por
+  píxel, las marcas blancas de umbral están en las dos puntas de OSM, y los
+  pares de la zona de toma, a unos 150 y 300 m de cada una, que es lo que
+  lleva una pista de 1.600 m. Ninguna marca cae a cien metros de una punta.
+  Así que manda lo medido, como la cota de Ayolas, y `umbrales-publicados.ts`
+  lleva 1.600 de TORA y LDA con su porqué. Para la flota no cambia nada: con
+  1.500 caben los mismos tres aviones.
+- **Las cotas, del relieve.** Ninguna fuente publica las de los umbrales. La
+  de Coronel Oviedo cae diez metros en la pista; OurAirports da 148 m de
+  campo, que casa con la mediana bajo el eje (147), y el AD 3 dice «**141» en
+  la columna de pies, que en pies serían 43 m y solo casa en metros y con la
+  punta baja. El campo va a la cota del punto más alto de la pista, que es
+  la definición de la OACI. Van en `COTAS_MEDIDAS`, con su porqué.
+
+### Lo que no tiene fuente
+
+- **El ancho de Villarrica.** Ni OpenStreetMap ni ninguna otra fuente lo da,
+  y la foto de Sentinel-2, a diez metros por píxel, no lo resuelve. Van 18 m,
+  el mínimo del Anexo 14 para la pista más pequeña, como la de la granja.
+- **La plataforma de Villarrica.** OpenStreetMap no mapea nada dentro del
+  perímetro más que la pista. El perímetro tiene un saliente al este de la
+  mitad de la pista, y ahí llega el «Acceso al Aeropuerto» (way 258567929):
+  ahí van una explanada de tierra de 60 × 43 m, dos puestos, la calle hasta el
+  eje y la espera a 30 m de él (Anexo 14, tabla 3-2, pista visual de clave 1
+  o 2). Es el sitio donde se aparca en un campo así; el dibujo, no.
+- **Los puestos de Coronel Oviedo.** OpenStreetMap le da plataforma y no
+  puestos; van dos, a lo largo del eje de la plataforma, como en Concepción.
+- **Qué es la frecuencia de Coronel Oviedo.** El AD 3 dice «FX 122.6 MHZ» y
+  nada más. Donde hay AFIS lo escribe —«Servicio AFIS FX 122.5 MHz»—, así que
+  no lo es, y el campo va sin torre, como Ayolas. La frecuencia sale tal cual
+  en la ficha de la carta.
+
+### El mundo
+
+Los dos con el mapa fino de veinte kilómetros; el lejano, trece veces en
+Coronel Oviedo y doce en Villarrica, 260 y 240 km: de Coronel Oviedo a
+Asunción hay 116 km con el eje de 112, y de Villarrica 121 con el de 108, y
+con una vez menos ninguno de los dos llega con sitio para la aproximación. Es menos de lo medido arriba en todo —poco más de la mitad
+de ancho que el mundo de Asunción de antes, y dos vecinos—, así que no se vuelve a medir. Y
+la cordillera, que queda fuera de los dos mapas finos y que el horizonte, a
+677 m por muestra, deja en una loma, va en **un parche de relieve fino**
+(ADR 0022): 22 × 30 km a 30 m, de 130 a 829 m —el Tres Kandú, 842 en la
+ficha de Wikipedia, sale a poco más de un kilómetro de su nodo de OSM—. Pesa 1,4 MB, lo
+que el del Ypacaraí y medio más, y se dibuja en cualquier mundo que lo cubra,
+cada vez más basto con la distancia (`LEJANIA`).
+
+Sin lámina en el mapa fino: no hay río. Por debajo de cualquier cota salen
+charcos sueltos en los bañados de los arroyos del borde, nunca una cinta. La
+del mundo es la del río Paraguay, a los 56 m de Asunción, en el borde oeste
+del horizonte; con cien, que dejaba el mapa fino igual de seco, se inundaba
+un tercio del horizonte.
+
+### Los aviones y las rutas
+
+Por la regla de `cabe.ts` y sin tocar ninguna ficha: a Coronel Oviedo, la
+avioneta, el biplano y el bimotor; el bimotor de ala alta, el turbohélice
+regional y el reactor no, por los bomberos —el AD 3 no
+le da servicio—, y los dos de fuselaje ancho, por la pista. A Villarrica, la
+avioneta y el biplano: el bimotor pide 1.070 m en tierra y hay 969, y el de
+ala alta, que es de pistas de tierra, tampoco va, por los bomberos, como no
+va a Ayolas ni a Pilar.
+
+Y una pista de tierra sin etiquetar —`surface=unpaved`, como la de
+Villarrica— contaba como dura en esa regla: `esDura` no conocía `unpaved` ni
+`compacted`, que `materialDe` sí. Ahora las dos preguntan lo mismo, y
+`campoDe` pregunta a `esDura` en vez de llevar su propia lista.
+
+Y lo mismo se veía: la pista de tierra salía del gris del asfalto, con su
+número y sus barras de umbral pintados encima, y desde la final a tres
+kilómetros no se distinguía del campo. Ahora la pista blanda que no es de
+hierba es de tierra colorada, sus calles y su plataforma de tierra pisada, y
+lleva balizas en los bordes en vez de pintura, como la de hierba: el Anexo 14
+las pide en una pista sin pavimentar que no se distingue del terreno de
+alrededor.
+
+Las rutas, ninguna de línea, porque en ninguno de los dos campos la hay: la de
+la misión, Coronel Oviedo–Villarrica, 25 km casi al sur; y las dos con
+Asunción, que es adonde va la aviación general del centro del país. Las tres,
+con avioneta.
+
+### Lo comprobado
+
+- Sin navegador: `coronel-oviedo-y-villarrica.test.ts`, las pistas, sus
+  cotas contra el relieve, los aviones que van y las rutas; y las de todos los
+  campos —cota de pista, circuito sobre el terreno, rodaje por el asfalto,
+  puestos de salida, distancias publicadas, sellos, voces— con los dos dentro.
+- La rejilla del pavimento, horneada y comprobada byte a byte en el navegador.
+- Con la tarjeta de verdad (ANGLE sobre la Iris Xe): los dos campos desde la
+  final a tres kilómetros y desde el tramo base, con `scripts/ver-coronel-oviedo-y-villarrica.mjs`.
+  La pista de Villarrica, de frente a tres kilómetros, apenas se ve: son
+  dieciocho metros de tierra vistos de punta. Desde el tramo base se lee la
+  raya colorada con sus balizas.
+- Y el vuelo entero del banco de Coronel Oviedo a Villarrica con la avioneta
+  (`verificar-vuelo-entero.mjs coronel-oviedo guyrami 3 jaz-20 villarrica`,
+  con la GPU), dos veces: 78 de 78 las dos. Las dos veces la primera final
+  quedaba larga para 969 m y el piloto del banco se fue al aire; a la segunda
+  tocó a 235 y 247 m del umbral, en la zona de toma, a 0,0 m del eje y a 0,88 y
+  0,95 m/s, y rodó y aparcó en el puesto de Villarrica.
+
+### La vuelta recalculada en Coronel Oviedo, por la 03
+
+La única calle sale de la pista en ángulo recto a 911 m del umbral, y la
+prueba de rodaje para el avión a 881, a ocho metros por segundo. Frenando
+como frena el plan (`FRENADA_PARA_SALIR`) hasta el paso de viraje, hacen
+falta unos cuarenta metros, así que esa boca no se toma por delante: el plan
+pasa, da media vuelta en la pista y vuelve a ella, que es lo de verdad. La
+prueba recalculaba la raya desde cada punto de esa vuelta **con los mismos
+ocho metros por segundo**, también al volver de la media vuelta, y a esa
+velocidad una media vuelta de seis metros de radio es una ge de lado: no se
+puede ir así. Con esa velocidad, volviendo hacia la boca tampoco se tomaba,
+y la raya daba otra media vuelta setenta metros más atrás
+(`rodar-por-el-asfalto.test.ts`, comprobación d). El juego no lo hacía:
+recalcula con la velocidad que lleva el avión.
+
+`PlanDeVuelo.recalcularDesde` admite ahora la velocidad del avión en ese
+punto, y la prueba, después de la media vuelta, recalcula a paso de viraje,
+que es lo más que se lleva saliendo de ella. Los veintidós campos, en verde.
+
+Y las teselas de las tres rutas nuevas, en `RUTAS_DE_PARAGUAY` y bajadas con
+`ortofoto-a-teselas.mjs --fuente s2`: 1.316 que faltaban (41 a z12, 313 a z13
+y 962 a z14, 13 MB), sin un fallo.
 
 ## Consecuencias
 

@@ -608,3 +608,21 @@ clear of runway
 Señores pasajeros, miren por la ventanilla: los bomberos del aeropuerto nos saludan con un arco de agua. Es mi primer vuelo con este avión, y así se celebra.
 Señores pasajeros, ese arco de agua es para nosotros: estrenamos ruta, y los bomberos del aeropuerto nos dan la bienvenida.
 Señores pasajeros, este aterrizaje es de despedida: con él cumplo las horas de toda una carrera, y los bomberos me saludan con un arco de agua, como a quien se jubila. Gracias por volar conmigo.
+Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Coronel Oviedo.
+Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Villarrica.
+Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Coronel Oviedo.
+Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Villarrica.
+Señores pasajeros, bienvenidos a Coronel Oviedo, la capital de Caaguazú. Gracias por volar con nosotros.
+Bienvenidos a Coronel Oviedo. Acá se cruzan la ruta de Asunción a Ciudad del Este y la que baja al Guairá. Gracias por acompañarnos.
+Señores pasajeros, Coronel Oviedo. Esta pista no tiene torre: se aterriza mirando y avisando por la radio. Gracias por venir.
+Señores pasajeros, bienvenidos a Villarrica, la capital del Guairá. Gracias por volar con nosotros.
+Bienvenidos a Villarrica. Al este se ve la cordillera del Ybytyruzú, y en ella el Tres Kandú, el cerro más alto del país. Gracias por acompañarnos.
+Señores pasajeros, Villarrica. Aterrizamos en una pista de tierra: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.
+Bienvenidos a bordo de este vuelo a Coronel Oviedo.
+Bienvenidos a bordo de este vuelo a Villarrica.
+Bienvenidos a bordo: hoy los llevamos a Coronel Oviedo, donde se cruzan los caminos del centro del país.
+Bienvenidos a bordo: hoy los llevamos a Villarrica, al pie de la cordillera del Ybytyruzú.
+Y para los que siguen viaje: este mismo avión sale después hacia Coronel Oviedo.
+Y para los que siguen viaje: este mismo avión sale después hacia Villarrica.
+Coronel Oviedo
+Villarrica
