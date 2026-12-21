@@ -158,6 +158,11 @@ export function marca(): string {
     </a>`;
 }
 
+/**
+ * El pie de las pantallas de antes de volar: quién lo hace —la marca, que ya
+ * lleva a la web de la granja—, desde dónde y con qué licencia. El código va
+ * sin enlace mientras el repositorio se muda y no tiene su dirección nueva.
+ */
 export function pie(): string {
   return `
   <footer class="pie">
@@ -166,11 +171,7 @@ export function pie(): string {
       <span>Granja Óga</span>
     </a>
     <span class="pie__hecho">${t("pie.hecho")}</span>
-    <a class="pie__enlace" href="https://oksigenia.com" rel="noopener">
-      ${t("pie.oksigenia")}
-    </a>
-    <a class="pie__enlace" href="https://github.com/OksigeniaSL/oga-veve"
-       rel="noopener">${t("pie.codigo")}</a>
+    <span class="pie__codigo">${t("pie.codigo")}</span>
     <span class="pie__promesa">${t("pie.promesa")}</span>
   </footer>`;
 }

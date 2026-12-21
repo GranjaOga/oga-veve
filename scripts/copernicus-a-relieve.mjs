@@ -61,7 +61,7 @@ async function trozo(url, desde, hasta) {
       const res = await fetch(url, {
         headers: {
           Range: `bytes=${desde}-${hasta}`,
-          'User-Agent': 'oga-veve/0.1 (+https://github.com/OksigeniaSL/oga-veve)',
+          'User-Agent': 'oga-veve/0.1 (+https://granjaoga.com/oga-veve/)',
         },
       });
       if (!res.ok && res.status !== 206) throw new Error(`${url} respondió ${res.status}`);

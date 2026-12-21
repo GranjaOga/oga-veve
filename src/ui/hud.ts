@@ -2080,7 +2080,7 @@ export class Hud {
           de los cuatro puntos: abajo están los pulgares. **Fuera de esa
           caja y no dentro**, que es donde vivió: en un aula el altavoz para
           quitar el sonido tiene que estar siempre a la vista, y el
-          deslizador con él (oksigenia-hq, «la voz empieza baja»). Ver
+          deslizador con él (hq, «la voz empieza baja»). Ver
           .volumen en la hoja.
         -->
         <div class="volumen">

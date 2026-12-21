@@ -21,7 +21,7 @@ Las reglas con las que se escribieron:
   final, con el motivo.
 
 Y mientras suena, **su ilustración**: una por historia, un dibujo de cuento
-de Oksigenia SL, anotado en «Las ilustraciones», en `CREDITOS.md`. Hasta el
+de Granja Óga, anotado en «Las ilustraciones», en `CREDITOS.md`. Hasta el
 punto 306 eran fotos de Wikimedia Commons; el dibujo enseña lo que la historia
 cuenta —el Teide con la parte que queda debajo del mar, las canoas a hombros
 alrededor del Iguazú, los ángeles del friso—, que una foto no siempre puede, y

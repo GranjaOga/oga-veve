@@ -198,7 +198,7 @@ export const RECETAS: Readonly<Record<string, RecetaDeLaIlustracion>> = {
   "fuera-jaz-25": { original: "fuera-jaz25.jpg", hueco: "tarjeta", recorte: ENTERA_GRANDE },
   "fuera-jaz-40": { original: "fuera-jaz40.jpg", hueco: "tarjeta", recorte: ENTERA_GRANDE },
   "fuera-jaz-60": { original: "fuera-jaz60.jpg", hueco: "tarjeta", recorte: ENTERA_GRANDE },
-  // Despegando de la pista de pasto de la granja, con dos tuyuyús abajo, el pájaro de su nombre. Pintado por Oksigenia.
+  // Despegando de la pista de pasto de la granja, con dos tuyuyús abajo, el pájaro de su nombre. Pintado por Granja Óga.
   "fuera-jaz-50": { original: "fuera-jaz50.jpg", hueco: "tarjeta", recorte: ENTERA_DE_1448 },
   "fuera-jaz-90": { original: "fuera-jaz90.jpg", hueco: "tarjeta", recorte: ENTERA_GRANDE },
   "fuera-jaz-120": { original: "fuera-jaz120.jpg", hueco: "tarjeta", recorte: ENTERA_GRANDE },
@@ -207,7 +207,7 @@ export const RECETAS: Readonly<Record<string, RecetaDeLaIlustracion>> = {
   /*
    * El Super Puma, escondido —`?avion=super-puma`—, frente al faro de Teno y
    * con el morro a la derecha: se ve el costado derecho, el del rotor de cola,
-   * la puerta y la grúa. Pintado por Oksigenia. Ver `CREDITOS.md`.
+   * la puerta y la grúa. Pintado por Granja Óga. Ver `CREDITOS.md`.
    */
   "fuera-super-puma": { original: "super-puma-teno.png", hueco: "tarjeta", recorte: ENTERA_DE_1448 },
   // ── Y por dentro, con Jazlyn a los mandos ─────────────────────────────
@@ -215,7 +215,7 @@ export const RECETAS: Readonly<Record<string, RecetaDeLaIlustracion>> = {
   "cabina-jaz-25": { original: "cabina-jaz25.jpg", hueco: "tarjeta", recorte: ENTERA_GRANDE },
   "cabina-jaz-40": { original: "cabina-jaz40.jpg", hueco: "tarjeta", recorte: ENTERA_GRANDE },
   "cabina-jaz-60": { original: "cabina-jaz60.jpg", hueco: "tarjeta", recorte: [2, 0, 1020, 765] },
-  // Sin pedestal: Jazlyn lleva la mano a las palancas que cuelgan del techo, como en el juego. Pintado por Oksigenia.
+  // Sin pedestal: Jazlyn lleva la mano a las palancas que cuelgan del techo, como en el juego. Pintado por Granja Óga.
   "cabina-jaz-50": { original: "cabina-jaz50.jpg", hueco: "tarjeta", recorte: ENTERA_DE_1448 },
   "cabina-jaz-90": {
     original: "cabina-jaz90.jpg",

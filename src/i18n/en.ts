@@ -506,10 +506,7 @@ export const EN: Dictionary = {
   "hud.engineOn": "Engine running",
   "credits.title": "Credits",
   "credits.madeBy": "Published under the Granja Óga brand.",
-  "credits.firma": "Óga Veve, an Oksigenia product",
-  "credits.sello": "Check this site's security",
-  "credits.redes": "Oksigenia on social media",
-  "credits.red": "Oksigenia on {red}",
+  "credits.firma": "Óga Veve, by Granja Óga",
   "credits.educational":
     "Free forever for any non-profit use, in any country: no sign-up, no payment.",
   "credits.cancion": "The simulator's song: «Luz verde» (Green Light), by Granja Óga.",
@@ -530,7 +527,7 @@ export const EN: Dictionary = {
     "Chart: relief and sea floor from ETOPO 2022 (NOAA); land cover © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0; rainfall from CHELSA (CC0); magnetic variation from WMM2025; Barlow typefaces (SIL OFL 1.1).",
   "credits.engine": "Flight model: {model}",
   "credits.licence":
-    "Code free under Apache-2.0. Content, © Oksigenia SL.",
+    "Code free under Apache-2.0. Content, © Granja Óga.",
   "credits.dedication":
     "For Guillermo Ayala, of Teide National Park, who has spent forty years teaching that mountain to schoolchildren. The rule this game runs on is his: safety, safety, safety — everything after that is learning.",
   "credits.close": "Close",
@@ -1759,8 +1756,7 @@ export const EN: Dictionary = {
   "hangar.como": "Which pilot are you?",
   "hangar.despegar": "Take off!",
   "pie.hecho": "Made in Capiibary, Paraguay.",
-  "pie.oksigenia": "Óga Veve, an Oksigenia product",
-  "pie.codigo": "Source code",
+  "pie.codigo": "Code free under Apache-2.0",
   "pie.promesa": "No accounts, no permissions: open it and fly.",
   "hangar.volver": "Pick another place",
   "mapa.title": "See the map",

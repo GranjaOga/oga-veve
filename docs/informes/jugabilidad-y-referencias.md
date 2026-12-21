@@ -80,4 +80,4 @@ Las tres son compatibles: B es la voz del mundo, A es el porqué del vuelo, C es
 - \#5 Toponimia viva: voz en guaraní al sobrevolar ríos, cerros y árboles; álbum sonoro de palabras coleccionables.
 - \#6 Modo copiloto en la misma tablet: segundo jugador táctil (fotógrafo/sembrador) para jugar niña + adulto.
 
-Informe de asesoría para el equipo de Óga Veve · Oksigenia SL / Granja Óga · Referencias citadas por mecánica concreta, no por catálogo.
+Informe de asesoría para el equipo de Óga Veve · Granja Óga · Referencias citadas por mecánica concreta, no por catálogo.

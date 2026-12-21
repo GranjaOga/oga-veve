@@ -44,7 +44,7 @@ JSBSim a WebAssembly nosotros, y eso es un proyecto entero.
 
 **FlightGear** entero es GPL-2.0, y eso es vírico: sus aeronaves y sus
 escenarios obligarían a poner todo Óga Veve bajo GPL. El código ya es libre
-—Apache-2.0— pero el contenido y las marcas son de Oksigenia, así que no.
+—Apache-2.0— pero el contenido y las marcas son de Granja Óga, así que no.
 
 ### Cartas y procedimientos — **descartado, y conviene saber por qué**
 

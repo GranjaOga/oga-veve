@@ -1,7 +1,7 @@
 /**
  * El panel de accesibilidad, comprobado donde se puede estropear sin que se
  * vea: la pantalla a la que apunta, lo que no ofrece y que la versión pedida
- * sea la vendorizada. Que salga, que no tape nada y que no esté en el vuelo
+ * sea la anotada. Que salga, que no tape nada y que no esté en el vuelo
  * lo mira el navegador: `npm run toque`.
  */
 
@@ -9,8 +9,7 @@ import { describe, expect, it } from "vitest";
 
 // Con `?raw`, como `meta.test.ts`: que no falte el fichero lo dice ya la importación.
 import creditos from "../../CREDITOS.md?raw";
-import codigo from "../../public/vendor/oksigenia-access-panel.js?raw";
-import licencia from "../../public/vendor/oksigenia-access-panel.LICENSE.txt?raw";
+import codigo from "../../public/oga-access-panel.js?raw";
 
 import { FUERA_DEL_PANEL, VERSION_DEL_PANEL, pantallaALaVista } from "./panel-de-acceso";
 
@@ -34,18 +33,19 @@ describe("el panel de accesibilidad", () => {
     expect(FUERA_DEL_PANEL).toContain("hide-images");
   });
 
-  it("pide la versión que está vendorizada y anotada en los créditos", () => {
-    expect(codigo).toContain('customElements.define("oksigenia-access-panel"');
-    expect(licencia).toMatch(/^MIT License/);
-    expect(creditos).toContain(`@oksigenia/access-panel](`);
-    expect(creditos).toMatch(new RegExp(`access-panel\\) ${VERSION_DEL_PANEL.replace(/\./g, "\\.")}`));
+  it("es del juego, con su nombre, y la versión pedida es la anotada en los créditos", () => {
+    expect(codigo).toContain('customElements.define("oga-access-panel"');
+    expect(creditos).toMatch(
+      new RegExp(`\\| El panel de accesibilidad \`<oga-access-panel>\`, ${VERSION_DEL_PANEL.replace(/\./g, "\\.")} \\|`),
+    );
   });
 
   it("el panel no pide nada fuera de casa", () => {
     // Ni fetch, ni XHR, ni balizas, ni hojas o letras de fuera (regla 7 de AGENTS.md).
     expect(codigo).not.toMatch(/\bfetch\(|XMLHttpRequest|sendBeacon|@import|fonts\.googleapis/);
     const urls = codigo.match(/https?:\/\/[^"'`\s)]+/g) ?? [];
-    // Solo el enlace del pie del panel y el espacio de nombres del SVG.
-    expect(new Set(urls)).toEqual(new Set(["https://oksigenia.com", "http://www.w3.org/2000/svg"]));
+    // Solo el espacio de nombres del SVG: el panel no lleva ningún enlace.
+    expect(new Set(urls)).toEqual(new Set(["http://www.w3.org/2000/svg"]));
+    expect(codigo).not.toMatch(/<a\s/);
   });
 });

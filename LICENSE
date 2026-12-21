@@ -5,7 +5,7 @@ Esta licencia Apache-2.0 cubre el código de Óga Veve. NO cubre:
   · data/aerodromes/  — base de datos derivada de OpenStreetMap, bajo Open
     Database License 1.0. Ver data/aerodromes/LICENSE y su README.
 
-  · assets/ y el contenido del juego — © Oksigenia SL, todos los derechos
+  · assets/ y el contenido del juego — © Granja Óga, todos los derechos
     reservados. Ver LICENSE-CONTENIDO.md.
 
 El extractor scripts/osm-a-aerodromo.mjs sí es Apache-2.0: un programa que

@@ -147,8 +147,8 @@ publica— a menos de tres grados del de la pista.
 
 ### En la carta: símbolo y caja, solo en el calco de la radio
 
-Los símbolos son del Anexo 4 de la OACI, Apéndice 2, dibujados por
-Oksigenia como los demás de `ui/carta/simbolos/`: el hexágono con su punto
+Los símbolos son del Anexo 4 de la OACI, Apéndice 2, dibujados para el
+juego como los demás de `ui/carta/simbolos/`: el hexágono con su punto
 del VOR, el cuadrado del DME, el hexágono dentro del rectángulo del VOR/DME,
 el punto con sus anillos de puntos del NDB y la pluma del localizador, con la
 mitad de la derecha de quien llega rellena. Al lado, **la caja**: el

@@ -333,7 +333,7 @@ async function overpass(query) {
           headers: {
             "Content-Type": "application/x-www-form-urlencoded",
             "User-Agent":
-              "oga-veve/0.1 (+https://github.com/OksigeniaSL/oga-veve)",
+              "oga-veve/0.1 (+https://granjaoga.com/oga-veve/)",
           },
           body: "data=" + encodeURIComponent(query),
         });

@@ -242,7 +242,7 @@ banco:
 
 - **La ortofoto de EOX con licencia sin resolver se sirve por defecto y está versionada**
   - Dónde: `src/ui/mundo.ts:28 (por defecto «foto»), src/main.ts:229-241, src/world/ortofoto.ts:129-147, data/ortho/pettir`
-  - Arreglo: Mientras Oksigenia decide (issue 155): en `cargarOrtofoto` devolver `undefined` si `ficha.licencia` empieza por «SIN RESOLVER», y una prueba que lo compruebe; sacar el JPEG del repositorio (y valorar si hace falta reescribir el historial).
+  - Arreglo: Mientras se decide (issue 155): en `cargarOrtofoto` devolver `undefined` si `ficha.licencia` empieza por «SIN RESOLVER», y una prueba que lo compruebe; sacar el JPEG del repositorio (y valorar si hace falta reescribir el historial).
 - **El relieve del horizonte se ve pero no se pisa: el Teide es un fantasma**
   - Dónde: `src/world/terrain.ts:436-460 (`sueloLejano`, `sampleHeight`), src/game.ts:4293-4297 (único `ponerSueloLejano`,`
   - Arreglo: En `sampleHeight`, si el punto cae fuera de `half` y hay `relieveLejano`, interpolar bilinealmente en ese mapa (mismo código que `desdeRelieve`, con el paso del anillo).
@@ -715,7 +715,7 @@ _Y 13 medias más en este frente, en el diario del run._
   - Arreglo: Cambiar `licencia` del proveedor `sentinel` al texto de «sin resolver» (o al de la licencia comercial cuando se firme), y añadir un test en Vitest que lea cada `data/ortho/*.json` y `data/terrain/*.json` y falle si el campo `licencia`/`atribucion` no está en u.
 - **La ortofoto de EOX ya está redistribuida: en el repositorio público y en la demo de GitHub Pages**
   - Dónde: `data/ortho/pettirossi-lejos.jpg (commit ea141f9, 2026-09-04) y .github/workflows/deploy.yml`
-  - Arreglo: Decisión de Oksigenia, pero mientras se toma: retirar `pettirossi-lejos.jpg` del árbol (dejando el `.json` como ficha de lo que hubo) y que el escenario caiga al relieve dibujado, como hacen los otros ocho.
+  - Arreglo: Decisión del proyecto, pero mientras se toma: retirar `pettirossi-lejos.jpg` del árbol (dejando el `.json` como ficha de lo que hubo) y que el escenario caiga al relieve dibujado, como hacen los otros ocho.
 - **El JAZ 20 Pykasu es la silueta distintiva de un Cessna 172, con cabina, y la regla de la casa lo prohíbe**
   - Dónde: `public/assets/aeronaves/jaz-20.glb (asset.extras.title = «Cessna 172Kr (with cockpit) (ver III)», generator Sk`
   - Arreglo: Escribir `modelos/jaz-20-pykasu.py` con los ayudantes de `comun.py` —ala alta, tren triciclo, dos plazas— como los otros cinco, y retirar el GLB de Sketchfab del repo.
@@ -724,13 +724,13 @@ _Y 13 medias más en este frente, en el diario del run._
   - Arreglo: Lo resuelve el hallazgo anterior (modelo propio).
 - **327 de 407 commits públicos acreditan una herramienta de IA como coautora**
   - Dónde: `git log --format=%b | grep -c 'Co-Authored-By' → 327`
-  - Arreglo: Decisión de Oksigenia: (a) reescribir el historial con git filter-repo quitando los dos trailers y forzar el push (el repo es de un solo autor, así que el coste es bajo), y (b) un hook commit-msg más un paso de CI que rechace cualquier commit con 'Co-Authored-.
+  - Arreglo: Decisión del proyecto: (a) reescribir el historial con git filter-repo quitando los dos trailers y forzar el push (el repo es de un solo autor, así que el coste es bajo), y (b) un hook commit-msg más un paso de CI que rechace cualquier commit con 'Co-Authored-.
 - **El nombre de la niña de cuatro años está en el código público y en un commit**
   - Dónde: `src/world/sigueme.ts:227, src/game.ts:850, y el mensaje del commit ccbcfe8 («feat(sígame): en un campo particu`
   - Arreglo: Sustituir el nombre por «la nena de la granja» en los dos comentarios; reescribir el mensaje del commit ccbcfe8 (va con la reescritura del hallazgo anterior).
 - **La ortofoto de EOX «que bloquea la publicación» ya está publicada en GitHub Pages**
   - Dónde: `dist/assets/pettirossi-lejos-B4NvwNyT.jpg (1,4 MB, generado por src/world/ortofoto.ts:96 con import.meta.glob)`
-  - Arreglo: Hasta que Oksigenia resuelva #155: que ortofoto.ts lea la ficha y no cargue ninguna imagen cuya 'licencia' empiece por 'SIN RESOLVER' (y una prueba en vitest que falle si un .jpg de data/ortho tiene ficha sin resolver), o mover pettirossi-lejos.jpg fuera de da.
+  - Arreglo: Hasta que se resuelva #155: que ortofoto.ts lea la ficha y no cargue ninguna imagen cuya 'licencia' empiece por 'SIN RESOLVER' (y una prueba en vitest que falle si un .jpg de data/ortho tiene ficha sin resolver), o mover pettirossi-lejos.jpg fuera de da.
 - **El JAZ 20 Pykasu es la silueta y el título de la avioneta que la casa decidió no citar**
   - Dónde: `public/assets/aeronaves/jaz-20.glb — asset.extras.title = «Cessna 172Kr (with cockpit) (ver III)», con la URL `
   - Arreglo: Hacer el Pykasu en casa como los otros cinco: modelos/jaz-20-pykasu.py sobre comun.py (ala alta, sí; carenados, montantes y proporciones del 172, no).
@@ -754,7 +754,7 @@ _Y 13 medias más en este frente, en el diario del run._
   - Arreglo: Leer developers.google.com/maps/documentation/tile/policies antes de activar la clave en granjaoga.com y anotar la fecha en CREDITOS como se hizo con ElevenLabs y EOX.
 - **Herramientas de IA y rutas de su cuaderno nombradas en ficheros públicos del repositorio**
   - Dónde: `/home/eraorahan/Downloads/flyjazz/docs/vision.md:283-290 (ocho enlaces a informes publicados fuera del repositorio)`
-  - Arreglo: Copiar los ocho informes a docs/informes/ (o a un sitio de Oksigenia) y enlazarlos ahí (hecho el 22-11-2026: los ocho están en `docs/informes/` y la tabla de `docs/vision.md` los enlaza con ruta relativa); los dos guiones de las maquetas fuera del árbol (hecho el 22-11-2026); en los bancos, un directorio de salida relativo e ignorado (salida/ o el .
+  - Arreglo: Copiar los ocho informes a docs/informes/ (o a un sitio propio) y enlazarlos ahí (hecho el 22-11-2026: los ocho están en `docs/informes/` y la tabla de `docs/vision.md` los enlaza con ruta relativa); los dos guiones de las maquetas fuera del árbol (hecho el 22-11-2026); en los bancos, un directorio de salida relativo e ignorado (salida/ o el .
 - **La pantalla de créditos del juego imprime «Cessna» en tres idiomas, y CC BY 4.0 no lo exige**
   - Dónde: `src/i18n/es-PY.ts:201, src/i18n/en.ts:191, src/i18n/gug.ts:276, src/i18n/i18n.test.ts:115`
   - Arreglo: Reescribir la frase como «Modelo de la avioneta de TonyWony (sketchfab.com/TonyWony), bajo CC BY 4.0» y quitar la excepción `!c.startsWith("credits.")` del test para que la regla valga en toda la interfaz.
@@ -1115,7 +1115,7 @@ _Y 4 medias más en este frente, en el diario del run._
   - Arreglo: Subir #62 al orden, justo detrás de #158.
 - **#155 (licencia de EOX) bloquea publicar Pettirossi y está sin bloque, sin etiqueta y fuera del orden**
   - Dónde: `Issue #155`
-  - Arreglo: Etiqueta `legal`, meter en el orden como paso 2 con dueño (Oksigenia) y una decisión por defecto si no hay respuesta de EOX en dos semanas: la opción 3 (volar sobre relieve dibujado, como los otros ocho), que además es coherente con «Mundo Tejido» (#37)..
+  - Arreglo: Etiqueta `legal`, meter en el orden como paso 2 con dueño (Granja Óga) y una decisión por defecto si no hay respuesta de EOX en dos semanas: la opción 3 (volar sobre relieve dibujado, como los otros ocho), que además es coherente con «Mundo Tejido» (#37)..
 
 **Medias**
 
