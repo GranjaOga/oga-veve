@@ -272,7 +272,7 @@ export interface TimonDelAvion {
  * **La parte del pedal que da lo que da entero un timón corriente**, de 0 a
  * 1, con este coeficiente de timón (`cnRudder`): entera en todos los que no
  * pasan de `TIMON_DEL_PIE_DE_TECLA`. Es lo que da el volante en la carrera
- * cuando la rueda de morro ya no manda (`timonEnTierra` en `fdm.ts`).
+ * cuando la rueda de morro ya no dirige (`timonEnTierra` en `fdm.ts`).
  *
  * El volante no es un toque: se gira y se sostiene, y en los peldaños que lo
  * convierten en timón lo que hace falta es poder con la veleta. Con el tope de
