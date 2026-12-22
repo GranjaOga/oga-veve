@@ -734,6 +734,27 @@ export function sueloDelTrafico(
     enEjesDePista(p.x, p.z, pista.x, pista.z, pista.heading);
   /** El umbral de aterrizar, contado desde el centro hacia atrás. */
   const umbral = -mitad + desplazadoDe(pista);
+  /*
+   * **Y la doble raya que pinta el campo, si la suya queda más cerca del eje**
+   * (Bahía Negra, 22-12-2026). La de `DOBLE_RAYA` es la de una pista de clave
+   * C; en una pista visual de clave 1 o 2 el punto de espera va a treinta
+   * metros del eje (OACI, Anexo 14, tabla 3-2), y la plataforma puede estar
+   * entera más cerca que los sesenta y dos metros y medio de esa cuenta. En
+   * los novecientos sesenta metros de pasto de Bahía Negra está toda a unos
+   * cuarenta y cuatro: el camino no llegaba nunca a la raya y del campo no
+   * salía nadie. Se usa solo cuando la de siempre no se alcanza, así que en
+   * los demás campos nada cambia. Ver `cortarEnLaRaya`.
+   */
+  const rayasDelCampo = aero.holdingPositions
+    .map(({ xy }) => ejes(alMundo(xy)))
+    .filter(
+      (e) =>
+        Math.abs(e.along) <= mitad + DETRAS_DEL_UMBRAL &&
+        Math.abs(e.across) > ancho / 2 &&
+        Math.abs(e.across) < ancho / 2 + DOBLE_RAYA,
+    )
+    .map((e) => Math.abs(e.across));
+  const rayaDelCampo = rayasDelCampo.length ? Math.max(...rayasDelCampo) : null;
   const enElEje = (along: number): EnElPlano => ({
     x: pista.x + fx * along,
     z: pista.z + fz * along,
@@ -1813,7 +1834,7 @@ export function sueloDelTrafico(
       const valeParaSalir =
         (deLadoTambien: boolean) =>
         (puntos: readonly Punto[]): boolean => {
-          const h = cortarEnLaRaya(puntos.map(alMundo), ejes, ancho, mitad);
+          const h = cortarEnLaRaya(puntos.map(alMundo), ejes, ancho, mitad, rayaDelCampo);
           return (
             !!h &&
             !pisaLaPista(h.hastaLaRaya, 0, Infinity, ejes, ancho, mitad) &&
@@ -1943,7 +1964,7 @@ export function sueloDelTrafico(
         const aproar = aproarDe(delAipEn(aero, p0.x, p0.z), pista.heading);
         if (!aproar || !enUnPuestoDeEmpuje(p0, pasarela)) return null;
         const acabaHaciaEl = (linea: readonly Punto[]): boolean => {
-          const h = cortarEnLaRaya(linea.map(alMundo), ejes, ancho, mitad);
+          const h = cortarEnLaRaya(linea.map(alMundo), ejes, ancho, mitad, rayaDelCampo);
           const fin = h && empujeDelTrafico(p0, h.hastaLaRaya, pasarela)?.empuje?.poses.at(-1);
           return !!fin && cumpleElAproar(fin.rumbo, aproar);
         };
@@ -2033,7 +2054,7 @@ export function sueloDelTrafico(
           const daSuPista =
             !llegaAlReves(boca, ruta) && pistaDesde(boca, ruta, radio) >= pistaQueNecesita;
           if (!daSuPista && remonte) continue;
-          const hecha = cortarEnLaRaya(ruta.map(alMundo), ejes, ancho, mitad);
+          const hecha = cortarEnLaRaya(ruta.map(alMundo), ejes, ancho, mitad, rayaDelCampo);
           if (!hecha) continue;
           // Y hasta la raya no pisa la pista: sin permiso no se entra.
           if (pisaLaPista(hecha.hastaLaRaya, 0, Infinity, ejes, ancho, mitad))
@@ -2200,6 +2221,12 @@ function cortarEnLaRaya(
   ejes: (p: EnElPlano) => { along: number; across: number },
   ancho: number,
   mitad: number,
+  /**
+   * **A cuánto del eje pinta el campo su punto de espera**, si lo pinta más
+   * cerca que `DOBLE_RAYA`: la raya va ahí cuando el camino no se aparta
+   * tanto como para la de siempre. Ver `rayaDelCampo` en `sueloDelTrafico`.
+   */
+  rayaDelCampo: number | null = null,
 ): { hastaLaRaya: EnElPlano[]; resto: EnElPlano[] } | null {
   /*
    * **Por el eje**, que es por donde va la pista en el grafo, y no «cerca de
@@ -2212,26 +2239,33 @@ function cortarEnLaRaya(
     const e = ejes(p);
     return Math.abs(e.across) < FUERA_DEL_EJE && Math.abs(e.along) <= mitad;
   };
-  const aparte = ancho / 2 + DOBLE_RAYA;
-  let porLaPista = 0;
-  for (let i = ruta.length - 1; i > 0; i--) {
-    const b = ruta[i]!;
-    const a = ruta[i - 1]!;
-    const da = Math.abs(ejes(a).across);
-    const db = Math.abs(ejes(b).across);
-    if (da >= aparte) {
-      const t = da > db ? Math.max(0, Math.min(1, (da - aparte) / (da - db))) : 0;
-      const raya = { x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t };
-      return {
-        hastaLaRaya: [...ruta.slice(0, i), raya],
-        resto: [raya, ...ruta.slice(i)],
-      };
+  const cortar = (aparte: number) => {
+    let porLaPista = 0;
+    for (let i = ruta.length - 1; i > 0; i--) {
+      const b = ruta[i]!;
+      const a = ruta[i - 1]!;
+      const da = Math.abs(ejes(a).across);
+      const db = Math.abs(ejes(b).across);
+      if (da >= aparte) {
+        const t = da > db ? Math.max(0, Math.min(1, (da - aparte) / (da - db))) : 0;
+        const raya = { x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t };
+        return {
+          hastaLaRaya: [...ruta.slice(0, i), raya],
+          resto: [raya, ...ruta.slice(i)],
+        };
+      }
+      // Rodando por la pista desde otra boca no se llega a la raya de ésta.
+      if (sobreLaPista(a) && sobreLaPista(b)) porLaPista += dist(a, b);
+      if (porLaPista > RODANDO_HASTA_LA_BOCA) return "por la pista" as const;
     }
-    // Rodando por la pista desde otra boca no se llega a la raya de ésta.
-    if (sobreLaPista(a) && sobreLaPista(b)) porLaPista += dist(a, b);
-    if (porLaPista > RODANDO_HASTA_LA_BOCA) return null;
-  }
-  return null;
+    return null;
+  };
+  const deSiempre = cortar(ancho / 2 + DOBLE_RAYA);
+  if (deSiempre === "por la pista") return null;
+  if (deSiempre || rayaDelCampo === null) return deSiempre;
+  // El camino no se aparta tanto: a la raya que pinta el campo.
+  const delCampo = cortar(rayaDelCampo);
+  return delCampo === "por la pista" ? null : delCampo;
 }
 
 /** Lo que tuerce, rad, y lo que anda, m, cada paso de `arrancandoComoSuRaya`: un radio de siete metros. */
