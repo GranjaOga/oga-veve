@@ -5,15 +5,19 @@
   "piezas": {
     "mission.chaco.tripulacion.cierre": {
       "ms": 3807,
-      "h": "56a8749a11"
+      "h": "26c1666992"
     },
     "mission.chaco.tripulacion.presenta": {
-      "ms": 6707,
-      "h": "17e9eef813"
+      "ms": 7607,
+      "h": "8bef5a2b4e"
     },
     "mission.chaco.tripulacion.rio": {
-      "ms": 3607,
-      "h": "80debacc75"
+      "ms": 3307,
+      "h": "2e2f4e03c1"
+    },
+    "mission.chaco.tripulacion.rioNegro": {
+      "ms": 6007,
+      "h": "49e3f52466"
     },
     "mission.chaco.tripulacion.rumbo": {
       "ms": 2849,
@@ -141,6 +145,9 @@
     ],
     "mission.chaco.tripulacion.rio": [
       "mission.chaco.tripulacion.rio"
+    ],
+    "mission.chaco.tripulacion.rioNegro": [
+      "mission.chaco.tripulacion.rioNegro"
     ],
     "mission.chaco.tripulacion.rumbo": [
       "mission.chaco.tripulacion.rumbo"

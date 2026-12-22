@@ -2784,14 +2784,16 @@ export const ESTIGARRIBIA: Scenario = {
    * **Y a Concepción, cruzando el Chaco hasta el río**: 362 km a 115°
    * verdaderos, por encima de nada que se reconozca —ni una loma, ni una
    * carretera que lleve, ni un río— hasta el Paraguay, que se cruza a dos
-   * kilómetros y medio de la pista. Es la misión «El Chaco a estima» del
-   * issue #29, que la ponía a Bahía Negra, otra orilla del mismo río; mientras
-   * Bahía Negra no sea un campo del juego, se va a la orilla que sí lo es.
-   * Cabe de sobra en los 740 km: el eje es de 328. Ver el ADR 0037.
+   * kilómetros y medio de la pista. Cabe de sobra en los 740 km: el eje es de
+   * 328. Es también el alternativo de Asunción desde aquí (ver el ADR 0037,
+   * enmienda H317).
    *
-   * **Y a Bahía Negra, que ya es un campo**: 323 km a 051° verdaderos, eje
-   * 253, a la orilla del río Paraguay donde le entra el río Negro. Cabe en el
-   * mismo mundo con sitio de sobra para la aproximación.
+   * **Y a Bahía Negra**: 325 km a 051° verdaderos, eje 254, a la orilla del
+   * río Paraguay donde le entra el río Negro. Es la misión «El Chaco a
+   * estima» del issue #29, que se vuela adonde la ponía el issue: trescientos
+   * kilómetros de una mesa sin nada que se reconozca, hasta el río. Cabe en el
+   * mismo mundo con sitio de sobra para la aproximación. Ver el ADR 0037,
+   * enmienda H325.
    */
   destino: ["pettirossi", "concepcion", "bahia-negra"],
   vecesLejos: 37,

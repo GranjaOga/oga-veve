@@ -1,20 +1,26 @@
 /**
- * **«El Chaco a estima», volado en el juego** (#29, ADR 0037, enmienda H317).
+ * **«El Chaco a estima», volado en el juego** (#29, ADR 0037, enmiendas H317 y
+ * H325).
  *
- *     OGA_PUERTO=5693 OGA_GPU=1 node scripts/ver-el-chaco-a-estima.mjs [carpeta]
+ *     OGA_PUERTO=5695 OGA_GPU=1 node scripts/ver-el-chaco-a-estima.mjs [carpeta]
  *
- * De Mariscal Estigarribia a Concepción con el rumbo del cronómetro: el banco
+ * De Mariscal Estigarribia a Bahía Negra con el rumbo del cronómetro: el banco
  * mira lo que se esconde en tierra, despega colocando el avión encima del
  * campo a la altura del plan, pone el automático en el rumbo de la tarjeta y
  * deja correr el reloj —por dieciséis, `OGA_VECES`— hasta que se ve el río.
  * Mide lo que se separa de la recta con el viento del modelo, dónde queda
- * Concepción al ver el río y si el GPS vuelve. Después **posa el avión en la
- * pista de Concepción**, parado: el aterrizaje lo vuela el banco del vuelo
+ * Bahía Negra al ver el río y si el GPS vuelve. Después **posa el avión en la
+ * pista de Bahía Negra**, parado: el aterrizaje lo vuela el banco del vuelo
  * entero (`OGA_MISION=el-chaco-a-estima`); aquí solo se mira que la misión se
  * cierra al posarse.
  *
  * Con `OGA_SIN_CORREGIR=1`, el morro en la recta, sin corregir: es lo que
- * empuja el viento. `OGA_AVION` (jaz-40), `OGA_TRAMO` (taguato).
+ * empuja el viento, que con el del sitio lleva al Paraguay al sur del pueblo.
+ * Con `OGA_AL_OTRO_LADO=1`, la misma deriva hacia el otro lado: el morro
+ * apartado de la recta el doble de la corrección, y del lado contrario, que
+ * deja el avión al norte lo mismo que el viento lo deja al sur; lo primero es
+ * el río Negro, la frontera con Bolivia (H325). `OGA_AVION` (jaz-20, el único
+ * que lleva el plan), `OGA_TRAMO` (taguato).
  */
 import { chromium } from "playwright";
 import { createServer } from "vite";
@@ -22,13 +28,16 @@ import { mkdirSync } from "node:fs";
 import { baseDe } from "./servidor.mjs";
 
 const SALIDA = process.argv[2] ?? "capturas-chaco";
-const PUERTO = Number(process.env.OGA_PUERTO ?? 5693);
-const AVION = process.env.OGA_AVION ?? "jaz-40";
+const PUERTO = Number(process.env.OGA_PUERTO ?? 5695);
+const AVION = process.env.OGA_AVION ?? "jaz-20";
 const TRAMO = process.env.OGA_TRAMO ?? "taguato";
 const VECES = Number(process.env.OGA_VECES ?? 16);
 const SIN_CORREGIR = process.env.OGA_SIN_CORREGIR === "1";
+const AL_OTRO_LADO = process.env.OGA_AL_OTRO_LADO === "1";
 const CON_GPU = process.env.OGA_GPU === "1";
-const NOMBRE = `chaco-${AVION}-${TRAMO}${SIN_CORREGIR ? "-sin-corregir" : ""}`;
+const NOMBRE = `chaco-${AVION}-${TRAMO}${SIN_CORREGIR ? "-sin-corregir" : AL_OTRO_LADO ? "-al-otro-lado" : ""}`;
+/** Lo que se espera ver primero: el Paraguay, o el río Negro si el avión se fue al norte. */
+const RIO_ESPERADO = AL_OTRO_LADO ? "rioNegro" : "rio";
 
 mkdirSync(SALIDA, { recursive: true });
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -109,7 +118,7 @@ try {
   page.on("pageerror", (e) => errores.push(e.message.slice(0, 200)));
   await page.addInitScript(() => localStorage.setItem("oga-veve:teclas-vistas", "1"));
   await page.goto(
-    `${BASE}/?escenario=estigarribia&destino=concepcion&hora=12&tramo=${TRAMO}&avion=${AVION}&mision=el-chaco-a-estima`,
+    `${BASE}/?escenario=estigarribia&destino=bahia-negra&hora=12&tramo=${TRAMO}&avion=${AVION}&mision=el-chaco-a-estima`,
   );
   await page.waitForFunction(() => globalThis.__oga?.estimaDeLaMision?.()?.plan != null, null, { timeout: 180000 });
   await pausa(4000);
@@ -145,13 +154,13 @@ try {
   );
   comprobar(
     "el cronómetro enseña el plan entero, con el disco lleno",
-    r.e.cronometro?.includes(`HDG ${String(plan.rumboMagnetico).padStart(3, "0")}°`) && r.e.cronometro.includes("Concepción") && Math.abs(r.e.queda - plan.tiempo) < 1,
+    r.e.cronometro?.includes(`HDG ${String(plan.rumboMagnetico).padStart(3, "0")}°`) && r.e.cronometro.includes("Bahía Negra") && Math.abs(r.e.queda - plan.tiempo) < 1,
     `«${r.e.cronometro}»${r.e.cronometroSinCifras ? " (sin cifras)" : ""}`,
   );
   await foto("01-en-tierra");
 
   // **El despegue, colocado**: encima del campo, a la altura del plan y con el morro en el rumbo.
-  const morro = SIN_CORREGIR ? plan.curso : plan.rumbo;
+  const morro = SIN_CORREGIR ? plan.curso : AL_OTRO_LADO ? 2 * plan.rumbo - plan.curso : plan.rumbo;
   /*
    * **Con el motor en marcha, el tren dentro y los flaps arriba**: el avión
    * sale apagado en su puesto, y colocado en el aire así planea hasta el
@@ -199,6 +208,8 @@ try {
   const muestras = [];
   const gases = [];
   let fotoMitad = false;
+  let fotoCasi = false;
+  let fotoPasado = false;
   const fin = Date.now() + 30 * 60000;
   while (Date.now() < fin && r.e.fase === "volando") {
     await pausa(500);
@@ -232,6 +243,21 @@ try {
       );
       await foto("02-mitad");
     }
+    /*
+     * **Y el río antes de que el juego lo dé por visto** (H325): a dos o tres
+     * kilómetros de la orilla el río queda a cincuenta grados por debajo del
+     * horizonte, detrás del cuadro, y la foto del momento no lo enseña. Dos
+     * minutos antes del cero se mira lo que hay delante, y dos minutos después,
+     * que es cuando el que se fue al norte se acerca al río Negro.
+     */
+    if (!fotoCasi && r.e.queda <= 120) {
+      fotoCasi = true;
+      await foto("02b-dos-minutos-antes-del-cero");
+    }
+    if (!fotoPasado && r.e.transcurrido >= plan.tiempo + 120) {
+      fotoPasado = true;
+      await foto("02c-dos-minutos-pasado-el-cero");
+    }
   }
   await page.evaluate(() => globalThis.__oga.acelerar(1));
   await pausa(600);
@@ -248,11 +274,16 @@ try {
     `    en el camino: verdadera media ${(media((m) => m.v) / NUDO).toFixed(0)} kt, altura media ${Math.round(media((m) => m.y))} m, gas medio ${(gases.reduce((a, g) => a + g, 0) / Math.max(1, gases.length)).toFixed(2)}`,
   );
   console.log(
-    `    al ver el río: Concepción ${v?.donde} a ${((v?.distancia ?? 0) / 1000).toFixed(2)} km; de la recta ${((v?.lateral ?? 0) / 1000).toFixed(2)} km; lo más apartado en el camino ${(masApartado / 1000).toFixed(2)} km`,
+    `    al ver el río (${v?.cual === 1 ? "el Negro" : "el Paraguay"}): Bahía Negra ${v?.donde} a ${((v?.distancia ?? 0) / 1000).toFixed(2)} km; de la recta ${((v?.lateral ?? 0) / 1000).toFixed(2)} km; ` +
+      `desde la pista ${((r.x - plan.destino.x) / 1000).toFixed(1)} km al este y ${(-(r.z - plan.destino.z) / 1000).toFixed(1)} al norte; lo más apartado en el camino ${(masApartado / 1000).toFixed(2)} km`,
   );
   // Las diez primeras, lo que tarda en meterse: se pide ya volando.
+  // El de tren fijo no tiene tren que meter: la avioneta cruza con las ruedas fuera, como la de verdad.
+  const retractil = await page.evaluate(() => globalThis.__oga.juegoParaTrazas().aircraft?.trenRetractil === true);
   const conPatas = muestras.slice(10).filter((m) => m.tren > 0.01).length;
-  comprobar("el tren, dentro todo el camino", conPatas === 0, `${conPatas} de ${muestras.length - 10} muestras con el tren fuera, pasadas las diez primeras`);
+  if (retractil)
+    comprobar("el tren, dentro todo el camino", conPatas === 0, `${conPatas} de ${muestras.length - 10} muestras con el tren fuera, pasadas las diez primeras`);
+  else console.log("    tren fijo: no hay tren que meter");
   // Mientras dura la estima: la última es la del río, con el GPS ya de vuelta.
   const sinGps = muestras.filter((m) => m.sinGps);
   const conGs = sinGps.filter((m) => m.gs && (m.gs.texto !== "" || m.gs.visible)).length;
@@ -263,7 +294,8 @@ try {
     conTrayecto === 0,
     `${conTrayecto} de ${sinGps.length} muestras con la barra o las millas; dice «${sinGps.at(-1)?.glosa ?? ""}»`,
   );
-  const margen = 1.5 * 60;
+  // Volando el plan, el río queda a un minuto de la pista; apartado, el Negro sale unos minutos después del cero.
+  const margen = (SIN_CORREGIR || AL_OTRO_LADO ? 5 : 1.5) * 60;
   comprobar(
     `el río sale cuando dice el reloj, con ${margen / 60} min de margen`,
     Math.abs(r.e.transcurrido - plan.tiempo) < margen,
@@ -271,29 +303,42 @@ try {
   );
   if (SIN_CORREGIR)
     comprobar(
-      "sin corregir, el viento lo aparta y Concepción queda a un lado",
-      v && Math.abs(v.lateral) > 0.5 * Math.abs(plan.sinCorregir) && (v.donde === "izquierda" || v.donde === "derecha"),
-      `${(v?.lateral / 1000).toFixed(1)} km, la cuenta ${(plan.sinCorregir / 1000).toFixed(1)} km`,
+      "sin corregir, el viento lo lleva al Paraguay al sur y Bahía Negra queda a la izquierda",
+      v && v.cual === 0 && v.lateral > 0.5 * plan.sinCorregir && v.donde === "izquierda",
+      `${v?.donde}, ${(v?.lateral / 1000).toFixed(1)} km, la cuenta ${(plan.sinCorregir / 1000).toFixed(1)} km`,
+    );
+  else if (AL_OTRO_LADO)
+    comprobar(
+      "al otro lado, lo primero es el río Negro y Bahía Negra queda a la derecha, río abajo",
+      v && v.cual === 1 && v.lateral < -0.5 * plan.sinCorregir && v.donde === "derecha",
+      `${v?.donde}, ${(v?.lateral / 1000).toFixed(1)} km, la cuenta ${(-plan.sinCorregir / 1000).toFixed(1)} km`,
     );
   else
+    /*
+     * **Delante o debajo**: el pueblo está en la orilla, a trescientos metros
+     * del agua, así que a tres kilómetros del río la pista queda a dos o tres.
+     * Con lo que se va el giróscopo y el medio grado del redondeo, la primera
+     * tirada lo vio a 1,83 km, dentro de la milla de «debajo» (H325).
+     */
     comprobar(
-      "con el rumbo del plan, Concepción delante y cerca de la recta",
-      v && v.donde === "delante" && Math.abs(v.lateral) < 0.5 * GRADO * plan.lejos + 1000,
-      `${v?.donde}, ${(v?.lateral / 1000).toFixed(2)} km de lado`,
+      "con el rumbo del plan, el Paraguay, con Bahía Negra delante o debajo y cerca de la recta",
+      v && v.cual === 0 && (v.donde === "delante" || v.donde === "debajo") && Math.abs(v.lateral) < 0.5 * GRADO * plan.lejos + 1000,
+      `${v?.donde} a ${((v?.distancia ?? 0) / 1000).toFixed(2)} km, ${(v?.lateral / 1000).toFixed(2)} km de lado`,
     );
   const dicho = (r.mision?.dicho ?? []).map((d) => `${d.cuando}s ${d.quien}:${d.que}`);
-  comprobar("lo dijo quien lo dice en este peldaño", dicho.some((d) => /mission\.chaco\.(tripulacion\.)?rio/.test(d)), dicho.join(" · "));
+  const loDeEseRio = new RegExp(`mission\\.chaco\\.(tripulacion\\.)?${RIO_ESPERADO}$`);
+  comprobar("lo dijo quien lo dice en este peldaño", dicho.some((d) => loDeEseRio.test(d)), dicho.join(" · "));
   comprobar("y la tarjeta enseña dónde quedó, con lo lejos escrito", /estima-/.test(r.dibujo ?? "") , `${r.dibujo} «${r.tarjeta.slice(0, 120)}»`);
   await foto("03-el-rio");
 
-  // **Y posado en Concepción**, parado en el centro de la pista: la misión se cierra.
+  // **Y posado en Bahía Negra**, parado en el centro de la pista: la misión se cierra.
   await page.evaluate(([x, z]) => {
     const o = globalThis.__oga;
     const j = o.juegoParaTrazas();
     // El suelo del modelo de vuelo, y unos centímetros encima: posado, no dejado caer.
     const y = j.terrain.sampleSurface(x, z);
-    // Con el morro por la pista: la 03 de Concepción corre a 16° verdaderos.
-    o.colocar(x, y + 0.1, z, 0, (16 * Math.PI) / 180);
+    // Con el morro por la pista: la 02 de Bahía Negra corre a 12° verdaderos.
+    o.colocar(x, y + 0.1, z, 0, (12 * Math.PI) / 180);
     o.pilotoAutomatico(false);
   }, [plan.destino.x, plan.destino.z]);
   const hasta = Date.now() + 30000;
@@ -305,8 +350,8 @@ try {
   await pausa(2500);
   r = await leer(page);
   const dichoFin = (r.mision?.dicho ?? []).map((d) => `${d.quien}:${d.que}`);
-  comprobar("posado en Concepción, la misión se cumple y se cierra", r.mision?.terminada === true && dichoFin.some((d) => /mission\.chaco\.(tripulacion\.)?cierre/.test(d)), dichoFin.slice(-3).join(" · "));
-  await foto("04-concepcion");
+  comprobar("posado en Bahía Negra, la misión se cumple y se cierra", r.mision?.terminada === true && dichoFin.some((d) => /mission\.chaco\.(tripulacion\.)?cierre/.test(d)), dichoFin.slice(-3).join(" · "));
+  await foto("04-bahia-negra");
   if (errores.length) console.log(`    errores de la página: ${errores.slice(0, 3).join(" | ")}`);
   comprobar("sin errores en la página", errores.length === 0);
   await contexto.close();

@@ -3,8 +3,8 @@
 Fecha: 2026-12-19
 Estado: aceptado · recoge las decisiones de H278 y H279, que solo estaban en
 el código, y añade la enmienda H291, el traslado con reloj, la H317, «El
-Chaco a estima», la H320, «Cruzar la cumbre», y la H323, «La yerba al
-mercado»
+Chaco a estima», la H320, «Cruzar la cumbre», la H323, «La yerba al
+mercado», y la H325, «El Chaco a estima» hasta Bahía Negra
 
 ## Contexto
 
@@ -198,7 +198,10 @@ verdad entre dos campos, y se cumple como las demás de servicio: aterrizando.
 Es `EL_CHACO_A_ESTIMA` en `content/missions.ts`, con la lógica en
 `missions/a-estima.ts`.
 
-### La ruta: a Concepción, porque Bahía Negra no es un campo del juego
+### La ruta: a Concepción, mientras Bahía Negra no fue un campo del juego
+
+*Desde la H325 la misión va a Bahía Negra, que lo es desde la H324 del ADR
+0010: ver abajo. Lo de aquí queda como se decidió entonces.*
 
 Lo que pide la misión es cruzar el Chaco sin nada que reconocer y acabar en
 el río. Medido sobre los datos del juego, con la proyección de
@@ -394,7 +397,7 @@ tráfico de Concepción, que la torre no tenía a nadie, y no es de la misión.
 
 ### Lo que no hace
 
-- **Bahía Negra**, mientras no sea un campo del juego.
+- **Bahía Negra**, mientras no fuera un campo del juego: hecho en la H325.
 - **La velocidad sobre el suelo del tablero** («GS»), que seguía a la vista
   mientras duraba la estima: escondida desde la H319, ver abajo.
 
@@ -996,3 +999,220 @@ cierre de la instructora.
 - **El hangar no enseña la yerba** en la hoja de carga: se pone en vuelo,
   como las maletas del ejercicio de la carga suelta. Pesa en el vuelo y en
   las cuentas que lo preguntan (`avionConPeso`), no en la barra del hangar.
+
+## Enmienda H325 (22-12-2026): «El Chaco a estima», hasta Bahía Negra
+
+La H317 llevó la misión a Concepción porque Bahía Negra no era un campo del
+juego. Desde la H324 del ADR 0010 lo es, con las rutas de Concepción y de
+Mariscal Estigarribia, así que la misión va adonde la ponía el issue: **de
+Mariscal Estigarribia a Bahía Negra, solo con rumbo y cronómetro**. Lo de la
+H317 que no es la ruta —lo que se esconde, el cronómetro, el reloj que
+arranca al despegar, el GPS que vuelve a los diez minutos del cero— sigue
+igual. La ruta de Estigarribia a Concepción también: es el alternativo de
+Asunción desde Estigarribia.
+
+### La ruta, medida contra el escenario
+
+Del centro de la pista de Estigarribia al de la de Bahía Negra, con la
+proyección de `world/entre-aerodromos.ts` y los campos que monta el vuelo
+(`camposDeLaRuta`): **324,6 km a 051,5° verdaderos**. Bahía Negra cae en el
+mundo de Estigarribia en (254222, −201908), con el eje de 254 de los 370 km
+del medio mundo. El círculo de aterrizaje, de 700 m, abarca los dos umbrales
+de los 960 m de pasto.
+
+Con el viento del sitio, del 010 a ocho nudos, y la crucero de la ficha de la
+avioneta, el plan es **HDG 061**: 049° verdaderos para un curso de 051,5°
+(corrección −2,6°, redondeada al grado) con los doce grados de declinación,
+y **95,2 min** a 110,5 nudos sobre el suelo. En el juego, con la verdadera de la tabla a la altura
+del plan de vuelo: ver lo medido abajo.
+
+### Lo que se ve por el camino, y lo primero de verdad
+
+Medido sobre los datos del juego, como se midió para Concepción:
+
+- **El relieve**, el fino de Estigarribia y el lejano de los dos campos: una
+  mesa que baja de 166 m en Estigarribia a 91 m a veinticinco kilómetros del
+  río, sin que en diez kilómetros a cada lado de la recta se mueva ni quince
+  metros (lo más, 14,3 m a 4 km de la salida, dentro del relieve fino).
+- **Lo que se señala por la ventanilla**: nada hasta el río. El primer
+  destacado es la boca del río Negro, a 6,5 km de la recta al final.
+- **La foto**: picadas rectas y potreros de estancia, todos iguales y sin
+  nombre, como en todo el Chaco; la captura de mitad de camino lo enseña.
+- **Un camino**: en los últimos once kilómetros, el de tierra que entra en
+  Bahía Negra desde el sudoeste corre a uno o dos kilómetros a la izquierda de
+  la recta (las vías de OpenStreetMap del pueblo). No tiene frase: un camino
+  de tierra en el Chaco no dice cuál es.
+- **El río Paraguay**, lo primero de verdad. Corre de norte a sur por delante
+  del pueblo, a 340 m de la pista. Es la línea de Natural Earth que dibuja el
+  plano (`ui/rios.ts`), entre el 19,9 y el 21,0 sur. Volando el plan, se ve
+  a dos o tres kilómetros de la pista, con Bahía Negra delante o ya debajo.
+
+### Con el viento sin corregir, hacia un lado y hacia el otro
+
+Volado con un piloto de cinemática, la avioneta con la crucero de su ficha y
+el viento del sitio, y la misma deriva hacia el otro lado (lo mismo de cara,
+el costado al revés):
+
+| Cómo se vuela | Lo primero | Dónde, desde la pista | Bahía Negra | Al verlo |
+| --- | --- | --- | --- | --- |
+| Con el rumbo del plan | el Paraguay | 2,1 km al oeste, 2,2 al sur | delante, a 3,0 km | 94,3 min de 95,2 |
+| Sin corregir: el viento la lleva al sudeste, 15,3 km | el Paraguay | 15,2 km al sur, 5,4 al este | a la izquierda, a 16,2 km | 93,5 min |
+| La misma deriva al noroeste, 16,1 km | **el río Negro** | 19,4 km al norte, 1,4 al oeste | a la derecha, a 19,5 km | 98,3 min |
+
+Al sur del pueblo el Paraguay corre casi de través a la recta: se cruza igual
+aunque el viento aparte el triple (44,5 km). **Al norte, no**: el Paraguay
+corre al nordeste, casi paralelo a la recta, y la avioneta apartada al
+noroeste vuela a su lado sin acercarse a menos de 10,9 km. Lo que cruza es el
+**río Negro**, que baja del norte y le entra al Paraguay por el oeste siete
+kilómetros y medio río arriba de la pista. En sus últimos kilómetros, menos de
+cuarenta, es la frontera entre el Paraguay y Bolivia, desde el laudo arbitral
+del 10 de octubre de 1938 que siguió al tratado de paz de julio; en la boca,
+el hito XI de las tres fronteras. Del otro lado ya es Bolivia.
+
+Así que la misión lo cuenta: la estima de una misión admite **otras
+referencias** (`AEstima.otras`, en `missions/a-estima.ts`) y la primera que se
+ve cierra la estima, con lo suyo. El río Negro se da por visto a dos
+kilómetros, no a tres: tiene cuarenta o cincuenta metros de ancho. La
+instructora dice que es el río Negro, la frontera con Bolivia, que se fueron a
+la izquierda del camino y que Bahía Negra está río abajo, donde se junta con
+el Paraguay; el dibujo de la estima enseña dónde quedó.
+
+**El río Negro del juego** no está en Natural Earth. Sale de lo que el juego
+tiene: hasta 9,9 km al norte de la pista, el centro de la cinta de la lámina
+de 79 m del relieve fino; de ahí a los 21 km, el agua negra de la foto de
+Sentinel-2 del juego (`bahia-negra-medio.jpg`), con cada vértice dentro del
+cauce que dibuja OpenStreetMap (`data/cities/bahia-negra.city.json`); y hasta
+los 26,5 km, solo de la foto, donde el cauce sigue entre el monte. Con eso
+se cruza aunque la deriva hacia el norte sea un cuarto mayor (20,2 km). Más
+allá el río sigue, pero fuera de la foto del juego, y lo que no se tiene no
+se pinta: con media vez más de deriva no sale ningún río y el GPS vuelve a los
+diez minutos del cero.
+
+### Los aviones, por su alcance y su sitio
+
+Caben en Bahía Negra la avioneta y el biplano (ADR 0010, H324). El plan del
+juego lleva cuatro partidas: el tramo, el del destino a su **alternativo**, la
+maniobra y la reserva. El alternativo que pone el juego es **la vuelta,
+Estigarribia, a 324,6 km**: es el campo del juego más cercano a Bahía Negra
+(después, Pedro Juan Caballero a 361 y Concepción a 365). De verdad hay
+pistas más cerca, como Fuerte Olimpo, río abajo, pero el juego la tiene en
+«próximamente», y un campo que no está en el mundo no es un sitio al que se
+pueda ir (`flight/alterno.ts`).
+
+| Avión | El plan del juego | Le cabe | Un vuelo visual de día, según la norma |
+| --- | --- | --- | --- |
+| JAZ 20 | 95,9 kg | 144 kg | 44,1 kg |
+| JAZ 25 | **274,1 kg** | 218 kg | 126,1 kg |
+
+**La norma para un vuelo visual pide menos que el plan.** El LAR 91 del
+Sistema Regional de Cooperación para la Vigilancia de la Seguridad
+Operacional (OACI, primera edición, 16-06-2008), que es el reglamento modelo
+de la región, solo pide aeródromo de alternativa de destino para un vuelo
+por instrumentos (91.600 b 1), y a un avión en vuelo visual de día, combustible
+para llegar al aeródromo previsto y treinta minutos más a altitud normal de
+crucero (91.610 a 1; de noche, cuarenta y cinco). Lo mismo dicen la RAAC
+91.151 argentina y la 14 CFR 91.151 de la FAA. El texto del DINAC R 91
+paraguayo no se ha podido leer. Con la norma, al biplano le bastarían 126
+kg; con el plan del juego le faltan 56. **No se cambia el plan**: es el mismo
+para todos los vuelos y todas las rutas (ver la cabecera de
+`flight/combustible.ts`), y la misión no se lo salta. Así que va **solo el
+JAZ 20**, que lleva el plan entero (96 de 144 kg).
+
+### Las frases
+
+Las que nombraban Concepción cambian de texto **en su sitio**, sin moverse del
+guion: de la instructora, la presentación (1109), el río (1111) y el cierre
+(1112); de la voz de tierra, las mismas (024, 026 y 027). El río dice ahora
+«Bahía Negra está en esta orilla»: el pueblo está en la orilla oeste, la de
+quien llega del Chaco. Y una nueva por voz, **al final de cada una**: el río
+Negro, de la instructora (1131) y de la voz de tierra (033). Sin grabar. El
+rótulo del objetivo pasa a `mision.chaco.bahiaNegra`, que se lee y no se dice.
+
+### Lo que se prueba sin navegador
+
+`content/el-chaco-a-estima.test.ts`, diecisiete: la misión en Estigarribia y
+acabando en Bahía Negra, que se monta con el vuelo; los 324,6 km a 051,5°
+dentro del mundo; el círculo que abarca la pista; el relieve sin quince metros
+de bulto; el Paraguay, vértice a vértice de la línea del plano; el río Negro
+sobre la lámina en el relieve fino y dentro del cauce de OpenStreetMap hasta
+los 21 km, con la boca a menos de 1.200 m del hito; que la recta ve el
+Paraguay entre dos y cuatro kilómetros antes de la pista y nunca el río Negro;
+el alternativo, que es Estigarribia y el campo más cercano; los aviones (caben
+el JAZ 20 y el JAZ 25, lleva el plan solo el JAZ 20, y al JAZ 25 le bastaría
+la norma); el plan con el 010; y volado con el piloto de cinemática, las tres
+maneras de la tabla, los márgenes al sur y al norte, el GPS que vuelve sin río
+y todo de vuelta al cumplirla. Y las frases en los dos idiomas, sin «mandar» y
+sin Concepción. Sin el cambio, la prueba no encuentra
+`BAHIA_NEGRA_DESDE_ESTIGARRIBIA`.
+
+### Lo medido en el juego
+
+`scripts/ver-el-chaco-a-estima.mjs`, en el puerto 5695, con la Intel por ANGLE
+(`OGA_GPU=1`; las tres tiradas escriben `ANGLE (Intel, Mesa Intel(R) Iris(R)
+Xe Graphics (RPL-P), OpenGL 4.6)`), la avioneta en Taguató y el reloj por
+dieciséis. El plan que sale en el juego: **HDG 061**, 49,0° verdaderos para
+el curso de 051,5°, 324,6 km y **95,2 min** a 117 nudos de la tabla, que es la
+verdadera de crucero a los 2.896 m del plan de vuelo de ese tramo; 111 sobre
+el suelo. El viento del modelo, el del plan: ocho nudos hacia el 200.
+
+| Tirada | Lo primero | Al verlo | Dónde, desde la pista | Bahía Negra | De la recta | Comprobaciones |
+| --- | --- | --- | --- | --- | --- | --- |
+| Con el rumbo del plan | el Paraguay | 95,3 min | 1,7 km al oeste, 0,4 al norte | **debajo**, a 1,83 km | 1,36 km a la izquierda | 17 de 18 |
+| Sin corregir (`OGA_SIN_CORREGIR`) | el Paraguay | 94,2 min | 13,4 km al sur, 5,2 al este | a la izquierda, a 14,4 km | 13,7 km a la derecha | 18 de 18 |
+| Al otro lado (`OGA_AL_OTRO_LADO`) | **el río Negro** | 99,4 min | 20,9 km al norte, 1,5 al oeste | a la derecha, a 20,9 km | 17,3 km a la izquierda | 18 de 18 |
+
+Lo que dice:
+
+- **Lo que se esconde, escondido**: en las tres, la GS y el trayecto de la
+  tarjeta de casa no salen en ninguna de las 1.063 a 1.128 muestras sin GPS;
+  el cronómetro, con «HDG 061° · 1:35:10 · Bahía Negra». Al ver el río vuelve
+  la GS («GS 110») y la tarjeta enseña el dibujo de dónde quedó Bahía Negra,
+  con lo lejos escrito («A 20,9 km»). Posado en Bahía Negra, la misión se
+  cumple y la instructora dice el cierre. Sin errores en la página.
+- **La que falló era la regla**: con el plan, el giróscopo y el medio grado
+  del redondeo dejaron la avioneta 1,36 km a la izquierda, y el río salió con
+  la pista a 1,83 km, dentro de la milla en la que la estima dice «debajo». El
+  pueblo está a trescientos metros del agua: a tres kilómetros del río, la
+  pista queda delante o debajo, y el banco pide ahora una de las dos. Con
+  la regla así, la misma tirada da **18 de 18**, con los mismos 1,83 km.
+- **Hacia un lado y hacia el otro, como en la cuenta**: al sur, el Paraguay;
+  al norte, el río Negro, con la instructora diciéndolo. La deriva medida, 13,7
+  y 17,3 km para una cuenta de 15,6, y 1,36 km con el plan: las tres llevan
+  kilómetro y medio o dos hacia la izquierda, que es lo que se va el giróscopo
+  que el juego hace precesar (H26r) y el automático vuela por él.
+- **Lo que se ve en las fotos**: el Paraguay sale delante, ancho y pardo, con
+  sus vueltas; la foto del momento del río Negro no lo enseña, porque a 2.900 m
+  y a dos kilómetros queda a cincuenta grados por debajo del horizonte, detrás
+  del cuadro. El banco saca ahora una foto dos minutos antes y otra dos
+  minutos después del cero: dos minutos antes, con el plan, el Paraguay sale
+  delante y a la derecha con sus vueltas y el pueblo en la orilla; dos minutos
+  después, en la que se fue al norte, el río Negro es una línea oscura y
+  sinuosa delante a la derecha. Las dos con la Intel. La segunda tirada al
+  otro lado, también 18 de 18.
+
+Y **el vuelo entero, aterrizando de verdad**:
+`OGA_MISION=el-chaco-a-estima node scripts/verificar-vuelo-entero.mjs
+estigarribia taguato 12 jaz-20 bahia-negra`, en el mismo puerto, con la GPU y
+las fotos. El banco arranca, rueda, hace el back-taxi de Estigarribia,
+despega y pasa a la final de la 02 de Bahía Negra, así que el tramo no se
+vuela: lo de arriba es lo que lo mide. Al despegar, el plan (HDG 61, 95,2 min,
+324,6 km) y «ya corre el reloj»; en la final, el río, con Bahía Negra delante
+a 5,3 km; **una frustrada por toma larga**, y en la segunda la toma a 178 m
+del umbral, en la zona de toma de 96 a 295 m, firme a 1,43 m/s; rueda, sale y
+aparca. **La misión, cumplida, 2 de 2**, con el cierre de la instructora. 72
+de 73 comprobaciones, seis sin medir. La que falla tampoco es de la misión:
+el banco pedía a la torre un «cleared to land» al aterrizar, y en Bahía Negra
+no hay nadie en la radio. Ahora no lo pide donde no hay torre ni AFIS, y
+escribe con qué tarjeta saca las fotos. Volado otra vez: **73 de 73**, seis
+sin medir, con la Intel; otra frustrada por toma larga y en la segunda la
+toma a 164 m del umbral, firme a 1,47 m/s, y la misión cumplida.
+
+### Lo que no hace
+
+- **El río Negro más allá de los 26,5 km al norte**, fuera de lo que el juego
+  tiene de él: una deriva al norte de más de un cuarto sobre la del viento del
+  sitio no ve ningún río, y el GPS vuelve a los diez minutos del cero.
+- **El JAZ 25**, que con la norma de un vuelo visual llegaría y con el plan del
+  juego no.
+- **Las frases nuevas y las cambiadas, sin grabar**: hasta que se graben, la
+  versión grabada de las cambiadas sigue diciendo Concepción.

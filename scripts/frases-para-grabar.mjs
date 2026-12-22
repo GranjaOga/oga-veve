@@ -4887,17 +4887,19 @@ for (const [id, para, speed] of DEL_GLACIAR) {
 
 /*
  * **Y «El Chaco a estima»** (20-12-2026, #29): de Mariscal Estigarribia a
- * Concepción con rumbo y reloj, sin GPS hasta el río Paraguay. Como las demás
+ * Bahía Negra con rumbo y reloj, sin GPS hasta el río Paraguay. Iba a
+ * Concepción hasta la H325, y las cuatro que lo nombraban cambian de texto en
+ * su sitio, sin moverse del guion. Como las demás
  * de servicio: la instructora en los tres peldaños de abajo y la voz de tierra
  * en el de cabina. Al final, por lo mismo que todo lo de después: lo grabado
  * no se renumera. Ver `EL_CHACO_A_ESTIMA` en `src/content/missions.ts` y la
  * enmienda H317 del ADR 0037.
  */
 const DEL_CHACO_A_ESTIMA = [
-  ["presenta", "al empezar en Estigarribia: cruzar el Chaco a Concepción con rumbo y reloj; el reloj arranca al despegar, encima del campo", { instructor: 0.9 }],
+  ["presenta", "al empezar en Estigarribia: cruzar el Chaco a Bahía Negra con rumbo y reloj; el reloj arranca al despegar, encima del campo", { instructor: 0.9 }],
   ["rumbo", "al despegar: el reloj corre; seguir el rumbo de la marca de la brújula, que apunta un poco al viento", { instructor: 0.9, tierra: 0.88 }],
-  ["rio", "al llegar al río Paraguay, la primera referencia de verdad: ya se sabe dónde se está; Concepción en la otra orilla", { instructor: 0.95, tierra: 0.93 }],
-  ["cierre", "en Concepción: se cruzó el Chaco con rumbo y reloj hasta que el río dijo dónde se estaba", { instructor: 0.9, tierra: 0.8 }],
+  ["rio", "al llegar al río Paraguay, la primera referencia de verdad: ya se sabe dónde se está; Bahía Negra en esta orilla", { instructor: 0.95, tierra: 0.93 }],
+  ["cierre", "en Bahía Negra: se cruzó el Chaco con rumbo y reloj hasta que el río dijo dónde se estaba", { instructor: 0.9, tierra: 0.8 }],
 ];
 /*
  * **Con los ajustes que tienen guardados las dos voces, y más despacio**: son
@@ -5046,6 +5048,30 @@ const deUnCampoMasNuevo = new RegExp(
   const nuevas = filas.filter((f) => deUnCampoMasNuevo.test(f.id));
   const antes = filas.filter((f) => !deUnCampoMasNuevo.test(f.id));
   filas.splice(0, filas.length, ...antes, ...nuevas);
+}
+
+/*
+ * **Y el río Negro de «El Chaco a estima», detrás de todo** (22-12-2026, #29,
+ * H325): si el avión se fue al norte de la recta, lo primero que se ve no es
+ * el Paraguay sino el río Negro, la frontera con Bolivia. Es una frase nueva
+ * de la misión, así que va al final de cada voz, detrás de lo que entró
+ * después de la yerba: lo grabado no se renumera.
+ */
+for (const [id, voz, quien, speed] of [
+  ["mission.chaco.rioNegro", "instructor", "la instructora", 0.95],
+  ["mission.chaco.tripulacion.rioNegro", "tierra", "la voz de tierra, en el peldaño de cabina", 0.93],
+]) {
+  const texto = es.get(id);
+  if (!texto || filas.some((f) => f.id === id)) continue;
+  filas.push({
+    id,
+    voz,
+    idioma: "es-PY",
+    texto,
+    para: `misión El Chaco a estima, ${quien}: si el avión se fue al norte de la recta, lo primero es el río Negro, la frontera con Bolivia; Bahía Negra río abajo`,
+    ajustes: { ...AJUSTES_DE_LA_VOZ, speed },
+  });
+  total += texto.length;
 }
 
 /*
