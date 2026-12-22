@@ -3620,6 +3620,23 @@ ANGLE en todas las capturas:
   Yvága»; con la avioneta, La Palma se ofrece como siempre. En la tira de
   destinos del biplano se abre encima la ficha del aeródromo del plano, y para
   la foto de cerca se esconde.
+- **Y esa ficha del aeródromo tapaba la tira entera**: con la carta del país
+  ceñida —desde `8b7217f20`, cuando una ficha apagada que propone otro avión
+  alarga la tira—, la del aeródromo elegido se abría sola encima de la columna
+  de destinos; le pasaba ya al JAZ 120 en Los Rodeos y, con H328, al biplano.
+  Ahora, ceñida, no se abre sola —solo al tocar un campo— (`ponerElMargen` en
+  `ui/mapa-del-pais.ts`), y `scripts/verificar-destinos-a-la-vista.mjs` mira
+  en cada campo con cada avión que el centro de cada ficha de destino sea la
+  ficha. Salió otro: en La Gomera, a 1280 × 800, cuatro destinos en una sola
+  columna no cabían al lado de la carta y la segunda ficha se montaba sobre
+  la primera (la fila de arriba, `minmax(0, 1fr)`, se quedaba en doce
+  píxeles). Ahora, ceñida, las filas van a lo que mide su ficha, y si a su
+  lado no caben, la carta no se ciñe y las fichas vuelven a su fila de
+  debajo. En los 22 campos, con cada avión que sale de cada uno y en dos
+  pantallas (1280 × 800 y el teléfono tumbado, 873 × 393): 228 casos y 906
+  fichas, **ninguna tapada**, cuando antes de esto eran seis; y en el
+  teléfono tumbado las que piden desplazar para verse enteras bajan de 188 a
+  124.
 - `verificar-vuelo-entero.mjs guarani guyrami 3 jaz-25 pedro-juan`: **83 de
   83**, cuatro sin medir, del puesto de Guaraní al de Pedro Juan Caballero,
   aterrizando. Ese banco, sin `OGA_RUTA`, cruza a la final de allí nada más

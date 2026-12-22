@@ -1170,11 +1170,7 @@ const proporcionDe = (pais: HTMLElement): number => parseFloat(pais.style.getPro
 function ponerElMargen(pais: HTMLElement): void {
   const hueco = huecoQueCine(pais);
   const { ancho, alto } = medidaSinCenir(pais, hueco);
-  const r = repartoDeLaCarta(ancho, alto, proporcionDe(pais), !!hueco);
-  const con = r.margen;
-  const tenia = pais.dataset.margen === "1";
-  pais.classList.toggle("pais--margen", con && !r.cenida);
-  pais.classList.toggle("pais--cenida", r.cenida);
+  let r = repartoDeLaCarta(ancho, alto, proporcionDe(pais), !!hueco);
   if (hueco) {
     if (r.cenida) {
       hueco.style.setProperty("--carta-cenida", `${r.caja}px`);
@@ -1184,8 +1180,24 @@ function ponerElMargen(pais: HTMLElement): void {
       const columnas = Math.max(1, getComputedStyle(hueco).gridTemplateColumns.trim().split(/\s+/).length - 1);
       const fichas = hueco.childElementCount - 1;
       hueco.style.setProperty("--filas-de-la-carta", String(Math.max(1, Math.ceil(fichas / columnas))));
+      /*
+       * **Y si a su lado no caben, no se ciñe** (H328). Ceñida, las fichas van
+       * al lado «en tantas filas como hagan falta para que ninguna caiga
+       * debajo de la carta»; si esas filas no caben en el alto de la lista
+       * —cuatro destinos en una sola columna, en La Gomera a 1280 × 800—, la
+       * última quedaba fuera de la vista o montada sobre otra. Entonces la
+       * carta vuelve a ir entera, con las fichas en su fila de debajo.
+       */
+      if (hueco.scrollHeight > hueco.clientHeight + 1) {
+        hueco.removeAttribute("data-carta-cenida");
+        r = repartoDeLaCarta(ancho, alto, proporcionDe(pais), false);
+      }
     } else hueco.removeAttribute("data-carta-cenida");
   }
+  const con = r.margen;
+  const tenia = pais.dataset.margen === "1";
+  pais.classList.toggle("pais--margen", con && !r.cenida);
+  pais.classList.toggle("pais--cenida", r.cenida);
   /*
    * **Ceñida, la ficha no se abre sola** (H328). Ceñida, el papel de al lado
    * es de las fichas de destino, y la del aeródromo se abre encima de ellas:

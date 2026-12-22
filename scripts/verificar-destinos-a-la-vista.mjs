@@ -45,6 +45,8 @@ const errores = [];
 let miradas = 0;
 let casos = 0;
 let cenidas = 0;
+/** Fichas que no se ven enteras sin desplazar, por pantalla. */
+const piden = new Map();
 try {
   for (const [ancho, alto] of VISTAS) {
     const contexto = await navegador.newContext({ viewport: { width: ancho, height: alto }, deviceScaleFactor: 1 });
@@ -101,11 +103,27 @@ try {
         const fichas = await hangar.$$("button.ficha--destino, button.ficha--lejos");
         let tapadaAqui = false;
         for (const f of fichas) {
+          // Lo que pide desplazar para verse: quien tiene cuatro años no sabe que debajo hay más.
+          const sinDesplazar = await f.evaluate((b) => {
+            const r = b.getBoundingClientRect();
+            return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
+          });
+          if (!sinDesplazar) piden.set(`${ancho}×${alto}`, (piden.get(`${ancho}×${alto}`) ?? 0) + 1);
           await f.scrollIntoViewIfNeeded().catch(() => {});
           const encima = await f.evaluate((b) => {
             const r = b.getBoundingClientRect();
-            const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-            return e && !b.contains(e) ? `${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]}` : null;
+            const cx = r.x + r.width / 2;
+            const cy = r.y + r.height / 2;
+            // Fuera de la pantalla `elementFromPoint` da `null`, y eso no es «a la vista».
+            if (cx < 0 || cy < 0 || cx > innerWidth || cy > innerHeight)
+              return `fuera de la pantalla · ficha ${Math.round(r.top)}–${Math.round(r.bottom)} de ${innerHeight}`;
+            const e = document.elementFromPoint(cx, cy);
+            if (!e || b.contains(e)) return null;
+            // Quién tapa, con sus tres de arriba: un `svg` suelto no dice nada.
+            const nombre = (x) => `${x.tagName.toLowerCase()}${x.getAttribute("class") ? `.${x.getAttribute("class").split(" ")[0]}` : ""}`;
+            const cadena = [];
+            for (let x = e; x && cadena.length < 4; x = x.parentElement) cadena.push(nombre(x));
+            return `${cadena.join(" < ")} · ficha ${Math.round(r.top)}–${Math.round(r.bottom)} de ${innerHeight}, página en ${Math.round(scrollY)}`;
           });
           miradas++;
           if (encima) {
@@ -114,7 +132,21 @@ try {
             tapadaAqui = true;
           }
         }
-        if (tapadaAqui) await hangar.screenshot({ path: `${SALIDA}/tapada-${ancho}x${alto}-${sitio}-${avion}.png` });
+        if (tapadaAqui) {
+          await hangar.screenshot({ path: `${SALIDA}/tapada-${ancho}x${alto}-${sitio}-${avion}.png` });
+          // Y cómo está la rejilla: sus columnas, sus filas y dónde cae cada ficha.
+          const rejilla = await hangar.evaluate(() => {
+            const g = document.querySelector(".hangar__rejilla--destinos");
+            if (!g) return "sin rejilla";
+            const cs = getComputedStyle(g);
+            const hijos = [...g.children].map((c) => {
+              const r = c.getBoundingClientRect();
+              return `${c.getAttribute("data-destino") ?? c.getAttribute("data-destino-lejos") ?? c.className.split(" ")[0]} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}×${Math.round(r.height)}`;
+            });
+            return `columnas «${cs.gridTemplateColumns}» filas ${g.style.getPropertyValue("--filas-de-la-carta")} · ${hijos.join(" | ")}`;
+          });
+          console.log(`    rejilla en ${sitio} con ${avion}: ${rejilla}`);
+        }
         await alInicio();
       }
     }
@@ -125,6 +157,7 @@ try {
   await server.close();
 }
 console.log(`  ${casos} casos (campo, avión y pantalla), ${cenidas} con la carta ceñida, ${miradas} fichas de destino miradas`);
+for (const [vista, n] of piden) console.log(`  · ${vista}: ${n} fichas de destino piden desplazar para verse enteras`);
 for (const t of tapadas) console.log(`  ✗ tapada: ${t}`);
 console.log(`  ${tapadas.length === 0 ? "✓" : "✗"} ninguna ficha de destino tapada  —  ${tapadas.length} tapadas`);
 console.log(
