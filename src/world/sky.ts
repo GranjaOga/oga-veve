@@ -124,6 +124,7 @@ import {
   type NubeDelCatalogo,
 } from "./nubes-de-magallanes";
 import type { Scenario } from "./scenarios";
+import { OPACIDAD_DEL_MAR } from "./agua-de-casa";
 
 /*
  * **La dirección se mide desde el centro de la cúpula, no desde el origen.**
@@ -1830,8 +1831,9 @@ export function createSky(scenario: Scenario): SkyRig {
     uniforms: {
       ...compartidos,
       ...UniformsUtils.clone(UniformsLib.fog),
-      // La transparencia de siempre: deja ver el fondo junto a la costa.
-      opacidad: { value: 0.86 },
+      // La transparencia de siempre: deja ver el fondo junto a la costa. En
+      // un río la pone el terreno: ver `opacidadDelAguaDeCasa`.
+      opacidad: { value: OPACIDAD_DEL_MAR },
       ...uniformesDeOrillas(),
     },
     vertexShader: VERTICE_DEL_AGUA,
