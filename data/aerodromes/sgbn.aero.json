@@ -6,13 +6,13 @@
     "osm": "overpass",
     "extracted": "2026-12-21",
     "ourairports": "41566",
-    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README."
+    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README. Bahía Negra sale en OurAirports (41566) sin fila de pista y en la lista de cabotaje del AIP Paraguay (AD 3, AMDT AIRAC 02/2026). De OpenStreetMap salen el perímetro (way 575361774, `icao=SGBN`) y la pista (way 166121950, `surface=unpaved`, sin `ref` ni ancho). · El designador, el ancho y el firme, del AD 3: RWY 02/20, «1000X45», «SUELO COMPACTADO (CUBIERTO DE CESPED)»: ver `PISTAS_DEL_AIP`. Por el rumbo, 192° verdaderos con los 16,8° W de hoy (WMM2025), saldría la 21; manda el número publicado. · El largo, el de OpenStreetMap, 960 m: el AD 3 dice mil y no da las coordenadas de los umbrales, así que no se sabe dónde sobran los cuarenta. Se dibuja y se despacha lo medido, que es lo más corto. · La plataforma, los dos puestos, la calle y el punto de espera están puestos a mano: OpenStreetMap no trae nada de eso, y su perímetro tiene un saliente al este del extremo norte de la pista, adonde llegan dos calles del pueblo (la Silvio Pettirossi, way 166123371, y la Capitán de Fragata Remigio Cabral, way 166123362). Ahí va una explanada de tierra de 60 × 19 m, a 33 m del eje, los puestos en ella, la calle hasta el eje y la espera a 30 m de él, que es lo del Anexo 14 (tabla 3-2) para una pista de vuelo visual de clave 1 o 2. · Sin torre: el AD 3 no le publica dependencia de tránsito aéreo ni frecuencia; la supervisa la base naval. · La cota, la medida: Copernicus GLO-30 bajo el eje, 82 m en el umbral 02 y 81 en el 20. Todo lo puesto a mano va marcado «manual»."
   },
   "origin": {
     "lat": -20.230777,
     "lon": -58.170455
   },
-  "elevationM": 84.4,
+  "elevationM": 82,
   "runways": [
     {
       "ref": "02/20",
@@ -35,7 +35,7 @@
             96.2,
             478.1
           ],
-          "elevM": null,
+          "elevM": 81,
           "headingTrue": 192,
           "displacedM": 0,
           "papi": null,
@@ -46,7 +46,7 @@
             -103.1,
             -461
           ],
-          "elevM": null,
+          "elevM": 82,
           "headingTrue": 12,
           "displacedM": 0,
           "papi": null,
@@ -57,12 +57,84 @@
       "magneticVariation": 8
     }
   ],
-  "taxiways": [],
-  "aprons": [],
+  "taxiways": [
+    {
+      "ref": null,
+      "kind": "taxiway",
+      "widthM": 10,
+      "path": [
+        [
+          138.6,
+          460.9
+        ],
+        [
+          94.5,
+          470.3
+        ]
+      ],
+      "manual": true
+    }
+  ],
+  "aprons": [
+    {
+      "surface": "ground",
+      "polygon": [
+        [
+          134.7,
+          500.6
+        ],
+        [
+          153.3,
+          496.7
+        ],
+        [
+          140.8,
+          438.0
+        ],
+        [
+          122.3,
+          441.9
+        ],
+        [
+          134.7,
+          500.6
+        ]
+      ],
+      "manual": true
+    }
+  ],
   "buildings": [],
   "helipads": [],
-  "parkingPositions": [],
-  "holdingPositions": [],
+  "parkingPositions": [
+    {
+      "ref": "1",
+      "xy": [
+        141.4,
+        483.8
+      ],
+      "manual": true
+    },
+    {
+      "ref": "2",
+      "xy": [
+        135.1,
+        454.5
+      ],
+      "manual": true
+    }
+  ],
+  "holdingPositions": [
+    {
+      "xy": [
+        123.9,
+        464.0
+      ],
+      "ref": null,
+      "runway": "02/20",
+      "source": "manual",
+      "manual": true
+    }
+  ],
   "windsocks": [],
   "visualAids": []
 }

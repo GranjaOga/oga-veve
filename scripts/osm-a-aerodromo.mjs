@@ -176,6 +176,19 @@ const COTAS_MEDIDAS = {
       "SGVR, medida: Copernicus GLO-30 bajo el eje, 133 m en el umbral 17 y 140 en el 35. " +
       "No hay otra: el campo no está en OurAirports ni en el AIP.",
   },
+  /*
+   * Bahía Negra: la pista es llana —de 81,2 a 82,1 m en todo el eje— y nadie
+   * publica sus umbrales. OurAirports da 277 ft (84 m) de campo, dos metros
+   * por encima del suelo; el AD 3, «*45 FT», que no casa en pies (14 m) ni en
+   * metros con un río que corre a 79. El campo, la del punto más alto.
+   */
+  SGBN: {
+    campoM: 82,
+    umbralesM: { "02": 82, "20": 81 },
+    fuente:
+      "SGBN, medida: Copernicus GLO-30 bajo el eje, 82 m en el umbral 02 y 81 en el 20 (mediana 81,7). " +
+      "OurAirports da 277 ft (84 m); el AD 3, «*45 FT», que no casa con el suelo en ninguna unidad.",
+  },
 };
 
 /**
