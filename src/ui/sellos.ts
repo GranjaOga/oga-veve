@@ -81,6 +81,7 @@ export const DE_CADA_CAMPO: Readonly<Record<string, DeUnCampo>> = {
   pilar: { tinta: "py", paisaje: "yacare" },
   "coronel-oviedo": { tinta: "py", paisaje: "yerba" },
   villarrica: { tinta: "py", paisaje: "ybytyruzu" },
+  "bahia-negra": { tinta: "py", paisaje: "tuyuyu" },
   "pedro-juan": { tinta: "py", paisaje: "cerros" },
   estigarribia: { tinta: "py", paisaje: "borracho" },
   "yvytu-rape": { tinta: "py", paisaje: "vaca" },

@@ -433,6 +433,7 @@ export const ES_PY = {
   "scenario.pilar.name": "Pilar, Ñeembucú",
   "scenario.coronelOviedo.name": "Coronel Oviedo, Caaguazú",
   "scenario.villarrica.name": "Villarrica, Guairá",
+  "scenario.bahiaNegra.name": "Bahía Negra, Alto Paraguay",
   "scenario.valle.name": "Valle de la Cordillera",
   "scenario.pettirossi.name": "Silvio Pettirossi",
   "scenario.yvytu.name": "Yvytu Rape, Granja Óga",
@@ -888,6 +889,7 @@ export const ES_PY = {
   "lugar.pilar": "Pilar",
   "lugar.coronel-oviedo": "Coronel Oviedo",
   "lugar.villarrica": "Villarrica",
+  "lugar.bahia-negra": "Bahía Negra",
   "lugar.tenerife-norte": "Tenerife Norte",
   "lugar.tenerife-sur": "Tenerife Sur",
   "lugar.gran-canaria": "Gran Canaria",
@@ -1043,6 +1045,8 @@ export const ES_PY = {
     "Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Coronel Oviedo.",
   "comandante.descenso.hacia.villarrica":
     "Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Villarrica.",
+  "comandante.descenso.hacia.bahia-negra":
+    "Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Bahía Negra.",
   "comandante.descenso.hacia.yvytu-rape":
     "Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Yvytu Rape, la pista de la Granja Óga.",
   "comandante.descenso.hacia.tenerife-norte":
@@ -1266,6 +1270,8 @@ export const ES_PY = {
     "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Coronel Oviedo.",
   "comandante.bienvenida.villarrica":
     "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Villarrica.",
+  "comandante.bienvenida.bahia-negra":
+    "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Bahía Negra.",
   "comandante.bienvenida.yvytu-rape":
     "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Yvytu Rape, la pista de la Granja Óga.",
   "comandante.bienvenida.tenerife-norte":
@@ -1334,6 +1340,7 @@ export const ES_PY = {
   "comandante.bienvenida.a.pilar": "Bienvenidos a bordo de este vuelo a Pilar.",
   "comandante.bienvenida.a.coronel-oviedo": "Bienvenidos a bordo de este vuelo a Coronel Oviedo.",
   "comandante.bienvenida.a.villarrica": "Bienvenidos a bordo de este vuelo a Villarrica.",
+  "comandante.bienvenida.a.bahia-negra": "Bienvenidos a bordo de este vuelo a Bahía Negra.",
   "comandante.bienvenida.a.yvytu-rape":
     "Bienvenidos a bordo de este vuelo a Yvytu Rape, la pista de la Granja Óga.",
   "comandante.bienvenida.a.tenerife-norte": "Bienvenidos a bordo de este vuelo a Tenerife Norte.",
@@ -1372,6 +1379,8 @@ export const ES_PY = {
     "Bienvenidos a bordo: hoy los llevamos a Coronel Oviedo, donde se cruzan los caminos del centro del país.",
   "comandante.bienvenida.detalle.villarrica":
     "Bienvenidos a bordo: hoy los llevamos a Villarrica, al pie de la cordillera del Ybytyruzú.",
+  "comandante.bienvenida.detalle.bahia-negra":
+    "Bienvenidos a bordo: hoy los llevamos a Bahía Negra, en el Alto Paraguay, donde se juntan tres países.",
   "comandante.bienvenida.detalle.yvytu-rape":
     "Bienvenidos a bordo: hoy los llevamos a Yvytu Rape, la pista de pasto de la Granja Óga.",
   "comandante.bienvenida.detalle.tenerife-norte":
@@ -1572,6 +1581,8 @@ export const ES_PY = {
     "Allá, entre Argentina y Brasil, están las Cataratas del Iguazú: casi trescientos saltos de agua. Con suerte se ve la nube de agua que levantan.",
   "ventanilla.triple-frontera":
     "Ahí, donde el Iguazú se junta con el Paraná, se tocan tres países: Paraguay, Argentina y Brasil. Le dicen la Triple Frontera.",
+  "ventanilla.rio-negro":
+    "Ahí, donde el río Negro le entra al río Paraguay, se juntan tres países: Paraguay, Bolivia y Brasil. En la orilla hay un hito, una pirámide que marca la frontera.",
   "ventanilla.cerro-cora":
     "Esos cerros son Cerro Corá, un parque nacional. Ahí terminó, en mil ochocientos setenta, la guerra más grande de nuestra historia.",
   "ventanilla.chaco":
@@ -1813,6 +1824,8 @@ export const ES_PY = {
     "Por allá están las Cataratas del Iguazú. ¡Son casi trescientos saltos de agua!",
   "ventanilla.vos.triple-frontera":
     "Ahí se juntan dos ríos y tres países: Paraguay, Argentina y Brasil.",
+  "ventanilla.vos.rio-negro":
+    "Ahí el río Negro se junta con el Paraguay, y se tocan tres países: Paraguay, Bolivia y Brasil.",
   "ventanilla.vos.cerro-cora":
     "Esos cerros son Cerro Corá. Ahí terminó una guerra muy grande, hace mucho, en mil ochocientos setenta.",
   "ventanilla.vos.chaco":
@@ -1940,6 +1953,8 @@ export const ES_PY = {
     "Señores pasajeros, bienvenidos a Coronel Oviedo, la capital de Caaguazú. Gracias por volar con nosotros.",
   "comandante.llegada.villarrica":
     "Señores pasajeros, bienvenidos a Villarrica, la capital del Guairá. Gracias por volar con nosotros.",
+  "comandante.llegada.bahia-negra":
+    "Señores pasajeros, bienvenidos a Bahía Negra, en el Alto Paraguay. Gracias por volar con nosotros.",
   "comandante.llegada.yvytu-rape":
     "Bienvenidos a Yvytu Rape, la pista de la Granja Óga. Acá no hay cintas ni pasillos: se baja, se estira uno y ya está en casa. Gracias por volar con nosotros.",
   "comandante.llegada.valle-cordillera":
@@ -1995,6 +2010,8 @@ export const ES_PY = {
     "Y para los que siguen viaje: este mismo avión sale después hacia Coronel Oviedo.",
   "comandante.sigue.villarrica":
     "Y para los que siguen viaje: este mismo avión sale después hacia Villarrica.",
+  "comandante.sigue.bahia-negra":
+    "Y para los que siguen viaje: este mismo avión sale después hacia Bahía Negra.",
   "comandante.sigue.yvytu-rape":
     "Y para los que siguen viaje: este mismo avión sale después hacia Yvytu Rape, la pista de la Granja Óga.",
   "comandante.sigue.tenerife-norte":
@@ -2028,6 +2045,7 @@ export const ES_PY = {
   "seguir.pilar": "¿Seguimos volando? Desde acá podemos ir hasta Pilar.",
   "seguir.coronel-oviedo": "¿Seguimos volando? Desde acá podemos ir hasta Coronel Oviedo.",
   "seguir.villarrica": "¿Seguimos volando? Desde acá podemos ir hasta Villarrica.",
+  "seguir.bahia-negra": "¿Seguimos volando? Desde acá podemos ir hasta Bahía Negra.",
   "seguir.yvytu-rape": "¿Seguimos volando? Desde acá podemos ir hasta Yvytu Rape, la pista de la Granja Óga.",
   "seguir.tenerife-norte": "¿Seguimos volando? Desde acá podemos ir hasta Tenerife Norte.",
   "seguir.tenerife-sur": "¿Seguimos volando? Desde acá podemos ir hasta Tenerife Sur.",

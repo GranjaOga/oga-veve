@@ -178,6 +178,14 @@
       "de": "natural earth ne_10m_rivers_lake_centerlines, la misma línea que dibuja el plano (src/ui/rios.ts)",
       "puntos": [
         [-25.234, -57.584],
+        [-20.026, -57.96],
+        [-20.282, -58.091],
+        [-20.55, -58.005],
+        [-20.806, -57.888],
+        [-21.082, -57.837],
+        [-21.357, -57.864],
+        [-21.688, -57.896],
+        [-21.967, -57.963],
         [-22.274, -57.941],
         [-22.559, -57.831],
         [-22.982, -57.768],
@@ -302,6 +310,17 @@
       "ele": null,
       "de": "osm node/3755605142 (Hito Tres Fronteras)",
       "puntos": [[-25.59476, -54.59076]]
+    },
+    {
+      "clave": "rio-negro",
+      "nombre": "Boca del río Negro",
+      "clase": "agua",
+      "zona": "paraguay",
+      "peso": 2,
+      "alcance": 30000,
+      "ele": null,
+      "de": "osm node/5207201457 (Hito XI, Confluencia de los Ríos Negro u Otuquis y Paraguay)",
+      "puntos": [[-20.17236, -58.1706]]
     },
     {
       "clave": "cerro-cora",

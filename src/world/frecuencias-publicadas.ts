@@ -25,6 +25,8 @@
  *   frecuencias: va vacío, y la ficha lo dice así en vez de inventar una.
  * - **Coronel Oviedo** también sale solo en el AD 3, y ahí sí trae una, la de
  *   sus observaciones. **Villarrica** no sale en ningún AIP: no está.
+ * - **Bahía Negra** sale solo en el AD 3, sin frecuencia: va vacío, como
+ *   Ayolas.
  * - **Yvytu Rape** es la pista de Granja Óga y no sale en ningún AIP: no está.
  *
  * ## Lo que se ha dejado fuera, y lo que no se ha tocado
@@ -421,6 +423,14 @@ export const RADIO: Readonly<Record<string, RadioPublicada>> = {
   },
   SGAY: {
     fuente: ["AIP Paraguay, DINAC", "AD 3.1-3", "02 NOV 2023"],
+    servicios: [],
+  },
+  /*
+   * Bahía Negra, solo en el AD 3, como Ayolas: ni dependencia ni frecuencia;
+   * en las observaciones, la base naval que lo supervisa y un teléfono.
+   */
+  SGBN: {
+    fuente: ["AIP Paraguay, DINAC", "AD 3.1-1", "18 APR 2024"],
     servicios: [],
   },
   /*

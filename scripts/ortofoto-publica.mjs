@@ -258,6 +258,7 @@ const ESCENARIOS = {
   pilar: { aero: 'sgpi', proveedor: 'sentinel', lado: 22000 },
   'coronel-oviedo': { aero: 'sgov', proveedor: 'sentinel', lado: 22000 },
   villarrica: { aero: 'sgvr', proveedor: 'sentinel', lado: 22000 },
+  'bahia-negra': { aero: 'sgbn', proveedor: 'sentinel', lado: 22000 },
   estigarribia: { aero: 'sgme', proveedor: 'sentinel', lado: 22000 },
   'pedro-juan': { aero: 'sgpj', proveedor: 'sentinel', lado: 22000 },
   'yvytu-rape': { aero: 'yvytu', proveedor: 'sentinel', lado: 22000 },

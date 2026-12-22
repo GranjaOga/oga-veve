@@ -229,6 +229,10 @@ export const VARIANTES: Partial<Record<TranslationKey, readonly string[]>> = {
     "Bienvenidos a Villarrica. Al este se ve la cordillera del Ybytyruzú, y en ella el Tres Kandú, el cerro más alto del país. Gracias por acompañarnos.",
     "Señores pasajeros, Villarrica. Aterrizamos en una pista de tierra: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.",
   ],
+  "comandante.llegada.bahia-negra": [
+    "Bienvenidos a Bahía Negra. Enfrente, del otro lado del río Paraguay, está el Brasil, y río arriba entra el río Negro, que viene de Bolivia. Gracias por acompañarnos.",
+    "Señores pasajeros, Bahía Negra. Aterrizamos en una pista de pasto: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.",
+  ],
   "comandante.llegada.yvytu-rape": [
     "Señores pasajeros, estamos en Yvytu Rape. El nombre quiere decir camino del viento, y hoy el viento nos dejó pasar. Gracias por acompañarnos.",
     "Bienvenidos a la pista de la Granja Óga. Cuidado al bajar, que acá el pasto se moja de noche. Gracias por volar con nosotros.",
