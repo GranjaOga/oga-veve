@@ -3,7 +3,8 @@
 Fecha: 2026-09-27
 Estado: aceptado · revisa el ancho del mundo del ADR 0007 · enmienda H321,
 Coronel Oviedo y Villarrica · enmienda H324, Bahía Negra · enmienda H326,
-Vallemí y Fuerte Olimpo · enmienda H329, el coche del sígame sin sitio
+Vallemí y Fuerte Olimpo · enmienda H329, el coche del sígame sin sitio ·
+enmienda H332, la orilla sin escalones
 
 ## Contexto
 
@@ -850,6 +851,134 @@ escribe un número («-130» por «-130.0»), nada que el juego lea distinto.
   Olimpo con el coche delante —a 30 m como mucho, nunca a menos de 22—, toca
   a la primera en Bahía Negra a 224 m del umbral, a 0,0 m del eje y a 1,16
   m/s, aparca, y en el tramo siguiente el coche vuelve a guiar.
+
+## Enmienda H332 (22-12-2026): la orilla sin escalones
+
+Desde el aire, a la altura del circuito, el borde de la lámina salía en
+escalones: dientes rectos del tamaño de un cuadro del relieve, que no son
+ninguna orilla. Se vio en Bahía Negra, Vallemí y Fuerte Olimpo (lo comprobado
+de H324 y H326), y por la misma causa estaba en todos los campos con lámina.
+
+### Lo medido
+
+La orilla que se ve es la raya en la que la lámina, un plano a la cota del
+río, corta la malla del mapa fino: en cada triángulo, donde la cota repartida
+entre sus tres nudos pasa por la del agua. El relieve de Copernicus viene en
+**metros enteros** y a **52,1 m por muestra**, y el llano del río es lo más
+llano del juego. Las aristas de la malla que cruzan el agua, por la cota de
+sus dos nudos sobre la lámina:
+
+| Campo | Aristas de orilla | La más común | Las siguientes |
+| --- | --- | --- | --- |
+| Bahía Negra | 7.600 | 1 \| 0: 41 % | 1 \| −1: 23 %; 2 \| −1: 11 %; 2 \| 0: 10 % |
+| Vallemí | 4.448 | 3 \| −1: 31 % | 3 \| 0: 25 %; 2 \| −1: 15 %; 1 \| −1: 15 % |
+| Fuerte Olimpo | 3.764 | 3 \| −1: 32 % | 3 \| 0: 20 %; 1 \| −1: 17 %; 2 \| −1: 17 % |
+| Pilar | 18.319 | 1 \| 0: 49 % | 3 \| 0: 12 %; 2 \| 0: 10 %; 1 \| −1: 10 % |
+| Concepción | 7.802 | 1 \| 0: 55 % | 2 \| 0: 19 %; 3 \| 0: 15 % |
+
+En una arista de un metro sobre la lámina a justo su cota, el corte cae **en
+el propio nudo**; de uno arriba a uno abajo, en la mitad; de tres arriba a uno
+abajo, a un cuarto del nudo de agua. La orilla solo puede pasar por nudos y
+medios de arista, y copia la escalera de la rejilla: **dientes de 52 m**. Con
+el campo de visión de la cámara (62° de alto) en una pantalla de 720 píxeles,
+un diente de 52 m de través mide 31 píxeles a un kilómetro, 10 a tres y 3 a
+diez: desde el tramo base, con el río a uno o tres kilómetros, se ve entero.
+Y los escalones alargan la raya: 183 km de orilla en el mapa fino de Bahía
+Negra, 108 en Vallemí, 98 en Fuerte Olimpo, 471 en Pilar y 191 en Concepción.
+
+### Lo que se descartó
+
+- **Que el agua funda su borde con la profundidad**, leída del relieve con
+  filtro en el sombreador. El sombreador del agua solo puede **quitar** agua,
+  nunca ponerla: el diente es malla un metro por encima de la lámina, y el
+  fondo de profundidad corta la lámina en su borde se pinte como se pinte.
+  Para que no quedara un borde duro, la lámina tendría que llegar a cero en
+  toda la raya de la malla, o sea retirarse un cuadro entero de cada orilla, y
+  el 40 % de los nudos de agua lindan con tierra: las cintas de una o dos
+  muestras —el brazo del río Negro— desaparecerían. Y la profundidad no está
+  en el dato: el relieve mide la superficie del río, no su fondo; con el río a
+  78 y 79 m y la lámina a 79, el río entero estaría a menos de un metro y la
+  lámina se quedaría medio transparente de orilla a orilla.
+- **Engañar al fondo de profundidad** —subir solo la profundidad de la
+  lámina, `polygonOffset` o `gl_FragDepth`—. Subirla entierra los barcos y los
+  flotadores lo mismo que sube, y escribir la profundidad, como `discard`,
+  quita a la tarjeta el descarte previo, que en el mar de Gran Canaria costó
+  casi dos milisegundos (ver `GLSL_DE_LAS_ORILLAS` en `world/sky.ts`).
+- **Alisar el mapa de alturas.** Cambiaría lo que se pisa y dónde hay agua
+  para el avión, y eso no se toca.
+
+### Decisión
+
+**Se alisa la malla que se dibuja, y solo en la franja de la orilla**
+(`world/orilla-alisada.ts`). Se saca un campo suave de «tierra o agua» —la
+cota sobre la lámina recortada a ±1 m, con lo que está justo a su cota a medio
+metro de agua, y pasada dos veces por un filtro binomial de tres por tres— y
+cada nudo de la franja (tierra y agua a menos de dos nudos) se dibuja a la
+cota que pone su corte donde lo pone ese campo:
+
+- la tierra baja —hasta un metro sobre la lámina— y el agua que el campo da
+  por tierra, a la cota del campo: como mucho un metro sobre la lámina;
+- el agua que el campo da por agua, a la del campo por la escala de la tierra
+  que tiene al lado: junto a una barranca de tres metros, que no se toca, el
+  nudo de agua se hunde —hasta cuatro metros bajo la lámina— para que el corte
+  de la arista caiga donde lo pone el campo, y no pegado a él. Más hondo, el
+  cuadro de la orilla caería en picado y se vería a través del agua cercana,
+  como la falda de dientes de la isla inventada (`docs/pipeline-terreno.md`);
+- el agua de una cinta de una muestra —tierra a los dos lados y agua por
+  delante y por detrás— no se seca nunca: el filtro se come lo que mide un
+  nudo de ancho, y un brazo de río a trozos se ve más que un escalón;
+- la tierra de más de un metro, nunca. Las pistas van como poco a dos metros
+  del agua (`orilla`), así que ningún nudo de pavimento cambia de cota.
+
+**Lo que se pisa no cambia**: el mapa de alturas, del que salen
+`sampleHeight`, `esAgua` y el avión que flota, sigue siendo el medido. El
+agua no se toca, ni la cercana ni la lejana: su mapa de orillas se lee de la
+malla (`mapasDeOrillas`), así que sigue a la orilla nueva sola. Y lo que no se
+malla por quedar entero bajo el agua se decide con la cota dibujada.
+
+| Campo | Orilla | Agua dibujada | Nudos dibujados a otra cota | Agua medida dibujada en seco | Tierra dibujada bajo el agua |
+| --- | --- | --- | --- | --- | --- |
+| Bahía Negra | 183 → 130 km (−29 %) | 17,87 → 18,03 km² (+0,9 %) | 10.835 de 148.225 | 53 | 38 |
+| Vallemí | 108 → 86 km (−20 %) | 13,42 → 13,50 km² (+0,6 %) | 3.771 | 76 | 15 |
+| Fuerte Olimpo | 98 → 82 km (−17 %) | 10,78 → 10,96 km² (+1,7 %) | 3.860 | 50 | 13 |
+| Pilar | 471 → 270 km (−43 %) | 45,76 → 47,09 km² (+2,9 %) | 20.368 | 87 | 409 |
+| Concepción | 191 → 122 km (−36 %) | 18,24 → 18,79 km² (+3,0 %) | 9.666 | 12 | 35 |
+
+El agua dibujada crece un poco porque en las barrancas el corte pasa del
+nudo de agua a media arista. La tierra que cambia de cota lo hace como mucho
+1,66 m (Fuerte Olimpo y Pilar); el agua que se seca en el dibujo son los
+entrantes de un nudo, a menos de un metro sobre la lámina.
+
+### Lo que se pierde
+
+- La raya sigue siendo de triángulos, con tramos de hasta 52 m, pero ya no
+  copia la rejilla: dobla poco a poco, como dobla la orilla.
+- Los charcos de un nudo sueltos en el llano y las rayas de agua de medio
+  cuadro que dejaban las aristas de 1 | 0 en diagonal ya no se dibujan: eran
+  el mismo escalón. Siguen en la foto y, para el avión, siguen siendo agua.
+- Lo que se apoya con la cota del mapa justo en la orilla —un árbol, una casa
+  del borde— puede quedar hasta 1,7 m por encima o por debajo del suelo
+  dibujado. Solo en la franja, de uno o dos nudos.
+- Al cargar, el alisado cuesta unos doce milisegundos por mapa fino en el
+  portátil; en la tarjeta, nada: los mismos triángulos y el mismo sombreador.
+
+### Lo comprobado
+
+- Sin navegador: `orilla-alisada.test.ts` —una orilla inventada en diagonal,
+  de metros enteros, cuya raya pasa de un 15 % más larga que la recta a menos
+  de un 3 %; una orilla recta a lo largo de la rejilla, que no se mueve; y los
+  cinco campos de río, con la orilla un 15 % más corta como poco, el agua
+  dibujada a menos de un 8 % de la de antes, la tierra de más de un metro sin
+  tocar y la baja a menos de 1,75 m; y en el juego, la malla de Bahía Negra
+  apartada del suelo que se pisa solo en nudos a un metro de la lámina—, y las
+  25 pruebas que construyen el terreno o miran el agua: 702 pruebas.
+  Cayeron tres de `terrain.test.ts` que miraban la malla como si fuera el
+  mapa, y se cambiaron por lo que querían decir: «ningún nudo de mar sale del
+  agua sin pavimento» deja pasar lo que la orilla sube hasta un metro, que el
+  recinto de un aeródromo va como poco a dos; «el borde fundido» compara el
+  mapa de alturas y no la malla, porque un nudo fundido cambia el dibujo de
+  los de orilla de dos o tres nudos más adentro; y «el mar abierto» se cumple
+  al decidir con la cota dibujada lo que no se malla.
 
 ## Consecuencias
 
