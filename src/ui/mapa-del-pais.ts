@@ -1188,9 +1188,18 @@ function ponerElMargen(pais: HTMLElement): void {
        * última quedaba fuera de la vista o montada sobre otra. Entonces la
        * carta vuelve a ir entera, con las fichas en su fila de debajo.
        */
-      if (hueco.scrollHeight > hueco.clientHeight + 1) {
+      /*
+       * Pero solo si sin ceñir la región llena el ancho. En un teléfono
+       * tumbado la región, limitada por el alto, deja trescientos y hasta
+       * seiscientos píxeles de papel al lado: sin ceñir, ese papel se quedaba
+       * en blanco al cerrar la ficha (`verificar-carteles`, 780×360, 800×360 y
+       * 864×330). Ahí sigue ceñida, como antes, y la columna de fichas se
+       * recorre con el dedo.
+       */
+      const sinCenir = repartoDeLaCarta(ancho, alto, proporcionDe(pais), false);
+      if (hueco.scrollHeight > hueco.clientHeight + 1 && !sinCenir.margen) {
         hueco.removeAttribute("data-carta-cenida");
-        r = repartoDeLaCarta(ancho, alto, proporcionDe(pais), false);
+        r = sinCenir;
       }
     } else hueco.removeAttribute("data-carta-cenida");
   }
