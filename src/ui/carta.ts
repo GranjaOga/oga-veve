@@ -32,6 +32,27 @@
 import { hastaElUmbralDeToma } from "../world/umbral-desplazado";
 import type { Clase } from "../flight/tcas";
 import { colorDelRelieve, type ColorDelRelieve } from "../flight/terreno-delante";
+import type { ComoSeCruza } from "../flight/ruta";
+
+/**
+ * **El crucero como lo escribe la carta**, tras su «CRZ».
+ *
+ * - **Un nivel**, en pies redondeados a la centena, como siempre: «7500».
+ * - **Una altitud por debajo de la capa**, cuando ningún nivel guarda la nube
+ *   y se va sin nivel (ver `altitudBajoLaCapa` en `flight/nivel-con-la-capa.ts`):
+ *   como se escribe una altitud en la casilla del nivel de un plan de vuelo,
+ *   «A» y los cientos de pies, «A029» (OACI, Doc 4444, apéndice 2, casilla
+ *   15 b)). Así no se lee como un nivel de la tabla.
+ * - **«NO VFR»** si ese día no cabe ni eso: no se puede ir en visual.
+ *
+ * `null` sin crucero.
+ */
+export function cruceroEscrito(pies: number, como: ComoSeCruza): number | string | null {
+  if (como === "sin-visual") return "NO VFR";
+  if (!(pies > 0)) return null;
+  const cientos = Math.round(pies / 100);
+  return como === "altitud" ? `A${String(cientos).padStart(3, "0")}` : cientos * 100;
+}
 
 /** Una milla náutica, en metros. La unidad de distancia del aire. */
 export const MILLA = 1852;
@@ -381,13 +402,9 @@ export interface RutaDeLaCarta {
    * **El nivel del plan**, en pies: lo que dice el plan que hay que subir.
    * `null` si no hay. Ver `cruceroDelPlan`.
    *
-   * Y **«VFR»** cuando un vuelo visual no tiene nivel que guarde la nube del
-   * día: es lo que se escribe en la casilla del nivel de un plan de vuelo
-   * visual no controlado (OACI, Doc 4444, apéndice 2, casilla 15 b), «for
-   * uncontrolled VFR flights, the letters VFR»). No se inventa un nivel. Ver
-   * `flight/nivel-con-la-capa.ts`.
+   * O escrito, cuando no es un nivel: ver `cruceroEscrito`.
    */
-  readonly crucero?: number | "VFR" | null;
+  readonly crucero?: number | string | null;
   /** Lo que falta por la ruta hasta el umbral, m. */
   readonly restante: number;
   /**
@@ -601,8 +618,8 @@ export interface Dibujo {
     readonly descenso: { dx: number; dy: number } | null;
     /** Y el de subida, el T/C. */
     readonly subida: { dx: number; dy: number } | null;
-    /** El nivel del plan, pies, «VFR» si no tiene, o `null`. */
-    readonly crucero: number | "VFR" | null;
+    /** El nivel del plan, pies, o escrito si no es un nivel, o `null`. Ver `cruceroEscrito`. */
+    readonly crucero: number | string | null;
     /** El punto al que se va, con sus millas: lo de arriba a la derecha. */
     readonly siguiente: { nombre: string; millas: number } | null;
     readonly hora: string | null;

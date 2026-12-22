@@ -228,6 +228,8 @@ import {
   Seguimiento,
   minimaEnRuta,
   segundosPorElPerfil,
+  type ComoSeCruza,
+  type CruceroDelPlan,
   type Lectura as LecturaDeRuta,
   type Ruta,
 } from "./flight/ruta";
@@ -311,7 +313,7 @@ import {
   type SueloDelTrafico,
 } from "./world/suelo-del-trafico";
 import { SuelosDelTrafico, anchoDeLaPistaEnUso } from "./world/suelos-del-trafico";
-import { MILLA, rangoConMemoria, siQuedaCamino, type Mapa, type RangoElegido, type ZonaDeLaCarta } from "./ui/carta";
+import { cruceroEscrito, MILLA, rangoConMemoria, siQuedaCamino, type Mapa, type RangoElegido, type ZonaDeLaCarta } from "./ui/carta";
 import { AL_ALCANCE, hayRelieveQueVigilar, llevaLosTres, PiezasVistas } from "./flight/puntos-ciegos";
 import { pixelesPorRadian, ponerTamanoMinimo } from "./world/se-ve-de-lejos";
 import {
@@ -2275,7 +2277,7 @@ import {
 import { dondeCae } from "./world/entre-aerodromos";
 import { ZonasEnElCielo } from "./world/zonas-en-el-cielo";
 import { rotuloDe, sitioDe, ZONA_CERCA, zonaDelante, zonasCerca, ZONAS_A_LA_VISTA } from "./world/zonas-publicadas";
-import { cruceroDelTramo, dondeSeVuela, finalDeLaPista, rutaDelTramo, type DelJuego } from "./world/ruta-del-tramo";
+import { dondeSeVuela, finalDeLaPista, planDelCruceroDelTramo, rutaDelTramo, type DelJuego } from "./world/ruta-del-tramo";
 import { crearBarcos, luzDeLaEstela, type Barcos } from "./world/barcos";
 import {
   TraficoDeLasIslas,
@@ -37655,11 +37657,9 @@ export class Game {
     if (clave !== this.claveDeLaRuta) {
       this.claveDeLaRuta = clave;
       const ruta = this.trazarLaRuta(salida, llegada);
-      this.navegacion.poner(
-        ruta,
-        ruta ? this.cruceroDe(ruta, salida) : 0,
-        this.aircraft,
-      );
+      const crucero = ruta ? this.planDelCruceroDe(ruta, salida) : null;
+      this.comoSeCruza = crucero?.como ?? "nivel";
+      this.navegacion.poner(ruta, crucero?.metros ?? 0, this.aircraft);
       // La final del plan, con la senda de su pista. Ver `perfilDeLaBajada`.
       this.navegacion.ponerSendaDeLaFinal(this.sendaDe(llegada));
     }
@@ -37724,6 +37724,8 @@ export class Game {
   /** El plan de vuelo de ahora, y la clave con la que se hizo. */
   private readonly navegacion = new Seguimiento();
   private claveDeLaRuta = "";
+  /** Cómo se cruza en el plan puesto. Ver `planDelCruceroDe`. */
+  private comoSeCruza: ComoSeCruza = "nivel";
 
   /**
    * Lo que el plan necesita saber del avión. La velocidad, la de ahora
@@ -37801,7 +37803,15 @@ export class Game {
    * comandante. Ver `cruceroDelTramo`.
    */
   private cruceroDe(ruta: Ruta, salida: CampoEnElMundo): number {
-    return cruceroDelTramo(ruta, salida, {
+    return this.planDelCruceroDe(ruta, salida).metros;
+  }
+
+  /**
+   * El crucero y cómo se cruza: a un nivel, a una altitud por debajo de la
+   * capa o sin poder ir en visual. Ver `planDelCrucero` en `flight/ruta.ts`.
+   */
+  private planDelCruceroDe(ruta: Ruta, salida: CampoEnElMundo): CruceroDelPlan {
+    return planDelCruceroDelTramo(ruta, salida, {
       cotaDePista: (campo, x, z) => this.cotaDePistaEn(campo, x, z),
       cota: (x, z) => this.terrain.cotaConocida(x, z),
       techo: this.aircraft.alturaDeCrucero,
@@ -50928,13 +50938,7 @@ export class Game {
       activo: this.navegacion.indice,
       descenso: p.puntoDeDescenso,
       subida: p.puntoDeSubida,
-      crucero:
-        this.navegacion.cruceroPlaneado > 0
-          ? Math.round(this.navegacion.cruceroPlaneado / PIE_EN_METROS / 100) * 100
-          : // Un vuelo visual sin nivel que guarde la nube. Ver `RutaDeLaCarta.crucero`.
-            this.aircraft.reglasDeVuelo === "visual"
-            ? "VFR"
-            : null,
+      crucero: cruceroEscrito(this.navegacion.cruceroPlaneado / PIE_EN_METROS, this.comoSeCruza),
       restante: p.restante,
       hora: this.horaDeLlegada(p.alSiguiente),
       abreElRango: !this.flight.state.onGround && this.faseDeAhora !== "final",

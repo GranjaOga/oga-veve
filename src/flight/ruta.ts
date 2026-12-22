@@ -32,7 +32,7 @@
  */
 
 import { nivelesDelSentido, nivelPara, type TablaDeNiveles } from "./nivel-de-crucero";
-import { guardaLaNube } from "./nivel-con-la-capa";
+import { altitudBajoLaCapa, guardaLaNube } from "./nivel-con-la-capa";
 import type { CapaDeNubes } from "../world/capa-de-nubes";
 import {
   altitudDeLaSubida,
@@ -1638,6 +1638,35 @@ export function minimaEnCrucero(
 }
 
 /**
+ * **El suelo más bajo bajo el crucero**, m, o `null` si no se sabe nada del
+ * suelo: el punto de la ruta más cercano al suelo o al agua, por los mismos
+ * puntos que `minimaEnCrucero` y sin sus ocho millas de cada punta. El agua
+ * cuenta a su altura, y el mar, a cero. Es lo que dice hasta dónde se puede
+ * subir sin ir a un nivel de la tabla: ver `altitudBajoLaCapa`.
+ */
+export function sueloMasBajoEnCrucero(r: Ruta, cota: Terreno["cota"]): number | null {
+  let bajo: number | null = null;
+  const orilla = 8 * MILLA;
+  for (let i = 1; i < r.fijos.length; i++) {
+    const a = r.fijos[i - 1]!;
+    const b = r.fijos[i]!;
+    const l = entre(a, b);
+    if (l < 1) continue;
+    const pasos = Math.ceil(l / PASO_EN_RUTA);
+    for (let k = 0; k <= pasos; k++) {
+      const t = k / pasos;
+      const hecho = r.acumulado[i - 1]! + t * l;
+      if (hecho < orilla || r.total - hecho < orilla) continue;
+      const c = cota(a.x + (b.x - a.x) * t, a.z + (b.z - a.z) * t);
+      if (c === null) continue;
+      const suelo = Math.max(0, c);
+      if (bajo === null || suelo < bajo) bajo = suelo;
+    }
+  }
+  return bajo;
+}
+
+/**
  * **El crucero del plan**, m: el nivel al que se va. Uno solo, y lo usan los
  * dos que lo cuentan: el plan, que pone con él el punto de descenso, y la
  * comandante, que lo anuncia en la bienvenida. Eran dos cuentas distintas —
@@ -1664,15 +1693,40 @@ export function minimaEnCrucero(
  * **Y nunca dentro de la nube.** Un vuelo visual guarda trescientos metros
  * con la capa del día, por debajo de la base o por encima del techo, y por
  * encima solo si la capa deja ver el suelo: ver `flight/nivel-con-la-capa.ts`.
- * Si ningún nivel de su sentido queda fuera de la nube, **el plan no tiene
- * nivel y devuelve cero**, que es lo que ya devolvía una ruta sin puntos: no
- * se inventa uno, que es lo que haría quien despacha un vuelo visual ese día —
- * «hoy no hay nivel para ir mirando»—. Los vuelos por instrumentos no miran la
- * capa: la atraviesan.
+ * Si ningún nivel de su sentido queda fuera de la nube, **se va por debajo,
+ * sin nivel**: por debajo de novecientos metros sobre el suelo un vuelo
+ * visual no tiene que ir a un nivel de la tabla, y es como se vuela entre
+ * islas bajo el mar de nubes. Ver `altitudBajoLaCapa`. Y si tampoco cabe
+ * ahí, **ese día no se va en visual**, y el plan devuelve cero, que es lo que
+ * ya devolvía una ruta sin puntos: no se inventa una altitud. `planDelCrucero`
+ * dice cuál de las tres. Los vuelos por instrumentos no miran la capa: la
+ * atraviesan.
  */
 export function cruceroDelPlan(
   r: Ruta,
-  avion: {
+  avion: AvionDelCrucero,
+  minima: number | null,
+): number {
+  return planDelCrucero(r, avion, minima).metros;
+}
+
+/**
+ * **Cómo se cruza**: a un nivel de la tabla; a una altitud por debajo de la
+ * capa, sin nivel, porque ningún nivel guarda la nube (ver
+ * `altitudBajoLaCapa`); o **no se puede ir en visual**, porque tampoco cabe
+ * esa altitud. Lo necesitan la carta y el hangar para escribirlo como es.
+ */
+export type ComoSeCruza = "nivel" | "altitud" | "sin-visual";
+
+/** El crucero del plan y cómo se cruza. Ver `cruceroDelPlan`. */
+export interface CruceroDelPlan {
+  /** m; cero si no hay. */
+  readonly metros: number;
+  readonly como: ComoSeCruza;
+}
+
+/** Lo que `cruceroDelPlan` necesita saber del avión y de dónde vuela. */
+export interface AvionDelCrucero {
     readonly techo: number;
     readonly cotaDeSalida: number;
     readonly declinacion: number;
@@ -1692,12 +1746,23 @@ export function cruceroDelPlan(
      * cuentas que no saben qué avión vuela.
      */
     readonly ficha?: AircraftConfig;
-  },
+    /**
+     * **El suelo más bajo bajo el crucero**, m, o nada si no se sabe: hasta
+     * dónde se puede subir sin nivel. Ver `sueloMasBajoEnCrucero`.
+     */
+    readonly sueloMasBajo?: number | null;
+}
+
+/** El crucero del plan, m, y cómo se cruza. Ver `cruceroDelPlan`. */
+export function planDelCrucero(
+  r: Ruta,
+  avion: AvionDelCrucero,
   minima: number | null,
-): number {
+): CruceroDelPlan {
+  const nivelado = (metros: number): CruceroDelPlan => ({ metros, como: "nivel" });
   const a = r.fijos[0];
   const b = r.fijos[r.fijos.length - 1];
-  if (!a || !b) return 0;
+  if (!a || !b) return nivelado(0);
   const visual = avion.visual === true;
   const verdadero = (Math.atan2(b.x - a.x, -(b.z - a.z)) * 180) / Math.PI;
   const magnetico = verdadero + avion.declinacion;
@@ -1730,13 +1795,13 @@ export function cruceroDelPlan(
       r.cotaDelUmbral,
       (nivel) => distanciaDelPerfil(perfil, nivel),
     );
-    if (ahorra !== null) return ahorra;
+    if (ahorra !== null) return nivelado(ahorra);
   }
   const pedido = Math.max(cruceroPorLaDistancia(r, avion.techo, avion.cotaDeSalida), minimo);
   let nivel = nivelPara(magnetico, pedido / PIE, visual, tabla);
   while (nivel * PIE < minimo - 1 && nivel * PIE < avion.techo) nivel += 2000;
   while (nivel * PIE > tope + 1 && nivel > suelo) nivel -= 2000;
-  if (fueraDeLaNube(nivel)) return nivel * PIE;
+  if (fueraDeLaNube(nivel)) return nivelado(nivel * PIE);
   /*
    * **El de la regla cae en la nube**: el más cercano de su sentido que la
    * guarde, con lo mismo que se le pide al de la regla —la mínima, el techo
@@ -1747,7 +1812,14 @@ export function cruceroDelPlan(
   );
   let cerca: number | null = null;
   for (const n of libres) if (cerca === null || Math.abs(n - nivel) < Math.abs(cerca - nivel)) cerca = n;
-  return cerca === null ? 0 : cerca * PIE;
+  if (cerca !== null) return nivelado(cerca * PIE);
+  /*
+   * **Ningún nivel guarda la nube: por debajo, sin nivel**, a la altitud que
+   * dejen la capa, el suelo y el relieve. Y si ni eso, ese día no se va en
+   * visual. Ver `altitudBajoLaCapa`.
+   */
+  const debajo = altitudBajoLaCapa(avion.capa, minima, avion.sueloMasBajo, avion.techo);
+  return debajo === null ? { metros: 0, como: "sin-visual" } : { metros: debajo, como: "altitud" };
 }
 
 /** Lo que el seguimiento necesita saber del avión cada vez. */

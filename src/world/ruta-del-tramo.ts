@@ -17,9 +17,11 @@
 import type { AircraftConfig } from "../flight/aircraft";
 import {
   PIE,
-  cruceroDelPlan,
   minimaEnCrucero,
+  planDelCrucero,
+  sueloMasBajoEnCrucero,
   trazar,
+  type CruceroDelPlan,
   type Fijo,
   type Ruta,
   type Terreno,
@@ -249,9 +251,22 @@ export function cruceroDelTramo(
   salida: CampoEnElMundo,
   juego: Pick<DelJuego, "cotaDePista" | "cota" | "techo" | "visual" | "ficha" | "capa">,
 ): number {
+  return planDelCruceroDelTramo(ruta, salida, juego).metros;
+}
+
+/**
+ * **El crucero de este plan y cómo se cruza**: a un nivel, a una altitud por
+ * debajo de la capa o, si no cabe, sin poder ir en visual. Ver `planDelCrucero`
+ * en `flight/ruta.ts`.
+ */
+export function planDelCruceroDelTramo(
+  ruta: Ruta,
+  salida: CampoEnElMundo,
+  juego: Pick<DelJuego, "cotaDePista" | "cota" | "techo" | "visual" | "ficha" | "capa">,
+): CruceroDelPlan {
   const a = ruta.fijos[0];
-  if (!a) return 0;
-  return cruceroDelPlan(
+  if (!a) return { metros: 0, como: "nivel" };
+  return planDelCrucero(
     ruta,
     {
       techo: juego.techo,
@@ -260,6 +275,7 @@ export function cruceroDelTramo(
       visual: juego.visual === true,
       ...(juego.ficha ? { ficha: juego.ficha } : {}),
       capa: juego.capa ?? null,
+      sueloMasBajo: juego.cota ? sueloMasBajoEnCrucero(ruta, juego.cota) : null,
     },
     juego.cota ? minimaEnCrucero(ruta, juego.cota, juego.visual === true) : null,
   );

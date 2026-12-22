@@ -81,3 +81,46 @@ export function guardaLaNube(nivel: number, capa: CapaDeNubes | null | undefined
   const donde = frenteALaCapa(nivel, capa);
   return donde === "libre" || donde === "encima";
 }
+
+// ── Por debajo de la capa, sin nivel ────────────────────────────────────
+
+/**
+ * **Hasta dónde sobre el suelo se va sin nivel de la tabla**, m. Un vuelo
+ * visual nivelado solo tiene que ir a un nivel de crucero por su rumbo
+ * «cuando se opere por encima de 900 m (3.000 ft) sobre el terreno o el agua»
+ * (OACI, Anexo 2, 4.7; SERA.5005 g)). Por debajo, a la altitud que se pueda:
+ * es como se vuela entre islas bajo el mar de nubes.
+ */
+export const SIN_NIVEL_HASTA = 900;
+
+const PIE = 0.3048;
+
+/**
+ * **La altitud por debajo de la capa** cuando ningún nivel de la tabla guarda
+ * la nube, m, o `null` si no cabe ninguna.
+ *
+ * La ventana: por arriba, la base menos sus trescientos metros, el suelo más
+ * bajo del camino más `SIN_NIVEL_HASTA` —por encima de eso ya habría que ir a
+ * un nivel— y el techo del avión; por abajo, `minima`, la altitud mínima del
+ * vuelo visual sobre el terreno más alto del camino, la misma que el plan usa
+ * para sus niveles: trescientos metros sobre lo más alto a seiscientos, la de
+ * lo poblado de SERA.5005 f) y del Anexo 2, 4.6, puesta en todas partes. Se va
+ * a lo más alto de la ventana, redondeado a cien pies hacia abajo, que es como
+ * se escribe una altitud.
+ *
+ * Sin saber nada del suelo no hay ventana: sin el suelo más bajo no se sabe
+ * hasta dónde se puede subir sin nivel.
+ */
+export function altitudBajoLaCapa(
+  capa: CapaDeNubes | null | undefined,
+  minima: number | null,
+  sueloMasBajo: number | null | undefined,
+  techo: number,
+): number | null {
+  if (!capa || sueloMasBajo === null || sueloMasBajo === undefined) return null;
+  const arriba = Math.min(capa.base - A_LA_NUBE, sueloMasBajo + SIN_NIVEL_HASTA, techo);
+  const pies = Math.floor(arriba / PIE / 100 + 1e-6) * 100;
+  const metros = pies * PIE;
+  if (pies <= 0 || (minima !== null && metros < minima - 0.01)) return null;
+  return metros;
+}

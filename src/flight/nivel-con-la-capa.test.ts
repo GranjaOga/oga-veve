@@ -9,8 +9,8 @@
 
 import { describe, expect, it } from "vitest";
 import { AIRCRAFT } from "./aircraft";
-import { frenteALaCapa, guardaLaNube } from "./nivel-con-la-capa";
-import { cruceroDelPlan, rutaDe, type Fijo } from "./ruta";
+import { altitudBajoLaCapa, frenteALaCapa, guardaLaNube } from "./nivel-con-la-capa";
+import { cruceroDelPlan, planDelCrucero, rutaDe, type Fijo } from "./ruta";
 import type { CapaDeNubes } from "../world/capa-de-nubes";
 
 const PIE = 0.3048;
@@ -112,5 +112,85 @@ describe("el crucero del plan de un vuelo visual con la capa", () => {
   it("los vuelos por instrumentos no miran la capa", () => {
     expect(nivel(bimotor, CHACO)).toBe(nivel(bimotor, null));
     expect(nivel(bimotor, { base: 14, techo: 464, tapadura: 0.9 })).toBe(nivel(bimotor, null));
+  });
+});
+
+/*
+ * **Por debajo de la capa, sin nivel.** Por debajo de 900 m sobre el suelo o
+ * el agua un vuelo visual no tiene que ir a un nivel de la tabla (OACI, Anexo
+ * 2, 4.7; SERA.5005 g)); y nunca por debajo de la altura mínima del vuelo
+ * visual sobre lo más alto del camino (Anexo 2, 4.6; SERA.5005 f)), que llega
+ * aquí como `minima`.
+ */
+describe("la altitud por debajo de la capa, cuando ningún nivel la guarda", () => {
+  const MAR_DE_NUBES: CapaDeNubes = { base: 1533, techo: 1983, tapadura: 0.45 };
+  const pies = (m: number | null) => (m === null ? null : Math.round(m / PIE));
+
+  it("sobre el agua, lo más alto son novecientos metros sobre el mar, redondeado a cien pies hacia abajo", () => {
+    // 900 m son 2.953 ft: 2.900. La base menos 300 queda más arriba, en 1.233 m.
+    expect(pies(altitudBajoLaCapa(MAR_DE_NUBES, 700, 0, 2500))).toBe(2900);
+  });
+
+  it("sobre tierra, el suelo más bajo sube la ventana, y entonces manda la base menos trescientos", () => {
+    // Suelo más bajo a 400 m: 1.300 por la regla de los 900; la base menos 300 son 1.233 m, 4.045 ft: 4.000.
+    expect(pies(altitudBajoLaCapa(MAR_DE_NUBES, 700, 400, 2500))).toBe(4000);
+  });
+
+  it("y el techo del avión también", () => {
+    expect(pies(altitudBajoLaCapa(MAR_DE_NUBES, 300, 400, 600))).toBe(1900);
+  });
+
+  it("si la mínima del relieve queda por encima, no hay ventana", () => {
+    expect(altitudBajoLaCapa(MAR_DE_NUBES, 950, 0, 2500)).toBeNull();
+    // Justo en el borde: 2.900 ft son 883,9 m; con la mínima en 884 ya no cabe.
+    expect(altitudBajoLaCapa(MAR_DE_NUBES, 884, 0, 2500)).toBeNull();
+    expect(pies(altitudBajoLaCapa(MAR_DE_NUBES, 883, 0, 2500))).toBe(2900);
+  });
+
+  it("sin capa, o sin saber dónde está el suelo, no hay ventana", () => {
+    expect(altitudBajoLaCapa(null, 300, 0, 2500)).toBeNull();
+    expect(altitudBajoLaCapa(MAR_DE_NUBES, 300, null, 2500)).toBeNull();
+  });
+
+  /*
+   * Y en el plan: una capa rota a 700 m deja fuera el 1.500 —a menos de 300 m
+   * de la base— y todos los de encima, porque tapa más de cuatro octavos.
+   */
+  const ROTA_Y_BAJA: CapaDeNubes = { base: 700, techo: 1150, tapadura: 0.75 };
+  const conSuelo = (minima: number | null, sueloMasBajo: number | null) =>
+    planDelCrucero(
+      AL_ESTE,
+      {
+        techo: biplano.alturaDeCrucero,
+        cotaDeSalida: 0,
+        declinacion: 0,
+        visual: true,
+        capa: ROTA_Y_BAJA,
+        ficha: biplano,
+        sueloMasBajo,
+      },
+      minima,
+    );
+
+  it("el plan va a la altitud de la ventana y dice que es una altitud, no un nivel", () => {
+    const p = conSuelo(300, 0);
+    expect(p.como).toBe("altitud");
+    // La base menos 300 son 400 m, 1.312 ft: 1.300.
+    expect(Math.round(p.metros / PIE)).toBe(1300);
+  });
+
+  it("y sin ventana, ese día no se va en visual: sin crucero", () => {
+    expect(conSuelo(450, 0)).toEqual({ metros: 0, como: "sin-visual" });
+    expect(conSuelo(300, null)).toEqual({ metros: 0, como: "sin-visual" });
+  });
+
+  it("con un nivel que guarda la nube, el plan dice que es un nivel", () => {
+    expect(
+      planDelCrucero(
+        AL_ESTE,
+        { techo: biplano.alturaDeCrucero, cotaDeSalida: 0, declinacion: 0, visual: true, capa: CHACO, ficha: biplano, sueloMasBajo: 0 },
+        null,
+      ),
+    ).toEqual({ metros: 3500 * PIE, como: "nivel" });
   });
 });

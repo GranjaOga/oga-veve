@@ -28,7 +28,7 @@ import { capaDelDia } from "./capa-de-nubes";
 import { dondeCae } from "./entre-aerodromos";
 import { vientoDeCasa } from "./meteo";
 import { relieveDe } from "./relieve-en-disco";
-import { cruceroDelTramo, rutaDelTramo, type DelJuego } from "./ruta-del-tramo";
+import { cruceroDelTramo, planDelCruceroDelTramo, rutaDelTramo, type DelJuego } from "./ruta-del-tramo";
 import { conViento, destinosDe, scenarioById, SCENARIOS, type Scenario } from "./scenarios";
 import { vecinosQueSeMontan } from "./vecinos-del-vuelo";
 import type { Ruta } from "../flight/ruta";
@@ -101,6 +101,17 @@ function crucero(t: Tramo, a: AircraftConfig, conCapa: boolean): number {
     ficha: a,
     capa: conCapa ? t.capa : null,
   });
+}
+
+/** Y cómo se cruza: a un nivel, a una altitud bajo la capa o sin poder ir en visual. */
+function comoCruza(t: Tramo, a: AircraftConfig) {
+  return planDelCruceroDelTramo(t.ruta, t.salida, {
+    ...t.juego,
+    techo: a.alturaDeCrucero,
+    visual: true,
+    ficha: a,
+    capa: t.capa,
+  }).como;
 }
 
 const proceso = (
@@ -223,6 +234,7 @@ describe("el plan de un vuelo visual guarda la nube del día", () => {
               frenteALaCapa(antes, t.capa).padEnd(16),
               String(Math.round(despues / PIE)).padStart(6),
               (antes === despues ? "igual" : "CAMBIA").padEnd(7),
+              comoCruza(t, a).padEnd(10),
               `${(t.ruta.total / 1000).toFixed(1)} km`,
               `${kilos(antes)} kg → ${kilos(despues)} kg de ${porLaDistancia.toFixed(1)} del plan`,
             ].join(" "),
