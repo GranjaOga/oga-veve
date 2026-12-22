@@ -32,8 +32,9 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { aLaRecta, anillos, camino } from "./anillos-de-osm.mjs";
+import { anillos, camino } from "./anillos-de-osm.mjs";
 import { entradasDeOsm, puestosDeOsm, puestosSinCopias } from "./puestos-de-osm.mjs";
+import { esperaDeducida, segunLaTabla } from "./esperas-deducidas.mjs";
 
 const OVERPASS =
   process.env.OVERPASS ?? "https://overpass-api.de/api/interpreter";
@@ -1132,7 +1133,11 @@ async function construir(icao, pistas, aeropuertos) {
   // Si OSM no trae ninguno, se deducen. Va aquí y no arriba porque hacen falta
   // las calles de rodaje ya proyectadas, y esas se construyen en el objeto.
   if (!salida.holdingPositions.length) {
-    salida.holdingPositions = esperaDeducida(salida.taxiways, salida.runways);
+    salida.holdingPositions = esperaDeducida(
+      salida.taxiways,
+      salida.runways,
+      segunLaTabla(icao),
+    );
   }
   return salida;
 }
@@ -1147,9 +1152,10 @@ async function construir(icao, pistas, aeropuertos) {
  * Tenerife Norte tiene trece mapeados en OSM. Silvio Pettirossi, ninguno — y
  * eso no significa que no existan, significa que nadie los ha dibujado. Así
  * que cuando faltan se deducen de la geometría, que para esto basta: donde una
- * calle de rodaje llega a la pista, hay un punto de espera a unos noventa
- * metros del eje. Noventa es la distancia real para una pista de categoría
- * grande con aproximaciones de precisión, que es el caso de las dos nuestras.
+ * calle de rodaje llega a la pista, hay un punto de espera a la distancia del
+ * eje que pide la tabla 3-2 del Anexo 14 para esa pista —de treinta metros en
+ * una pista visual de menos de 800 m a noventa en una de precisión de más de
+ * 1.200—. Ver `esperas-deducidas.mjs`.
  *
  * Se marcan como `derivado` y no se mezclan con los de verdad: un dato
  * calculado que se hace pasar por medido es peor que no tenerlo.
@@ -1165,112 +1171,6 @@ function puntosDeEspera(nodos, proj) {
     }));
   if (deOsm.length) return deOsm;
   return [];
-}
-
-/**
- * Deduce los puntos de espera de dónde cada calle de rodaje toca la pista.
- *
- * Va aparte porque necesita las calles ya proyectadas, y esas se construyen
- * después de las pistas.
- */
-function esperaDeducida(taxiways, runways) {
-  const DEL_EJE = 90;
-  const salida = [];
-
-  for (const pista of runways) {
-    const eje = pista.centerline;
-    if (eje.length < 2) continue;
-    const media = (pista.widthM ?? 45) / 2;
-
-    for (const calle of taxiways) {
-      const camino = calle.path;
-      if (camino.length < 2) continue;
-      // ¿Llega esta calle hasta el asfalto de la pista?
-      const toca = camino.some((p) => aLaLinea(p, eje) < media + 6);
-      if (!toca) continue;
-
-      // Se recorre desde cada extremo hacia dentro y se coge el primer punto
-      // que cruza los noventa metros. Desde los dos, porque una calle puede
-      // tocar la pista por cualquiera de sus dos puntas —o por las dos, si la
-      // atraviesa—.
-      /*
-       * **Y si la calle no llega tan lejos, la espera va donde acaba.**
-       *
-       * Noventa metros es la distancia de una pista grande con aproximación de
-       * precisión, y en un campo pequeño simplemente no existe: las dos
-       * salidas de Encarnación miden treinta y ocho metros de punta a punta, o
-       * sea que **ninguna cruza los noventa** y de ahí no salía ni un punto de
-       * espera. Sin punto de espera no hay ruta de rodaje, y sin ruta el juego
-       * arranca el vuelo con el avión ya alineado en la pista: un aeropuerto
-       * de verdad convertido en un despegue de arcade.
-       *
-       * Así que cuando la calle se queda corta, la espera se pone en su punto
-       * más lejano del eje, siempre que esté fuera de la franja de pista. Es
-       * lo mismo que se hace en un campo pequeño de verdad: la doble raya está
-       * donde acaba la calle, no a una distancia de manual.
-       */
-      const DEL_ASFALTO = 12;
-      const masLejos = camino.reduce((a, b) =>
-        aLaLinea(b, eje) > aLaLinea(a, eje) ? b : a,
-      );
-      const alcance = aLaLinea(masLejos, eje);
-      if (alcance < DEL_EJE) {
-        // No hay cruce que interpolar: el punto más lejano **es** el final de
-        // la calle, y ahí va la doble raya. Si ni siquiera eso sale de la
-        // franja de pista, esta calle no sirve de espera.
-        if (alcance < media + DEL_ASFALTO) continue;
-        const xy = [redondear(masLejos[0]), redondear(masLejos[1])];
-        if (
-          !salida.some((p) => Math.hypot(p.xy[0] - xy[0], p.xy[1] - xy[1]) < 40)
-        ) {
-          salida.push({
-            xy,
-            ref: calle.ref ?? null,
-            runway: pista.ref || null,
-            source: "derivado",
-          });
-        }
-        continue;
-      }
-
-      for (const orden of [camino, [...camino].reverse()]) {
-        for (let i = 0; i < orden.length - 1; i++) {
-          const d1 = aLaLinea(orden[i], eje);
-          const d2 = aLaLinea(orden[i + 1], eje);
-          if (d1 <= DEL_EJE || d2 > DEL_EJE) continue;
-          // Interpolación lineal entre los dos vértices que cruzan el umbral.
-          const t = (d1 - DEL_EJE) / (d1 - d2);
-          const xy = [
-            redondear(orden[i][0] + (orden[i + 1][0] - orden[i][0]) * t),
-            redondear(orden[i][1] + (orden[i + 1][1] - orden[i][1]) * t),
-          ];
-          if (
-            salida.some(
-              (p) => Math.hypot(p.xy[0] - xy[0], p.xy[1] - xy[1]) < 40,
-            )
-          )
-            break;
-          salida.push({
-            xy,
-            ref: calle.ref ?? null,
-            runway: pista.ref || null,
-            source: "derivado",
-          });
-          break;
-        }
-      }
-    }
-  }
-  return salida;
-}
-
-/** Distancia de un punto a una polilínea, en el plano del fichero. */
-function aLaLinea(p, linea) {
-  let mejor = Infinity;
-  for (let i = 0; i < linea.length - 1; i++) {
-    mejor = Math.min(mejor, aLaRecta(p, linea[i], linea[i + 1]));
-  }
-  return mejor;
 }
 
 /**
