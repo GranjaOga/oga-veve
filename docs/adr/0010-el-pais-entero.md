@@ -612,7 +612,17 @@ z14, 12 MB), sin un fallo.
   cuatro láminas en orden; el AFIS de Vallemí y nadie en Fuerte Olimpo; sin
   bomberos; los aviones; las rutas y que caben, con el ancho justo; las
   teselas; «próximamente» vacío; y el fuerte y la cementera en lo que se
-  señala—, y las de todos los campos con ellos dentro.
+  señala—, y las de todos los campos con ellos dentro. Hasta que se graben
+  sus frases, `destino-dicho.test.ts` y `guion-grabado.test.ts` piden la
+  toma de cada una, como pasó con Bahía Negra.
+- Y una de «El Chaco a estima» (ADR 0037, H325) que decía que Mariscal
+  Estigarribia es el campo del juego más cercano a Bahía Negra: ya no lo es,
+  Fuerte Olimpo está a 95 km. El alternativo de la misión no cambia, porque
+  se elige entre los campos que se montan en ese vuelo, y Fuerte Olimpo no
+  es destino de Estigarribia; la prueba dice ahora eso. Planear Fuerte
+  Olimpo de alternativo, que es lo que haría quien vuela de verdad, cambia
+  el combustible del plan y los aviones que se ofrecen a la misión: es de la
+  misión, no de este campo, y no se toca aquí.
 - La rejilla del pavimento, horneada y comprobada byte a byte en el
   navegador, la de los dos y las de Concepción y Bahía Negra, que cambian de
   destinos.
