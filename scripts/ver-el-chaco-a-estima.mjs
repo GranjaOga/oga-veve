@@ -297,10 +297,16 @@ try {
       `${v?.donde}, ${(v?.lateral / 1000).toFixed(1)} km, la cuenta ${(-plan.sinCorregir / 1000).toFixed(1)} km`,
     );
   else
+    /*
+     * **Delante o debajo**: el pueblo está en la orilla, a trescientos metros
+     * del agua, así que a tres kilómetros del río la pista queda a dos o tres.
+     * Con lo que se va el giróscopo y el medio grado del redondeo, la primera
+     * tirada lo vio a 1,83 km, dentro de la milla de «debajo» (H325).
+     */
     comprobar(
-      "con el rumbo del plan, el Paraguay, con Bahía Negra delante y cerca de la recta",
-      v && v.cual === 0 && v.donde === "delante" && Math.abs(v.lateral) < 0.5 * GRADO * plan.lejos + 1000,
-      `${v?.donde}, ${(v?.lateral / 1000).toFixed(2)} km de lado`,
+      "con el rumbo del plan, el Paraguay, con Bahía Negra delante o debajo y cerca de la recta",
+      v && v.cual === 0 && (v.donde === "delante" || v.donde === "debajo") && Math.abs(v.lateral) < 0.5 * GRADO * plan.lejos + 1000,
+      `${v?.donde} a ${((v?.distancia ?? 0) / 1000).toFixed(2)} km, ${(v?.lateral / 1000).toFixed(2)} km de lado`,
     );
   const dicho = (r.mision?.dicho ?? []).map((d) => `${d.cuando}s ${d.quien}:${d.que}`);
   const loDeEseRio = new RegExp(`mission\\.chaco\\.(tripulacion\\.)?${RIO_ESPERADO}$`);
