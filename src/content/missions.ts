@@ -808,7 +808,7 @@ export const SANGRE_A_CONCEPCION: Mission = {
  * vías de OpenStreetMap de `data/cities/bahia-negra.city.json`). **El río
  * Paraguay es lo primero de verdad**: corre de norte a sur por delante del
  * pueblo, a trescientos cuarenta metros de la pista, y volando el plan se ve a
- * tres kilómetros de ella, con Bahía Negra delante.
+ * dos o tres kilómetros de ella, con Bahía Negra delante o ya debajo.
  *
  * **Sin GPS a la vista mientras dura**: el plano no pinta el avión, la tarjeta
  * de casa va sin aguja ni distancia y no hay señal del objetivo, como en el
@@ -828,9 +828,10 @@ export const SANGRE_A_CONCEPCION: Mission = {
  * al nordeste, casi paralelo a la recta, y un avión apartado quince kilómetros
  * al noroeste vuela a su lado sin acercarse a menos de once. Lo que cruza es
  * **el río Negro**, que baja del norte y le entra al Paraguay por el oeste
- * siete kilómetros y medio río arriba de la pista, y que en sus últimos kilómetros es
- * la frontera con Bolivia: con la avioneta, a 19,4 km al norte del pueblo, y
- * del otro lado ya es Bolivia. La misión lo cuenta como lo que es (`otras`).
+ * siete kilómetros y medio río arriba de la pista, y que en sus últimos
+ * kilómetros es la frontera con Bolivia: con la avioneta, a unos veinte
+ * kilómetros al norte del pueblo, y del otro lado ya es Bolivia. La misión lo
+ * cuenta como lo que es (`otras`).
  * Las dos líneas son largas: al sur el Paraguay se cruza aunque el viento
  * aparte el triple, y al norte el río Negro, con un cuarto más; más allá sigue,
  * pero fuera de la foto del juego, y lo que no se tiene no se pinta. Lo

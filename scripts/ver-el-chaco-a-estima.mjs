@@ -208,6 +208,8 @@ try {
   const muestras = [];
   const gases = [];
   let fotoMitad = false;
+  let fotoCasi = false;
+  let fotoPasado = false;
   const fin = Date.now() + 30 * 60000;
   while (Date.now() < fin && r.e.fase === "volando") {
     await pausa(500);
@@ -240,6 +242,21 @@ try {
         `GS «${r.gs?.texto}», ${r.gs?.visible ? "a la vista" : "escondida"}`,
       );
       await foto("02-mitad");
+    }
+    /*
+     * **Y el río antes de que el juego lo dé por visto** (H325): a dos o tres
+     * kilómetros de la orilla el río queda a cincuenta grados por debajo del
+     * horizonte, detrás del cuadro, y la foto del momento no lo enseña. Dos
+     * minutos antes del cero se mira lo que hay delante, y dos minutos después,
+     * que es cuando el que se fue al norte se acerca al río Negro.
+     */
+    if (!fotoCasi && r.e.queda <= 120) {
+      fotoCasi = true;
+      await foto("02b-dos-minutos-antes-del-cero");
+    }
+    if (!fotoPasado && r.e.transcurrido >= plan.tiempo + 120) {
+      fotoPasado = true;
+      await foto("02c-dos-minutos-pasado-el-cero");
     }
   }
   await page.evaluate(() => globalThis.__oga.acelerar(1));
