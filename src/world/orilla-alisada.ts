@@ -33,10 +33,10 @@
  *   por delante y por detrás—, que se queda somera, a un cuarto de su hondura:
  *   el brazo del río Negro en Bahía Negra no se corta.
  * - El agua que el campo da por agua, a la del campo por una escala: la de la
- *   tierra que tiene al lado. Junto a una barranca de cinco metros que no se
- *   toca, el nudo de agua se hunde lo que haga falta para que el corte de la
- *   arista caiga donde lo pone el campo, y no pegado a él. Va debajo de la
- *   lámina: no se ve.
+ *   tierra que tiene al lado. Junto a una barranca de tres metros que no se
+ *   toca, el nudo de agua se hunde —hasta cuatro metros— para que el corte de
+ *   la arista caiga donde lo pone el campo, y no pegado a él. Va debajo de la
+ *   lámina.
  * - La tierra alta no se toca nunca, ni nada fuera de la franja. Las pistas,
  *   que van como poco a dos metros sobre el agua (`orilla` en `scenarios.ts`),
  *   quedan siempre fuera.
@@ -58,8 +58,15 @@ export const TOPE_DE_LA_ORILLA = 1;
 /** Las pasadas del filtro, y con ellas lo ancha que es la franja, en nudos. */
 const PASADAS = 2;
 
-/** Lo más que se hunde un nudo de agua junto a tierra alta, en veces el campo. */
-const ESCALA_MAXIMA = 20;
+/**
+ * Lo más que se hunde un nudo de agua junto a tierra alta, en veces el campo:
+ * cuatro metros bajo la lámina. Más hondo, el cuadro de la orilla cae en
+ * picado y a través del agua cercana, que deja ver el fondo, sale la falda de
+ * dientes que se vio en la isla inventada (ver `docs/pipeline-terreno.md`).
+ * Junto a un acantilado el corte se queda donde estaba, pegado al agua, que
+ * en una pared es donde va.
+ */
+const ESCALA_MAXIMA = 4;
 
 /**
  * Las cotas con las que se dibuja la malla de un mapa de alturas cuadrado de
