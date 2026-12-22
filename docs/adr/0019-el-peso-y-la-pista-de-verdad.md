@@ -3437,8 +3437,8 @@ y de 6.500 a 2.500 en dos cada una, y de 8.500 a 6.500, de 5.500 a 3.500 y de
 
 **Sin nivel**, el biplano de Guaraní a Pedro Juan Caballero y de Los Rodeos a
 La Palma: por debajo de la capa no queda nivel de su sentido que libre la
-mínima del relieve, y por encima se pasa de su techo. Su cabina, de relojes,
-no lo escribe en ningún sitio: ver «Lo que no hace».
+mínima del relieve, y por encima se pasa de su techo. Lo que hacen ahora, en
+«Y por debajo de la capa, sin nivel».
 
 **El combustible sigue cuadrando.** La carga no cambia, porque se planea por
 la distancia a la crucero de la ficha (`combustibleDelPlan`). Lo que se quema
@@ -3517,6 +3517,66 @@ Todas las rutas que cambian:
 | La Gomera → Tenerife Sur | JAZ 25 | 1.518–1.968 | 5.500 → **3.500** | 22,2 → 22,5 | 50,4 |
 | La Gomera → Los Rodeos | JAZ 25 | 1.518–1.968 | 6.500 → **2.500** | 54,7 → 60,3 | 82,0 |
 
+### Y por debajo de la capa, sin nivel (ampliación del mismo día)
+
+Dejar dos rutas «sin nivel» no era lo real. **Por debajo de 900 m (3.000 ft)
+sobre el suelo o el agua, un vuelo visual no tiene que ir a un nivel de la
+tabla**: la regla de los niveles es para los vuelos visuales nivelados «por
+encima de 900 m (3.000 ft) sobre el terreno o el agua» (OACI, Anexo 2, 4.7;
+SERA.5005 g), que es la de los visuales: SERA.5015 es la de los de
+instrumentos). El reglamento argentino lo dice con todas las letras: los VFR
+«a 3000 pies de altura o más de la superficie terrestre deberán
+obligatoriamente mantener niveles de crucero», y «los vuelos VFR realizados a
+menos de 3000 pies no requieren el mantenimiento obligatorio de niveles de
+crucero determinados, aunque tal medida es recomendable» (RAAC parte 91,
+91.159 a) y su nota). Es como se vuela entre islas bajo el mar de nubes.
+
+Así que, cuando ningún nivel guarda la nube, el plan busca **una altitud por
+debajo** (`altitudBajoLaCapa` en `flight/nivel-con-la-capa.ts`):
+
+- **Por arriba**, lo más bajo de tres: la base menos sus trescientos metros;
+  el suelo más bajo del camino más 900 m (`SIN_NIVEL_HASTA`), porque por
+  encima de eso en algún punto ya habría que ir a un nivel; y el techo del
+  avión. El suelo más bajo lo da `sueloMasBajoEnCrucero`, por los mismos
+  puntos que la mínima en crucero y sin sus ocho millas de cada punta; el mar
+  cuenta a cero.
+- **Por abajo**, la altura mínima del vuelo visual sobre lo más alto del
+  camino, la misma mínima que el plan ya usa para sus niveles
+  (`minimaEnCrucero` con la regla visual): trescientos metros sobre lo más alto
+  a seiscientos, que es la de lo poblado (OACI, Anexo 2, 4.6; SERA.5005 f);
+  RAAC 91.119 b) 1)), puesta en todas partes porque un plan no sabe dónde hay
+  un pueblo. Fuera de lo poblado bastarían 150 m (500 ft) sobre el suelo o el
+  agua (RAAC 91.119 b) 2)).
+- Se va **a lo más alto de la ventana, redondeado a cien pies hacia abajo**.
+  Si al redondear queda por debajo de la mínima, o si no se sabe dónde está el
+  suelo, no hay ventana.
+
+`planDelCrucero` dice ahora cómo se cruza: `nivel`, `altitud` o `sin-visual`, y
+`cruceroDelPlan` sigue dando los metros (cero en el último). La carta escribe
+la altitud como se escribe en la casilla del nivel de un plan de vuelo, «CRZ
+A029» (Doc 4444, apéndice 2, casilla 15 b): «A» y los cientos de pies), para
+que no se lea como un nivel; y si no hay ventana, **«CRZ NO VFR»**: ese día no
+se va en visual. Sigue siendo la carta de las cabinas de cristal: las de
+relojes no pintan el crucero.
+
+Rehecha la mesa de las 60 rutas (`H328_SONDA`), solo cambian las dos que
+quedaban sin nivel, las dos del biplano:
+
+| Ruta | Capa, m | Antes | Ahora | Por qué |
+| --- | --- | --- | --- | --- |
+| Guaraní → Pedro Juan Caballero | 1.658–2.108 | sin nivel | **3.500 ft de altitud, «A035»** | la ventana cabe: la base menos 300 y el suelo más bajo del camino más 900 la cierran por arriba, y la mínima del relieve queda por debajo; el viaje, 108,7 kg de los 129,2 que carga el plan |
+| Los Rodeos → La Palma | 1.533–1.983 | sin nivel | **no se va en visual, «NO VFR»** | no hay ventana. Sobre el mar acabaría en 900 m (2.900 ft), y la mínima del relieve ya dejaba fuera los 762 m del nivel 2.500, pero no he podido sacar las dos cifras por separado: no está comprobado si es la mínima o un tramo del camino sin suelo conocido |
+
+Las otras 58 siguen igual que arriba.
+
+Volado, Los Rodeos → La Palma con el biplano y `OGA_RUTA=1`, en el puerto
+5695 con la Intel por ANGLE: el plan sale sin crucero, como dice la mesa, y el
+banco, que entonces sube a 750 m sobre el campo por su cuenta, se queda dentro
+de la neblina de la base de la capa; a los 3.600 s de juego, su tope con
+`OGA_RUTA`, sigue en ruta, y no aterriza (46 de 59). No mide la altitud: la de
+Guaraní a Pedro Juan Caballero, que es la que vuela a una, no se ha volado en el
+navegador.
+
 ### Lo que se prueba sin navegador
 
 - `flight/nivel-con-la-capa.test.ts`, diez: la regla copiada de su fuente
@@ -3566,14 +3626,12 @@ En el puerto 5695 y con `OGA_GPU=1`; todas las capturas escriben `ANGLE
   no tiene nivel, solo lo escriben las cabinas de cristal, con su «CRZ VFR»;
   las de relojes no pintan el nivel del plan ni cuando lo hay, y nadie lo
   dice de viva voz: en los aviones visuales nadie anuncia el nivel, y una
-  frase nueva habría que grabarla. Así que en las dos rutas sin nivel del
-  biplano el plan se queda sin nivel y no se ve.
-- **Volar por debajo de la capa sin nivel.** Por debajo de 900 m (3.000 ft)
-  sobre el suelo un vuelo visual no tiene que ir a un nivel de la tabla (OACI,
-  Anexo 2, 4.7; SERA.5005 g)): el piloto de verdad que no encuentra nivel se
-  va por debajo de las nubes a la altitud que le dejan el relieve y la capa.
-  El plan del juego no lo hace: si no hay nivel, no inventa una altitud. En
-  las dos rutas sin nivel se vuela igual, a mano o con el automático.
+  frase nueva habría que grabarla. Así que en el biplano, de Los Rodeos a
+  La Palma, el «NO VFR» no se ve.
+- **El hangar no dice «NO VFR».** El hangar no traza la ruta ni tiene el
+  relieve, y la cuenta del plan los necesita: que un destino de hoy no se
+  pueda volar en visual solo lo escribe la carta, y solo en las cabinas de
+  cristal.
 - **Los cúmulos sueltos del parte.** La regla mira la capa que hace techo
   —`capaDeNubes`, la del parte o la del sitio—, no los `FEW` y `SCT` del
   METAR que el juego pinta como cúmulos (`cumulosDelParte`).
