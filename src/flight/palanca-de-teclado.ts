@@ -248,10 +248,10 @@ export const TIMON_DEL_PIE_DE_TECLA = 0.04;
  * Seneca: el piloto iba de un lado al otro y en veinte segundos no se quedaba
  * en el eje. Y en el 1900D, con el timón de su Vmc (ADR 0027, enmienda H333),
  * un toque eran 1,3° donde el piloto quería tres décimas: iba y venía entre
- * uno y dos metros del eje sin acabar de entrar.
+ * dos décimas y algo más de un metro del eje sin acabar de entrar.
  *
  * Con este tope el toque es el mismo en toda la flota también en lo que gira,
- * de medio grado a uno a la velocidad de tomar tierra, y la corrección pequeña
+ * un grado como mucho a la velocidad de tomar tierra, y la corrección pequeña
  * vuelve a ser pequeña. Mantenida, la tecla sigue apretando hasta el pedal
  * entero (`EL_PIE_APRIETA`), así que el timón entero sigue ahí para un motor
  * parado o un viento cruzado.
@@ -289,7 +289,7 @@ export function timonCorriente(cnRudder: number): number {
  * **Cuánto pedal pide un pie de tecla corto en la carrera**, de 0 a 1, en
  * este avión: el de un timón corriente (`timonCorriente`) y como mucho el que
  * da `GUINADA_DEL_PIE_DE_TECLA` de aceleración de guiñada a su Vref. Entero en
- * el JAZ 120 y el JAZ 110; el JAZ 90 lo tiene por su coeficiente, y los
+ * el JAZ 120; el JAZ 90 y el JAZ 110 lo tienen por su coeficiente, y los
  * ligeros y el 1900D por lo que giran.
  */
 export function pieDeTecla(a: TimonDelAvion): number {
