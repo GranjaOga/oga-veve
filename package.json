@@ -15,7 +15,6 @@
     "node": ">=22"
   },
   "scripts": {
-    "prepare": "git config core.hooksPath .githooks || true",
     "dev": "vite --host",
     "sin-visual": "OGA_ESCRIBE_SIN_VISUAL=1 vitest run --pool=threads --maxWorkers=2 src/world/niveles-con-la-capa.test.ts",
     "build": "tsc --noEmit && vite build && node scripts/hacer-sw.mjs",
