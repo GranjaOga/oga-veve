@@ -38,7 +38,9 @@ const comprobar = (nombre, ok, detalle = "") => {
 };
 const errores = [];
 try {
-  for (const avion of [SIN, CON]) {
+  // `OGA_ORDEN=jaz-20,jaz-25` cambia el orden, para ver si lo que sale depende de él.
+  const orden = process.env.OGA_ORDEN ? process.env.OGA_ORDEN.split(",") : [SIN, CON];
+  for (const avion of orden) {
     const contexto = await navegador.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
     const hangar = await contexto.newPage();
     hangar.on("pageerror", (e) => errores.push(e.message.slice(0, 200)));
@@ -69,6 +71,17 @@ try {
       return i ? g.getParameter(i.UNMASKED_RENDERER_WEBGL) : "sin WebGL";
     });
     console.log(`    ${avion}, tarjeta: ${tarjeta}`);
+    // Cómo quedó la carta del país: si la ficha del aeródromo se abrió sola al
+    // lado (`ponerElMargen` en `ui/mapa-del-pais.ts`) y dónde está la tira.
+    const estado = await hangar.evaluate(() => {
+      const pais = document.querySelector(".pais");
+      const abierta = document.querySelector(".ficha-carta:not([hidden])");
+      const tira = document.querySelector(".ficha--destino");
+      const r = tira?.getBoundingClientRect();
+      const l = document.querySelector(".pais__lienzo")?.getBoundingClientRect();
+      return `margen ${pais?.dataset.margen ?? "-"} · ceñida ${pais?.classList.contains("pais--cenida")} · ficha abierta ${abierta?.getAttribute("data-ficha-de") ?? "ninguna"}${abierta?.dataset.sola ? " (sola)" : ""} · lienzo ${l ? `${Math.round(l.width)}×${Math.round(l.height)}` : "-"} · tira ${r ? `${Math.round(r.top)}–${Math.round(r.bottom)} de ${innerHeight}` : "-"}`;
+    });
+    console.log(`    ${avion}, carta: ${estado}`);
     const ofrecida = await hangar.$(`button.ficha--destino[data-destino="${DESTINO}"]`);
     const apagada = await hangar.$(`button.ficha--lejos[data-destino-lejos="${DESTINO}"], button.ficha--lejos[aria-label^="${DESTINO}"]`);
     const lejos = await hangar.$$eval("button.ficha--lejos", (bs) => bs.map((b) => `${b.getAttribute("aria-label")}`));
