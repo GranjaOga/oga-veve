@@ -50931,7 +50931,10 @@ export class Game {
       crucero:
         this.navegacion.cruceroPlaneado > 0
           ? Math.round(this.navegacion.cruceroPlaneado / PIE_EN_METROS / 100) * 100
-          : null,
+          : // Un vuelo visual sin nivel que guarde la nube. Ver `RutaDeLaCarta.crucero`.
+            this.aircraft.reglasDeVuelo === "visual"
+            ? "VFR"
+            : null,
       restante: p.restante,
       hora: this.horaDeLlegada(p.alSiguiente),
       abreElRango: !this.flight.state.onGround && this.faseDeAhora !== "final",

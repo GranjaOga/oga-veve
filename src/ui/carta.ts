@@ -380,8 +380,14 @@ export interface RutaDeLaCarta {
   /**
    * **El nivel del plan**, en pies: lo que dice el plan que hay que subir.
    * `null` si no hay. Ver `cruceroDelPlan`.
+   *
+   * Y **«VFR»** cuando un vuelo visual no tiene nivel que guarde la nube del
+   * día: es lo que se escribe en la casilla del nivel de un plan de vuelo
+   * visual no controlado (OACI, Doc 4444, apéndice 2, casilla 15 b), «for
+   * uncontrolled VFR flights, the letters VFR»). No se inventa un nivel. Ver
+   * `flight/nivel-con-la-capa.ts`.
    */
-  readonly crucero?: number | null;
+  readonly crucero?: number | "VFR" | null;
   /** Lo que falta por la ruta hasta el umbral, m. */
   readonly restante: number;
   /**
@@ -595,8 +601,8 @@ export interface Dibujo {
     readonly descenso: { dx: number; dy: number } | null;
     /** Y el de subida, el T/C. */
     readonly subida: { dx: number; dy: number } | null;
-    /** El nivel del plan, pies, o `null`. */
-    readonly crucero: number | null;
+    /** El nivel del plan, pies, «VFR» si no tiene, o `null`. */
+    readonly crucero: number | "VFR" | null;
     /** El punto al que se va, con sus millas: lo de arriba a la derecha. */
     readonly siguiente: { nombre: string; millas: number } | null;
     readonly hora: string | null;
