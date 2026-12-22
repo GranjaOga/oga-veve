@@ -3983,6 +3983,8 @@ export const ES_PY = {
   "hangar.nocabe.estrecha": "la pista es muy angosta para sus alas",
   "hangar.nocabe.no-da-la-vuelta": "no puede dar la vuelta en esta pista",
   "hangar.nocabe.bomberos": "los bomberos de este aeropuerto no alcanzan para este avión",
+  // Para el lector de pantalla: la ruta de hoy no se puede volar mirando afuera (H328).
+  "hangar.nocabe.nubes": "con las nubes de hoy este avión no puede ir mirando afuera",
   /*
    * **Y la cuenta, que esta sí sale**: en la ficha de un destino al que el
    * avión no llega, debajo del dibujo, para quien lee. Lo que pide el avión y

@@ -32,6 +32,7 @@ import { cruceroDelTramo, planDelCruceroDelTramo, rutaDelTramo, type DelJuego } 
 import { conViento, destinosDe, scenarioById, SCENARIOS, type Scenario } from "./scenarios";
 import { vecinosQueSeMontan } from "./vecinos-del-vuelo";
 import type { Ruta } from "../flight/ruta";
+import { SIN_VISUAL_CON_EL_DIA_DEL_SITIO } from "../flight/sin-visual-del-sitio";
 
 const PIE = 0.3048;
 
@@ -211,6 +212,36 @@ describe("el plan de un vuelo visual guarda la nube del día", () => {
     const carga = combustibleDelPlan(biplano, tramos);
     expect(Math.round(carga)).toBe(202);
     expect(carga).toBeLessThanOrEqual(loQueCabe(biplano));
+  });
+
+  /*
+   * **La tabla del hangar cuadra con la cuenta viva**: las rutas sin visual con
+   * el día del sitio, en `flight/sin-visual-del-sitio.ts`. Con
+   * `OGA_ESCRIBE_SIN_VISUAL=1` —`npm run sin-visual`— la reescribe.
+   */
+  it("la tabla de las rutas sin visual del hangar es la que da el plan, ruta a ruta", () => {
+    const vivas: string[] = [];
+    for (const t of TRAMOS)
+      for (const a of t.aviones)
+        if (comoCruza(t, a) === "sin-visual") vivas.push(`${t.salida.id}>${t.llegada.id}>${a.id}`);
+    vivas.sort();
+    if (proceso.env.OGA_ESCRIBE_SIN_VISUAL === "1") {
+      const fs = proceso.getBuiltinModule("node:fs") as {
+        readFileSync(ruta: string, cod: string): string;
+        writeFileSync(ruta: string, texto: string): void;
+      };
+      const ruta = new URL("../flight/sin-visual-del-sitio.ts", import.meta.url).pathname;
+      const antes = fs.readFileSync(ruta, "utf8");
+      const lista = vivas.map((v) => `  "${v}",\n`).join("");
+      fs.writeFileSync(
+        ruta,
+        antes.replace(/(SIN_VISUAL_CON_EL_DIA_DEL_SITIO: readonly string\[\] = \[\n)[\s\S]*?(\];)/, `$1${lista}$2`),
+      );
+    } else expect([...SIN_VISUAL_CON_EL_DIA_DEL_SITIO].sort()).toEqual(vivas);
+    // Y la causa medida de la que hay hoy: de Los Rodeos a La Palma el plan
+    // vuelve sobre Anaga por la salida de la 12, y la mínima del relieve queda
+    // por encima de todo lo que deja la capa.
+    expect(vivas).toContain("tenerife-norte>la-palma>jaz-25");
   });
 
   if (SONDA) {

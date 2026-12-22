@@ -1,0 +1,93 @@
+/**
+ * **El hangar no ofrece un avión visual donde ese día no puede ir en visual**
+ * (ADR 0019, H328): en Los Rodeos, con el biplano, la ficha de La Palma sale
+ * apagada, con las nubes sobre el monte, «NO VFR» y el avión que sí iría; con
+ * la avioneta, La Palma se elige como siempre.
+ *
+ *     OGA_PUERTO=5695 OGA_GPU=1 node scripts/ver-hangar-sin-visual.mjs [carpeta]
+ *
+ * Con `OGA_SITIO`, `OGA_DESTINO` y `OGA_AVION` se mira otra ruta.
+ */
+import { mkdirSync } from "node:fs";
+import { chromium } from "playwright";
+import { createServer } from "vite";
+import { baseDe } from "./servidor.mjs";
+
+const SALIDA = process.argv[2] ?? "capturas-hangar-sin-visual";
+const PUERTO = Number(process.env.OGA_PUERTO ?? 5695);
+const SITIO = process.env.OGA_SITIO ?? "tenerife-norte";
+const DESTINO = process.env.OGA_DESTINO ?? "la-palma";
+const SIN = process.env.OGA_AVION ?? "jaz-25";
+const CON = "jaz-20";
+const CON_GPU = process.env.OGA_GPU === "1";
+mkdirSync(SALIDA, { recursive: true });
+
+const server = await createServer({ root: process.cwd(), server: { port: PUERTO, hmr: false, watch: null }, logLevel: "error" });
+await server.listen();
+const BASE = baseDe(server, PUERTO);
+const navegador = await chromium.launch({
+  executablePath: "/usr/bin/google-chrome",
+  args: CON_GPU
+    ? ["--headless=new", "--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=gl"]
+    : ["--use-gl=angle", "--use-angle=gl", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
+});
+const resultados = [];
+const comprobar = (nombre, ok, detalle = "") => {
+  resultados.push(ok);
+  console.log(`  ${ok ? "✓" : "✗"} ${nombre}${detalle ? `  —  ${detalle}` : ""}`);
+};
+const errores = [];
+try {
+  for (const avion of [SIN, CON]) {
+    const contexto = await navegador.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+    const hangar = await contexto.newPage();
+    hangar.on("pageerror", (e) => errores.push(e.message.slice(0, 200)));
+    await hangar.addInitScript(() => {
+      localStorage.setItem("oga-veve:teclas-vistas", "1");
+      if (localStorage.getItem("oga-veve:guardado") === null)
+        localStorage.setItem("oga-veve:cuaderno", JSON.stringify({ despegues: 1, segundos: 600 }));
+    });
+    await hangar.goto(`${BASE}/`);
+    await hangar.waitForSelector(".piloto__boton", { timeout: 90000 });
+    await hangar.click(".piloto__boton");
+    await hangar.waitForSelector(".ficha--sitio", { timeout: 90000 });
+    const alInicio = async () => {
+      if (await hangar.$('.paso--volver[data-pantalla="inicio"]')) await hangar.click('.paso--volver[data-pantalla="inicio"]');
+    };
+    await hangar.click('[data-pantalla="donde"]');
+    await hangar.click(`[data-sitio="${SITIO}"]`);
+    await alInicio();
+    await hangar.click('[data-pantalla="conque"]');
+    await hangar.click(`[data-avion="${avion}"]`);
+    await alInicio();
+    await hangar.click('[data-pantalla="adonde"]');
+    await hangar.waitForSelector(".ficha--destino", { timeout: 10000 });
+    await new Promise((r) => setTimeout(r, 600));
+    const tarjeta = await hangar.evaluate(() => {
+      const g = document.createElement("canvas").getContext("webgl");
+      const i = g?.getExtension("WEBGL_debug_renderer_info");
+      return i ? g.getParameter(i.UNMASKED_RENDERER_WEBGL) : "sin WebGL";
+    });
+    console.log(`    ${avion}, tarjeta: ${tarjeta}`);
+    const ofrecida = await hangar.$(`button.ficha--destino[data-destino="${DESTINO}"]`);
+    const apagada = await hangar.$(`button.ficha--lejos[data-destino-lejos="${DESTINO}"], button.ficha--lejos[aria-label^="${DESTINO}"]`);
+    const lejos = await hangar.$$eval("button.ficha--lejos", (bs) => bs.map((b) => `${b.getAttribute("aria-label")}`));
+    const deLaPalma = lejos.find((l) => /NO VFR|nubes|clouds/i.test(l)) ?? null;
+    if (avion === SIN) {
+      comprobar(`con el ${avion}, ${DESTINO} no se ofrece`, ofrecida === null);
+      comprobar(`y sale apagada, con su porqué de las nubes`, deLaPalma !== null || apagada !== null, deLaPalma ?? lejos.join(" | "));
+    } else {
+      comprobar(`con el ${avion}, ${DESTINO} se ofrece`, ofrecida !== null);
+    }
+    const foto = `${SALIDA}/hangar-${SITIO}-${avion}.png`;
+    await hangar.screenshot({ path: foto, fullPage: true });
+    console.log(`    foto: ${foto}`);
+    await contexto.close();
+  }
+  comprobar("sin errores en la página", errores.length === 0, errores.join(" · "));
+} finally {
+  await navegador.close();
+  await server.close();
+}
+console.log(`\n  ${resultados.filter(Boolean).length} de ${resultados.length}`);
+process.exit(resultados.every(Boolean) ? 0 : 1);

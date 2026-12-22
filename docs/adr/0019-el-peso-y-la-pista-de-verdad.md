@@ -3560,9 +3560,49 @@ quedaban sin nivel, las dos del biplano:
 | Ruta | Capa, m | Antes | Ahora | Por qué |
 | --- | --- | --- | --- | --- |
 | Guaraní → Pedro Juan Caballero | 1.658–2.108 | sin nivel | **3.500 ft de altitud, «A035»** | la ventana cabe: la base menos 300 y el suelo más bajo del camino más 900 la cierran por arriba, y la mínima del relieve queda por debajo; el viaje, 108,7 kg de los 129,2 que carga el plan |
-| Los Rodeos → La Palma | 1.533–1.983 | sin nivel | **no se va en visual, «NO VFR»** | no hay ventana. Sobre el mar acabaría en 900 m (2.900 ft), y la mínima del relieve ya dejaba fuera los 762 m del nivel 2.500, pero no he podido sacar las dos cifras por separado: no está comprobado si es la mínima o un tramo del camino sin suelo conocido |
+| Los Rodeos → La Palma | 1.533–1.983 | sin nivel | **no se va en visual, «NO VFR»** | no hay ventana: medido abajo |
 
 Las otras 58 siguen igual que arriba.
+
+**La causa de Los Rodeos → La Palma, medida** con una sonda sobre la misma
+cuenta del plan, punto a punto por la ruta y sin las ocho millas de cada
+punta:
+
+- La ruta es la que traza el plan con el alisio del sitio: sale por la 12 y
+  vuelve por la salida publicada, RW12 D8.0 LRO INTC TFN, y de ahí al oeste,
+  TESEL MOROD ARACO LA400 RECKA LA07S RW36; 195,7 km. Los 99 puntos tienen
+  suelo conocido.
+- **El suelo más bajo, 0 m**: el mar, a 13,1 km al este y 1,4 al sur de Los
+  Rodeos, en el km 15,8. Con él, la ventana acabaría por arriba en 900 m,
+  2.900 ft.
+- **La mínima del relieve, 1.318 m**, en el km 29,3, a 7,1 km al este y 6,0 al
+  norte de Los Rodeos: **el macizo de Anaga**, con 1.018 m de lo más alto a
+  seiscientos metros —y 1.018 justo debajo—, más los 300 de la regla visual.
+  Es la vuelta de la salida de la 12, que pasa por encima de Anaga.
+- **La base menos 300 m, 1.233 m**, y el techo del biplano, 2.500 m.
+
+La mínima, 1.318 m, queda por encima de las otras dos cotas: de los 900 que
+deja el mar y hasta de los 1.233 que deja la base. No es un fallo del plan
+—no hay tramo sin suelo conocido—: con el mar de nubes a 900 m sobre Los
+Rodeos, por encima de Anaga no queda sitio para un vuelo visual. Así que es un
+«NO VFR» de verdad **para la ruta que traza el juego**, que es la de la salida
+publicada; un piloto visual saldría por la costa, pero el juego no tiene
+puntos de salida visual.
+
+**Y entonces ese avión no se ofrece para esa ruta**, como cuando no cabe en
+la pista. El hangar no traza rutas ni tiene el relieve, así que lo lee de una
+tabla **generada con la misma cuenta del plan**:
+`flight/sin-visual-del-sitio.ts`, que escribe `npm run sin-visual` y que
+`world/niveles-con-la-capa.test.ts` comprueba, ruta a ruta en las 60, que
+sigue cuadrando con la cuenta viva. Hoy tiene una entrada,
+`tenerife-norte>la-palma>jaz-25`. `destinosParaEsteAvion` la mira cuando
+sabe de dónde se sale —el hangar, la carta del país para elegir destino
+(`rutasDelMapa`), el arranque y el siguiente vuelo—, y `destinosQueNoCaben`
+enseña la ficha apagada con un porqué nuevo, `nubes`: las nubes bajas sobre el
+monte con el avión tachado en medio, «NO VFR» debajo del nombre y, para el
+lector de pantalla, «con las nubes de hoy este avión no puede ir mirando
+afuera»; y el avión que sí iría, que no es otro que tampoco pueda. Es con el
+día del sitio: con un parte de verdad u otro cielo, la tabla no sabe.
 
 Volado, Los Rodeos → La Palma con el biplano y `OGA_RUTA=1`, en el puerto
 5695 con la Intel por ANGLE: el plan sale sin crucero, como dice la mesa, y el
@@ -3622,10 +3662,12 @@ En el puerto 5695 y con `OGA_GPU=1`; todas las capturas escriben `ANGLE
   dice de viva voz: en los aviones visuales nadie anuncia el nivel, y una
   frase nueva habría que grabarla. Así que en el biplano, de Los Rodeos a
   La Palma, el «NO VFR» no se ve.
-- **El hangar no dice «NO VFR».** El hangar no traza la ruta ni tiene el
-  relieve, y la cuenta del plan los necesita: que un destino de hoy no se
-  pueda volar en visual solo lo escribe la carta, y solo en las cabinas de
-  cristal.
+- **El hangar con otro tiempo.** Su tabla es la del día del sitio; con un
+  parte de verdad o con otro cielo, el plan del vuelo lo cuenta y la carta lo
+  escribe, pero el hangar no lo sabe.
+- **Los puntos de salida visual.** La ruta de un avión visual sigue la salida
+  publicada; de Los Rodeos con la 12 eso es volver sobre Anaga, y es lo que
+  deja al biplano sin La Palma con el mar de nubes.
 - **Los cúmulos sueltos del parte.** La regla mira la capa que hace techo
   —`capaDeNubes`, la del parte o la del sitio—, no los `FEW` y `SCT` del
   METAR que el juego pinta como cúmulos (`cumulosDelParte`).
