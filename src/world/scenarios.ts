@@ -47,6 +47,7 @@ import SGAY from "../../data/aerodromes/sgay.aero.json";
 import SGPI from "../../data/aerodromes/sgpi.aero.json";
 import SGOV from "../../data/aerodromes/sgov.aero.json";
 import SGVR from "../../data/aerodromes/sgvr.aero.json";
+import SGBN from "../../data/aerodromes/sgbn.aero.json";
 import type { Ciudad } from "./ciudad";
 import type { ParcheDeRelieve } from "./parches-de-relieve";
 import type { Lago } from "./lagos";
@@ -2787,8 +2788,12 @@ export const ESTIGARRIBIA: Scenario = {
    * issue #29, que la ponía a Bahía Negra, otra orilla del mismo río; mientras
    * Bahía Negra no sea un campo del juego, se va a la orilla que sí lo es.
    * Cabe de sobra en los 740 km: el eje es de 328. Ver el ADR 0037.
+   *
+   * **Y a Bahía Negra, que ya es un campo**: 323 km a 051° verdaderos, eje
+   * 253, a la orilla del río Paraguay donde le entra el río Negro. Cabe en el
+   * mismo mundo con sitio de sobra para la aproximación.
    */
-  destino: ["pettirossi", "concepcion"],
+  destino: ["pettirossi", "concepcion", "bahia-negra"],
   vecesLejos: 37,
 };
 
@@ -3032,11 +3037,15 @@ export const CONCEPCION: Scenario = {
   aerodrome: conPlataformasCosidas(SGCO as unknown as Aerodrome),
   /*
    * A Asunción y de vuelta: 200 km, eje 200 —los dos campos están casi en el
-   * mismo meridiano, así que aquí manda el norte-sur—. Con veintiuna veces el
-   * mundo mide cuatrocientos veinte kilómetros.
+   * mismo meridiano, así que aquí manda el norte-sur—.
+   *
+   * **Y río arriba, a Bahía Negra**: 365 km, eje 357, el último tramo de la
+   * línea del transporte aéreo militar, con Vallemí y Fuerte Olimpo por
+   * medio. Es el que fija el ancho: treinta y siete veces, 740 km, dentro de
+   * lo medido en el ADR 0010.
    */
-  destino: ["pettirossi"],
-  vecesLejos: 21,
+  destino: ["pettirossi", "bahia-negra"],
+  vecesLejos: 37,
 };
 
 /**
@@ -3359,6 +3368,88 @@ export const VILLARRICA: Scenario = {
   vecesLejos: 12,
 };
 
+/**
+ * **Bahía Negra: el último campo del norte, donde el río Paraguay deja de
+ * ser solo paraguayo.**
+ *
+ * El pueblo está en la orilla oeste del río Paraguay, con el Brasil enfrente,
+ * y a unos kilómetros río arriba le entra el río Negro, que hace de frontera
+ * con Bolivia: ahí se juntan los tres países. Es el final de la línea del
+ * transporte aéreo militar —Asunción, Concepción, Vallemí, Fuerte Olimpo,
+ * Bahía Negra—, y lo que une por aire el Alto Paraguay con el resto del país.
+ *
+ * La pista es la de la base naval: mil metros de tierra compactada cubierta
+ * de césped en el AD 3, novecientos sesenta en OpenStreetMap, sin luces, sin
+ * plataforma mapeada y sin nadie en la radio. Ver `Aerodrome.sinTorre`.
+ */
+export const BAHIA_NEGRA: Scenario = {
+  id: "bahia-negra",
+  // El Alto Paraguay, como el Chaco: norte y nordeste, y caliente.
+  vientoDominante: { vientoDe: 20, vientoKt: 8, techoM: 1500, temp: 31 },
+  nameKey: "scenario.bahiaNegra.name",
+  pais: "py",
+  seed: 19010101,
+  size: 20000,
+  segments: 384,
+  // La red por si falta el relieve medido: el llano del río y del Chaco.
+  reliefHeight: 160,
+  reliefScale: 4.6,
+  ridgeMix: 0.06,
+  /*
+   * **Setenta y nueve metros: la lámina del río Paraguay, medida.**
+   *
+   * En los veinte kilómetros de alrededor el relieve de Copernicus va de 76 a
+   * 95 metros: es el Pantanal, y no hay nada más llano en el juego. Por debajo
+   * de setenta y nueve sale una cinta continua de norte a sur, que es el río,
+   * a trescientos cuarenta metros al este de la pista; con setenta y ocho se
+   * corta en siete charcos, y con ochenta y uno ya se inunda una octava parte
+   * del mapa. La misma cuenta que dio los sesenta y siete de Concepción.
+   */
+  waterLevel: 79,
+  /*
+   * Y la pista a dos metros por encima, que es lo que hay: de 81,2 a 82,1 en
+   * todo el eje, en la orilla del río y en el Pantanal. El guardarraíl de
+   * veinte metros es para pistas mal colocadas, no para un campo ribereño de
+   * verdad, y la cota es la medida, no un dato que se tapa: ver `orilla`.
+   */
+  orilla: 2,
+  riverWidth: 0,
+  // Los colores sobre lo medido: del río, a 76, a la loma del pueblo, a 95.
+  bands: [
+    { from: 76, colour: 0x3d6b44 },
+    { from: 79, colour: 0x55854c },
+    { from: 81, colour: 0x6f9a55 },
+    { from: 83, colour: 0x8fa961 },
+    { from: 86, colour: 0xb5a878 },
+    { from: 90, colour: 0xa89688 },
+  ],
+  water: 0x5b7f6a,
+  fill: 0x55854c,
+  sky: { horizon: 0xe9eef1, zenith: 0x5397d8 },
+  fog: { colour: 0xd8e3ea, density: 0.000045 },
+  /*
+   * La 02, de cara al viento del norte de casi todo el año.
+   */
+  runway: pistaDe(SGBN as unknown as Aerodrome, "02"),
+  /*
+   * **Ocho grados, los que hacen que el número publicado y la brújula digan lo
+   * mismo**: la 20 corre a 192° verdaderos y el AD 3 la publica como 20. La
+   * declinación de hoy (WMM2025) es de 16,8° al oeste, y con ella el rumbo
+   * daría la 21: el número es de cuando el norte magnético estaba más al este,
+   * como el de Coronel Oviedo. Ver `PISTAS_DEL_AIP` en el extractor.
+   */
+  magneticVariation: 8,
+  aerodrome: conPlataformasCosidas(SGBN as unknown as Aerodrome),
+  /*
+   * **A Concepción, río abajo**, que es la línea del transporte militar: 365
+   * km, eje 357, el que fija el ancho. **Y a Mariscal Estigarribia**, cruzando
+   * el Chaco: 326 km, eje 256. Treinta y siete veces, 740 km, dentro de lo
+   * medido en el ADR 0010.
+   */
+  destino: ["concepcion", "estigarribia"],
+  vecesLejos: 37,
+};
+
 export const SCENARIOS: readonly Scenario[] = [
   VALLE_CORDILLERA,
   CHACO,
@@ -3374,6 +3465,7 @@ export const SCENARIOS: readonly Scenario[] = [
   PILAR,
   CORONEL_OVIEDO,
   VILLARRICA,
+  BAHIA_NEGRA,
   /*
    * **Los dos que faltaban entraron el día que el rodaje supo parar a mitad de
    * calle.**

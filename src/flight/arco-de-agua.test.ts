@@ -142,8 +142,8 @@ describe("el último aterrizaje de un comandante que se jubila", () => {
 describe("en un campo sin bomberos no sale", () => {
   it("los campos sin servicio del AIP no tienen camión que haga el arco", () => {
     const sinServicio = Object.keys(BOMBEROS).filter((oaci) => camionesDeLaCategoria(bomberosDe(oaci) ?? 0) === 0);
-    // Concepción, Pilar, Mariscal Estigarribia, Ayolas, Coronel Oviedo, Villarrica y la granja.
-    expect(sinServicio.sort()).toEqual(["SGAY", "SGCO", "SGME", "SGOG", "SGOV", "SGPI", "SGVR"]);
+    // Concepción, Pilar, Mariscal Estigarribia, Ayolas, Coronel Oviedo, Villarrica, Bahía Negra y la granja.
+    expect(sinServicio.sort()).toEqual(["SGAY", "SGBN", "SGCO", "SGME", "SGOG", "SGOV", "SGPI", "SGVR"]);
     // Y ahí no sale ni con todo a favor: tipo nuevo, ruta nueva y horas de sobra.
     expect(motivoDelArco(NADA_DEL_ARCO, toma({ hayBomberos: false, segundos: 500 * HORA, barras: 4 }))).toBeNull();
   });

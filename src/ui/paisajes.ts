@@ -50,6 +50,17 @@ export const PAISAJES = {
              M2 28 Q6 25.5 10 28 Q14 25.5 18 28 Q22 25.5 26 28 Q30 25.5 34 28 Q36 26.5 38 28
              M6 33 Q12 30.5 18 33 M24 33 Q30 30.5 36 33" />`,
   /*
+   * Bahía Negra: el tuyuyú (Jabiru mycteria), la cigüeña del Pantanal, de pie en el agua del río: el cuerpo blanco, el
+   * cuello y la cabeza negros con el collar, y el pico largo, grueso y un poco vuelto hacia arriba.
+   */
+  tuyuyu: `
+    <path class="estampa__tinte" d="M15 17 Q20 12 30 14.5 Q35 16 37 20 Q31 24 21 23 Q16 22 15 17 Z" />
+    <path d="M15 17 Q20 12 30 14.5 Q35 16 37 20 Q31 24 21 23 Q16 22 15 17
+             M16 16 Q13 12 12.5 8 M12.5 8 Q11.5 4 14 4 Q16 4.5 15.2 8.5
+             M12.5 5.2 L3 9.5 Q8 8.5 12.8 7 M13.6 5.6 h0.1 M12.8 10 Q14.5 11 16.2 10.4
+             M22 23 L21 29 L22 35 M26 23 L27 29 L26 35
+             M2 35 Q6 32 10 35 Q14 32 18 35 Q22 32 26 35 Q30 32 34 35 Q36 33.5 38 35" />`,
+  /*
    * Villarrica: la cordillera del Ybytyruzú vista desde el oeste, que es como se ve desde la pista: larga, con la cara
    * de poniente en cantil y la cumbre, el Tres Kandú, hacia el sur, que mirando al este cae a la derecha. No es un cono
    * ni una loma: es una sierra larga con pared.

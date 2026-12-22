@@ -2,7 +2,7 @@
 
 Fecha: 2026-09-27
 Estado: aceptado · revisa el ancho del mundo del ADR 0007 · enmienda H321,
-Coronel Oviedo y Villarrica
+Coronel Oviedo y Villarrica · enmienda H324, Bahía Negra
 
 ## Contexto
 
@@ -328,6 +328,116 @@ que es lo más que se lleva saliendo de ella. Los veintidós campos, en verde.
 Y las teselas de las tres rutas nuevas, en `RUTAS_DE_PARAGUAY` y bajadas con
 `ortofoto-a-teselas.mjs --fuente s2`: 1.316 que faltaban (41 a z12, 313 a z13
 y 962 a z14, 13 MB), sin un fallo.
+
+## Enmienda H324 (22-12-2026): Bahía Negra
+
+El último campo del norte (#14, #29), el final de la línea del transporte
+aéreo militar —Asunción, Concepción, Vallemí, Fuerte Olimpo, Bahía Negra— y
+el destino que el issue ponía a «El Chaco a estima». Entra con la receta de
+Coronel Oviedo y Villarrica: el extractor de siempre, lo que falta del AIP de
+la DINAC (el paquete de la AMDT AIRAC 02/2026, leído el 21 de diciembre) y del
+relieve medido, y lo puesto a mano marcado «manual» con su fuente. Vallemí y
+Fuerte Olimpo siguen en «próximamente».
+
+### De dónde sale cada dato
+
+| | Bahía Negra (SGBN) |
+|---|---|
+| ficha | OurAirports `41566`, «Bahía Negra Airport», 277 ft, sin fila de pista |
+| perímetro y pista | OpenStreetMap, way 575361774 (`icao=SGBN`) y 166121950 (`surface=unpaved`, sin `ref`) |
+| pista | 02/20, 45 m de ancho y suelo compactado cubierto de césped (AD 3); 960 m de largo (OSM) |
+| umbrales | las puntas del eje de OSM |
+| cota | Copernicus: 82 m en el 02 y 81 en el 20 |
+| radio | nada publicado: ni dependencia ATS ni frecuencia; la supervisa la base naval |
+| a mano | plataforma, dos puestos, calle y espera |
+
+Lo que se decidió, y queda en el extractor para la próxima vez:
+
+- **El número, el publicado.** OpenStreetMap no le pone `ref` a la pista y
+  OurAirports no tiene su fila. Por el rumbo, como Villarrica, saldría la 21:
+  192° verdaderos con los 16,8° W del WMM2025 en diciembre de 2026. Pero el
+  AD 3 la publica como 02/20, y un número publicado no se rehace: es el de
+  cuando el norte magnético estaba más al este, como el 03 de Coronel Oviedo.
+  Va en una tabla nueva del extractor, `PISTAS_DEL_AIP`, con el ancho y el
+  firme, y el escenario lleva ocho grados de declinación, los que hacen que
+  el HDG en final y el número digan lo mismo.
+- **El firme, el del AIP**: «suelo compactado (cubierto de césped)». El
+  `unpaved` de OpenStreetMap no dice de qué, y desde el aire lo que se ve es
+  el pasto: la pista va como la de la granja, de hierba con balizas.
+- **El largo, el dibujado.** El AD 3 dice «1000X45» y OpenStreetMap dibuja
+  960 m entre las dos puntas, sin coordenadas de umbral en el AIP para saber
+  dónde sobran los cuarenta. Se dibuja y se despacha lo medido, que es lo más
+  corto: `umbrales-publicados.ts` lleva 960 de TORA y LDA. Para la flota no
+  cambia nada: con mil caben los mismos dos aviones.
+- **La cota, la del relieve.** La pista es llana —de 81,2 a 82,1 m en todo el
+  eje—. OurAirports da 277 ft (84 m) y el AD 3 «*45 FT», que no casa con el
+  suelo ni en pies (14 m) ni en metros, con el río a 79. El campo va a la del
+  punto más alto, 82 m, en `COTAS_MEDIDAS`.
+
+### Lo que no tiene fuente
+
+- **La plataforma, los puestos, la calle y la espera.** OpenStreetMap no
+  mapea nada dentro del perímetro más que la pista. El perímetro tiene un
+  saliente al este de la punta norte, y ahí llegan dos calles del pueblo, la
+  Silvio Pettirossi (way 166123371) y la Capitán de Fragata Remigio Cabral
+  (way 166123362). Ahí van una explanada de tierra de 60 × 19 m, de 33 a 52 m
+  del eje, dos puestos en ella, la calle hasta el eje a ocho metros de la
+  punta y la espera a 30 m de él (Anexo 14, tabla 3-2, pista visual de clave
+  1 o 2). Es el sitio donde se aparca en un campo así; el dibujo, no. Por la
+  02 se remonta la pista entera para despegar, y aterrizando por la 20 se da
+  la vuelta en la pista: los dos casos, listados en `rodar-por-el-asfalto.test.ts`.
+- **Dónde acaba la pista de verdad**, si en los 960 de OpenStreetMap o en los
+  mil del AIP. Ver arriba.
+
+### El mundo
+
+El mapa fino de veinte kilómetros va de 76 a 95 m: es el Pantanal, lo más
+llano del juego. **La lámina, a 79 m**, medida como la de Concepción: por
+debajo de 79 sale una cinta continua de norte a sur, el río Paraguay, a 340 m
+al este de la pista; con 78 se corta en siete charcos, y con 81 se inunda una
+octava parte del mapa. La pista queda a dos metros del agua, así que se
+declara la orilla, `orilla: 2`, con su motivo: la cota es la medida, no un
+dato malo que se tapa.
+
+El lejano, treinta y siete veces, 740 km: de Bahía Negra a Concepción hay
+365 km con el eje de 357, casi todo norte-sur, y a Mariscal Estigarribia 326
+con el de 256. Concepción pasa de veintiuna a treinta y siete veces por lo
+mismo, con su relieve lejano y su foto del horizonte rehechos a esa medida, y
+Mariscal Estigarribia, que ya medía 740, llega a Bahía Negra con el eje de 253
+sin cambiar nada. Los dos mundos quedan en lo medido arriba: 748 km.
+
+Las tres fotos de Sentinel-2, con la exposición casada (el horizonte, 0,884 ·
+la de en medio, 1,000), y la de horizonte de Concepción, 0,943. La ciudad, la
+de OpenStreetMap. Y el río Paraguay de lo que se señala por la ventanilla
+llega ya hasta Bahía Negra, con los puntos de Natural Earth del mismo río que
+dibuja el plano; y lo destacado se pone en el mundo si **algún** punto suyo
+cae a menos de cuatrocientos kilómetros, no solo el primero: el del río estaba
+en Asunción, a 561 km de Bahía Negra, y el río pasa a trescientos metros de
+su pista.
+
+**La boca del río Negro**, la de las tres fronteras, sale de los tres datos.
+En la foto de Sentinel-2, a 7,8 km al norte de la pista, el agua negra del río
+Negro entra en la parda del Paraguay; la lámina de 79 m lo dibuja como una
+cinta de una o dos muestras que baja del borde norte del mapa fino y se junta
+con el río; y OpenStreetMap trae el hito tripartito, «Hito XI Confluencia de
+los Ríos Negro u Otuquis y Paraguay» (node 5207201457, una pirámide de
+hormigón de 1994), y el punto triple de las fronteras (node 313788446). Entra
+en lo que se señala por la ventanilla, `rio-negro`, en el hito, con su frase
+para la comandante y para la instructora: sin grabar, como las del campo.
+
+### Los aviones y las rutas
+
+Por la regla de `cabe.ts` y sin tocar ninguna ficha: la avioneta (pide 670 m
+en hierba) y el biplano (605). El bimotor pide 1.070 y el turbohélice regional
+1.421, más de lo que hay; el de ala alta, que es de pistas de tierra, no va por
+los bomberos —el AD 3 no le da servicio—, como no va a Villarrica ni a Ayolas;
+y los reactores y los de fuselaje ancho, por la pista. Una pista de tierra de
+menos de un kilómetro no es para el reactor.
+
+Las rutas: **Bahía Negra–Concepción**, en los dos sentidos, que es la línea
+militar río abajo; y **Mariscal Estigarribia–Bahía Negra**, cruzando el Chaco,
+para que la tanda siguiente lleve «El Chaco a estima» adonde la ponía el
+issue. Las dos en el plan de teselas de Paraguay, y las teselas bajadas.
 
 ## Consecuencias
 

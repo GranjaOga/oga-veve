@@ -452,6 +452,9 @@ export const RUTAS_DE_PARAGUAY: readonly (readonly [string, string])[] = [
   ["SGAS", "SGOV"],
   ["SGAS", "SGVR"],
   ["SGOV", "SGVR"],
+  // Bahía Negra (ADR 0010, enmienda H324): río abajo a Concepción y al Chaco.
+  ["SGCO", "SGBN"],
+  ["SGME", "SGBN"],
   ["SGES", "SGOG"],
   ["SGES", "SGEN"],
   ["SGES", "SGPJ"],

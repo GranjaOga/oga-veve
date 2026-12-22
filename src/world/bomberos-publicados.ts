@@ -99,6 +99,8 @@ export const BOMBEROS: Readonly<Record<string, BomberosPublicados>> = {
   SGOV: { categoria: 0 },
   // En ningún AIP: una pista de tierra municipal, sin bomberos.
   SGVR: { categoria: 0 },
+  // Solo en el AD 3, sin servicio de salvamento publicado: la pista de la base naval.
+  SGBN: { categoria: 0 },
   // La pista de la granja: no sale en ningún AIP, y es privada.
   SGOG: { categoria: 0, privada: true },
 };

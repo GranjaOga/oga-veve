@@ -6,8 +6,8 @@
     "lat": -23.441609,
     "lon": -57.427039
   },
-  "tamanoM": 420000,
+  "tamanoM": 740000,
   "resolucion": 385,
-  "minM": 42,
-  "maxM": 733
+  "minM": 49,
+  "maxM": 810
 }

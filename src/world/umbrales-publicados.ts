@@ -150,6 +150,13 @@ export const UMBRALES: Readonly<Record<string, Readonly<Record<string, UmbralPub
    */
   SGVR: { "17": { desplazado: 0, lda: 969, tora: 969 }, "35": { desplazado: 0, lda: 969, tora: 969 } },
   /*
+   * Bahía Negra, solo en el AD 3: «1000X45», sin distancias declaradas ni
+   * coordenadas de umbral. OpenStreetMap dibuja 960 m entre las dos puntas, y
+   * sin saber dónde sobran los cuarenta se despacha lo dibujado, que es lo más
+   * corto: la pista que se ve es la que se usa.
+   */
+  SGBN: { "02": { desplazado: 0, lda: 960, tora: 960 }, "20": { desplazado: 0, lda: 960, tora: 960 } },
+  /*
    * Barajas, de la ficha AD 2-LEMD leída el 9 de noviembre de 2026 (en vigor
    * desde el 29 de octubre). 2.12: «THR RWY 18R displaced 814 m», «32L
    * displaced 928 m», «18L displaced 500 m» y «32R displaced 500 m». 2.13,
