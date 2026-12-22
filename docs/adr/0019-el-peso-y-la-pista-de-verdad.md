@@ -3376,10 +3376,13 @@ mirar el cielo.
   estima es lo que se necesita: el suelo, que es con lo que se navega.
 - **Si no queda ningún nivel, el plan no tiene nivel**: `cruceroDelPlan`
   devuelve cero, que es lo que ya devolvía una ruta sin puntos, y no se
-  inventa uno. La carta lo escribe como se escribe en un plan de vuelo: **«CRZ
-  VFR»**, las letras que lleva la casilla del nivel de un vuelo visual no
-  controlado (OACI, Doc 4444, 16.ª edición, apéndice 2, casilla 15 b): «for
-  uncontrolled VFR flights, the letters VFR»).
+  inventa uno. Las cabinas que pintan el nivel del plan —las de cristal, en
+  su pantalla de navegación— lo escriben como se escribe en un plan de vuelo:
+  **«CRZ VFR»**, las letras que lleva la casilla del nivel de un vuelo visual
+  no controlado (OACI, Doc 4444, 16.ª edición, apéndice 2, casilla 15 b): «for
+  uncontrolled VFR flights, the letters VFR»). Las de relojes, que son las de
+  la avioneta y el biplano, no pintan el nivel del plan en ningún sitio, con
+  nivel o sin él.
 - **Los vuelos por instrumentos no cambian**: atraviesan la capa, que para eso
   van con un plan y con el control.
 
@@ -3434,7 +3437,8 @@ y de 6.500 a 2.500 en dos cada una, y de 8.500 a 6.500, de 5.500 a 3.500 y de
 
 **Sin nivel**, el biplano de Guaraní a Pedro Juan Caballero y de Los Rodeos a
 La Palma: por debajo de la capa no queda nivel de su sentido que libre la
-mínima del relieve, y por encima se pasa de su techo. Su carta dice «CRZ VFR».
+mínima del relieve, y por encima se pasa de su techo. Su cabina, de relojes,
+no lo escribe en ningún sitio: ver «Lo que no hace».
 
 **El combustible sigue cuadrando.** La carga no cambia, porque se planea por
 la distancia a la crucero de la ficha (`combustibleDelPlan`). Lo que se quema
@@ -3474,7 +3478,7 @@ Todas las rutas que cambian:
 | Guaraní → Yvytu Rape | JAZ 25 | 1.658–2.108 | 6.500 → **2.500** | 59,7 → 66,7 | 87,6 |
 | Guaraní → Encarnación | JAZ 25 | 1.658–2.108 | 6.500 → **2.500** | 84,8 → 94,9 | 112,4 |
 | Guaraní → Asunción | JAZ 25 | 1.658–2.108 | 6.500 → **2.500** | 95,0 → 106,4 | 122,6 |
-| Guaraní → Pedro Juan Caballero | JAZ 25 | 1.658–2.108 | 6.500 → **sin nivel (CRZ VFR)** | 102,4 → — | 129,2 |
+| Guaraní → Pedro Juan Caballero | JAZ 25 | 1.658–2.108 | 6.500 → **sin nivel** | 102,4 → — | 129,2 |
 | Encarnación → Asunción | JAZ 25 | 1.699–2.149 | 6.500 → **4.500** | 87,1 → 91,6 | 114,6 |
 | Encarnación → Guaraní | JAZ 25 | 1.699–2.149 | 7.500 → **3.500** | 66,6 → 70,6 | 94,5 |
 | Concepción → Asunción | JAZ 25 | 1.577–2.027 | 6.500 → **2.500** | 77,6 → 86,6 | 105,1 |
@@ -3501,7 +3505,7 @@ Todas las rutas que cambian:
 | Pedro Juan Caballero → Asunción | JAZ 25 | 1.971–2.421 | 6.500 → **4.500** | 116,8 → 123,3 | 144,8 |
 | Pedro Juan Caballero → Guaraní | JAZ 20 | 1.971–2.421 | 8.500 → **4.500** | 38,5 → 40,8 | 48,0 |
 | Pedro Juan Caballero → Guaraní | JAZ 25 | 1.971–2.421 | 6.500 → **4.500** | 109,7 → 115,8 | 137,5 |
-| Los Rodeos → La Palma | JAZ 25 | 1.533–1.983 | 6.500 → **sin nivel (CRZ VFR)** | 58,7 → — | 87,8 |
+| Los Rodeos → La Palma | JAZ 25 | 1.533–1.983 | 6.500 → **sin nivel** | 58,7 → — | 87,8 |
 | Tenerife Sur → Los Rodeos | JAZ 20 | 2.464–2.914 | 8.500 → **6.500** | 23,0 → 23,3 | 32,5 |
 | Lanzarote → Fuerteventura | JAZ 25 | 1.914–2.364 | 7.500 → **3.500** | 54,5 → 57,6 | 82,4 |
 | Fuerteventura → Gran Canaria | JAZ 25 | 2.026–2.476 | 7.500 → **5.500** | 68,4 → 71,7 | 96,3 |
@@ -3558,9 +3562,12 @@ En el puerto 5695 y con `OGA_GPU=1`; todas las capturas escriben `ANGLE
 
 ### Lo que no hace
 
-- **No lo cuenta nadie de viva voz.** Cuando el plan no tiene nivel, la
-  carta escribe «CRZ VFR» y nada más: una frase nueva habría que grabarla, y
-  en los aviones visuales nadie anuncia el nivel.
+- **Decir que no hay nivel en la avioneta y en el biplano.** Cuando el plan
+  no tiene nivel, solo lo escriben las cabinas de cristal, con su «CRZ VFR»;
+  las de relojes no pintan el nivel del plan ni cuando lo hay, y nadie lo
+  dice de viva voz: en los aviones visuales nadie anuncia el nivel, y una
+  frase nueva habría que grabarla. Así que en las dos rutas sin nivel del
+  biplano el plan se queda sin nivel y no se ve.
 - **Volar por debajo de la capa sin nivel.** Por debajo de 900 m (3.000 ft)
   sobre el suelo un vuelo visual no tiene que ir a un nivel de la tabla (OACI,
   Anexo 2, 4.7; SERA.5005 g)): el piloto de verdad que no encuentra nivel se
