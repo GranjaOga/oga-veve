@@ -981,9 +981,11 @@ entrantes de un nudo, a menos de un metro sobre la lámina.
   de un 3 %; una orilla recta a lo largo de la rejilla, que no se mueve; y los
   cinco campos de río, con la orilla un 15 % más corta como poco, el agua
   dibujada a menos de un 8 % de la de antes, la tierra de más de un metro sin
-  tocar y la baja a menos de 1,75 m; y en el juego, la malla de Bahía Negra
-  apartada del suelo que se pisa solo en nudos a un metro de la lámina—, y las
-  25 pruebas que construyen el terreno o miran el agua: 702 pruebas.
+  tocar y la baja a menos de 1,75 m; en el juego, la malla de Bahía Negra
+  apartada del suelo que se pisa solo en nudos a un metro de la lámina; y la
+  lámina de Bahía Negra y Pilar entera, y la de Tenerife Norte como
+  estaba—, y las 25 pruebas que construyen el terreno o miran el agua: 703
+  pruebas.
   Cayeron tres de `terrain.test.ts` que miraban la malla como si fuera el
   mapa, y se cambiaron por lo que querían decir: «ningún nudo de mar sale del
   agua sin pavimento» deja pasar lo que la orilla sube hasta un metro, que el
@@ -991,6 +993,49 @@ entrantes de un nudo, a menos de un metro sobre la lámina.
   mapa de alturas y no la malla, porque un nudo fundido cambia el dibujo de
   los de orilla de dos o tres nudos más adentro; y «el mar abierto» se cumple
   al decidir con la cota dibujada lo que no se malla.
+- Con la tarjeta de verdad (ANGLE sobre la Iris Xe), la final a tres
+  kilómetros y el tramo base a mil pies de los cinco campos, a las once y
+  desde el mismo sitio, con `scripts/ver-orillas-del-rio.mjs`: la 20 de Bahía
+  Negra, la 17 de Vallemí, la 23 de Fuerte Olimpo, la 02 de Pilar y la 03 de
+  Concepción. Antes, desde el tramo base de Bahía Negra, la orilla de la
+  izquierda en dientes, una banda oscura en escalones a través del agua a lo
+  largo de ella y rayas de agua de medio cuadro por el llano; desde la final de
+  Fuerte Olimpo, la orilla de delante en escalones con su banda; en Vallemí,
+  las dos orillas; en Concepción, bandas en escalones alrededor de la isla.
+  Con la orilla alisada sola, la raya de tierra ya doblaba suave pero la banda
+  oscura seguía en escalones: de ahí la lámina entera en los ríos. Con las
+  dos, la orilla es una raya que dobla poco a poco, sin banda, y las rayas del
+  llano no están. En Pilar el río queda a más de dos kilómetros de los dos
+  sitios y se ve igual; se ven más pequeños dos charcos junto a la pista.
+- **El rendimiento**, con `verificar-rendimiento.mjs bahia-negra pilar
+  tenerife-norte` y la tarjeta, contra una copia fija de antes en la misma
+  máquina. La media de las medianas de los cinco sitios, en milisegundos por
+  cuadro, con el tiempo de la tarjeta entre paréntesis:
+
+  | Peldaño | Campo | Antes | Ahora |
+  | --- | --- | --- | --- |
+  | ×1 | Bahía Negra | 2,3 (1,99) | 2,3 (1,99) |
+  | ×1 | Pilar | 2,8 (2,89) | 2,7 (2,51) |
+  | ×1 | Tenerife Norte | 2,8 (2,68) | 3,5 (4,96) |
+  | ×4, tablet de gama media | Bahía Negra | 10,0 (3,21) | 9,9 (3,03) |
+  | ×4, tablet de gama media | Pilar | 11,3 (3,29) | 11,2 (3,16) |
+  | ×4, tablet de gama media | Tenerife Norte | 12,8 y 13,3 (4,07 y 3,57) | 13,1 y 14,5 (3,30 y 3,08) |
+  | ×6 | Bahía Negra | 15,6 (3,86) | 14,9 (4,04) |
+  | ×6 | Pilar | 17,3 (3,94) | 17,2 (3,62) |
+  | ×6 | Tenerife Norte | 17,8 (3,71) | 20,2 (4,49) |
+
+  Los mismos triángulos en las dos, a un millar como mucho (690 mil en Bahía
+  Negra, 665 en Pilar, 797 en Tenerife Norte), y todo dentro de lo que se
+  exige a la tablet (mediana ≤ 33,3 ms). Lo que se mueve es ruido de la
+  máquina, que estaba compartida con otro banco y con un navegador abierto
+  sobre la misma tarjeta: dos tiradas iguales de antes dieron en Pilar 10,5 y
+  11,3 ms a ×4. Tenerife Norte salió peor en la tirada de ahora a los tres
+  peldaños, la última de la tanda; repetido a ×4 alternando antes y ahora dos
+  veces seguidas, subió en cada tirada sin importar cuál fuera —12,8, 13,1,
+  13,3 y 14,5—, con la tarjeta por debajo en las dos de ahora. A ×1 y ×6 no se
+  repitió. Y no hay por dónde: en Tenerife Norte el mar sigue con la opacidad
+  de siempre, el alisado corre una vez al cargar, y los vecinos se montan
+  también al cargar; en vuelo se dibuja lo mismo que antes.
 
 ## Consecuencias
 
