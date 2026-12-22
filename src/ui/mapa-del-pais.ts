@@ -1159,7 +1159,8 @@ const proporcionDe = (pais: HTMLElement): number => parseFloat(pais.style.getPro
  * más grande se deforma o se corta—: lo que sobraba era la caja. Así que en la
  * rejilla de destinos la caja mide lo que la región, las fichas de destino van
  * a su lado, y la ficha del aeródromo se abre encima de ellas, a la derecha de
- * la carta: abrirla y cerrarla no mueve nada, ni la región ni las fichas.
+ * la carta: abrirla y cerrarla no mueve nada, ni la región ni las fichas. Por
+ * eso, ceñida, no se abre sola: solo al tocar un campo.
  *
  * El hueco dice en `--carta-cenida` cuánto mide la caja y en
  * `--filas-de-la-carta` cuántas filas de fichas caben a su lado: todas, para
@@ -1185,11 +1186,22 @@ function ponerElMargen(pais: HTMLElement): void {
       hueco.style.setProperty("--filas-de-la-carta", String(Math.max(1, Math.ceil(fichas / columnas))));
     } else hueco.removeAttribute("data-carta-cenida");
   }
+  /*
+   * **Ceñida, la ficha no se abre sola** (H328). Ceñida, el papel de al lado
+   * es de las fichas de destino, y la del aeródromo se abre encima de ellas:
+   * abierta sola tapaba la columna entera de destinos sin que nadie la
+   * pidiera —el JAZ 120 en Los Rodeos desde `8b7217f20`, y el biplano desde
+   * que La Palma le sale apagada—, y quien elegía destino no veía ninguno. Así
+   * que ceñida solo se abre al tocar un campo, como cuando no sobra papel, y
+   * los destinos se ven siempre; y si se abrió sola antes de ceñirse, se cierra.
+   */
+  const sola = pais.querySelector<HTMLElement>(".ficha-carta:not([hidden])[data-sola]");
+  if (r.cenida && sola) abrirFichaDeLaCarta(pais, "");
   if (con === tenia) return;
   if (con) pais.dataset.margen = "1";
   else delete pais.dataset.margen;
   const abierta = pais.querySelector<HTMLElement>(".ficha-carta:not([hidden])");
-  if (con && !abierta) {
+  if (con && !r.cenida && !abierta) {
     const elegido = pais.dataset.elegido ?? "";
     const ficha = pais.querySelector<HTMLElement>(`.ficha-carta[data-ficha-de="${elegido}"]`);
     if (ficha) {
