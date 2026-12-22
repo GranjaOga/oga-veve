@@ -15366,3 +15366,65 @@ pista; el piloto del banco llega al pedal entero un instante en las cuatro tirad
 Lo que se nota es la carrera después de tocar con un motor: con menos timón se aparta del eje unos tres metros más, lejos
 de los veinte del listón. Es lo que hace un timón más corto, y dos tiradas por lado no dan para más precisión: el banco no
 vuela dos veces igual.
+
+### Ampliación: la Vmc del 747, de su VMCA2
+
+Lo que se vio de paso arriba no podía quedarse: la Vr del 747, 145 nudos, en 1,039 veces la Vmc del modelo, 139,5, donde
+la norma pide no menos de 1,05 (14 CFR 25.107 e 1 ii). O la Vmc era la de verdad y la Vr estaba mal, o al revés.
+
+**Lo que se ha buscado.** La hoja de tipo, la A20WE de la FAA, no da velocidades mínimas de control: remite a los
+manuales de vuelo aprobados (D6-13703, D6-33747, D6-34747 y D6-35747), que no se han encontrado. La NTSB (AAR-72-17, Pan
+Am 845) da la V1 y la V2 de su tipo, 156 y 171 nudos a 708.002 lb, y eso solo acota por arriba: la VMCG no pasa de 156 y
+la VMCA de 155,5. Lo único con cifra es la VMCA con **dos** motores parados del mismo lado, la VMCA2: «The VMCA2
+(straight flight, 5° bank) is 143 kt resp. 157 kt (for -7A respectively CF6-50 engines)», del manual de operaciones del
+747-200 de British Caledonian (02.10.05), citado por H. Horlings, *Controllability of ElAl 1862, a Boeing 747-258F After
+Separation of Two Engines* (AvioConsult, 2026), 5.8.8. El mismo manual, citado en 5.8.17, dice cómo se establece: «at
+sea level under standard day conditions using full take-off thrust on two engines on one side. Full rudder is used and a
+5° bank towards the operative engines». Es la misma cuenta que `vmc`, con los dos de un lado parados. Y lo que se cita
+en un foro de *Handling the Big Jets* (D. P. Davies) para un 747-100 a una masa de ejemplo, 118 nudos de VMCG y 102 de
+VMCA —otra cita del mismo libro dice 107—, no se ha leído en el libro.
+
+**Lo que dice esa cifra del modelo.** Con el timón de la ficha, 0,04, la cuenta de `vmc` con los dos de un lado parados
+daba **170,6 nudos**, veintiocho por encima de los 143 del JT9D-7A, que es casi el motor de la ficha (los JT9D-7 de la
+NASA CR-2144, 205 kN). La de un motor del modelo, 139,5, era casi la de dos del avión de verdad. Lo que estaba mal era
+el timón, no la Vr: con **0,058** la VMCA2 sale en 142,7 y la de un motor en **116,6**. `vmc` acepta ahora `parados =
+2`, y la prueba fija con ella la VMCA2 del 747 a nudo y medio de 143.
+
+Lo que no se ha podido cerrar: la CR-2144 da su Cnδr, en torno a 0,10 por radián, pero no el recorrido del timón (ver
+H20e), así que no dice si 0,058 cabe en el timón entero del 747. Es la cifra que confirmaría o movería este número.
+
+**Lo que cuelga de ella:**
+
+| | Antes | Ahora | Lo que pide la norma |
+|---|---|---|---|
+| Vmc del modelo | 139,5 kt | 116,6 kt | — |
+| Vr, 145 kt | 1,039 Vmc | 1,24 Vmc | 1,05 (25.107 e 1 ii) |
+| V1, 140 kt | la sujetaba la Vmc | queda por encima | no menos que la Vmc en tierra (25.107 a) |
+| V2 | 153,4, 1,1 Vmc | 152,6, la de su tipo | 1,1 Vmc, 128,2 |
+
+La V1 se queda en 140: la Vmc ya no la sujeta, y está a un 0,6 % de la de su tipo, 156 nudos escalados a la masa de la
+ficha, 139,2. La pista del hangar no cambia: la parada se cuenta desde la mayor de la V1 y la Vmc, que sigue siendo 140.
+
+**El pie de tecla del 747**: con 0,058 lo pide por su coeficiente, 0,69 del pedal (`timonCorriente`), que da en el aire
+lo que antes daba el pedal entero; `carrera-fina.test.ts` sigue en verde con él. Lo que cambia de verdad es el pedal
+entero, que sujeta ahora un motor parado veintitrés nudos más abajo.
+
+**La prueba de la flota multimotor** (`motores.test.ts`): una fila por avión, con la Vmc de su tipo donde se ha leído
+—el Seneca II, 66 KIAS; el Twin Otter, 64; el 1900D, 92; la VMCA2 del 747, 143—, a nudo y medio, y **sin cifra el E170 y
+el 787-9**, cuyo timón es el de su clase y no el de su manual. Y en los seis, la Vr a 1,05 veces la Vmc o más (25.107 e
+1 ii; 23.51 a 1 y c 2 ii), la V1 por encima de ella y, donde hay V2, la V2 a 1,1 veces.
+
+**Volado en el navegador**, `verificar-emergencias.mjs despues gran-canaria jaz-120`, dos tiradas con el cambio y dos en
+una copia fija de antes:
+
+| | Con el timón nuevo | Antes |
+|---|---|---|
+| Comprobaciones | 13 de 13 las dos | 13 de 13 las dos |
+| Lo que dice el juego | V1 140, Vr 145, V2 152, Vmc 115 kt con el aire del día | V2 153, Vmc 138 |
+| Toca con tres motores | a 310 y 169 m del umbral | a 114 y 123 m |
+| Lo más lejos del eje en la carrera | 12,1 y 9,2 m | 3,5 y 2,7 m |
+
+El motor que falla lo echa a suertes el ejercicio (`practica.ts`), y salió el de fuera de la izquierda en las dos
+tiradas con el cambio y el de fuera de la derecha en las dos de antes: con el viento del escenario, la carrera después
+de tocar no se puede comparar de un lado a otro, y el listón son veinte metros. El resto —subir con uno, asegurarlo,
+declarar, la torre, la vuelta y los bomberos— sale igual.
