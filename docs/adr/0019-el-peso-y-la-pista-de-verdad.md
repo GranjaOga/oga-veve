@@ -3374,15 +3374,10 @@ mirar el cielo.
   de una capa rota. Con `SCT`, hasta cuatro octavos, se va por encima viendo
   el suelo entre nube y nube; con `BKN` u `OVC`, por debajo. Y en una misión a
   estima es lo que se necesita: el suelo, que es con lo que se navega.
-- **Si no queda ningún nivel, el plan no tiene nivel**: `cruceroDelPlan`
-  devuelve cero, que es lo que ya devolvía una ruta sin puntos, y no se
-  inventa uno. Las cabinas que pintan el nivel del plan —las de cristal, en
-  su pantalla de navegación— lo escriben como se escribe en un plan de vuelo:
-  **«CRZ VFR»**, las letras que lleva la casilla del nivel de un vuelo visual
-  no controlado (OACI, Doc 4444, 16.ª edición, apéndice 2, casilla 15 b): «for
-  uncontrolled VFR flights, the letters VFR»). Las de relojes, que son las de
-  la avioneta y el biplano, no pintan el nivel del plan en ningún sitio, con
-  nivel o sin él.
+- **Si no queda ningún nivel**, se va por debajo de la capa sin nivel, y si
+  tampoco cabe, ese día no se va en visual: ver «Y por debajo de la capa, sin
+  nivel», más abajo. (La primera versión de esta enmienda dejaba el plan sin
+  nivel y la carta escribía «CRZ VFR»; no era lo real.)
 - **Los vuelos por instrumentos no cambian**: atraviesan la capa, que para eso
   van con un plan y con el control.
 
@@ -3622,9 +3617,8 @@ En el puerto 5695 y con `OGA_GPU=1`; todas las capturas escriben `ANGLE
 
 ### Lo que no hace
 
-- **Decir que no hay nivel en la avioneta y en el biplano.** Cuando el plan
-  no tiene nivel, solo lo escriben las cabinas de cristal, con su «CRZ VFR»;
-  las de relojes no pintan el nivel del plan ni cuando lo hay, y nadie lo
+- **Decir cómo se cruza en la avioneta y en el biplano.** La altitud bajo la
+  capa y el «NO VFR» solo los escriben las cabinas de cristal; las de relojes no pintan el nivel del plan ni cuando lo hay, y nadie lo
   dice de viva voz: en los aviones visuales nadie anuncia el nivel, y una
   frase nueva habría que grabarla. Así que en el biplano, de Los Rodeos a
   La Palma, el «NO VFR» no se ve.
