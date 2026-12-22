@@ -219,6 +219,10 @@
       "ms": 1359,
       "h": "57daf267fd"
     },
+    "destino.fuerte-olimpo": {
+      "ms": 994,
+      "h": "825c8641a4"
+    },
     "destino.guarani": {
       "ms": 741,
       "h": "e887931352"
@@ -234,6 +238,10 @@
     "destino.pilar": {
       "ms": 677,
       "h": "7793b66c50"
+    },
+    "destino.vallemi": {
+      "ms": 717,
+      "h": "9796966a36"
     },
     "destino.villarrica": {
       "ms": 806,
@@ -2635,6 +2643,12 @@
     ],
     "destino.bahia-negra": [
       "destino.bahia-negra"
+    ],
+    "destino.vallemi": [
+      "destino.vallemi"
+    ],
+    "destino.fuerte-olimpo": [
+      "destino.fuerte-olimpo"
     ]
   }
 }
