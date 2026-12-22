@@ -619,6 +619,11 @@ export class Sigueme {
       adelanto?: number;
       /** Si pisa todavía la pista. Solo lo mira la bici: ver `alLado`. */
       enPista?: boolean;
+      /**
+       * Si sale de su puesto, de ida, y no viene de tocar tierra. Solo lo
+       * mira el coche sin sitio para ir delante: ver más abajo.
+       */
+      deSalida?: boolean;
     },
     activo: boolean,
     cediendo: boolean,
@@ -683,9 +688,18 @@ export class Sigueme {
      * fuera y llega al final de su raya se aparta, como siempre, y una raya
      * nueva no lo esconde (ver `ponerRuta`). La bici no entra aquí: no va
      * delante de nadie, te espera en el puesto (ver `NO_LLEGA_EN_BICI`).
+     *
+     * **Y solo de ida**, con el avión saliendo de su puesto. A la vuelta el
+     * coche sale a recibirte al dejar la pista, y en una plataforma corta
+     * llega con el puesto ya cerca y se aparta a la vista, que es lo que hace
+     * uno de verdad al dejarte en tu sitio. Lo primero que probé fue la regla
+     * en las dos, y en Bahía Negra, de la calle al puesto, el coche dejó de
+     * salir: «no llegó a salir», donde antes salía y se apartaba a veintitrés
+     * metros del avión.
      */
     if (
       !this.enBici &&
+      avion.deSalida === true &&
       !this.grupo.visible &&
       this.alFinalDeLaRuta(alLlegar, noLlega, adelanto)
     ) {

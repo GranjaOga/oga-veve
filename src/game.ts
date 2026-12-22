@@ -34978,6 +34978,12 @@ export class Game {
           z: s.position.z,
           adelanto: this.adelantoDelSigueme,
           enPista: enLaPistaAun,
+          // De ida, saliendo del puesto: ver `deSalida` en `Sigueme.paso`.
+          deSalida:
+            fase === "estacionado" ||
+            fase === "arrancando" ||
+            fase === "rodando" ||
+            fase === "esperando",
         },
         // Y si está en la pista y no hay salida que esperar, no sale: lo
         // contrario es ponerlo a correr por una pista en uso. Ver `espera`.
