@@ -7,7 +7,9 @@
  * cierra aterrizando. Lo que dura la estima aquí es **hasta que aparece la
  * primera referencia de verdad**, la que dice dónde se está sin que lo diga
  * una pantalla. En «El Chaco a estima» es el río Paraguay: trescientos
- * sesenta kilómetros de llano sin nada que se reconozca, y de pronto el río.
+ * veinticinco kilómetros de llano sin nada que se reconozca, y de pronto el
+ * río. O el río Negro, si el avión se fue al norte de la recta: la primera
+ * línea que se ve es la que cierra la estima (`AEstima.otras`).
  *
  * Los pasos:
  *
@@ -31,7 +33,7 @@
  */
 
 import { dondeQuedo, type ColocacionDeLaEstima, type DondeQuedo } from "../flight/estima";
-import type { AEstima } from "./types";
+import type { AEstima, DichoDeLaMision, ReferenciaDeLaEstima } from "./types";
 
 /**
  * **Lo que se espera con el reloj en cero antes de devolver el GPS**, s: diez
@@ -49,15 +51,22 @@ export type SucesoDeLaEstimaDeLaMision =
   | { readonly que: "arranca" }
   /** El reloj llega a cero. Sin voz: el disco vacío y el aro en ocre lo dicen. */
   | { readonly que: "cero" }
-  /** Se ve la referencia: dónde quedó el destino, a cuánto y lo apartado de la recta. */
-  | {
-      readonly que: "referencia";
-      readonly donde: DondeQuedo;
-      readonly distancia: number;
-      readonly lateral: number;
-    }
+  /**
+   * Se ve una referencia: cuál —0 la del plan, y desde 1 las `otras`—, lo que
+   * se dice de ella, dónde quedó el destino, a cuánto y lo apartado de la recta.
+   */
+  | ({ readonly que: "referencia"; readonly dice: DichoDeLaMision } & LoVisto)
   /** El reloj lleva `DE_GRACIA` en cero y la referencia no salió: vuelve el GPS. */
   | { readonly que: "sinVerla" };
+
+/** Lo que se vio al llegar a una referencia. */
+export interface LoVisto {
+  /** Cuál: 0 la del plan, y desde 1 las `otras`, en su orden. */
+  readonly cual: number;
+  readonly donde: DondeQuedo;
+  readonly distancia: number;
+  readonly lateral: number;
+}
 
 /** Lo que mira del vuelo en cada paso. */
 export interface LecturaDeLaEstimaDeLaMision {
@@ -92,7 +101,7 @@ export class EstimaDeLaMision {
   private faseActual: FaseDeLaEstimaDeLaMision = "enTierra";
   private corrido = 0;
   private dijoCero = false;
-  private vista: { readonly donde: DondeQuedo; readonly distancia: number; readonly lateral: number } | null = null;
+  private vista: LoVisto | null = null;
 
   constructor(
     /** El plan: encima del campo de salida, el rumbo y el tiempo al destino. */
@@ -124,7 +133,7 @@ export class EstimaDeLaMision {
   }
 
   /** Lo que se vio al llegar a la referencia, para el banco y las pruebas. */
-  get alVerla(): { readonly donde: DondeQuedo; readonly distancia: number; readonly lateral: number } | null {
+  get alVerla(): LoVisto | null {
     return this.vista;
   }
 
@@ -150,11 +159,14 @@ export class EstimaDeLaMision {
       this.dijoCero = true;
       sucesos.push({ que: "cero" });
     }
-    if (distanciaALaLinea(l, this.aEstima.referencia) <= this.aEstima.alVerla) {
+    // La del plan primero: si dos salen en el mismo paso, se cuenta la que se esperaba.
+    const todas: readonly ReferenciaDeLaEstima[] = [this.aEstima, ...(this.aEstima.otras ?? [])];
+    const cual = todas.findIndex((r) => distanciaALaLinea(l, r.referencia) <= r.alVerla);
+    if (cual >= 0) {
       const r = dondeQuedo(this.plan, l);
-      this.vista = { donde: r.donde, distancia: r.distancia, lateral: r.lateral };
+      this.vista = { cual, donde: r.donde, distancia: r.distancia, lateral: r.lateral };
       this.faseActual = "vista";
-      sucesos.push({ que: "referencia", ...this.vista });
+      sucesos.push({ que: "referencia", dice: todas[cual]!.dice, ...this.vista });
       return sucesos;
     }
     if (this.corrido >= this.plan.tiempo + DE_GRACIA) {

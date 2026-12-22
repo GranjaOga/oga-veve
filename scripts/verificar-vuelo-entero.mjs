@@ -839,6 +839,15 @@ const fotos = (async () => {
   if (!FOTOS) return;
   const { mkdir } = await import("node:fs/promises");
   await mkdir(FOTOS, { recursive: true });
+  // Con qué tarjeta se dibujan: una foto de SwiftShader no sirve para juzgar la imagen.
+  const tarjetaGrafica = await page
+    .evaluate(() => {
+      const g = document.createElement("canvas").getContext("webgl");
+      const i = g?.getExtension("WEBGL_debug_renderer_info");
+      return i ? g.getParameter(i.UNMASKED_RENDERER_WEBGL) : "sin WebGL";
+    })
+    .catch(() => "no se pudo leer");
+  console.log(`  fotos con la tarjeta: ${tarjetaGrafica}`);
   let ultima = "";
   let ultimaT = -Infinity;
   let n = 0;
@@ -12491,7 +12500,14 @@ else comprobar(
       DE_UN_VUELO.every(
         (c) =>
           (vuelo.torreDijo ?? []).some((d) => loDijo(c, d)) ||
-          (c === "torre.holdShort" && holdShortRetirado),
+          (c === "torre.holdShort" && holdShortRetirado) ||
+          /*
+           * **Y aterrizando donde no hay nadie en la radio, nadie autoriza.**
+           * En Bahía Negra no hay torre ni AFIS: se baja autoinformando, y
+           * esto pedía un «cleared to land» que allí no puede sonar. Lo vio
+           * el vuelo de «El Chaco a estima» en Taguató (H325).
+           */
+          (c === "torre.clearedLand" && !!vuelo.destino && vuelo.aterrizaConTorre === false),
       ) && laPropia
     : /*
        * Y abajo, la lámpara dicha en castellano; donde contesta un AFIS, lo
