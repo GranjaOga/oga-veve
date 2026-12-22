@@ -1,0 +1,178 @@
+{
+  "id": "SGVM",
+  "name": "Doctor Juan Plate National Airport",
+  "source": {
+    "osm": "overpass",
+    "extracted": "2026-12-22",
+    "ourairports": "41567",
+    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README."
+  },
+  "origin": {
+    "lat": -22.159371,
+    "lon": -57.942395
+  },
+  "elevationM": 85.3,
+  "runways": [
+    {
+      "ref": "17/35",
+      "widthM": 18.3,
+      "surface": "concrete",
+      "lit": false,
+      "centerline": [
+        [
+          -221.4,
+          581.6
+        ],
+        [
+          196.8,
+          -500.1
+        ]
+      ],
+      "thresholds": {
+        "17": {
+          "xy": [
+            -227,
+            597.3
+          ],
+          "elevM": null,
+          "headingTrue": 158.8,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        },
+        "35": {
+          "xy": [
+            205.5,
+            -514.7
+          ],
+          "elevM": null,
+          "headingTrue": 338.8,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        }
+      },
+      "markings": null,
+      "magneticVariation": 11.2
+    }
+  ],
+  "taxiways": [
+    {
+      "ref": null,
+      "kind": "taxiway",
+      "widthM": null,
+      "path": [
+        [
+          -121.9,
+          -47.4
+        ],
+        [
+          3,
+          1.3
+        ]
+      ]
+    }
+  ],
+  "aprons": [
+    {
+      "surface": "concrete",
+      "polygon": [
+        [
+          -111.4,
+          -80.8
+        ],
+        [
+          -113.1,
+          -85.2
+        ],
+        [
+          -116.4,
+          -88
+        ],
+        [
+          -112.5,
+          -98.5
+        ],
+        [
+          -121.3,
+          -101.8
+        ],
+        [
+          -131.2,
+          -62.5
+        ],
+        [
+          -136.3,
+          -65.3
+        ],
+        [
+          -142.4,
+          -47.8
+        ],
+        [
+          -136.8,
+          -44.9
+        ],
+        [
+          -135.2,
+          -48.2
+        ],
+        [
+          -122.5,
+          -44.3
+        ],
+        [
+          -118,
+          -57
+        ],
+        [
+          -111.4,
+          -80.8
+        ]
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "kind": "yes",
+      "heightM": null,
+      "polygon": [
+        [
+          -156.5,
+          -52.7
+        ],
+        [
+          -142.4,
+          -47.8
+        ],
+        [
+          -136.3,
+          -65.3
+        ],
+        [
+          -150.3,
+          -70.2
+        ],
+        [
+          -156.5,
+          -52.7
+        ]
+      ]
+    }
+  ],
+  "helipads": [],
+  "parkingPositions": [],
+  "holdingPositions": [
+    {
+      "xy": [
+        -80.9,
+        -31.4
+      ],
+      "ref": null,
+      "runway": "17/35",
+      "source": "derivado"
+    }
+  ],
+  "windsocks": [],
+  "visualAids": []
+}

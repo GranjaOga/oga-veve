@@ -1,0 +1,146 @@
+{
+  "id": "SGOL",
+  "name": "Fuerte Olimpo Airport",
+  "source": {
+    "osm": "overpass",
+    "extracted": "2026-12-22",
+    "ourairports": "41565",
+    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README."
+  },
+  "origin": {
+    "lat": -21.045724,
+    "lon": -57.882935
+  },
+  "elevationM": 82.3,
+  "runways": [
+    {
+      "ref": "05/23",
+      "widthM": 23.8,
+      "surface": "concrete",
+      "lit": false,
+      "centerline": [
+        [
+          265.8,
+          405.2
+        ],
+        [
+          -262.9,
+          -410.1
+        ]
+      ],
+      "thresholds": {
+        "23": {
+          "xy": [
+            265.8,
+            405.2
+          ],
+          "elevM": null,
+          "headingTrue": 213,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        },
+        "05": {
+          "xy": [
+            -262.9,
+            -410.1
+          ],
+          "elevM": null,
+          "headingTrue": 33,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        }
+      },
+      "markings": null,
+      "magneticVariation": 17
+    }
+  ],
+  "taxiways": [
+    {
+      "ref": null,
+      "kind": "taxiway",
+      "widthM": null,
+      "path": [
+        [
+          140.9,
+          21.4
+        ],
+        [
+          60.9,
+          89.2
+        ]
+      ]
+    }
+  ],
+  "aprons": [
+    {
+      "surface": "concrete",
+      "polygon": [
+        [
+          116.9,
+          -17.1
+        ],
+        [
+          175.4,
+          -53.5
+        ],
+        [
+          221.9,
+          21.3
+        ],
+        [
+          163.4,
+          57.6
+        ],
+        [
+          116.9,
+          -17.1
+        ]
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "kind": "yes",
+      "heightM": null,
+      "polygon": [
+        [
+          190.8,
+          388.8
+        ],
+        [
+          196.9,
+          385.5
+        ],
+        [
+          194,
+          380
+        ],
+        [
+          187.8,
+          383.2
+        ],
+        [
+          190.8,
+          388.8
+        ]
+      ]
+    }
+  ],
+  "helipads": [],
+  "parkingPositions": [],
+  "holdingPositions": [
+    {
+      "xy": [
+        130.1,
+        30.5
+      ],
+      "ref": null,
+      "runway": "05/23",
+      "source": "derivado"
+    }
+  ],
+  "windsocks": [],
+  "visualAids": []
+}
