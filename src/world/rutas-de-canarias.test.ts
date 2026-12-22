@@ -558,7 +558,10 @@ describe("el crucero que se anuncia es el que se vuela", () => {
     expect(deLaComandante).toContain("cruceroPlaneado");
     expect(deLaComandante).toContain("this.cruceroDe(");
     const delPlan = /private cruceroDe\([\s\S]*?\n {2}\}\n/.exec(fuenteDelJuego)?.[0] ?? "";
-    expect(delPlan).toContain("cruceroDelTramo(");
+    // Por `planDelCruceroDe`, que es el mismo plan con cómo se cruza (H328).
+    expect(delPlan).toContain("this.planDelCruceroDe(");
+    const conComo = /private planDelCruceroDe\([\s\S]*?\n {2}\}\n/.exec(fuenteDelJuego)?.[0] ?? "";
+    expect(conComo).toContain("planDelCruceroDelTramo(");
     // Ninguna regla semicircular suelta ni el nivel de antes.
     expect(fuenteDelJuego).not.toMatch(/\bnivelPara\(/);
     expect(fuenteDelJuego).not.toMatch(/\bnivelPrevisto\(/);

@@ -82,6 +82,32 @@ try {
     const foto = `${SALIDA}/hangar-${SITIO}-${avion}.png`;
     await hangar.screenshot({ path: foto, fullPage: true });
     console.log(`    foto: ${foto}`);
+    // Y la ficha apagada de cerca: el dibujo de las nubes y su «NO VFR».
+    if (avion === SIN) {
+      const fichas = hangar.locator("button.ficha--lejos");
+      for (let i = 0; i < (await fichas.count()); i++) {
+        const f = fichas.nth(i);
+        if (!/NO VFR/.test((await f.getAttribute("aria-label")) ?? "")) continue;
+        await f.scrollIntoViewIfNeeded();
+        // Lo que tape la ficha, si algo la tapa: se dice y se cierra.
+        const encima = await f.evaluate((b) => {
+          const r = b.getBoundingClientRect();
+          const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+          return e && !b.contains(e) ? `${e.tagName}.${e.className}` : null;
+        });
+        if (encima) {
+          // La ficha del aeródromo del plano se abre encima de la tira de
+          // destinos; para la foto de cerca se esconde, sin tocar nada más.
+          console.log(`    la tapa: ${encima}; se esconde para la foto de cerca`);
+          await hangar.evaluate(() => {
+            for (const e of document.querySelectorAll(".ficha-carta")) e.style.visibility = "hidden";
+          });
+        }
+        const cerca = `${SALIDA}/hangar-${SITIO}-${avion}-ficha.png`;
+        await f.screenshot({ path: cerca });
+        console.log(`    foto: ${cerca}  —  «${((await f.textContent()) ?? "").replace(/\s+/g, " ").trim()}»`);
+      }
+    }
     await contexto.close();
   }
   comprobar("sin errores en la página", errores.length === 0, errores.join(" · "));

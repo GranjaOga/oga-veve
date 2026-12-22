@@ -3608,9 +3608,23 @@ Volado, Los Rodeos → La Palma con el biplano y `OGA_RUTA=1`, en el puerto
 5695 con la Intel por ANGLE: el plan sale sin crucero, como dice la mesa, y el
 banco, que entonces sube a 750 m sobre el campo por su cuenta, se queda dentro
 de la neblina de la base de la capa; a los 3.600 s de juego, su tope con
-`OGA_RUTA`, sigue en ruta, y no aterriza (46 de 59). No mide la altitud: la de
-Guaraní a Pedro Juan Caballero, que es la que vuela a una, no se ha volado en el
-navegador.
+`OGA_RUTA`, sigue en ruta, y no aterriza (46 de 59). No mide la altitud.
+
+Y con el hangar que ya no ofrece esa ruta, en el puerto 5695 y con la Intel por
+ANGLE en todas las capturas:
+
+- `scripts/ver-hangar-sin-visual.mjs`, **4 de 4**: en Los Rodeos con el
+  biplano, La Palma no se ofrece; en la carta del país su raya sale a trazos,
+  como las de los destinos que no son para ese avión, y su ficha, apagada,
+  con las nubes sobre el monte, «NO VFR» y «Tocá para ir con el JAZ 120
+  Yvága»; con la avioneta, La Palma se ofrece como siempre. En la tira de
+  destinos del biplano se abre encima la ficha del aeródromo del plano, y para
+  la foto de cerca se esconde.
+- `verificar-vuelo-entero.mjs guarani guyrami 3 jaz-25 pedro-juan`: **83 de
+  83**, cuatro sin medir, del puesto de Guaraní al de Pedro Juan Caballero,
+  aterrizando. Ese banco, sin `OGA_RUTA`, cruza a la final de allí nada más
+  subir, así que tampoco vuela los 3.500 ft del plan: lo que dice es que la
+  ruta se vuela entera con el biplano y que nada se rompe.
 
 ### Lo que se prueba sin navegador
 
