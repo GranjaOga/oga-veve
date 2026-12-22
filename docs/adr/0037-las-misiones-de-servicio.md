@@ -1397,8 +1397,10 @@ misión se cumple y la instructora dice el cierre. Sin errores en la página.
 m, ve el suelo y, dos minutos antes del cero, el Paraguay delante con sus
 vueltas. El biplano, a los 2.286 m de su plan, lo ve casi todo blanco, con el
 río apenas insinuado debajo, dos minutos antes y al darlo por visto. El día
-del sitio pone el techo a 1.800 m; parece que el biplano cruza dentro de esa
-capa y la avioneta por encima, pero no se ha comprobado. Ver «Lo que no hace».
+del sitio pone la base de las nubes a 1.800 m sobre el campo, y con los 450 m
+de grosor de una capa sin lluvia (`grosorDeLaCapa`) la capa va de unos 1.970 a
+2.420 m: por la cuenta, el biplano cruza dentro y la avioneta por encima. En
+el juego no se ha medido. Ver «Lo que no hace».
 
 ### Lo que no hace
 
