@@ -38,6 +38,7 @@ import {
 } from "./scenarios";
 import { uniformesDeOrillas } from "./sky";
 import { esAguaDeCasa } from "./agua-de-casa";
+import { TOPE_DE_LA_ORILLA } from "./orilla-alisada";
 
 /** Con el aeródromo de los que lo traen aparte, como los monta `main.ts`: ver `aerodromoAparte`. */
 const SCENARIOS = await Promise.all(SIN_COMPLETAR.map(conSuAerodromo));
@@ -224,7 +225,14 @@ describe("el aeródromo se asienta en tierra", () => {
       for (let i = 0; i < pos.count; i++) {
         if (antes[i]! > nivel) continue;
         deMar++;
-        if (pos.getY(i) <= nivel) continue;
+        /*
+         * La orilla alisada sube el dibujo de algún nudo de orilla hasta un
+         * metro sobre la lámina, para que el borde del agua no salga en
+         * escalones, sin tocar lo que se pisa: ver `orilla-alisada.ts`. Lo que
+         * se busca aquí es otra cosa —el recinto del aeródromo, que va como
+         * poco a dos metros del agua (`orilla`), metido en el mar—.
+         */
+        if (pos.getY(i) <= nivel + TOPE_DE_LA_ORILLA) continue;
         // En los ejes del fichero del aeródromo: la Y apunta al norte.
         const enSuSitio = cercaDelPavimento(aero, [pos.getX(i), -pos.getZ(i)], 2 * paso);
         if (!enSuSitio) sacados++;
@@ -478,15 +486,24 @@ describe("el borde del mapa fino, fundido con el de fuera", () => {
       // Lo que cambia la franja, nudo a nudo, contra el mapa fino solo.
       const malla = (u: Terrain) => (u.group.getObjectByName("terreno") as Mesh).geometry.getAttribute("position");
       const ahora = malla(t);
-      const sinFundir = malla(antes);
+      // El mapa de alturas de cada uno, nudo a nudo como la malla.
+      const cotas = (u: Terrain) => (u as unknown as { heights: Float32Array }).heights;
+      const cotasAhora = cotas(t);
+      const cotasSinFundir = cotas(antes);
       let cambiados = 0;
       let fueraDeLaFranja = 0;
       let enElPavimento = 0;
       for (let i = 0; i < ahora.count; i++) {
-        if (ahora.getY(i) === sinFundir.getY(i)) continue;
-        cambiados++;
         const x = ahora.getX(i);
         const z = ahora.getZ(i);
+        /*
+         * Con la cota del mapa, la que se pisa, y no con la de la malla: la
+         * orilla alisada dibuja cada nudo de orilla con su vecindario, y un
+         * nudo fundido cambia el dibujo de los de orilla de dos o tres nudos
+         * más adentro. Ver `orilla-alisada.ts`.
+         */
+        if (cotasAhora[i] === cotasSinFundir[i]) continue;
+        cambiados++;
         if (mitad - Math.max(Math.abs(x), Math.abs(z)) >= FRANJA_DEL_BORDE) fueraDeLaFranja++;
         // En los ejes del fichero del aeródromo: la Y apunta al norte.
         if (cercaDelPavimento(aero, [x, -z], 2 * paso)) enElPavimento++;
