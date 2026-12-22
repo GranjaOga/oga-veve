@@ -3637,6 +3637,19 @@ ANGLE en todas las capturas:
   fichas, **ninguna tapada**, cuando antes de esto eran seis; y en el
   teléfono tumbado las que piden desplazar para verse enteras bajan de 188 a
   124.
+- **Y en la pantalla apaisada de ordenador, las fichas de al lado se
+  reparten el alto** (H331): ceñida, la carta mide el alto entero de la lista
+  y se ensancha hasta dejar sitio a las menos columnas de fichas con las que
+  caben (`cajaConLasFilasRepartidas`), con el plano de cada ficha a lo que deja
+  su pie; si no cupieran de ninguna manera, la carta iría entera con las
+  fichas debajo, porque ver los destinos va antes que el papel en blanco.
+  Las tres comprobaciones de esa pantalla no se habían cumplido nunca juntas
+  —ceñida con las filas a su alto, en Lanzarote a 1280 × 800 la carta medía
+  160 px de alto en una lista de 640; sin ceñir, a 1024 × 600 con Canarias
+  quedaban 427 px de papel al lado—, y `verificar-destinos-a-la-vista.mjs`
+  las mira ahora a la vez en los 19 tamaños de las tres, en cada campo con
+  cada avión: en 2.166 casos, los que dejaban papel en blanco pasan de 99 a
+  ninguno, sin ninguna ficha tapada ni fuera.
 - `verificar-vuelo-entero.mjs guarani guyrami 3 jaz-25 pedro-juan`: **83 de
   83**, cuatro sin medir, del puesto de Guaraní al de Pedro Juan Caballero,
   aterrizando. Ese banco, sin `OGA_RUTA`, cruza a la final de allí nada más
