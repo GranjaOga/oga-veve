@@ -1828,16 +1828,20 @@
       "h": "84a4f65390"
     },
     "mission.chaco.cierre": {
-      "ms": 9207,
-      "h": "e2d4188e4c"
+      "ms": 9007,
+      "h": "06cebf2df3"
     },
     "mission.chaco.presenta": {
-      "ms": 10907,
-      "h": "737e5e5549"
+      "ms": 11007,
+      "h": "4659ed2284"
     },
     "mission.chaco.rio": {
-      "ms": 8707,
-      "h": "167969a058"
+      "ms": 7807,
+      "h": "4251944a63"
+    },
+    "mission.chaco.rioNegro": {
+      "ms": 10607,
+      "h": "2b267fae7c"
     },
     "mission.chaco.rumbo": {
       "ms": 7607,
@@ -8100,6 +8104,9 @@
     ],
     "destino.bahia-negra": [
       "destino.bahia-negra"
+    ],
+    "mission.chaco.rioNegro": [
+      "mission.chaco.rioNegro"
     ]
   }
 }
