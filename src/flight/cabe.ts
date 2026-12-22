@@ -57,6 +57,7 @@
  * que se lleva en los depósitos.
  */
 
+import { sinVisualConElDiaDelSitio } from "./sin-visual-del-sitio";
 import type { AircraftConfig } from "./aircraft";
 // Solo el tipo: se borra al compilar, así que no ata `flight` a `world`.
 import type { Scenario } from "../world/scenarios";
@@ -90,7 +91,12 @@ export interface Campo {
 }
 
 /** Por qué no cabe, si no cabe. */
-export type PorQueNo = "corta" | "estrecha" | "no-da-la-vuelta" | "bomberos";
+/**
+ * Por qué no. Los cuatro primeros son de la pista y del campo; **«nubes»**, de
+ * la ruta con el día del sitio: ningún nivel ni ninguna altitud de un vuelo
+ * visual guarda la capa y libra el relieve (ver `flight/sin-visual-del-sitio.ts`).
+ */
+export type PorQueNo = "corta" | "estrecha" | "no-da-la-vuelta" | "bomberos" | "nubes";
 
 export interface Veredicto {
   readonly cabe: boolean;
@@ -253,6 +259,14 @@ export function elQueQuepa(
 export function destinosParaEsteAvion<T extends Scenario>(
   a: AircraftConfig,
   destinos: readonly T[],
+  /**
+   * **Y desde dónde**, para lo que depende de la ruta y no del campo: un
+   * avión visual no se ofrece donde con el día del sitio no puede ir en visual
+   * (ver `sinVisualConElDiaDelSitio`), como no se ofrece donde no cabe.
+   */
+  desde?: Pick<Scenario, "id">,
 ): readonly T[] {
-  return destinos.filter((d) => cabeEn(a, campoDe(d)).cabe);
+  return destinos.filter(
+    (d) => cabeEn(a, campoDe(d)).cabe && !(desde && sinVisualConElDiaDelSitio(a.id, desde.id, d.id)),
+  );
 }

@@ -1797,6 +1797,7 @@ export const EN: Dictionary = {
   "hangar.nocabe.estrecha": "the runway is too narrow for its wings",
   "hangar.nocabe.no-da-la-vuelta": "it cannot turn around on this runway",
   "hangar.nocabe.bomberos": "this airport's fire crew can't cover this aeroplane",
+  "hangar.nocabe.nubes": "with today's clouds this aeroplane can't fly there VFR",
   "hangar.nocabe.largo": "needs {pide} m, has {hay} m",
   "hangar.nocabe.ancho": "needs {pide} m wide, has {hay} m",
   "hangar.nocabe.categoria": "category {hay}, needs {pide}",

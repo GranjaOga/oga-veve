@@ -48,6 +48,7 @@ import {
   type PorQueNo,
   type Veredicto,
 } from "../flight/cabe";
+import { sinVisualConElDiaDelSitio } from "../flight/sin-visual-del-sitio";
 import { camposDeLaRuta, tramosDelPlan } from "../flight/alterno";
 import { cargaParaElPlan, combustibleDelPlan, loQueCabe } from "../flight/combustible";
 import { cargaDeSuTipo, hojaDeSuFicha, type Hoja } from "../flight/hoja-de-carga";
@@ -637,7 +638,7 @@ export function destinosPosibles(
   sitio: Scenario,
   avion: AircraftConfig,
 ): readonly Scenario[] {
-  return destinosParaEsteAvion(avion, destinosDeLaRuta(sitio));
+  return destinosParaEsteAvion(avion, destinosDeLaRuta(sitio), sitio);
 }
 
 /** Un destino de la ruta al que este avión no llega, y con qué sí. */
@@ -673,9 +674,21 @@ export function destinosQueNoCaben(
   const salen = AIRCRAFT.filter((a) => cabeEn(a, aqui).cabe);
   return destinosDeLaRuta(sitio).flatMap((destino) => {
     const alli = campoDe(destino);
-    const veredicto = cabeEn(avion, alli);
-    if (veredicto.cabe) return [];
-    const mayor = elQueQuepa(avion, alli, salen);
+    const enLaPista = cabeEn(avion, alli);
+    /*
+     * **Y la ruta con el día del sitio**: cabe en la pista, pero ese día no
+     * puede ir en visual (H328). Se enseña igual, apagado, con su porqué y con
+     * el avión que sí iría, que no es uno que tampoco pueda.
+     */
+    const nubes = enLaPista.cabe && sinVisualConElDiaDelSitio(avion.id, sitio.id, destino.id);
+    if (enLaPista.cabe && !nubes) return [];
+    const veredicto: Veredicto = nubes
+      ? { cabe: false, porQueNo: "nubes", necesita: 0, hay: 0 }
+      : enLaPista;
+    const vuelan = salen.filter((a) => !sinVisualConElDiaDelSitio(a.id, sitio.id, destino.id));
+    const mayor = nubes
+      ? (vuelan.filter((a) => cabeEn(a, alli).cabe).at(-1) ?? avion)
+      : elQueQuepa(avion, alli, vuelan);
     return [
       {
         destino,
@@ -974,6 +987,7 @@ const PORQUE = {
   estrecha: "hangar.nocabe.estrecha",
   "no-da-la-vuelta": "hangar.nocabe.no-da-la-vuelta",
   bomberos: "hangar.nocabe.bomberos",
+  nubes: "hangar.nocabe.nubes",
 } as const;
 
 /**
@@ -989,6 +1003,8 @@ function cuentaDeNoCabe(
   peldano: Peldano,
   m: (n: number) => string,
 ): string {
+  // Lo que se escribiría en la casilla del nivel del plan: ver `cruceroEscrito`.
+  if (veredicto.porQueNo === "nubes") return "NO VFR";
   if (veredicto.porQueNo === "bomberos") {
     const canales = canalesDe(peldano);
     if (!canales.texto) return "";
@@ -1055,7 +1071,21 @@ function dibujoDeNoCabe(
       x - 4.2 * k
     } ${y - 2.4 * k}v${4.8 * k}" />`;
   const dibujo =
-    porque === "bomberos"
+    porque === "nubes"
+      ? /*
+         * **Las nubes, bajas sobre el monte**: el avión no cabe entre las dos.
+         * Una nube clara encima, el monte debajo y el avión en medio, tachado.
+         */
+        `<path d="M14 13a5 5 0 0 1 9-3 6 6 0 0 1 11 1 4.5 4.5 0 0 1 4 7H15a4 4 0 0 1-1-5z"
+          fill="#e8e6dc" opacity="0.9" />
+    <path d="M30 13a5 5 0 0 1 9-3 6 6 0 0 1 11 1 4.5 4.5 0 0 1 4 7H31a4 4 0 0 1-1-5z"
+          fill="#e8e6dc" opacity="0.9" />
+    <path d="M4 31L20 19l9 7 8-10 23 15z" fill="#5d6b4a" />
+    <g fill="none" stroke="#dd923f" stroke-width="2" stroke-linecap="round">
+      ${avion(32, 22, 0.75)}
+      <path d="M26 16l12 12M38 16L26 28" />
+    </g>`
+      : porque === "bomberos"
       ? `${CAMION_DE_BOMBEROS}
     <g fill="none" stroke="#dd923f" stroke-width="2.2" stroke-linecap="round">
       ${avion(45, 17, 1.45)}

@@ -1416,3 +1416,65 @@ el juego no se ha medido. Ver «Lo que no hace».
   es la capa de nubes del día y, si lo es, a qué altura tiene que planear el
   biplano para cruzar por debajo o por encima, como haría quien vuela en
   visual.
+
+## Enmienda H328 (22-12-2026): el biplano cruza el Chaco por debajo de la capa
+
+Lo que la H327 dejó en «Lo que no hace»: el biplano no veía el suelo a la
+altura de su plan porque **el plan lo metía en la capa de nubes del día**. La
+regla nueva —un vuelo visual guarda trescientos metros con la capa, y por
+encima solo si la capa no tapa más de cuatro octavos— vale para todos los
+vuelos visuales del juego y está, con sus fuentes y la mesa de las rutas que
+cambian, en la enmienda H328 del ADR 0019. Aquí, lo de la misión.
+
+### El plan nuevo y los aviones
+
+La capa de Mariscal Estigarribia, la que dibuja el juego con el tiempo del
+sitio: base a 1.969 m (1.800 sobre la pista), techo a 2.419, tapadura 0,45.
+
+| Avión | Antes | Ahora | Por qué |
+| --- | --- | --- | --- |
+| JAZ 25 | 7.500 ft, 2.286 m, dentro de la capa | **3.500 ft, 1.067 m** | 5.500 queda a 293 m de la base, que no llega a 300; por encima, 9.500, se pasa de su techo de 2.500 m |
+| JAZ 20 | 9.500 ft, 2.896 m | 9.500 ft, igual | 477 m por encima del techo, con la capa en menos de cuatro octavos: ve el suelo |
+
+**Los dos siguen llevando el plan, y la misión la siguen volando los dos.** La
+carga se planea por la distancia a la crucero de la ficha
+(`combustibleDelPlan`), así que no cambia: 202,4 kg de los 218 del biplano. Lo
+que cambia es lo que se quema: a 3.500 ft el viaje le cuesta al biplano 106,0
+kg en vez de 99,5 (`costeDelTramo`, de mil quinientos pies a mil quinientos
+pies), dentro de los 127,3 que la carga pone para el viaje, sin tocar el
+alternativo ni la reserva. `aeronaves` no cambia.
+
+Ninguna frase cambia: ninguna de la misión dice a qué altura se va.
+
+### Lo medido en el juego
+
+`scripts/ver-el-chaco-a-estima.mjs` con `OGA_AVION=jaz-25` y con
+`OGA_AVION=jaz-20`, en el puerto 5695, con `OGA_GPU=1`, en Taguató y con el reloj por dieciséis: todas las capturas,
+hangar y vuelo, escriben `ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics
+(RPL-P), OpenGL 4.6)`.
+
+| Tirada | El plan en el juego | Al ver el río | Bahía Negra | De la recta | Comprobaciones |
+| --- | --- | --- | --- | --- | --- |
+| JAZ 25 | HDG 061, 104,3 min, 107 kt **a 1.067 m** | 104,0 min | delante, a 2,62 km | 0,32 km a la izquierda | **21 de 21** |
+| JAZ 20 | HDG 061, 95,2 min, 117 kt a 2.896 m | 95,4 min | debajo, a 1,79 km | 1,56 km a la izquierda | **21 de 21** |
+
+El biplano cruzó a 1.067 m de altura media, a 107 nudos de verdadera media y
+con 0,75 de gas; lo más que se apartó de la recta, 0,46 km. Sale con el plan
+entero en el depósito, 202,4 de 218 kg, y la ficha del hangar dice lo mismo
+que antes: «SGBN 325 km ALTN SGOL Bahía Negra, Alto Paraguay 202 kg». La
+avioneta, igual que en la H327. Posados los dos en Bahía Negra, la misión se
+cumple y la instructora dice el cierre. Sin errores en la página.
+
+**Lo que se ve, ahora sí, es el suelo.** El biplano, a los 1.067 m de su plan
+nuevo, ve el Chaco entero dos minutos antes del cero, con el Paraguay y sus
+vueltas cruzando el horizonte por delante; y al darlo por visto, el río debajo
+y delante, con Bahía Negra en su orilla y el círculo del objetivo sobre la
+pista. En la H327, a 2.286 m, las dos capturas salían casi blancas. La
+avioneta, a 2.896 m, por encima de la capa, ve el suelo y el río con algún
+velo de nube por medio, como en la H327.
+
+### Lo que no hace
+
+- **Volver a mirar la capa en el aire.** El plan se rehace en tierra si cambia
+  el cielo; volando, el plan es el que se puso. Si en el vuelo largo cambia el
+  tiempo al cruzar a otro mundo, el nivel no cambia con él.
