@@ -183,6 +183,10 @@
       "ms": 2093,
       "h": "2138c5a2d6"
     },
+    "comandante.bienvenida.a.bahia-negra": {
+      "ms": 2377,
+      "h": "dcd5c09735"
+    },
     "comandante.bienvenida.a.concepcion": {
       "ms": 2452,
       "h": "a5132bd771"
@@ -263,6 +267,10 @@
       "ms": 5507,
       "h": "679f0d6090"
     },
+    "comandante.bienvenida.bahia-negra": {
+      "ms": 6507,
+      "h": "b005223357"
+    },
     "comandante.bienvenida.cierre.acomodense": {
       "ms": 2276,
       "h": "508760b56b"
@@ -286,6 +294,10 @@
     "comandante.bienvenida.detalle.ayolas": {
       "ms": 4807,
       "h": "af0129ac0a"
+    },
+    "comandante.bienvenida.detalle.bahia-negra": {
+      "ms": 5707,
+      "h": "1fa14d3a56"
     },
     "comandante.bienvenida.detalle.concepcion": {
       "ms": 5107,
@@ -571,6 +583,10 @@
       "ms": 4407,
       "h": "21cb1a13f7"
     },
+    "comandante.descenso.hacia.bahia-negra": {
+      "ms": 5007,
+      "h": "6421116309"
+    },
     "comandante.descenso.hacia.concepcion": {
       "ms": 5007,
       "h": "6f035ecf7c"
@@ -734,6 +750,18 @@
     "comandante.llegada.ayolas~5": {
       "ms": 8207,
       "h": "cb2dc76d4f"
+    },
+    "comandante.llegada.bahia-negra": {
+      "ms": 4907,
+      "h": "4d6ca0d788"
+    },
+    "comandante.llegada.bahia-negra~2": {
+      "ms": 8807,
+      "h": "22bafc40e8"
+    },
+    "comandante.llegada.bahia-negra~3": {
+      "ms": 8407,
+      "h": "20f749d1e3"
     },
     "comandante.llegada.chaco": {
       "ms": 6007,
@@ -1431,6 +1459,10 @@
       "ms": 3707,
       "h": "8b7b67fab0"
     },
+    "comandante.sigue.bahia-negra": {
+      "ms": 4607,
+      "h": "4249e2be49"
+    },
     "comandante.sigue.concepcion": {
       "ms": 4107,
       "h": "247098890c"
@@ -1790,6 +1822,10 @@
     "destino.ayolas": {
       "ms": 569,
       "h": "f410381de4"
+    },
+    "destino.bahia-negra": {
+      "ms": 709,
+      "h": "287e96a21b"
     },
     "destino.concepcion": {
       "ms": 781,
@@ -2462,6 +2498,10 @@
     "ventanilla.polar": {
       "ms": 14207,
       "h": "4fa4577f47"
+    },
+    "ventanilla.rio-negro": {
+      "ms": 9507,
+      "h": "ce5519e832"
     },
     "ventanilla.rio-paraguay": {
       "ms": 8707,
@@ -4539,6 +4579,36 @@
     ],
     "destino.villarrica": [
       "destino.villarrica"
+    ],
+    "ventanilla.rio-negro": [
+      "ventanilla.rio-negro"
+    ],
+    "comandante.descenso.hacia.bahia-negra": [
+      "comandante.descenso.hacia.bahia-negra"
+    ],
+    "comandante.bienvenida.bahia-negra": [
+      "comandante.bienvenida.bahia-negra"
+    ],
+    "comandante.llegada.bahia-negra": [
+      "comandante.llegada.bahia-negra"
+    ],
+    "comandante.llegada.bahia-negra~2": [
+      "comandante.llegada.bahia-negra~2"
+    ],
+    "comandante.llegada.bahia-negra~3": [
+      "comandante.llegada.bahia-negra~3"
+    ],
+    "comandante.bienvenida.a.bahia-negra": [
+      "comandante.bienvenida.a.bahia-negra"
+    ],
+    "comandante.bienvenida.detalle.bahia-negra": [
+      "comandante.bienvenida.detalle.bahia-negra"
+    ],
+    "comandante.sigue.bahia-negra": [
+      "comandante.sigue.bahia-negra"
+    ],
+    "destino.bahia-negra": [
+      "destino.bahia-negra"
     ]
   }
 }

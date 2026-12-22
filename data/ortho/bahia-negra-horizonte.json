@@ -1,0 +1,25 @@
+{
+  "id": "bahia-negra",
+  "encuadre": "horizonte",
+  "fuente": "Sentinel-2 cloudless · EOX IT Services, sobre datos Copernicus/ESA",
+  "licencia": "CC BY-NC-SA 4.0 · EOX s2cloudless, uso no comercial —juego gratuito, de código abierto y sin fines de lucro—. Consultado 2026-09-12 en cloudless.eox.at/documentation/license",
+  "servicio": "https://tiles.maps.eox.at/wmts",
+  "capa": "s2cloudless-2025_3857",
+  "esquina": {
+    "col": 168,
+    "fila": 280
+  },
+  "origen": {
+    "lat": -20.230777,
+    "lon": -58.170455
+  },
+  "tamanoM": 740000,
+  "zoom": 9,
+  "metrosPorPixel": 286.886,
+  "pixeles": {
+    "ancho": 2816,
+    "alto": 2816
+  },
+  "huecos": 0,
+  "exposicion": 0.884
+}

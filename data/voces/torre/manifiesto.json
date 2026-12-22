@@ -199,6 +199,10 @@
       "ms": 748,
       "h": "704d1c860d"
     },
+    "destino.bahia-negra": {
+      "ms": 906,
+      "h": "1da0412351"
+    },
     "destino.concepcion": {
       "ms": 820,
       "h": "34388891b4"
@@ -2628,6 +2632,9 @@
     ],
     "destino.villarrica": [
       "destino.villarrica"
+    ],
+    "destino.bahia-negra": [
+      "destino.bahia-negra"
     ]
   }
 }

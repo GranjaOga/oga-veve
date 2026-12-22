@@ -34,12 +34,12 @@ export interface Proximamente {
  * el escenario se llama `estigarribia`.
  */
 /*
- * Pilar salió de aquí el día que se construyó, con Ayolas. Lo que viene es lo
- * que dice el plan del ADR 0010: el norte del transporte aéreo militar, la
- * ruta que sigue a Concepción río arriba.
+ * Pilar salió de aquí el día que se construyó, con Ayolas, y Bahía Negra el
+ * suyo (ADR 0010, enmienda H324). Lo que viene es lo que dice el plan del ADR
+ * 0010: el resto del norte del transporte aéreo militar, los dos campos que
+ * quedan entre Concepción y Bahía Negra, río arriba.
  */
 export const PROXIMAMENTE: readonly Proximamente[] = [
   { id: "vallemi", ciudad: "Vallemí", pais: "py" },
   { id: "fuerte-olimpo", ciudad: "Fuerte Olimpo", pais: "py" },
-  { id: "bahia-negra", ciudad: "Bahía Negra", pais: "py" },
 ];

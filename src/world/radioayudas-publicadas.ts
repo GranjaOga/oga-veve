@@ -365,6 +365,12 @@ export const RADIOAYUDAS: Readonly<Record<string, RadioayudasDelCampo>> = {
     ayudas: [],
     sinNinguna: "AD 3: NIL",
   },
+  // Bahía Negra, también solo en el AD 3, en la misma página: ver SGAY.
+  SGBN: {
+    fuente: [PY, "AD 3.1-1", "18 APR 2024"],
+    ayudas: [],
+    sinNinguna: "AD 3: NIL",
+  },
 };
 
 // ── De la página a la carta ────────────────────────────────────────────────

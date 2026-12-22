@@ -58,7 +58,14 @@ export function destacadosDesde(origen: Sitio): Hito[] {
       return { x, z, ele: p[2] ?? d.ele };
     });
     if (!primero) continue;
-    if (Math.hypot(primero.x, primero.z) > HASTA) continue;
+    /*
+     * Lejos se mide por el punto más cercano, no por el primero: un río es
+     * una línea, y su primer punto es solo dónde empieza la lista. El del río
+     * Paraguay está en Asunción, a 561 km de Bahía Negra, y el río pasa a
+     * trescientos metros de su pista.
+     */
+    const cerca = Math.min(...[primero, ...resto].map((p) => Math.hypot(p.x, p.z)));
+    if (cerca > HASTA) continue;
     salida.push({
       nombre: d.nombre,
       clase: d.clase,

@@ -227,6 +227,10 @@
       "ms": 628,
       "h": "78bd143d23"
     },
+    "destino.bahia-negra": {
+      "ms": 825,
+      "h": "9430538694"
+    },
     "destino.coronel-oviedo": {
       "ms": 997,
       "h": "6b86e39abd"
@@ -2255,6 +2259,10 @@
       "ms": 2681,
       "h": "ee1b42aed6"
     },
+    "seguir.bahia-negra": {
+      "ms": 3307,
+      "h": "dd32ca098c"
+    },
     "seguir.concepcion": {
       "ms": 3005,
       "h": "99c2007940"
@@ -2706,6 +2714,10 @@
     "ventanilla.vos.polar": {
       "ms": 5407,
       "h": "35f75c2ba8"
+    },
+    "ventanilla.vos.rio-negro": {
+      "ms": 5807,
+      "h": "0d1c558838"
     },
     "ventanilla.vos.rio-paraguay": {
       "ms": 5007,
@@ -8079,6 +8091,15 @@
     ],
     "mission.yerba.cierre": [
       "mission.yerba.cierre"
+    ],
+    "ventanilla.vos.rio-negro": [
+      "ventanilla.vos.rio-negro"
+    ],
+    "seguir.bahia-negra": [
+      "seguir.bahia-negra"
+    ],
+    "destino.bahia-negra": [
+      "destino.bahia-negra"
     ]
   }
 }

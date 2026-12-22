@@ -1,5 +1,5 @@
 /**
- * **Por el asfalto y no por la pista: los veinte campos, todos los puestos.**
+ * **Por el asfalto y no por la pista: los veintiún campos, todos los puestos.**
  *
  * La raya verde cruzó el césped muchas veces, y cada vez se arregló en un
  * sitio: el paso de la pista, el cosido de las calles, el enganche, la recta
@@ -37,7 +37,7 @@
  *   avión que cabe en el campo, desde cada punto de espera que el plan
  *   considera.
  *
- * Con `OGA_TABLA=1` imprime la tabla de los veinte campos.
+ * Con `OGA_TABLA=1` imprime la tabla de los veintiún campos.
  */
 
 import { describe, expect, it } from "vitest";
@@ -157,6 +157,13 @@ const SIN_PARALELA: Readonly<Record<string, Listado>> = {
       "pista, por donde llega el acceso. Dieciocho metros de ancho: sin back-taxi, se despega desde la boca.",
     cabeceras: [153, 333],
   },
+  "bahia-negra": {
+    porque:
+      "Pista de tierra sin calles en OpenStreetMap: la de la plataforma, puesta a mano, llega a 28 " +
+      "metros de la punta norte, al saliente del perímetro adonde llegan las calles del pueblo. Por la 02 " +
+      "se remonta la pista entera.",
+    cabeceras: [12],
+  },
   estigarribia: {
     porque: "Una sola calle, a 550 m de la cabecera 19: por la 01 se remonta casi toda la pista.",
     cabeceras: [178, 358],
@@ -218,6 +225,7 @@ const VUELTA_POR_LA_PISTA: Readonly<Record<string, Listado>> = {
     porque: "La única calle, a media pista de 969 m, queda detrás de donde para el avión por las dos cabeceras.",
     cabeceras: [153, 333],
   },
+  "bahia-negra": { porque: "Aterrizando por la 20, la única calle está a 28 m del umbral.", cabeceras: [192] },
   estigarribia: { porque: "Aterrizando por la 19, la única calle queda a 550 m del umbral.", cabeceras: [178] },
   "pedro-juan": { porque: "La única calle, a media pista, queda detrás de donde para el avión.", cabeceras: [14, 194] },
   "el-hierro": {
@@ -1001,9 +1009,9 @@ const tabla: string[] = [];
 const ENTORNO =
   (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
 
-describe("por el asfalto y no por la pista, en los veinte campos", () => {
-  it("son veinte", () => {
-    expect(CAMPOS.length).toBe(20);
+describe("por el asfalto y no por la pista, en los veintiún campos", () => {
+  it("son veintiuno", () => {
+    expect(CAMPOS.length).toBe(21);
   });
 
   for (const esc0 of CAMPOS) {

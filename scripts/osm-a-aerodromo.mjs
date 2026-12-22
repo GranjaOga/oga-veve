@@ -176,6 +176,19 @@ const COTAS_MEDIDAS = {
       "SGVR, medida: Copernicus GLO-30 bajo el eje, 133 m en el umbral 17 y 140 en el 35. " +
       "No hay otra: el campo no está en OurAirports ni en el AIP.",
   },
+  /*
+   * Bahía Negra: la pista es llana —de 81,2 a 82,1 m en todo el eje— y nadie
+   * publica sus umbrales. OurAirports da 277 ft (84 m) de campo, dos metros
+   * por encima del suelo; el AD 3, «*45 FT», que no casa en pies (14 m) ni en
+   * metros con un río que corre a 79. El campo, la del punto más alto.
+   */
+  SGBN: {
+    campoM: 82,
+    umbralesM: { "02": 82, "20": 81 },
+    fuente:
+      "SGBN, medida: Copernicus GLO-30 bajo el eje, 82 m en el umbral 02 y 81 en el 20 (mediana 81,7). " +
+      "OurAirports da 277 ft (84 m); el AD 3, «*45 FT», que no casa con el suelo en ninguna unidad.",
+  },
 };
 
 /**
@@ -216,6 +229,34 @@ const FICHAS_A_MANO = {
  * dos números, sale el mismo con cualquiera de las dos.
  */
 const DECLINACION_OESTE = { SGVR: 15.6 };
+
+/**
+ * **La pista que OpenStreetMap no numera y el AIP sí**, con lo que publica de
+ * ella: designador, ancho y firme, en la lista de cabotaje (AD 3).
+ *
+ * Existe por Bahía Negra. Su pista no trae `ref` en OpenStreetMap ni fila en
+ * OurAirports, y el AD 3 la publica como «02 / 20», «1000X45», «SUELO
+ * COMPACTADO (CUBIERTO DE CESPED)». Va el número publicado y no el del rumbo:
+ * la pista corre a 192° verdaderos, y con la declinación de hoy (16,8° W,
+ * WMM2025, `src/ui/carta/declinacion.ts`) el rumbo daría la 21; el 20 es de
+ * cuando el norte magnético estaba más al este, como el 03 de Coronel Oviedo,
+ * y es el que está publicado y pintado. El escenario lleva la declinación que
+ * hace que el HDG y el número digan lo mismo.
+ *
+ * El largo no se toma de aquí: el AD 3 dice mil metros y OpenStreetMap dibuja
+ * 960 entre las dos puntas, sin coordenadas de umbral en el AIP para saber
+ * cuál vale. Se dibuja y se despacha lo medido, que es lo más corto.
+ */
+const PISTAS_DEL_AIP = {
+  SGBN: {
+    ref: "02/20",
+    anchoM: 45,
+    surface: "grass",
+    fuente:
+      "AIP Paraguay (DINAC), AMDT AIRAC 02/2026, AD 3, lista de aeródromos para vuelo de " +
+      "cabotaje: Bahía Negra SGBN, RWY 02/20, «1000X45», «SUELO COMPACTADO (CUBIERTO DE CESPED)».",
+  },
+};
 
 /**
  * **El ancho de la pista**, donde ninguna de las dos fuentes lo trae y otra
@@ -690,7 +731,10 @@ async function construir(icao, pistas, aeropuertos) {
     const eje = camino(w, proj);
     const suyas = pistas.filter((p) => p.airport_ident === clave);
     const ref =
-      w.tags.ref || refPorLasPuntas(eje, suyas, proj) || refPorElRumbo(eje, icao);
+      w.tags.ref ||
+      refPorLasPuntas(eje, suyas, proj) ||
+      PISTAS_DEL_AIP[icao]?.ref ||
+      refPorElRumbo(eje, icao);
     const [a, b] = ref.split("/");
     const suya =
       suyas.find((r) => `${r.le_ident}/${r.he_ident}` === ref) ?? suyas[0];
@@ -785,9 +829,11 @@ async function construir(icao, pistas, aeropuertos) {
       widthM: w.tags.width
         ? Number(w.tags.width)
         : anchoPies === null
-          ? (ANCHOS[icao]?.[ref]?.anchoM ?? null)
+          ? (ANCHOS[icao]?.[ref]?.anchoM ?? PISTAS_DEL_AIP[icao]?.anchoM ?? null)
           : redondear(anchoPies * 0.3048),
-      surface: w.tags.surface ?? suya?.surface ?? null,
+      // El firme publicado manda sobre el `unpaved` de OpenStreetMap, que no
+      // dice de qué: el de Bahía Negra es tierra cubierta de césped.
+      surface: PISTAS_DEL_AIP[icao]?.surface ?? w.tags.surface ?? suya?.surface ?? null,
       lit: w.tags.lit === "yes" || suya?.lighted === "1",
       centerline: eje,
       thresholds: a && b ? { [a]: umbral(a), [b]: umbral(b) } : {},

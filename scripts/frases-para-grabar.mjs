@@ -4328,6 +4328,7 @@ const DE_LA_AUTOINFORMACION = [
   ["instructor", "destino.yvytu-rape", "Yvytu Rape", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
   ["instructor", "destino.coronel-oviedo", "Coronel Oviedo", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
   ["instructor", "destino.villarrica", "Villarrica", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
+  ["instructor", "destino.bahia-negra", "Bahía Negra", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
 ];
 for (const [voz, id, texto, para] of DE_LA_AUTOINFORMACION) {
   if (filas.some((f) => f.id === id && f.voz === voz)) continue;
@@ -5026,6 +5027,25 @@ for (const [paso, para, despacio] of DE_LA_YERBA) {
     });
     total += texto.length;
   }
+}
+
+/*
+ * **Y lo que entró después de la yerba, detrás de todo.** Bahía Negra (H324)
+ * entró con las frases de «La yerba al mercado» ya grabadas detrás de las de
+ * Coronel Oviedo y Villarrica: sus frases van al final de cada voz, en el
+ * orden en que salían, para que nada de lo grabado cambie de número. Y con
+ * ellas lo que se señala desde allí por la ventanilla, la boca del río Negro,
+ * que sale de un bucle por cosa destacada y se metía en medio. Lo que entre
+ * después se añade a esta lista.
+ */
+const LO_QUE_ENTRO_DESPUES_DE_LA_YERBA = ["bahia-negra", "rio-negro"];
+const deUnCampoMasNuevo = new RegExp(
+  `(?:^|\\.)(?:${LO_QUE_ENTRO_DESPUES_DE_LA_YERBA.join("|")})(?:~\\d+)?$`,
+);
+{
+  const nuevas = filas.filter((f) => deUnCampoMasNuevo.test(f.id));
+  const antes = filas.filter((f) => !deUnCampoMasNuevo.test(f.id));
+  filas.splice(0, filas.length, ...antes, ...nuevas);
 }
 
 /*

@@ -323,8 +323,8 @@ describe("y lo nuevo de la comandante, en la lista de grabar", () => {
         k,
       ),
     );
-    // Con Coronel Oviedo y Villarrica, la frase del destino y su detalle de cada uno.
-    expect(nuevas.length).toBe(67);
+    // Con Coronel Oviedo, Villarrica y Bahía Negra, la frase del destino y su detalle de cada uno.
+    expect(nuevas.length).toBe(69);
     const deJazlyn = frases.filter((f) => f.voz === "comandante").map((f) => f.id);
     for (const k of nuevas) expect(deJazlyn, k).toContain(k);
   });

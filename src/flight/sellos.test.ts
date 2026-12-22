@@ -186,11 +186,13 @@ describe("los que dice el cuaderno", () => {
     expect(sellosDelCuaderno(deViaje)).not.toContain("ruta-jesuitica");
   });
 
-  it("la hazaña de Pettirossi, con los once del Paraguay y ni uno menos", () => {
-    // Nueve hasta la tanda 149, que trajo Coronel Oviedo y Villarrica.
-    expect(CAMPOS_DEL_PARAGUAY).toHaveLength(11);
+  it("la hazaña de Pettirossi, con los doce del Paraguay y ni uno menos", () => {
+    // Nueve hasta la tanda 149, que trajo Coronel Oviedo y Villarrica; once
+    // hasta que entró Bahía Negra.
+    expect(CAMPOS_DEL_PARAGUAY).toHaveLength(12);
     expect(CAMPOS_DEL_PARAGUAY).toContain("coronel-oviedo");
     expect(CAMPOS_DEL_PARAGUAY).toContain("villarrica");
+    expect(CAMPOS_DEL_PARAGUAY).toContain("bahia-negra");
     expect(CAMPOS_DEL_PARAGUAY).not.toContain("chaco");
     expect(CAMPOS_DEL_PARAGUAY).not.toContain("valle-cordillera");
     const todos = CAMPOS_DEL_PARAGUAY.map((id) =>

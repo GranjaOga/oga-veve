@@ -391,6 +391,7 @@ export const EN: Dictionary = {
   "scenario.pilar.name": "Pilar, Ñeembucú",
   "scenario.coronelOviedo.name": "Coronel Oviedo, Caaguazú",
   "scenario.villarrica.name": "Villarrica, Guairá",
+  "scenario.bahiaNegra.name": "Bahía Negra, Alto Paraguay",
   "scenario.valle.name": "Cordillera Valley",
   "scenario.pettirossi.name": "Silvio Pettirossi",
   "scenario.yvytu.name": "Yvytu Rape, Granja Óga",
@@ -999,6 +1000,7 @@ export const EN: Dictionary = {
   "comandante.bienvenida.a.pilar": "Welcome aboard this flight to Pilar.",
   "comandante.bienvenida.a.coronel-oviedo": "Welcome aboard this flight to Coronel Oviedo.",
   "comandante.bienvenida.a.villarrica": "Welcome aboard this flight to Villarrica.",
+  "comandante.bienvenida.a.bahia-negra": "Welcome aboard this flight to Bahía Negra.",
   "comandante.bienvenida.a.yvytu-rape":
     "Welcome aboard this flight to Yvytu Rape, the Granja Óga airstrip.",
   "comandante.bienvenida.a.tenerife-norte": "Welcome aboard this flight to Tenerife North.",
@@ -1031,6 +1033,8 @@ export const EN: Dictionary = {
     "Welcome aboard: today we're flying you to Coronel Oviedo, where the roads of central Paraguay meet.",
   "comandante.bienvenida.detalle.villarrica":
     "Welcome aboard: today we're flying you to Villarrica, at the foot of the Ybytyruzú range.",
+  "comandante.bienvenida.detalle.bahia-negra":
+    "Welcome aboard: today we're flying you to Bahía Negra, in the Alto Paraguay, where three countries meet.",
   "comandante.bienvenida.detalle.yvytu-rape":
     "Welcome aboard: today we're flying you to Yvytu Rape, the Granja Óga grass airstrip.",
   "comandante.bienvenida.detalle.tenerife-norte":
@@ -1373,6 +1377,8 @@ export const EN: Dictionary = {
     "And for those continuing with us: this same aircraft goes on next to Coronel Oviedo.",
   "comandante.sigue.villarrica":
     "And for those continuing with us: this same aircraft goes on next to Villarrica.",
+  "comandante.sigue.bahia-negra":
+    "And for those continuing with us: this same aircraft goes on next to Bahía Negra.",
   "comandante.sigue.yvytu-rape":
     "And for those continuing with us: this same aircraft goes on next to Yvytu Rape, the Granja Óga airstrip.",
   "comandante.sigue.tenerife-norte":
@@ -1403,6 +1409,7 @@ export const EN: Dictionary = {
   "seguir.pilar": "Shall we keep flying? From here we can go on to Pilar.",
   "seguir.coronel-oviedo": "Shall we keep flying? From here we can go on to Coronel Oviedo.",
   "seguir.villarrica": "Shall we keep flying? From here we can go on to Villarrica.",
+  "seguir.bahia-negra": "Shall we keep flying? From here we can go on to Bahía Negra.",
   "seguir.yvytu-rape": "Shall we keep flying? From here we can go on to Yvytu Rape, the Granja Óga airstrip.",
   "seguir.tenerife-norte": "Shall we keep flying? From here we can go on to Tenerife North.",
   "seguir.tenerife-sur": "Shall we keep flying? From here we can go on to Tenerife South.",
@@ -2584,6 +2591,8 @@ export const EN: Dictionary = {
     "Over there, between Argentina and Brazil, are the Iguazú Falls: almost three hundred waterfalls. With luck you can see the cloud of spray they throw up.",
   "ventanilla.triple-frontera":
     "Right there, where the Iguazú meets the Paraná, three countries touch: Paraguay, Argentina and Brazil. It's called the Triple Frontier.",
+  "ventanilla.rio-negro":
+    "Right there, where the Negro River flows into the Paraguay, three countries meet: Paraguay, Bolivia and Brazil. On the bank there's a marker, a pyramid that marks the border.",
   "ventanilla.cerro-cora":
     "Those hills are Cerro Corá, a national park. That's where the biggest war in our history ended, in eighteen seventy.",
   "ventanilla.chaco":
@@ -2773,6 +2782,8 @@ export const EN: Dictionary = {
     "Over that way are the Iguazú Falls. That's almost three hundred waterfalls!",
   "ventanilla.vos.triple-frontera":
     "That's where two rivers and three countries meet: Paraguay, Argentina and Brazil.",
+  "ventanilla.vos.rio-negro":
+    "That's where the Negro River joins the Paraguay, and three countries touch: Paraguay, Bolivia and Brazil.",
   "ventanilla.vos.cerro-cora":
     "Those hills are Cerro Corá. A very big war ended there, long ago, in eighteen seventy.",
   "ventanilla.vos.chaco":
@@ -2874,6 +2885,8 @@ export const EN: Dictionary = {
     "Ladies and gentlemen, this is your captain again. We're starting our descent into Coronel Oviedo.",
   "comandante.descenso.hacia.villarrica":
     "Ladies and gentlemen, this is your captain again. We're starting our descent into Villarrica.",
+  "comandante.descenso.hacia.bahia-negra":
+    "Ladies and gentlemen, this is your captain again. We're starting our descent into Bahía Negra.",
   "comandante.descenso.hacia.yvytu-rape":
     "Ladies and gentlemen, this is your captain again. We're starting our descent into Yvytu Rape, the Granja Óga airstrip.",
   "comandante.descenso.hacia.tenerife-norte":
