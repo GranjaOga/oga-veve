@@ -783,116 +783,233 @@ export const SANGRE_A_CONCEPCION: Mission = {
 };
 
 /*
- * ## El Chaco a estima: de Mariscal Estigarribia a Concepción
+ * ## El Chaco a estima: de Mariscal Estigarribia a Bahía Negra
  *
- * La cuarta del issue #29, «sin referencias: solo rumbo y cronómetro», y la
- * estima de «Rumbo y reloj» (ADR 0031, enmienda H26n) llevada de un pueblo a
- * setenta kilómetros a un vuelo de verdad: **trescientos sesenta kilómetros
- * de Chaco con un rumbo y un reloj**, hasta que el río Paraguay dice dónde se
- * está.
+ * La cuarta del issue #29, «Mariscal Estigarribia a Bahía Negra, sin
+ * referencias: solo rumbo y cronómetro», y la estima de «Rumbo y reloj» (ADR
+ * 0031, enmienda H26n) llevada de un pueblo a setenta kilómetros a un vuelo de
+ * verdad: **trescientos veinticinco kilómetros de Chaco con un rumbo y un
+ * reloj**, hasta que el río dice dónde se está. Iba a Concepción mientras
+ * Bahía Negra no era un campo del juego; desde la H324 lo es, y la misión va
+ * adonde la ponía el issue (ADR 0037, enmienda H325).
  *
- * **Por qué a Concepción y no a Bahía Negra.** El issue la ponía de Mariscal
- * Estigarribia a Bahía Negra, y Bahía Negra no es un campo del juego. Lo que
- * hace la misión es cruzar el Chaco sin nada que reconocer y acabar en el río,
- * y eso lo cumple Concepción igual: Bahía Negra está a unos 325 km al nordeste,
- * en la orilla del Paraguay; Concepción, a **362 km a 115° verdaderos**, en la
- * otra orilla del mismo río, que la recta cruza a dos kilómetros y medio de
- * la pista. Es un campo del juego desde el que vuela el transporte militar al
- * norte (ver `CONCEPCION` en `world/scenarios.ts`).
+ * **La ruta**: 324,6 km a 051,5° verdaderos, del centro de la pista de
+ * Estigarribia al de la de Bahía Negra, con la proyección de
+ * `world/entre-aerodromos.ts`. Bahía Negra es destino de Estigarribia y cae
+ * dentro de su mundo de 740 km con el eje de 254.
  *
- * **Lo que se ve por el camino**, medido sobre los datos del juego: la recta
- * pasa a 4,3 km de Filadelfia a los 69 km —la colonia que la ortofoto pinta
- * en cuadrícula, sin modelo ni ciudad— y después, doscientos ochenta
- * kilómetros de espinal y palmar sin un río, una loma ni una carretera que
- * lleve: la ruta de Pozo Colorado a Concepción corre setenta kilómetros al
- * sur de la recta y solo se le junta al llegar. El relieve no ayuda: el lejano
- * del Chaco es una mesa. **El río Paraguay es lo primero de verdad.**
+ * **Lo que se ve por el camino**, medido sobre los datos del juego: nada que
+ * se reconozca. El relieve es una mesa que baja despacio, de 166 m en
+ * Estigarribia a 91 m a veinticinco kilómetros del río, y en diez kilómetros a
+ * cada lado de la recta no se mueve ni quince metros; no hay un hito de lo que
+ * se señala por la ventanilla hasta el río. Lo único, en
+ * los últimos once kilómetros: el camino de tierra que entra en Bahía Negra
+ * desde el sudoeste, a uno o dos kilómetros a la izquierda de la recta (las
+ * vías de OpenStreetMap de `data/cities/bahia-negra.city.json`). **El río
+ * Paraguay es lo primero de verdad**: corre de norte a sur por delante del
+ * pueblo, a trescientos cuarenta metros de la pista, y volando el plan se ve a
+ * tres kilómetros de ella, con Bahía Negra delante.
  *
  * **Sin GPS a la vista mientras dura**: el plano no pinta el avión, la tarjeta
  * de casa va sin aguja ni distancia y no hay señal del objetivo, como en el
  * ejercicio. El cronómetro lleva el plan —el rumbo corregido por el viento que
  * sopla, con la misma cuenta, y el tiempo— y la brújula, la marca en ese
- * rumbo. El reloj arranca al despegar, encima del campo, el único punto que
- * se sabe dónde está. Al ver el río —a tres kilómetros de su orilla— se dice
- * dónde quedó Concepción mirada desde el morro, con el dibujo de la estima, y
- * el plano vuelve a saber dónde está el avión. Ver `missions/a-estima.ts`.
+ * rumbo. El reloj arranca al despegar, encima del campo, el único punto que se
+ * sabe dónde está. Al ver el río se dice dónde quedó Bahía Negra mirada desde
+ * el morro, con el dibujo de la estima, y el plano vuelve a saber dónde está
+ * el avión. Ver `missions/a-estima.ts`.
  *
- * **El río es la línea de Natural Earth que dibuja el plano** (`ui/rios.ts`),
- * del 22,9 al 23,9 sur, llevada al mundo de Estigarribia con la proyección de
- * `world/entre-aerodromos.ts`: ciento quince kilómetros de orilla, que con el
- * viento del sitio sin corregir —veinticuatro kilómetros de deriva con la
- * avioneta— se cruza igual. Lo comprueba `el-chaco-a-estima.test.ts`.
+ * **Y con el viento sin corregir, depende de hacia qué lado empuje.** Con el
+ * del sitio, del 010 a ocho nudos, el avión se va a la derecha de la recta,
+ * al sudeste —15,6 km con la avioneta—, y se encuentra el río Paraguay quince
+ * kilómetros al sur del pueblo, con el Brasil enfrente: Bahía Negra queda a la
+ * izquierda, río arriba. El río ahí corre casi de través a la recta, así que
+ * se cruza igual. Hacia el otro lado no: al norte del pueblo el Paraguay corre
+ * al nordeste, casi paralelo a la recta, y un avión apartado quince kilómetros
+ * al noroeste vuela a su lado sin acercarse a menos de once. Lo que cruza es
+ * **el río Negro**, que baja del norte y le entra al Paraguay por el oeste
+ * siete kilómetros y medio río arriba de la pista, y que en sus últimos kilómetros es
+ * la frontera con Bolivia: con la avioneta, a 19,4 km al norte del pueblo, y
+ * del otro lado ya es Bolivia. La misión lo cuenta como lo que es (`otras`).
+ * Las dos líneas son largas: al sur el Paraguay se cruza aunque el viento
+ * aparte el triple, y al norte el río Negro, con un cuarto más; más allá sigue,
+ * pero fuera de la foto del juego, y lo que no se tiene no se pinta. Lo
+ * comprueba `el-chaco-a-estima.test.ts`, volado con un piloto de cinemática.
  *
- * **Los aviones, por su alcance y su sitio**: los de esferas, que son los de
- * la estima, que caben en los 1.862 m de Concepción y llevan el plan entero
- * en el depósito —el tramo, los 200 km del alternativo a Asunción, la
- * maniobra y la reserva—: el JAZ 20 y el JAZ 40. El JAZ 25 no: el plan le pide
- * más de lo que le cabe. Los demás no caben en Concepción.
+ * **Los aviones, por su alcance y su sitio**: los que caben en los 960 m de
+ * pasto de Bahía Negra son la avioneta y el biplano (ver `BAHIA_NEGRA` en
+ * `world/scenarios.ts`), y de ellos el que lleva el plan entero en el depósito
+ * es el JAZ 20: el tramo, los 325 km del alternativo —el campo del juego más
+ * cercano a Bahía Negra es la vuelta, Estigarribia—, la maniobra y la reserva,
+ * 96 de sus 144 kg. Al JAZ 25 el mismo plan le pide 274 kg y le caben 218: no
+ * se le ofrece. El plan pide más que la norma para un vuelo visual de día, que
+ * no exige alternativo y se conforma con treinta minutos de reserva al llegar
+ * (LAR 91.600 b y 91.610 a 1): con esa, al JAZ 25 le bastarían unos 126 kg,
+ * pero el plan del juego es el mismo para todos los vuelos y no se cambia por
+ * una misión. Ver el ADR 0037, enmienda H325.
  *
- * Se cumple aterrizando en Concepción, también tras una frustrada: el reloj
+ * Se cumple aterrizando en Bahía Negra, también tras una frustrada: el reloj
  * no se vuelve a poner por irse al aire. Sin `gentle`: lo que se aprende es a
  * llegar.
  */
 
-/** El centro de la pista de Concepción, en el mundo de Mariscal Estigarribia. */
-export const CONCEPCION_DESDE_ESTIGARRIBIA: Sitio = { x: 327602, z: 155145, radius: 1100 };
+/** El centro de la pista de Bahía Negra, en el mundo de Mariscal Estigarribia. */
+export const BAHIA_NEGRA_DESDE_ESTIGARRIBIA: Sitio = { x: 254222, z: -201908, radius: 700 };
 
 /**
- * **El río Paraguay frente a Concepción**, en el mundo de Mariscal
- * Estigarribia: los vértices de la línea de Natural Earth del plano entre el
- * 22,9 y el 23,9 sur, de norte a sur.
+ * **El río Paraguay frente a Bahía Negra**, en el mundo de Mariscal
+ * Estigarribia: los vértices de la línea de Natural Earth del plano
+ * (`ui/rios.ts`) entre el 19,9 y el 21,0 sur, de norte a sur, llevados con la
+ * proyección de `world/entre-aerodromos.ts`. Al sur del pueblo corre de
+ * través a la recta, y con el viento del sitio sin corregir se cruza a quince
+ * kilómetros de la pista; la línea sigue ochenta más al sur.
  */
 export const RIO_PARAGUAY_DESDE_ESTIGARRIBIA: readonly { readonly x: number; readonly z: number }[] = [
-  { x: 287768, z: 95572 },
-  { x: 287860, z: 96684 },
-  { x: 292641, z: 101688 },
-  { x: 293133, z: 104023 },
-  { x: 290832, z: 108360 },
-  { x: 296958, z: 112140 },
-  { x: 298568, z: 115476 },
-  { x: 306151, z: 117033 },
-  { x: 306959, z: 118367 },
-  { x: 307618, z: 124372 },
-  { x: 315775, z: 129709 },
-  { x: 322368, z: 137048 },
-  { x: 322132, z: 140050 },
-  { x: 319830, z: 144276 },
-  { x: 320725, z: 146944 },
-  { x: 324882, z: 151503 },
-  { x: 326046, z: 157730 },
-  { x: 324141, z: 163290 },
-  { x: 324993, z: 169851 },
-  { x: 327503, z: 174743 },
-  { x: 330338, z: 177857 },
-  { x: 337670, z: 181971 },
-  { x: 342731, z: 187419 },
-  { x: 342195, z: 189532 },
-  { x: 339924, z: 191089 },
-  { x: 342142, z: 194202 },
-  { x: 341031, z: 201875 },
-  { x: 336681, z: 206323 },
-  { x: 335529, z: 208658 },
-  { x: 336031, z: 209547 },
-  { x: 339712, z: 209881 },
+  { x: 296276, z: -236679 },
+  { x: 292522, z: -234788 },
+  { x: 291259, z: -232787 },
+  { x: 286874, z: -229896 },
+  { x: 282887, z: -224892 },
+  { x: 280490, z: -223780 },
+  { x: 276243, z: -224670 },
+  { x: 274459, z: -222334 },
+  { x: 269669, z: -220333 },
+  { x: 266414, z: -215663 },
+  { x: 262978, z: -214106 },
+  { x: 261194, z: -211549 },
+  { x: 255470, z: -209213 },
+  { x: 255456, z: -207434 },
+  { x: 257631, z: -206990 },
+  { x: 259577, z: -203765 },
+  { x: 255729, z: -202431 },
+  { x: 254988, z: -200540 },
+  { x: 255594, z: -198427 },
+  { x: 257554, z: -197093 },
+  { x: 260469, z: -198539 },
+  { x: 261911, z: -197316 },
+  { x: 262421, z: -196204 },
+  { x: 261360, z: -193201 },
+  { x: 261649, z: -190421 },
+  { x: 263063, z: -185751 },
+  { x: 266972, z: -182082 },
+  { x: 272754, z: -179413 },
+  { x: 270516, z: -171963 },
+  { x: 271092, z: -166403 },
+  { x: 272209, z: -163735 },
+  { x: 272373, z: -158508 },
+  { x: 274209, z: -155173 },
+  { x: 273445, z: -150502 },
+  { x: 274981, z: -148501 },
+  { x: 275914, z: -148612 },
+  { x: 276879, z: -152504 },
+  { x: 278233, z: -153393 },
+  { x: 279887, z: -153060 },
+  { x: 281328, z: -152059 },
+  { x: 282752, z: -149057 },
+  { x: 285835, z: -146388 },
+  { x: 286136, z: -145276 },
+  { x: 285301, z: -144498 },
+  { x: 281875, z: -143497 },
+  { x: 277492, z: -139383 },
+  { x: 278107, z: -138605 },
+  { x: 282966, z: -137937 },
+  { x: 285839, z: -135046 },
+  { x: 286028, z: -133045 },
+  { x: 280719, z: -129487 },
+  { x: 279673, z: -128152 },
+  { x: 279972, z: -126818 },
+  { x: 282239, z: -125817 },
+  { x: 286959, z: -121258 },
+  { x: 287683, z: -121258 },
+  { x: 288114, z: -123260 },
+  { x: 290064, z: -121480 },
+  { x: 290147, z: -119145 },
+  { x: 289193, z: -116588 },
+];
+
+/**
+ * **El río Negro, de su boca hacia arriba**, en el mundo de Mariscal
+ * Estigarribia. Natural Earth no lo trae, así que sale de lo que el juego
+ * tiene de él: hasta 9,9 km al norte de la pista, el centro de la cinta de la
+ * lámina de 79 m del relieve fino de Bahía Negra; de ahí a los 21 km, el agua
+ * negra de la foto de Sentinel-2 del juego (`bahia-negra-medio.jpg`), con
+ * cada vértice dentro del cauce que dibuja OpenStreetMap
+ * (`data/cities/bahia-negra.city.json`); y los cuatro últimos, hasta los 26,5
+ * km, solo de la foto, donde el cauce sigue entre el monte y el agua ya no
+ * se ve negra. Cada quinientos metros de norte a sur, desde la boca.
+ */
+export const RIO_NEGRO_DESDE_ESTIGARRIBIA: readonly { readonly x: number; readonly z: number }[] = [
+  { x: 254309, z: -209399 },
+  { x: 254337, z: -209607 },
+  { x: 254364, z: -209868 },
+  { x: 254418, z: -210128 },
+  { x: 254472, z: -210389 },
+  { x: 254681, z: -210649 },
+  { x: 254891, z: -210909 },
+  { x: 255152, z: -211170 },
+  { x: 255303, z: -211378 },
+  { x: 255545, z: -211587 },
+  { x: 256244, z: -211847 },
+  { x: 257043, z: -212399 },
+  { x: 257048, z: -212899 },
+  { x: 257256, z: -213399 },
+  { x: 257718, z: -213899 },
+  { x: 257586, z: -214399 },
+  { x: 257440, z: -214899 },
+  { x: 257228, z: -215399 },
+  { x: 257207, z: -215899 },
+  { x: 257077, z: -216399 },
+  { x: 256610, z: -216899 },
+  { x: 256312, z: -217399 },
+  { x: 255960, z: -217899 },
+  { x: 255873, z: -218399 },
+  { x: 255172, z: -218899 },
+  { x: 255320, z: -219399 },
+  { x: 255181, z: -219899 },
+  { x: 254909, z: -220399 },
+  { x: 255112, z: -220899 },
+  { x: 255038, z: -221399 },
+  { x: 254654, z: -221899 },
+  { x: 255572, z: -222399 },
+  { x: 255646, z: -222899 },
+  { x: 254937, z: -223399 },
+  { x: 254379, z: -223899 },
+  { x: 253910, z: -224239 },
+  { x: 254006, z: -225139 },
+  { x: 253656, z: -226199 },
+  { x: 253534, z: -228359 },
 ];
 
 export const EL_CHACO_A_ESTIMA: Mission = {
   id: "el-chaco-a-estima",
   nameKey: "mission.chaco.name",
   scenario: "estigarribia",
-  destino: "concepcion",
-  aeronaves: ["jaz-20", "jaz-40"],
+  destino: "bahia-negra",
+  aeronaves: ["jaz-20"],
   aEstima: {
     referencia: RIO_PARAGUAY_DESDE_ESTIGARRIBIA,
     // A tres kilómetros de la orilla el río está debajo y delante: no se confunde con nada.
     alVerla: 3000,
     dice: {
-      // El de siempre es Concepción delante; el juego pone el de dónde quedó de verdad.
+      // El de siempre es Bahía Negra delante; el juego pone el de dónde quedó de verdad.
       dibujo: "estima-delante",
       instructora: "mission.chaco.rio",
       corta: "mission.chaco.rio.corta",
       tripulacion: "mission.chaco.tripulacion.rio",
     },
+    otras: [
+      {
+        referencia: RIO_NEGRO_DESDE_ESTIGARRIBIA,
+        // Es angosto, de cuarenta o cincuenta metros: se reconoce casi encima.
+        alVerla: 2000,
+        dice: {
+          dibujo: "estima-a-la-derecha",
+          instructora: "mission.chaco.rioNegro",
+          corta: "mission.chaco.rioNegro.corta",
+          tripulacion: "mission.chaco.tripulacion.rioNegro",
+        },
+      },
+    ],
   },
   presenta: {
     dibujo: "estima-rumbo",
@@ -910,8 +1027,8 @@ export const EL_CHACO_A_ESTIMA: Mission = {
     { kind: "takeoff" },
     {
       kind: "land",
-      sitio: CONCEPCION_DESDE_ESTIGARRIBIA,
-      rotulo: "mision.chaco.concepcion",
+      sitio: BAHIA_NEGRA_DESDE_ESTIGARRIBIA,
+      rotulo: "mision.chaco.bahiaNegra",
       dice: {
         dibujo: "estima-rumbo",
         instructora: "mission.chaco.rumbo",

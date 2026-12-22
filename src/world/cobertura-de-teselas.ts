@@ -444,7 +444,8 @@ export const RUTAS_DE_PARAGUAY: readonly (readonly [string, string])[] = [
   ["SGAS", "SGCO"],
   ["SGAS", "SGPJ"],
   ["SGAS", "SGME"],
-  // Del Chaco al río por la misión «El Chaco a estima» (ADR 0037, enmienda H317).
+  // Del Chaco al río, a Concepción: entró con «El Chaco a estima» (ADR 0037, enmienda H317),
+  // que desde la H325 va a Bahía Negra; la ruta sigue, y es el alternativo de Asunción desde aquí.
   ["SGME", "SGCO"],
   ["SGAS", "SGPI"],
   ["SGAS", "SGAY"],
@@ -452,7 +453,7 @@ export const RUTAS_DE_PARAGUAY: readonly (readonly [string, string])[] = [
   ["SGAS", "SGOV"],
   ["SGAS", "SGVR"],
   ["SGOV", "SGVR"],
-  // Bahía Negra (ADR 0010, enmienda H324): río abajo a Concepción y al Chaco.
+  // Bahía Negra (ADR 0010, enmienda H324): río abajo a Concepción, y al Chaco, que es «El Chaco a estima».
   ["SGCO", "SGBN"],
   ["SGME", "SGBN"],
   ["SGES", "SGOG"],

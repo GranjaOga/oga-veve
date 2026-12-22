@@ -316,29 +316,37 @@ export const ES_PY = {
   "mission.sangre.tripulacion.cierre": "En Concepción. Sangre entregada a la ambulancia.",
 
   /*
-   * El Chaco a estima (#29): de Mariscal Estigarribia a Concepción con un
-   * rumbo y un reloj, sin GPS hasta que el río Paraguay dice dónde se está.
-   * Ver `EL_CHACO_A_ESTIMA` en `content/missions.ts`.
+   * El Chaco a estima (#29): de Mariscal Estigarribia a Bahía Negra con un
+   * rumbo y un reloj, sin GPS hasta que el río dice dónde se está: el
+   * Paraguay, o el río Negro si el avión se fue al norte de la recta. Bahía
+   * Negra está en la orilla oeste, la de quien llega del Chaco. Ver
+   * `EL_CHACO_A_ESTIMA` en `content/missions.ts`.
    */
   "mission.chaco.name": "El Chaco a estima",
-  "mision.chaco.concepcion": "Aterrizar en Concepción",
+  "mision.chaco.bahiaNegra": "Aterrizar en Bahía Negra",
   "mission.chaco.presenta":
-    "Hoy cruzamos el Chaco hasta Concepción como antes del GPS: con rumbo y reloj. El reloj arranca al despegar, encima del campo, que es el único lugar que conocemos seguro.",
+    "Hoy cruzamos el Chaco hasta Bahía Negra como antes del GPS: con rumbo y reloj. El reloj arranca al despegar, encima del campo, que es el único lugar que conocemos seguro.",
   "mission.chaco.presenta.corta": "Rumbo y reloj",
   "mission.chaco.rumbo":
     "Ya corre el reloj. Seguí el rumbo que marca la brújula: apunta un poquito al viento, para que el viento no nos saque del camino.",
   "mission.chaco.rumbo.corta": "Rumbo",
   "mission.chaco.rio":
-    "¡El río Paraguay! Es lo primero que reconocemos desde Estigarribia, y ahora sabemos dónde estamos. Concepción está en la otra orilla: buscá la pista.",
+    "¡El río Paraguay! Es lo primero que reconocemos desde Estigarribia, y ahora sabemos dónde estamos. Bahía Negra está en esta orilla: buscá la pista.",
   "mission.chaco.rio.corta": "¡El río!",
   "mission.chaco.cierre":
-    "¡Llegamos a Concepción! Cruzamos el Chaco con un rumbo y un reloj, hasta que el río nos dijo dónde estábamos. Así se navegaba antes de la radio.",
+    "¡Llegamos a Bahía Negra! Cruzamos el Chaco con un rumbo y un reloj, hasta que el río nos dijo dónde estábamos. Así se navegaba antes de la radio.",
   "mission.chaco.cierre.corta": "¡Llegamos!",
   "mission.chaco.tripulacion.presenta":
-    "Navegación a estima a Concepción, sin GPS. Rumbo y tiempo en el cronómetro; el reloj arranca al despegar.",
+    "Navegación a estima a Bahía Negra, sin GPS. Rumbo y tiempo en el cronómetro; el reloj arranca al despegar.",
   "mission.chaco.tripulacion.rumbo": "Reloj en marcha. Mantener el rumbo del plan.",
-  "mission.chaco.tripulacion.rio": "Río Paraguay a la vista. Concepción, en la otra orilla.",
-  "mission.chaco.tripulacion.cierre": "En Concepción. Cruce del Chaco a estima, completado.",
+  "mission.chaco.tripulacion.rio": "Río Paraguay a la vista. Bahía Negra, en esta orilla.",
+  "mission.chaco.tripulacion.cierre": "En Bahía Negra. Cruce del Chaco a estima, completado.",
+  // Si el avión se fue al norte de la recta, lo primero es el río Negro: la frontera con Bolivia.
+  "mission.chaco.rioNegro":
+    "Ese río angosto de agua oscura es el río Negro, la frontera con Bolivia: nos fuimos a la izquierda del camino. Bahía Negra está río abajo, donde se junta con el Paraguay: girá hacia allá.",
+  "mission.chaco.rioNegro.corta": "¡El río Negro!",
+  "mission.chaco.tripulacion.rioNegro":
+    "Río Negro a la vista: frontera con Bolivia, a la izquierda de la ruta. Bahía Negra, río abajo.",
   "mission.cruzar.name": "Cruzar la cumbre",
   "mision.cruzar.sur": "Aterrizar en Tenerife Sur",
   "mission.cruzar.presenta":

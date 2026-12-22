@@ -49179,7 +49179,12 @@ export class Game {
     readonly transcurrido: number;
     readonly plan: ColocacionDeLaEstima;
     readonly crucero: number;
-    readonly alVerla: { readonly donde: string; readonly distancia: number; readonly lateral: number } | null;
+    readonly alVerla: {
+      readonly cual: number;
+      readonly donde: string;
+      readonly distancia: number;
+      readonly lateral: number;
+    } | null;
     readonly cronometro: string | null;
     readonly cronometroSinCifras: boolean;
     readonly casaSinGps: boolean;
@@ -49205,7 +49210,7 @@ export class Game {
     };
   }
 
-  /** El nombre corto del campo donde acaba la misión: «Concepción». */
+  /** El nombre corto del campo donde acaba la misión: «Bahía Negra». */
   private nombreDelDestinoDeLaMision(id: string | undefined): string {
     const campo = id ? this.campoPorId(id) : null;
     return campo ? nombreCorto(t(campo.escenario.nameKey as never)) || campo.id : "";
@@ -49307,14 +49312,14 @@ export class Game {
   private atenderALaEstimaDeLaMision(suceso: SucesoDeLaEstimaDeLaMision): void {
     if (import.meta.env.DEV)
       this.loDeLaMision.push({
-        que: `estima:${suceso.que}${suceso.que === "referencia" ? `:${suceso.donde}:${Math.round(suceso.distancia)}:${Math.round(suceso.lateral)}` : ""}`,
+        que: `estima:${suceso.que}${suceso.que === "referencia" ? `:${suceso.cual}:${suceso.donde}:${Math.round(suceso.distancia)}:${Math.round(suceso.lateral)}` : ""}`,
         quien: "estima",
         cuando: Math.round(this.relojDelJuego * 10) / 10,
       });
     // Arrancar lo dice el objetivo de aterrizar, al despegar; el cero lo dicen el disco y el aro.
     if (suceso.que !== "referencia") return;
-    const dice = this.missions.active?.aEstima?.dice;
-    if (!dice) return;
+    // Lo de la referencia que se vio: el río del plan, o el que sale antes si el avión se apartó.
+    const dice = suceso.dice;
     const dibujo: DibujoDeSenal =
       suceso.donde === "debajo"
         ? "estima-debajo"

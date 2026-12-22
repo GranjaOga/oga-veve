@@ -253,14 +253,27 @@ export interface PilotajeDeLaMision {
 }
 
 /**
- * **Lo que cierra la estima de una misión**: la primera referencia de verdad
- * del camino, una orilla que se reconoce, dada como una línea en el mundo de
- * salida; a cuántos metros de ella se da por vista, y lo que se dice al verla.
+ * **Una referencia de la estima**: una orilla que se reconoce, dada como una
+ * línea en el mundo de salida; a cuántos metros de ella se da por vista, y lo
+ * que se dice al verla.
  */
-export interface AEstima {
+export interface ReferenciaDeLaEstima {
   readonly referencia: readonly { readonly x: number; readonly z: number }[];
   readonly alVerla: number;
   readonly dice: DichoDeLaMision;
+}
+
+/**
+ * **Lo que cierra la estima de una misión**: la primera referencia de verdad
+ * del camino, la que sale si se vuela el plan.
+ *
+ * Y `otras`, las que salen antes si el avión se apartó a un lado: llegando a
+ * Bahía Negra con el viento sin corregir hacia el norte, lo primero no es el
+ * río Paraguay sino el río Negro, que es la frontera con Bolivia. La primera
+ * que se ve cierra la estima, con lo suyo.
+ */
+export interface AEstima extends ReferenciaDeLaEstima {
+  readonly otras?: readonly ReferenciaDeLaEstima[];
 }
 
 /** Dónde está el objetivo, si es un sitio. Lo usa la aguja del HUD. */
