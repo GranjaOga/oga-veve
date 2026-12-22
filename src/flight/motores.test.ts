@@ -505,6 +505,21 @@ describe("la V2, la de sus flaps de despegue", () => {
     (a) => a.sound.engine !== "piston" && a.motoresA.length > 1,
   );
 
+  it("el 1900D, con la Vmc de su manual: 92 nudos indicados, y su Vr, su V1 y su V2 por encima", () => {
+    /*
+     * «Air Minimum Control Speed VMCA, Flaps 0°: 95 KCAS, 92 KIAS» (AFM,
+     * sección II, p. 2-3). La Vr no baja de 1,05 veces la Vmc (14 CFR 23.51
+     * c 2 ii), la V1 no baja de ella y la V2 no baja de 1,1 veces ella (25.107
+     * a y b, las que cuenta `velocidadesDeDespegue`). Enmienda H333 del ADR
+     * 0027.
+     */
+    const m = vmc(ARASUNU)!;
+    expect(Math.abs(m / NUDO - 92)).toBeLessThan(0.5);
+    expect(ARASUNU.rotationSpeed).toBeGreaterThanOrEqual(1.05 * m);
+    expect(ARASUNU.decisionSpeed).toBeGreaterThanOrEqual(m);
+    expect(conUnMotor(ARASUNU).velocidad).toBeGreaterThanOrEqual(V2_SOBRE_LA_VMC * m);
+  });
+
   it("el 1900D lleva la de su manual: 108 nudos a 16.000 lb, con la raíz de la masa", () => {
     const aSuMasa = 108 * Math.sqrt(ARASUNU.mass / (16000 * 0.45359237));
     expect(conUnMotor(ARASUNU).velocidad / NUDO).toBeCloseTo(aSuMasa, 1);
