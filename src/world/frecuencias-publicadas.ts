@@ -26,7 +26,9 @@
  * - **Coronel Oviedo** también sale solo en el AD 3, y ahí sí trae una, la de
  *   sus observaciones. **Villarrica** no sale en ningún AIP: no está.
  * - **Bahía Negra** sale solo en el AD 3, sin frecuencia: va vacío, como
- *   Ayolas.
+ *   Ayolas. **Fuerte Olimpo**, igual.
+ * - **Vallemí** sale solo en el AD 3, y en sus observaciones lleva un AFIS:
+ *   «Servicio AFIS FX 122.5 MHz.», sin indicativo.
  * - **Yvytu Rape** es la pista de Granja Óga y no sale en ningún AIP: no está.
  *
  * ## Lo que se ha dejado fuera, y lo que no se ha tocado
@@ -431,6 +433,24 @@ export const RADIO: Readonly<Record<string, RadioPublicada>> = {
    */
   SGBN: {
     fuente: ["AIP Paraguay, DINAC", "AD 3.1-1", "18 APR 2024"],
+    servicios: [],
+  },
+  /*
+   * Vallemí, solo en el AD 3: en sus observaciones, «Servicio AFIS FX 122.5
+   * MHz.». Esta vez sí es un AFIS, porque lo dice; el indicativo no lo
+   * publica, y el horario es el del campo, de día (HJ).
+   */
+  SGVM: {
+    fuente: ["AIP Paraguay, DINAC", "AD 3.1-4", "07 APR 2026"],
+    servicios: [
+      { servicio: "AFIS", indicativo: null, frecuencias: [
+        { tal: "122.5 MHz", cifra: "122.5", mhz: 122.5, horario: "HJ" },
+      ] },
+    ],
+  },
+  // Fuerte Olimpo, solo en el AD 3, como Bahía Negra: ni dependencia ni frecuencia.
+  SGOL: {
+    fuente: ["AIP Paraguay, DINAC", "AD 3.1-2", "08 AUG 2024"],
     servicios: [],
   },
   /*

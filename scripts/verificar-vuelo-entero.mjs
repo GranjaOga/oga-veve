@@ -11430,6 +11430,19 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
       fase: o.fase(),
       raya: (o.ruta?.() ?? []).length,
       apartado: o.cocheApartado?.() ?? null,
+      /*
+       * Y si está fuera, y si no, por qué: un coche que no ha salido puede ser uno que falta o uno que no
+       * tiene sitio para ir delante del avión, y el «apartado: false» de los dos se leía igual (H329).
+       */
+      cocheFuera: o.sigueme ? o.sigueme().donde !== null : null,
+      cocheSinSitio: o.sigueme?.()?.sinSitioParaIrDelante ?? null,
+      largoDeLaRaya: (() => {
+        const r = o.ruta?.() ?? [];
+        let m = 0;
+        for (let i = 1; i < r.length; i++) m += Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]);
+        return Math.round(m);
+      })(),
+      adelantoDelCoche: o.adelantoDelCoche?.() ?? null,
       aguja: null,
       alUmbral: null,
     };
@@ -14742,12 +14755,34 @@ if (DESTINO) {
           : `al apagar ${v.traficoAlApagar.join(", ")}; al arrancar, ${v.trafico.join(", ") || "nadie todavía"}`,
     "otro tramo reiniciaba la torre y dejaba dibujado el tráfico que se vio al llegar",
   );
-  comprobar(
-    "y el coche del sígame vuelve a guiar",
-    v.apartado === false,
-    v.apartado === false ? "en marcha, delante" : `apartado: ${v.apartado}`,
-    "el coche seguía apartado a once metros de la raya, donde lo dejó la llegada",
-  );
+  /*
+   * **Y si no sale porque no tiene sitio, se dice, y no se da por guiando.** Con menos raya de la que
+   * pide ir delante —treinta metros por delante del avión y treinta antes del final—, el coche no sale
+   * (`sinSitioParaIrDelante` en `sigueme.ts`), y eso no es el coche de la llegada que se queda: no se
+   * midió. Pero un coche que falta con sitio de sobra, sí es un rojo. Ver H329.
+   */
+  const sinSitioParaElCoche = v.apartado === false && v.cocheFuera === false && v.cocheSinSitio === true;
+  if (sinSitioParaElCoche)
+    resultados.push({
+      nombre: "y el coche del sígame vuelve a guiar",
+      ok: true,
+      sinMedir: true,
+      detalle:
+        `no se midió: de aquí a la doble raya hay ${v.largoDeLaRaya} m, sin sitio para ir ${v.adelantoDelCoche ?? "?"} m ` +
+        "por delante del avión y pararse antes del final: el coche no sale, y el de la llegada no se queda",
+      porque: "el coche seguía apartado a once metros de la raya, donde lo dejó la llegada",
+    });
+  else
+    comprobar(
+      "y el coche del sígame vuelve a guiar",
+      v.apartado === false && v.cocheFuera !== false,
+      v.apartado === false && v.cocheFuera !== false
+        ? "en marcha, delante"
+        : v.apartado === false
+          ? `no ha salido, con ${v.largoDeLaRaya} m de raya`
+          : `apartado: ${v.apartado}`,
+      "el coche seguía apartado a once metros de la raya, donde lo dejó la llegada",
+    );
   const alDeSalida = v.alUmbral ?? NaN;
   const agujaA = v.aguja?.metros ?? NaN;
   comprobarSinMision(

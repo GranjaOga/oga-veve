@@ -4,7 +4,8 @@ Fecha: 2026-12-19
 Estado: aceptado · recoge las decisiones de H278 y H279, que solo estaban en
 el código, y añade la enmienda H291, el traslado con reloj, la H317, «El
 Chaco a estima», la H320, «Cruzar la cumbre», la H323, «La yerba al
-mercado», y la H325, «El Chaco a estima» hasta Bahía Negra
+mercado», la H325, «El Chaco a estima» hasta Bahía Negra, y la H327, Fuerte
+Olimpo de alternativo
 
 ## Contexto
 
@@ -1090,6 +1091,10 @@ diez minutos del cero.
 
 ### Los aviones, por su alcance y su sitio
 
+*Desde la H327 el alternativo es Fuerte Olimpo, a 95 km, y la misión la vuelan
+la avioneta y el biplano: ver abajo. Lo de aquí queda como se decidió
+entonces.*
+
 Caben en Bahía Negra la avioneta y el biplano (ADR 0010, H324). El plan del
 juego lleva cuatro partidas: el tramo, el del destino a su **alternativo**, la
 maniobra y la reserva. El alternativo que pone el juego es **la vuelta,
@@ -1213,6 +1218,263 @@ toma a 164 m del umbral, firme a 1,47 m/s, y la misión cumplida.
   tiene de él: una deriva al norte de más de un cuarto sobre la del viento del
   sitio no ve ningún río, y el GPS vuelve a los diez minutos del cero.
 - **El JAZ 25**, que con la norma de un vuelo visual llegaría y con el plan del
-  juego no.
+  juego no. Hecho en la H327, con el alternativo de verdad.
 - **Las frases nuevas y las cambiadas, sin grabar**: hasta que se graben, la
   versión grabada de las cambiadas sigue diciendo Concepción.
+
+## Enmienda H327 (22-12-2026): Fuerte Olimpo, el alternativo de «El Chaco a estima»
+
+El plan del juego lleva cuatro partidas: el tramo, el del destino a su
+alternativo, la maniobra y la reserva. En la H325 el alternativo de Bahía
+Negra era la vuelta a Mariscal Estigarribia, a 325 km, porque era el campo del
+juego más cercano al destino y Fuerte Olimpo estaba en «próximamente». Desde
+la H326 del ADR 0010 Fuerte Olimpo es un campo del juego, **a 95 km río abajo
+de Bahía Negra**, y es el alternativo que pondría quien vuela esta ruta de
+verdad: la parada de antes en la línea del norte, una pista de hormigón de
+972 m, en la misma orilla y con el río de referencia para llegar. Así que es el
+alternativo de la misión.
+
+### Cómo: Fuerte Olimpo, destino de Estigarribia
+
+El juego elige el alternativo **entre los campos de la ruta**
+(`camposDeLaRuta` en `flight/alterno.ts`): el de salida y sus destinos, que
+son los que se pueden montar en el mundo del vuelo (`vecinosQueSeMontan`). Un
+campo que no está en el mundo no es un sitio al que se pueda ir. Fuerte Olimpo
+no era destino de Estigarribia, y por eso no contaba.
+
+Se miraron tres caminos:
+
+- **Fuerte Olimpo como destino más de Estigarribia.** Es una ruta que se vuela
+  —304 km cruzando el Chaco hasta los cerros Tres Hermanos—, y con ella el
+  campo se monta en el vuelo, el hangar y el vuelo calculan el alternativo con
+  la misma cuenta, y **la cuenta no cambia**: sigue siendo el campo de la ruta
+  más cercano al destino. Es el que se eligió.
+- **Elegir el alternativo entre todos los campos del juego** y montarlo
+  aparte. Es más general, pero cambia la cuenta y lo que se monta en todos los
+  vuelos del juego, Canarias incluida, y lo que la misión necesita es un campo
+  y una ruta.
+- **Un alternativo propio de la misión** (`Mission.alterno`). Ese campo es
+  otra cosa: el campo donde acaba una misión que cierra su destino, y tiene que
+  ser el mismo que elige el juego. No cambia el plan ni el combustible.
+
+**La ruta**, con la proyección de `world/entre-aerodromos.ts`: **304,3 km a
+068,6° verdaderos**, con el eje de 283 de los 370 km del medio mundo de
+Estigarribia (740 km), y nueve kilómetros de sobra para aproximar. **De ida**,
+como la de Concepción: el mundo de Fuerte Olimpo es de 280 km y no llega a
+Estigarribia, y ensancharlo cambiaría el mundo de todos sus vuelos.
+
+**Su pasillo de ortofoto**: la ruta entra en `RUTAS_DE_PARAGUAY`
+(`world/cobertura-de-teselas.ts`), y sus teselas están bajadas —109 de z12 y
+296 de z13, 3,8 MB de Sentinel-2, sin un fallo—; z14 ya estaba, alrededor de
+los dos campos. El plan de Paraguay queda en 22.109 teselas y 220,4 MB.
+
+**Lo que se monta**: Estigarribia trae ahora cuatro destinos, los que caben a
+la vez (`VECINOS_A_LA_VEZ`, el tope medido con Gran Canaria en el ADR 0010),
+así que en cada vuelo desde Estigarribia se montan todos los que caben en el
+avión: uno más que antes para la avioneta, el biplano y el bimotor, que caben
+en Fuerte Olimpo. Es el coste de un vecino que mide el ADR 0010, dentro de lo
+que ya se publica.
+
+### Qué otros vuelos cambian
+
+Solo los que salen de Estigarribia, porque los campos de la ruta son los de
+la salida. Con todos los aviones y todos los destinos:
+
+| De Estigarribia a | Avión | Alternativo, antes | Alternativo, ahora |
+| --- | --- | --- | --- |
+| Bahía Negra | JAZ 20, JAZ 25 | Estigarribia, 325 km | **Fuerte Olimpo, 95 km** |
+| Asunción | todos | Concepción, 200 km (del JAZ 50 arriba, Estigarribia, 475) | igual |
+| Concepción | JAZ 20, 25, 40 | Asunción, 200 km | igual |
+| **Fuerte Olimpo** (nueva) | JAZ 20, JAZ 25 | — | Bahía Negra, 95 km |
+| **Fuerte Olimpo** (nueva) | JAZ 40 | — | Concepción, 270 km |
+
+El bimotor no cabe en Bahía Negra, y de los campos de esta ruta el siguiente
+es Concepción. Vallemí, a 124 km de Fuerte Olimpo, estaría más cerca, pero no
+es destino de Estigarribia. Con 270 km el JAZ 40 lleva el plan igual (230 de
+sus 280 kg).
+
+Y **el destino que se propone sin elegir ninguno**, el vecino más cercano a la
+salida (`destinoPorDefecto` en el hangar y `destinoDeSalida` en el juego):
+desde Estigarribia pasa a ser Fuerte Olimpo, a 304 km, en vez de Bahía Negra
+(325 km, la avioneta y el biplano) o Concepción (362 km, el bimotor).
+
+### El plan nuevo y los aviones
+
+Con 95,2 km de alternativo en vez de 324,6, las cuatro partidas, a la crucero
+de la ficha (`combustibleDelPlan`):
+
+| Avión | Con la vuelta (H325) | Con Fuerte Olimpo | Le cabe | Lo deja el peso |
+| --- | --- | --- | --- | --- |
+| JAZ 20 | 95,9 kg | **71,3 kg** | 144 kg | 147 kg |
+| JAZ 25 | 274,1 kg | **202,4 kg** | 218 kg | 726 kg |
+
+Los dos caben en los 960 m de pasto de Bahía Negra (ADR 0010, H324) y en los
+972 m de hormigón de Fuerte Olimpo (H326), y los dos llevan el plan entero.
+**La misión la vuelan los dos** (`aeronaves: ["jaz-20", "jaz-25"]`); a los
+demás no se les ofrece, por la pista.
+
+El biplano, volado con el piloto de cinemática, la crucero de su ficha (107
+nudos) y el viento del sitio, del 010 a ocho nudos: **HDG 061**, corrección
+−2,8°, **104,3 min**, y sin corregir se aparta 17,1 km.
+
+| Cómo se vuela | Lo primero | Dónde, desde la pista | Bahía Negra | Al verlo |
+| --- | --- | --- | --- | --- |
+| Con el rumbo del plan | el Paraguay | 1,7 km al oeste, 3,6 al sur | delante, a 4,0 km | 103,2 min de 104,3 |
+| Sin corregir | el Paraguay | 16,7 km al sur, 5,9 al este | a la izquierda, a 17,7 km | 102,4 min |
+| La misma deriva al noroeste | **el río Negro** | 21,1 km al norte, 1,8 al oeste | a la derecha, a 21,2 km | 108,0 min |
+
+Los márgenes son los de la avioneta: al sur el Paraguay se cruza con el triple
+de deriva, y al norte el río Negro con un cuarto más (22,3 km); con un 30 % más
+ya no sale ningún río, porque fuera de la foto del juego no se pinta.
+
+### Las frases
+
+No cambia ninguna. Ninguna de la misión nombra el alternativo ni la vuelta.
+Donde el juego nombra el alternativo de cualquier vuelo —el rótulo de
+«decidido antes», con las cifras— lo escribe con el nombre del escenario, no lo
+dice; y la reserva dice «el aeropuerto más cercano» y deja la flecha.
+
+### Lo que se prueba sin navegador
+
+`content/el-chaco-a-estima.test.ts`, diecinueve: además de lo de la H325, que
+**el alternativo es Fuerte Olimpo**, a 95,2 km, el más cercano a Bahía Negra
+del juego entero, destino de Estigarribia y montado con el vuelo, dentro del
+mundo y con pista para los dos aviones; que los dos aviones que caben en Bahía
+Negra llevan el plan en el depósito y en el peso, con sus kilos, y que con la
+vuelta de alternativo al biplano no le cabía; y **el biplano volado** con el
+plan, sin corregir y con la deriva al otro lado, con sus márgenes. Sin el
+cambio, la prueba falla en el alternativo y en los aviones de la misión. Y la
+ruta nueva en lo que ya había: `world/cobertura-de-teselas.test.ts`, que las
+rutas de los escenarios y las del plan de teselas sean las mismas, y las de
+rutas, combustible, hangar y misiones, y las sesenta y siete de `world/` y
+`content/` que recorren todos los escenarios, en verde.
+
+### Lo medido en el juego
+
+`scripts/ver-el-chaco-a-estima.mjs`, en el puerto 5695, con la Intel por ANGLE
+(`OGA_GPU=1`; todas las tiradas, hangar y vuelo, escriben `ANGLE (Intel, Mesa
+Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL 4.6)`), en Taguató y con el reloj
+por dieciséis. El banco mira ahora, antes de volar, **el plan que enseña el
+juego**: en el hangar, la ficha de Bahía Negra desde Estigarribia, con el
+avión de la tirada; y en el vuelo, el alternativo, los campos montados y lo
+que lleva el depósito.
+
+- **En el hangar**, la ficha dice «SGBN · 325 km · ALTN SGOL · Bahía Negra,
+  Alto Paraguay» y la carga, **71 kg** con la avioneta y **202 kg** con el
+  biplano. Al lado, la ruta nueva: «SGOL · 304 km · ALTN SGBN · Fuerte
+  Olimpo», 69 kg con la avioneta. La captura lo enseña.
+- **En el vuelo**, el alternativo es `fuerte-olimpo`, montado con Asunción,
+  Concepción y Bahía Negra, y el avión sale con el plan entero en el
+  depósito: 71,3 de 144 kg la avioneta y 202,4 de 218 el biplano.
+
+| Tirada | El plan en el juego | Lo primero | Al verlo | Bahía Negra | De la recta | Comprobaciones |
+| --- | --- | --- | --- | --- | --- | --- |
+| JAZ 20, con el rumbo del plan | HDG 061, 95,2 min, 117 kt a 2.896 m | el Paraguay | 95,4 min | debajo, a 1,79 km | 1,57 km a la izquierda | **21 de 21** |
+| JAZ 25, con el rumbo del plan | HDG 061, 104,3 min, 107 kt a 2.286 m | el Paraguay | 108,4 min | delante, a 3,01 km | 0,32 km a la derecha | 20 de 21 |
+
+**La que falló en el biplano era el banco, no la misión.** El río salió
+cuatro minutos después del cero, fuera del minuto y medio que pide el banco.
+El JAZ 25 es el fumigador, de radial, y no lleva piloto automático
+(`llevaPilotoAutomatico`): el botón no engancha, y el banco, que escribía solo
+el rumbo en los objetivos del automático, lo volaba con rumbo y sin altura.
+Con el gas a fondo buscando la verdadera del plan subió de 2.286 a 6.076 m,
+voló a 103 nudos de media en vez de 107 y llegó tarde. Ahora el banco sostiene
+también la altura del plan, como la sostiene a mano quien vuela; en la
+avioneta no cambia nada, porque su automático ya la sostenía.
+
+Volado otra vez con el banco así: **21 de 21**. El biplano cruzó a 2.286 m y a
+107 nudos de media, con 0,80 de gas, y el Paraguay salió **a los 104,0 minutos
+de un plan de 104,3**, con Bahía Negra **delante a 2,54 km** y a 0,44 km a la
+izquierda de la recta, lo más que se apartó en todo el camino; la GS y el
+trayecto, escondidos en las 1.189 muestras sin GPS. Posado en Bahía Negra, la
+misión se cumple y la instructora dice el cierre. Sin errores en la página.
+
+| Tirada | El plan en el juego | Lo primero | Al verlo | Bahía Negra | De la recta | Comprobaciones |
+| --- | --- | --- | --- | --- | --- | --- |
+| JAZ 25, con el banco sosteniendo la altura | HDG 061, 104,3 min, 107 kt a 2.286 m | el Paraguay | 104,0 min | delante, a 2,54 km | 0,44 km a la izquierda | **21 de 21** |
+
+**Lo que se ve en las fotos no es lo mismo en los dos.** La avioneta, a 2.896
+m, ve el suelo y, dos minutos antes del cero, el Paraguay delante con sus
+vueltas. El biplano, a los 2.286 m de su plan, lo ve casi todo blanco, con el
+río apenas insinuado debajo, dos minutos antes y al darlo por visto. El día
+del sitio pone la base de las nubes a 1.800 m sobre el campo, y con los 450 m
+de grosor de una capa sin lluvia (`grosorDeLaCapa`) la capa va de unos 1.970 a
+2.420 m: por la cuenta, el biplano cruza dentro y la avioneta por encima. En
+el juego no se ha medido. Ver «Lo que no hace».
+
+### Lo que no hace
+
+- **La vuelta, de Fuerte Olimpo a Estigarribia**: la ruta es de ida, como la
+  de Concepción, porque el mundo de Fuerte Olimpo no llega.
+- **Vallemí como alternativo del bimotor a Fuerte Olimpo**: no es destino de
+  Estigarribia, así que al JAZ 40 le toca Concepción, a 270 km, y lo lleva.
+- **El vuelo entero del biplano aterrizando en Bahía Negra**, con el banco del
+  vuelo entero: lo de arriba mide la estima y la misión, y lo posa parado.
+- **Por qué el biplano no ve el suelo a la altura de su plan.** La estima y la
+  misión se cumplen igual, porque el río se da por visto por la distancia,
+  pero lo que enseña la pantalla en ese momento es blanco. Queda por mirar si
+  es la capa de nubes del día y, si lo es, a qué altura tiene que planear el
+  biplano para cruzar por debajo o por encima, como haría quien vuela en
+  visual.
+
+## Enmienda H328 (22-12-2026): el biplano cruza el Chaco por debajo de la capa
+
+Lo que la H327 dejó en «Lo que no hace»: el biplano no veía el suelo a la
+altura de su plan porque **el plan lo metía en la capa de nubes del día**. La
+regla nueva —un vuelo visual guarda trescientos metros con la capa, y por
+encima solo si la capa no tapa más de cuatro octavos— vale para todos los
+vuelos visuales del juego y está, con sus fuentes y la mesa de las rutas que
+cambian, en la enmienda H328 del ADR 0019. Aquí, lo de la misión.
+
+### El plan nuevo y los aviones
+
+La capa de Mariscal Estigarribia, la que dibuja el juego con el tiempo del
+sitio: base a 1.969 m (1.800 sobre la pista), techo a 2.419, tapadura 0,45.
+
+| Avión | Antes | Ahora | Por qué |
+| --- | --- | --- | --- |
+| JAZ 25 | 7.500 ft, 2.286 m, dentro de la capa | **3.500 ft, 1.067 m** | 5.500 queda a 293 m de la base, que no llega a 300; por encima, 9.500, se pasa de su techo de 2.500 m |
+| JAZ 20 | 9.500 ft, 2.896 m | 9.500 ft, igual | 477 m por encima del techo, con la capa en menos de cuatro octavos: ve el suelo |
+
+**Los dos siguen llevando el plan, y la misión la siguen volando los dos.** La
+carga se planea por la distancia a la crucero de la ficha
+(`combustibleDelPlan`), así que no cambia: 202,4 kg de los 218 del biplano. Lo
+que cambia es lo que se quema: a 3.500 ft el viaje le cuesta al biplano 106,0
+kg en vez de 99,5 (`costeDelTramo`, de mil quinientos pies a mil quinientos
+pies), dentro de los 127,3 que la carga pone para el viaje, sin tocar el
+alternativo ni la reserva. `aeronaves` no cambia.
+
+Ninguna frase cambia: ninguna de la misión dice a qué altura se va.
+
+### Lo medido en el juego
+
+`scripts/ver-el-chaco-a-estima.mjs` con `OGA_AVION=jaz-25` y con
+`OGA_AVION=jaz-20`, en el puerto 5695, con `OGA_GPU=1`, en Taguató y con el reloj por dieciséis: todas las capturas,
+hangar y vuelo, escriben `ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics
+(RPL-P), OpenGL 4.6)`.
+
+| Tirada | El plan en el juego | Al ver el río | Bahía Negra | De la recta | Comprobaciones |
+| --- | --- | --- | --- | --- | --- |
+| JAZ 25 | HDG 061, 104,3 min, 107 kt **a 1.067 m** | 104,0 min | delante, a 2,62 km | 0,32 km a la izquierda | **21 de 21** |
+| JAZ 20 | HDG 061, 95,2 min, 117 kt a 2.896 m | 95,4 min | debajo, a 1,79 km | 1,56 km a la izquierda | **21 de 21** |
+
+El biplano cruzó a 1.067 m de altura media, a 107 nudos de verdadera media y
+con 0,75 de gas; lo más que se apartó de la recta, 0,46 km. Sale con el plan
+entero en el depósito, 202,4 de 218 kg, y la ficha del hangar dice lo mismo
+que antes: «SGBN 325 km ALTN SGOL Bahía Negra, Alto Paraguay 202 kg». La
+avioneta, igual que en la H327. Posados los dos en Bahía Negra, la misión se
+cumple y la instructora dice el cierre. Sin errores en la página.
+
+**Lo que se ve, ahora sí, es el suelo.** El biplano, a los 1.067 m de su plan
+nuevo, ve el Chaco entero dos minutos antes del cero, con el Paraguay y sus
+vueltas cruzando el horizonte por delante; y al darlo por visto, el río debajo
+y delante, con Bahía Negra en su orilla y el círculo del objetivo sobre la
+pista. En la H327, a 2.286 m, las dos capturas salían casi blancas. La
+avioneta, a 2.896 m, por encima de la capa, ve el suelo y el río con algún
+velo de nube por medio, como en la H327.
+
+### Lo que no hace
+
+- **Volver a mirar la capa en el aire.** El plan se rehace en tierra si cambia
+  el cielo; volando, el plan es el que se puso. Si en el vuelo largo cambia el
+  tiempo al cruzar a otro mundo, el nivel no cambia con él.

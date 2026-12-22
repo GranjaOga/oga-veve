@@ -28495,5 +28495,341 @@
       "use_speaker_boost": true,
       "speed": 0.93
     }
+  },
+  {
+    "id": "ventanilla.vos.fuerte-borbon",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "¿Ves ese fuerte de piedra junto al río? Tiene más de doscientos años. Y atrás, los cerros Tres Hermanos.",
+    "para": "lo que se ve por la ventanilla, dicho al lado en la avioneta",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "ventanilla.vos.cementera",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "Mirá esa fábrica junto al río: ahí se hace cemento, con la piedra de esos cerros.",
+    "para": "lo que se ve por la ventanilla, dicho al lado en la avioneta",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "ventanilla.fuerte-borbon",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Ahí, en la orilla del río, está el fuerte que le da nombre al pueblo: lo levantaron en mil setecientos noventa y dos, con el nombre de fuerte Borbón, y detrás están los cerros Tres Hermanos.",
+    "para": "lo que se ve por la ventanilla, por la megafonía",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "ventanilla.cementera",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Ahí, junto al río, está la fábrica de cemento de Vallemí. La piedra para hacerlo, la caliza, sale de los cerros de alrededor.",
+    "para": "lo que se ve por la ventanilla, por la megafonía",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.descenso.hacia.vallemi",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Vallemí.",
+    "para": "la megafonía de cabina, para el pasaje",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.descenso.hacia.fuerte-olimpo",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Fuerte Olimpo.",
+    "para": "la megafonía de cabina, para el pasaje",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.bienvenida.vallemi",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Vallemí.",
+    "para": "la megafonía de cabina, para el pasaje",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.bienvenida.fuerte-olimpo",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Fuerte Olimpo.",
+    "para": "la megafonía de cabina, para el pasaje",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.llegada.vallemi",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, bienvenidos a Vallemí, en el norte de Concepción. Gracias por volar con nosotros.",
+    "para": "la megafonía de cabina, para el pasaje",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.llegada.vallemi~2",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Bienvenidos a Vallemí. De esos cerros sale la piedra caliza para el cemento de la fábrica que se ve junto al río. Gracias por acompañarnos.",
+    "para": "la megafonía de cabina, para el pasaje · otra forma de decirlo",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.llegada.vallemi~3",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, Vallemí. Del otro lado del río Paraguay está el Brasil, y un poco al norte entra el río Apa, que hace de frontera. Gracias por volar con nosotros.",
+    "para": "la megafonía de cabina, para el pasaje · otra forma de decirlo",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.llegada.fuerte-olimpo",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, bienvenidos a Fuerte Olimpo, la capital del Alto Paraguay. Gracias por volar con nosotros.",
+    "para": "la megafonía de cabina, para el pasaje",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.llegada.fuerte-olimpo~2",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Bienvenidos a Fuerte Olimpo. Ese fuerte de piedra junto al río lo levantaron hace más de doscientos años, y los cerros de atrás son los Tres Hermanos. Gracias por acompañarnos.",
+    "para": "la megafonía de cabina, para el pasaje · otra forma de decirlo",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.llegada.fuerte-olimpo~3",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Señores pasajeros, Fuerte Olimpo. Enfrente, del otro lado del río Paraguay, está el Brasil. Gracias por volar con nosotros.",
+    "para": "la megafonía de cabina, para el pasaje · otra forma de decirlo",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "destino.vallemi",
+    "voz": "torre",
+    "idioma": "es",
+    "texto": "Vallemí",
+    "para": "el destino, en la autorización de la torre"
+  },
+  {
+    "id": "destino.fuerte-olimpo",
+    "voz": "torre",
+    "idioma": "es",
+    "texto": "Fuerte Olimpo",
+    "para": "el destino, en la autorización de la torre"
+  },
+  {
+    "id": "comandante.bienvenida.a.vallemi",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Bienvenidos a bordo de este vuelo a Vallemí.",
+    "para": "la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.bienvenida.a.fuerte-olimpo",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Bienvenidos a bordo de este vuelo a Fuerte Olimpo.",
+    "para": "la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.bienvenida.detalle.vallemi",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Bienvenidos a bordo: hoy los llevamos a Vallemí, el pueblo del cemento, a orillas del río Paraguay.",
+    "para": "la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.bienvenida.detalle.fuerte-olimpo",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Bienvenidos a bordo: hoy los llevamos a Fuerte Olimpo, el fuerte viejo sobre el río Paraguay, al pie de los cerros.",
+    "para": "la bienvenida de la comandante, en una de sus formas: se monta con el plan y el tiempo de allá",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.sigue.vallemi",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Y para los que siguen viaje: este mismo avión sale después hacia Vallemí.",
+    "para": "el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "comandante.sigue.fuerte-olimpo",
+    "voz": "comandante",
+    "idioma": "es-PY",
+    "texto": "Y para los que siguen viaje: este mismo avión sale después hacia Fuerte Olimpo.",
+    "para": "el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar",
+    "ajustes": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  {
+    "id": "seguir.vallemi",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "¿Seguimos volando? Desde acá podemos ir hasta Vallemí.",
+    "para": "el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar"
+  },
+  {
+    "id": "seguir.fuerte-olimpo",
+    "voz": "instructor",
+    "idioma": "es-PY",
+    "texto": "¿Seguimos volando? Desde acá podemos ir hasta Fuerte Olimpo.",
+    "para": "el vuelo siguiente: adónde se puede seguir volando desde aquí, al acabar"
+  },
+  {
+    "id": "destino.vallemi",
+    "voz": "comandante",
+    "idioma": "es",
+    "texto": "Vallemí",
+    "para": "quien vuela colaciona la autorización: el destino"
+  },
+  {
+    "id": "destino.fuerte-olimpo",
+    "voz": "comandante",
+    "idioma": "es",
+    "texto": "Fuerte Olimpo",
+    "para": "quien vuela colaciona la autorización: el destino"
+  },
+  {
+    "id": "destino.vallemi",
+    "voz": "instructor",
+    "idioma": "en",
+    "texto": "Vallemí",
+    "para": "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"
+  },
+  {
+    "id": "destino.fuerte-olimpo",
+    "voz": "instructor",
+    "idioma": "en",
+    "texto": "Fuerte Olimpo",
+    "para": "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"
   }
 ]

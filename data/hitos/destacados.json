@@ -323,6 +323,28 @@
       "puntos": [[-20.17236, -58.1706]]
     },
     {
+      "clave": "fuerte-borbon",
+      "nombre": "Fuerte Olimpo (fuerte Borbón)",
+      "clase": "ciudad",
+      "zona": "paraguay",
+      "peso": 2,
+      "alcance": 25000,
+      "ele": null,
+      "de": "osm way/1084281477 (historic=castle, Fuerte Olimpo); detrás, los cerros Tres Hermanos, osm node/2128671698 (221 m)",
+      "puntos": [[-21.03643, -57.86967]]
+    },
+    {
+      "clave": "cementera",
+      "nombre": "Industria Nacional del Cemento, Vallemí",
+      "clase": "ciudad",
+      "zona": "paraguay",
+      "peso": 2,
+      "alcance": 25000,
+      "ele": null,
+      "de": "osm way/168398255 (landuse=industrial, Industria Nacional del Cemento (I.N.C.)) y relation/18890080 (man_made=works)",
+      "puntos": [[-22.17273, -57.95674]]
+    },
+    {
       "clave": "cerro-cora",
       "nombre": "Cerro Corá",
       "clase": "montana",

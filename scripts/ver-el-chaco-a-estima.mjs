@@ -19,8 +19,12 @@
  * Con `OGA_AL_OTRO_LADO=1`, la misma deriva hacia el otro lado: el morro
  * apartado de la recta el doble de la corrección, y del lado contrario, que
  * deja el avión al norte lo mismo que el viento lo deja al sur; lo primero es
- * el río Negro, la frontera con Bolivia (H325). `OGA_AVION` (jaz-20, el único
- * que lleva el plan), `OGA_TRAMO` (taguato).
+ * el río Negro, la frontera con Bolivia (H325). `OGA_AVION` (jaz-20 o jaz-25,
+ * los dos que llevan el plan desde la H327), `OGA_TRAMO` (taguato).
+ *
+ * Y antes de volar, **el plan que enseña el juego** (H327): en el hangar, la
+ * ficha de Bahía Negra con su alternativo, Fuerte Olimpo, y su carga; y en el
+ * vuelo, el alternativo montado y el depósito lleno para ese plan.
  */
 import { chromium } from "playwright";
 import { createServer } from "vite";
@@ -113,8 +117,57 @@ let codigo = 0;
 try {
   console.log(`\n${NOMBRE}`);
   const contexto = await navegador.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, hasTouch: false });
-  const page = await contexto.newPage();
   const errores = [];
+
+  /*
+   * **El plan en el hangar** (H327): Estigarribia, este avión y la pantalla de
+   * a dónde se va. La ficha de Bahía Negra lleva el alternativo como en un
+   * plan de vuelo, «ALTN» y el indicativo, y la carga del plan entero.
+   */
+  {
+    // En su propio contexto: lo que el hangar recuerda no se cuela en el vuelo, que va por la dirección.
+    const delHangar = await navegador.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, hasTouch: false });
+    const hangar = await delHangar.newPage();
+    hangar.on("pageerror", (e) => errores.push(e.message.slice(0, 200)));
+    await hangar.addInitScript(() => {
+      localStorage.setItem("oga-veve:teclas-vistas", "1");
+      if (localStorage.getItem("oga-veve:guardado") === null)
+        localStorage.setItem("oga-veve:cuaderno", JSON.stringify({ despegues: 1, segundos: 600 }));
+    });
+    await hangar.goto(`${BASE}/`);
+    await hangar.waitForSelector(".piloto__boton", { timeout: 90000 });
+    await hangar.click(".piloto__boton");
+    await hangar.waitForSelector(".ficha--sitio", { timeout: 90000 });
+    const alInicio = async () => {
+      if (await hangar.$('.paso--volver[data-pantalla="inicio"]')) await hangar.click('.paso--volver[data-pantalla="inicio"]');
+    };
+    await hangar.click('[data-pantalla="donde"]');
+    await hangar.click('[data-sitio="estigarribia"]');
+    await alInicio();
+    await hangar.click('[data-pantalla="conque"]');
+    await hangar.click(`[data-avion="${AVION}"]`);
+    await alInicio();
+    await hangar.click('[data-pantalla="adonde"]');
+    const ficha = 'button.ficha--destino[data-destino="bahia-negra"]';
+    // Se lee y se fotografía sin tocarla: al elegirla, la pantalla vuelve al inicio.
+    await hangar.waitForSelector(ficha, { timeout: 10000 });
+    await pausa(600);
+    const dice = (await hangar.locator(ficha).first().textContent())?.replace(/\s+/g, " ").trim() ?? "";
+    const tarjetaDelHangar = await hangar.evaluate(() => {
+      const g = document.createElement("canvas").getContext("webgl");
+      const i = g?.getExtension("WEBGL_debug_renderer_info");
+      return i ? g.getParameter(i.UNMASKED_RENDERER_WEBGL) : "sin WebGL";
+    });
+    console.log(`    hangar, tarjeta: ${tarjetaDelHangar}`);
+    comprobar("en el hangar, la ficha de Bahía Negra lleva de alternativo Fuerte Olimpo", /ALTN SGOL/.test(dice), `«${dice}»`);
+    const ruta = `${SALIDA}/${NOMBRE}-00-hangar-el-plan.png`;
+    await hangar.locator(ficha).first().scrollIntoViewIfNeeded();
+    await hangar.screenshot({ path: ruta });
+    console.log(`    foto: ${ruta}`);
+    await delHangar.close();
+  }
+
+  const page = await contexto.newPage();
   page.on("pageerror", (e) => errores.push(e.message.slice(0, 200)));
   await page.addInitScript(() => localStorage.setItem("oga-veve:teclas-vistas", "1"));
   await page.goto(
@@ -140,6 +193,21 @@ try {
     `    plan: HDG ${plan.rumboMagnetico} (verdadero ${grados(plan.rumbo).toFixed(1)}°, curso ${grados(plan.curso).toFixed(1)}°, corrección ${plan.correccion.toFixed(1)}°), ` +
       `${(plan.lejos / 1000).toFixed(1)} km, ${(plan.tiempo / 60).toFixed(1)} min, verdadera ${(plan.velocidad / NUDO).toFixed(0)} kt a ${Math.round(r.e.crucero)} m, ` +
       `sobre el suelo ${(plan.suelo / NUDO).toFixed(0)} kt; sin corregir se iría ${(plan.sinCorregir / 1000).toFixed(1)} km`,
+  );
+  // **Y en el vuelo, el mismo plan**: Fuerte Olimpo montado y de alternativo, y el depósito con lo que pide.
+  const enRuta = await page.evaluate(() => {
+    const o = globalThis.__oga;
+    return { ruta: o.rutaDelVuelo(), campos: o.destinosDelVuelo().campos, carga: o.cargaDelTramo(), deposito: o.combustible() };
+  });
+  comprobar(
+    "en el vuelo, el alternativo es Fuerte Olimpo y está montado",
+    enRuta.ruta.alterno === "fuerte-olimpo" && enRuta.campos.includes("fuerte-olimpo"),
+    `alternativo ${enRuta.ruta.alterno}; campos ${enRuta.campos.join(", ")}`,
+  );
+  comprobar(
+    "y sale con el plan entero en el depósito",
+    enRuta.deposito.kilos >= enRuta.carga - 0.5 && enRuta.carga <= enRuta.deposito.cabe,
+    `${enRuta.deposito.kilos.toFixed(1)} kg a bordo, el plan ${enRuta.carga.toFixed(1)}, caben ${enRuta.deposito.cabe.toFixed(0)}`,
   );
   comprobar("la misión es «El Chaco a estima», en tierra y sin empezar el reloj", r.mision?.id === "el-chaco-a-estima" && r.enElSuelo && r.e.fase === "enTierra", `${r.mision?.id} · ${r.e.fase}`);
   comprobar(
@@ -187,11 +255,23 @@ try {
     o.colocar(0, y, 0, v, rumbo);
   }, [r.e.crucero, plan.velocidad, morro]);
   await page.evaluate(() => globalThis.__oga.pilotoAutomatico(true));
+  /*
+   * **El rumbo y la altura del plan, a la mano del banco** (H327). El JAZ 25
+   * es el fumigador, de radial, y no lleva automático (`llevaPilotoAutomatico`):
+   * el botón no engancha, y el banco, que escribía solo el rumbo en los
+   * objetivos, lo volaba con rumbo y sin altura. Con el gas a fondo buscando la
+   * verdadera del plan subió de 2.286 a 6.076 m, a 103 nudos, y el río salió
+   * cuatro minutos tarde. Así que el banco sostiene también la altura del plan,
+   * como la sostiene a mano quien vuela; en la avioneta, que sí lo lleva, es la
+   * que ya tenía el automático.
+   */
   const alAutomatico = (rumbo) =>
-    page.evaluate((h) => {
+    page.evaluate(([h, y]) => {
       const j = globalThis.__oga.juegoParaTrazas();
-      if (j.objetivos) j.objetivos.rumbo = h;
-    }, rumbo);
+      if (!j.objetivos) return;
+      j.objetivos.rumbo = h;
+      if (j.objetivos.altitud === null) j.objetivos.altitud = y;
+    }, [rumbo, r.e.crucero]);
   await alAutomatico(morro);
   await pausa(1500);
   r = await leer(page);

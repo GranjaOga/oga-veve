@@ -747,7 +747,7 @@ const aDondeSeVa = conHelicoptero ? [] : destinosDe(escenario);
 const todosLosDestinos = aDondeSeVa
   .map((id) => SCENARIOS.find((e) => e.id === id))
   .filter((e): e is Scenario => e !== undefined);
-const alcanzables = destinosParaEsteAvion(avion, todosLosDestinos);
+const alcanzables = destinosParaEsteAvion(avion, todosLosDestinos, escenario);
 // Y en la noche del vuelo largo, nada de eso se ofrece ni se dice: es lo que se ve. Ver `ISLAS_DE_LA_NOCHE`.
 const noCabenHoy = capituloDelLargo === 2 && escenaDelInicio === "largo" ? [] : todosLosDestinos.filter((e) => !alcanzables.includes(e));
 /*

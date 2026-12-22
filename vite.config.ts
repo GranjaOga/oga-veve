@@ -206,11 +206,12 @@ export default defineConfig({
   test: {
     css: true,
     /*
-     * Sin las copias de trabajo de `.claude/worktrees`: son otros árboles del
-     * mismo repositorio, y con ellos dentro vitest corría cinco veces las
-     * pruebas —la mitad de otra versión del código— y contaba 764 ficheros.
+     * Sin las carpetas ocultas de la raíz: ahí viven las copias de trabajo de
+     * otras ramas, que son otros árboles del mismo repositorio, y con ellas
+     * dentro vitest corría cinco veces las pruebas —la mitad de otra versión
+     * del código— y contaba 764 ficheros.
      */
-    exclude: ["**/node_modules/**", "**/dist/**", ".claude/**"],
+    exclude: ["**/node_modules/**", "**/dist/**", ".*/**"],
     /*
      * **Seis hilos y no uno por núcleo.** De fábrica son diecinueve en este
      * portátil, y con seis tarda lo mismo —12,8 s frente a 12,9, medido cuando

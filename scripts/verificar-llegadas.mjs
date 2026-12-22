@@ -29,7 +29,7 @@
  * llegar, no cómo se llega.
  *
  * Uso: `node scripts/verificar-llegadas.mjs [lección] [campo…]`. Por defecto
- * «vuelta», que es la que fallaba, y los veintiún campos. `OGA_GPU=1` y
+ * «vuelta», que es la que fallaba, y los veintitrés campos. `OGA_GPU=1` y
  * `OGA_FOTOS=carpeta` para mirar las capturas con la tarjeta de verdad;
  * `OGA_AVION=jaz-90` para otro avión (si no cabe en un campo, el juego pone el
  * mayor que quepa).
@@ -39,7 +39,7 @@ import { createServer } from "vite";
 import { baseDe } from "./servidor.mjs";
 
 const LECCION = process.argv[2] ?? "vuelta";
-// Los veintiuno que tienen aeródromo: el valle y el Chaco no tienen dónde llegar.
+// Los veintitrés que tienen aeródromo: el valle y el Chaco no tienen dónde llegar.
 const TODOS = [
   "yvytu-rape",
   "pettirossi",
@@ -51,6 +51,8 @@ const TODOS = [
   "coronel-oviedo",
   "villarrica",
   "bahia-negra",
+  "vallemi",
+  "fuerte-olimpo",
   "estigarribia",
   "pedro-juan",
   "tenerife-norte",

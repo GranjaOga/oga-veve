@@ -48,6 +48,8 @@ import SGPI from "../../data/aerodromes/sgpi.aero.json";
 import SGOV from "../../data/aerodromes/sgov.aero.json";
 import SGVR from "../../data/aerodromes/sgvr.aero.json";
 import SGBN from "../../data/aerodromes/sgbn.aero.json";
+import SGVM from "../../data/aerodromes/sgvm.aero.json";
+import SGOL from "../../data/aerodromes/sgol.aero.json";
 import type { Ciudad } from "./ciudad";
 import type { ParcheDeRelieve } from "./parches-de-relieve";
 import type { Lago } from "./lagos";
@@ -2794,8 +2796,16 @@ export const ESTIGARRIBIA: Scenario = {
    * kilómetros de una mesa sin nada que se reconozca, hasta el río. Cabe en el
    * mismo mundo con sitio de sobra para la aproximación. Ver el ADR 0037,
    * enmienda H325.
+   *
+   * **Y a Fuerte Olimpo**, cruzando el Chaco hasta los cerros Tres Hermanos:
+   * 304 km a 069° verdaderos, eje 283. Entra por la misma misión: es el
+   * alternativo que pone quien vuela de Estigarribia a Bahía Negra, a 95 km
+   * río abajo del destino, y el juego elige el alternativo entre los campos de
+   * la ruta, que son los destinos de la salida. Como ruta, se vuela de ida,
+   * como la de Concepción: el mundo de Fuerte Olimpo es de 280 km y no llega
+   * aquí. Ver el ADR 0037, enmienda H327.
    */
-  destino: ["pettirossi", "concepcion", "bahia-negra"],
+  destino: ["pettirossi", "concepcion", "bahia-negra", "fuerte-olimpo"],
   vecesLejos: 37,
 };
 
@@ -3045,8 +3055,10 @@ export const CONCEPCION: Scenario = {
    * línea del transporte aéreo militar, con Vallemí y Fuerte Olimpo por
    * medio. Es el que fija el ancho: treinta y siete veces, 740 km, dentro de
    * lo medido en el ADR 0010.
+   *
+   * **Y a Vallemí**, la primera parada de esa línea: 152 km, eje 143.
    */
-  destino: ["pettirossi", "bahia-negra"],
+  destino: ["pettirossi", "bahia-negra", "vallemi"],
   vecesLejos: 37,
 };
 
@@ -3453,9 +3465,170 @@ export const BAHIA_NEGRA: Scenario = {
    * km, eje 357, el que fija el ancho. **Y a Mariscal Estigarribia**, cruzando
    * el Chaco: 326 km, eje 256. Treinta y siete veces, 740 km, dentro de lo
    * medido en el ADR 0010.
+   *
+   * **Y a Fuerte Olimpo**, la parada de antes río abajo: 95 km, eje 91.
    */
-  destino: ["concepcion", "estigarribia"],
+  destino: ["concepcion", "estigarribia", "fuerte-olimpo"],
   vecesLejos: 37,
+};
+
+/**
+ * **Vallemí: el pueblo de la cementera, en la orilla del río Paraguay.**
+ *
+ * Puerto Vallemí está en la orilla izquierda del río, con el Brasil enfrente
+ * y la boca del río Apa —la frontera— unos diez kilómetros al norte, entre
+ * los cerros de caliza de donde sale la piedra de la Industria Nacional del
+ * Cemento. Es la segunda parada de la línea del transporte aéreo militar —
+ * Asunción, Concepción, Vallemí, Fuerte Olimpo, Bahía Negra—.
+ *
+ * La pista es la del AD 3 del AIP: hormigón, 1.200 × 20 m, de día, sin
+ * número publicado; el número, el de las puntas de OurAirports, la 17/35. Y
+ * es el único de los campos del norte con alguien en la radio: un AFIS en
+ * 122.5 MHz. Ver `Aerodrome.afis`.
+ */
+export const VALLEMI: Scenario = {
+  id: "vallemi",
+  // El norte del Paraguay, como Concepción: norte y nordeste, y caliente.
+  vientoDominante: { vientoDe: 20, vientoKt: 8, techoM: 1500, temp: 30 },
+  nameKey: "scenario.vallemi.name",
+  pais: "py",
+  seed: 19690322,
+  size: 20000,
+  segments: 384,
+  /*
+   * La red por si falta el relieve medido: el llano del río con sus cerros.
+   * Con el agua en setenta y uno, en la misma proporción que Concepción y
+   * Bahía Negra, para que la ladera caiga en la franja en la que crece algo
+   * (`vegetation.test.ts`).
+   */
+  reliefHeight: 200,
+  reliefScale: 4.6,
+  ridgeMix: 0.12,
+  /*
+   * **Setenta y un metros: la lámina del río Paraguay, medida.**
+   *
+   * En los veinte kilómetros de alrededor el relieve de Copernicus va de 69 a
+   * 248 metros: el río y su bañado, y los cerros de caliza de la cementera.
+   * Por debajo de setenta y uno sale una cinta continua de norte a sur, que es
+   * el río, a un kilómetro y trescientos metros al oeste de la pista; con
+   * setenta se corta en cinco charcos, y con setenta y cinco ya entran los
+   * bañados. La misma cuenta que dio los sesenta y siete de Concepción.
+   */
+  waterLevel: 71,
+  /*
+   * Y la pista a diez metros por encima, que es lo que hay: de 80,9 a 81,2 en
+   * todo el eje. Como en Concepción, el guardarraíl de veinte metros es para
+   * pistas mal colocadas, no para un campo ribereño de verdad.
+   */
+  orilla: 8,
+  riverWidth: 0,
+  // Los colores sobre lo medido: del río, a 69, a los cerros, a 248.
+  bands: [
+    { from: 66, colour: 0x3d6b44 },
+    { from: 71, colour: 0x55854c },
+    { from: 80, colour: 0x6f9a55 },
+    { from: 95, colour: 0x8fa961 },
+    { from: 130, colour: 0xb5a878 },
+    { from: 180, colour: 0xa89688 },
+  ],
+  water: 0x5b7f6a,
+  fill: 0x55854c,
+  sky: { horizon: 0xe9eef1, zenith: 0x5397d8 },
+  fog: { colour: 0xd8e3ea, density: 0.000045 },
+  /*
+   * La 35, de cara al viento del norte de casi todo el año.
+   */
+  runway: pistaDe(SGVM as unknown as Aerodrome, "35"),
+  /*
+   * **Once grados, los que hacen que el número y la brújula digan lo mismo**:
+   * la 17 corre a 158,8° verdaderos. Con la declinación de hoy (WMM2025,
+   * 16,4° W) daría 175°, en la raya entre la 17 y la 18; el número es de
+   * cuando el norte magnético estaba más al este, como el de Bahía Negra.
+   */
+  magneticVariation: 11,
+  aerodrome: conPlataformasCosidas(SGVM as unknown as Aerodrome),
+  /*
+   * **A Concepción, río abajo, y a Fuerte Olimpo, río arriba**: la línea del
+   * transporte militar. Concepción, 152 km con el eje de 143 —norte-sur—,
+   * fija el ancho: dieciséis veces, 320 km.
+   */
+  destino: ["concepcion", "fuerte-olimpo"],
+  vecesLejos: 16,
+};
+
+/**
+ * **Fuerte Olimpo: el fuerte sobre el río, al pie de los cerros.**
+ *
+ * El pueblo nació del fuerte Borbón, que los españoles levantaron en 1792
+ * en la orilla derecha del río Paraguay, al pie de los cerros Tres Hermanos,
+ * que son lo único alto en cien kilómetros de llano. Enfrente está el Brasil.
+ * Es la tercera parada de la línea del transporte aéreo militar —Asunción,
+ * Concepción, Vallemí, Fuerte Olimpo, Bahía Negra—.
+ *
+ * La pista es de hormigón, la 05/23 de OpenStreetMap y de OurAirports, con
+ * los cerros al sudeste. El AD 3 del AIP todavía la publica de césped, de
+ * 1.200 × 40 m: es la de antes de pavimentarla. Sin nadie en la radio. Ver
+ * `Aerodrome.sinTorre`.
+ */
+export const FUERTE_OLIMPO: Scenario = {
+  id: "fuerte-olimpo",
+  vientoDominante: { vientoDe: 20, vientoKt: 8, techoM: 1500, temp: 31 },
+  nameKey: "scenario.fuerteOlimpo.name",
+  pais: "py",
+  seed: 17920921,
+  size: 20000,
+  segments: 384,
+  // La red por si falta el relieve medido, con el agua en proporción: ver Vallemí.
+  reliefHeight: 200,
+  reliefScale: 4.6,
+  ridgeMix: 0.12,
+  /*
+   * **Setenta y tres metros: la lámina del río Paraguay, medida.**
+   *
+   * El relieve va de 72 a 217 metros: el río, el bañado del Chaco al oeste y
+   * los cerros Tres Hermanos al este de la pista. Por debajo de setenta y
+   * tres sale la cinta continua del río, a un kilómetro y doscientos metros
+   * al este de la pista, que es donde está el pueblo; con setenta y dos no
+   * sale nada, y con setenta y ocho entra el bañado. Río abajo de Bahía Negra
+   * (79) y río arriba de Vallemí (71), como baja el río.
+   */
+  waterLevel: 73,
+  /*
+   * Y la pista a siete metros por encima, de 80,0 a 81,0 en todo el eje: un
+   * campo ribereño de verdad, como Concepción. Ver `orilla`.
+   */
+  orilla: 6,
+  riverWidth: 0,
+  // Los colores sobre lo medido: del río, a 72, a los cerros, a 217.
+  bands: [
+    { from: 68, colour: 0x3d6b44 },
+    { from: 73, colour: 0x55854c },
+    { from: 80, colour: 0x6f9a55 },
+    { from: 92, colour: 0x8fa961 },
+    { from: 125, colour: 0xb5a878 },
+    { from: 170, colour: 0xa89688 },
+  ],
+  water: 0x5b7f6a,
+  fill: 0x55854c,
+  sky: { horizon: 0xe9eef1, zenith: 0x5397d8 },
+  fog: { colour: 0xd8e3ea, density: 0.000045 },
+  /*
+   * La 05, de cara al viento del norte y del nordeste de casi todo el año.
+   */
+  runway: pistaDe(SGOL as unknown as Aerodrome, "05"),
+  /*
+   * **Diecisiete grados**: la 23 corre a 213° verdaderos, y con la declinación
+   * de hoy (WMM2025, 16,8° W) da 230°, la 23. Aquí el número y la brújula ya
+   * dicen lo mismo con la de verdad.
+   */
+  magneticVariation: 17,
+  aerodrome: conPlataformasCosidas(SGOL as unknown as Aerodrome),
+  /*
+   * **A Vallemí, río abajo, y a Bahía Negra, río arriba**. Vallemí, 124 km con
+   * el eje de 124, fija el ancho: catorce veces, 280 km.
+   */
+  destino: ["vallemi", "bahia-negra"],
+  vecesLejos: 14,
 };
 
 export const SCENARIOS: readonly Scenario[] = [
@@ -3474,6 +3647,8 @@ export const SCENARIOS: readonly Scenario[] = [
   CORONEL_OVIEDO,
   VILLARRICA,
   BAHIA_NEGRA,
+  VALLEMI,
+  FUERTE_OLIMPO,
   /*
    * **Los dos que faltaban entraron el día que el rodaje supo parar a mitad de
    * calle.**

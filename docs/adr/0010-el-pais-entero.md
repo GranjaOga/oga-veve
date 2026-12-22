@@ -2,7 +2,8 @@
 
 Fecha: 2026-09-27
 Estado: aceptado · revisa el ancho del mundo del ADR 0007 · enmienda H321,
-Coronel Oviedo y Villarrica · enmienda H324, Bahía Negra
+Coronel Oviedo y Villarrica · enmienda H324, Bahía Negra · enmienda H326,
+Vallemí y Fuerte Olimpo · enmienda H329, el coche del sígame sin sitio
 
 ## Contexto
 
@@ -483,6 +484,372 @@ issue. Las dos en el plan de teselas de Paraguay, y las teselas bajadas.
   coche guía, no se le pasa a menos de dieciséis metros y vuelve a guiar en
   el tramo siguiente. La rejilla del pavimento, horneada otra vez y
   comprobada.
+
+## Enmienda H326 (22-12-2026): Vallemí y Fuerte Olimpo
+
+Los dos campos que quedaban entre Concepción y Bahía Negra, y con ellos la
+línea del transporte aéreo militar entera —Asunción, Concepción, Vallemí,
+Fuerte Olimpo, Bahía Negra— y el plan de este ADR acabado: ya no queda nada
+en «próximamente». Entran con la receta de Bahía Negra: el extractor de
+siempre, lo que falta del AIP de la DINAC (el mismo paquete de la AMDT AIRAC
+02/2026) y del relieve medido, y lo puesto a mano marcado «manual» con su
+fuente.
+
+### De dónde sale cada dato
+
+| | Vallemí (SGVM) | Fuerte Olimpo (SGOL) |
+|---|---|---|
+| ficha | OurAirports `41567` (VMI, con SGVM en `gps_code`), con fila de pista y sus dos puntas | OurAirports `41565`, con fila de pista y sin puntas |
+| AD 3 | AD 3.1-4, 07 APR 2026: «1200X20», «RIGIDO (HORMIGONADO)», RWY «NS» | AD 3.1-2, 08 AUG 2024: «1200X40», «CESPED», RWY «NS» |
+| perímetro y pista | OpenStreetMap, way 168397546 y 574867001 (`concrete`, sin `ref`) | OpenStreetMap, way 549581604 y 286345320 (`concrete`, `ref=05/23`) |
+| pista | 17/35 (OurAirports), hormigón, 20 m (AD 3), 1.193 m de punta a punta de OurAirports | 05/23, hormigón, 23,8 m (OurAirports), 972 m (OSM) |
+| umbrales | las puntas de OurAirports | las puntas del eje de OSM |
+| cota | Copernicus: 81 m en los dos | Copernicus: 81 m en el 05 y 80 en el 23 |
+| radio | AFIS, 122.5 MHz, de día (observaciones del AD 3) | nada publicado; la supervisa la Fuerza Aérea |
+| a mano | dos puestos en la plataforma de OSM | dos puestos en la plataforma de OSM |
+
+Lo que se decidió, y queda en el extractor para la próxima vez:
+
+- **El número de Vallemí, el de OurAirports.** El AD 3 no lo da —«NS»— y
+  OpenStreetMap tampoco. Por el rumbo, 158,8° verdaderos con los 16,4° W del
+  WMM2025, sale 175°: en la raya entre la 17 y la 18. OurAirports la tiene
+  como 17/35, con las dos puntas, y es lo que casa con cualquier declinación
+  de los últimos decenios, cuando el norte magnético estaba más al este, como
+  el 20 de Bahía Negra. El escenario lleva once grados, los que hacen que el
+  HDG en final y el número digan lo mismo.
+- **El ancho de Vallemí, el del AD 3**, 20 m, que manda sobre los 60 ft
+  (18,3 m) de OurAirports, como las cotas oficiales mandan sobre las suyas;
+  la foto, a nueve metros por píxel, no distingue los dos. En
+  `PISTAS_DEL_AIP`, que ahora manda sobre OurAirports también en el ancho.
+- **El largo de Vallemí, el de OurAirports.** OpenStreetMap dibuja 1.160 m y
+  OurAirports pone las puntas diecisiete metros más allá por cada lado: 1.193
+  m, que casa con los 1.200 del AD 3 (Wikipedia en castellano da 1.205). La
+  pista va de punta a punta de OurAirports, marcada «manual» para que la
+  próxima extracción no la vuelva a acortar, y `umbrales-publicados.ts`
+  despacha 1.193.
+- **El firme de Fuerte Olimpo, el hormigón**, y no el césped del AD 3.
+  OpenStreetMap y OurAirports la dan de hormigón, Wikipedia dice que se
+  pavimentó en 2016, y en la foto de Sentinel-2 se lee la franja clara con un
+  ensanche de viraje en cada punta, justo entre las dos puntas de
+  OpenStreetMap y de unos veinticinco metros de ancho, no de cuarenta. Los
+  1.200 × 40 de césped del AD 3 son la pista de antes, y la página es de
+  2024: una lista que no se ha puesto al día. Se dibuja y se despacha lo que
+  se ve, 972 m.
+- **Las cotas, del relieve**, en `COTAS_MEDIDAS`. Las dos pistas son llanas:
+  de 80,9 a 81,2 m la de Vallemí y de 80,0 a 81,0 la de Fuerte Olimpo.
+  OurAirports da 85 y 82 m de campo; el AD 3, «*44FT» en Vallemí, que no casa
+  en ninguna unidad, como el «*45 FT» de Bahía Negra, y «**280» ft (85 m) en
+  Fuerte Olimpo.
+- **El AFIS de Vallemí, el que dice el AD 3**: «Servicio AFIS FX 122.5 MHz.»
+  en sus observaciones. El de Coronel Oviedo no se dio por AFIS porque no lo
+  decía; este sí lo dice. Sin indicativo publicado.
+
+### Lo que no tiene fuente
+
+- **Los puestos.** OpenStreetMap da a los dos campos plataforma y calle, y
+  ningún puesto: van dos en cada plataforma, marcados «manual». En Vallemí,
+  uno en la mitad norte de la plataforma, la ancha, y otro en la sur; en
+  Fuerte Olimpo, a un lado y otro del eje que sale de la calle. Las dos
+  calles miden más de cien metros, así que el coche del sígame tiene sitio
+  delante del avión entre la pista y el puesto.
+- **Dónde acaba de verdad el hormigón de Vallemí**, si en los 1.160 m de
+  OpenStreetMap o en los 1.193 de OurAirports. Ver arriba.
+
+### El mundo
+
+**Vallemí**: el mapa fino va de 69 a 248 m, el río y los cerros de caliza de
+la cementera. **La lámina, a 71 m**, medida como la de Concepción: por debajo
+de 71 sale una cinta continua de norte a sur, el río Paraguay, a 1,3 km al
+oeste de la pista; con 70 se corta en cinco charcos, y con 75 entran los
+bañados. La pista queda diez metros por encima: `orilla: 8`, como Concepción.
+
+**Fuerte Olimpo**: de 72 a 217 m, el río, el bañado del Chaco y los cerros
+Tres Hermanos. **La lámina, a 73 m**: la cinta del río, a 1,2 km al este de
+la pista, que es donde está el pueblo; con 72 no sale nada. La pista queda a
+siete metros: `orilla: 6`. Las cuatro láminas del norte bajan como baja el
+río: Bahía Negra 79, Fuerte Olimpo 73, Vallemí 71, Concepción 67.
+
+El relieve de repuesto de los dos, de 200 m, con el agua en la misma
+proporción que Concepción y Bahía Negra (`vegetation.test.ts`, la lección de
+`90b6b04a`).
+
+El lejano: Vallemí, dieciséis veces, 320 km —Concepción está a 152 km con el
+eje de 143, norte-sur—; Fuerte Olimpo, catorce, 280 km —Vallemí, a 124 con el
+eje de 124—. Con una vez menos, ninguno de los dos llega con sitio para la
+aproximación. Concepción y Bahía Negra, de 740 km, ya llegan. Todo dentro de
+lo medido arriba.
+
+Las tres fotos de Sentinel-2 de cada uno, con la exposición casada (el
+horizonte de Fuerte Olimpo, 0,952; lo demás, 1). Las ciudades, las de
+OpenStreetMap. Y lo que se señala por la ventanilla, de OpenStreetMap: **el
+fuerte**, el way 1084281477 (`historic=castle`, «Fuerte Olimpo»), a kilómetro
+y medio al nordeste de la pista, con los cerros Tres Hermanos detrás (node
+2128671698, 221 m); y **la cementera**, la Industria Nacional del Cemento (way
+168398255 y relation 18890080), a un par de kilómetros al sudoeste de la de
+Vallemí. El río Paraguay ya se señalaba hasta Bahía Negra.
+
+### Los aviones y las rutas
+
+Por la regla de `cabe.ts` y sin tocar ninguna ficha: a los dos, la avioneta,
+el biplano y el bimotor (pide 949 m, y Fuerte Olimpo tiene 972). El de ala
+alta no, por los bomberos —el AD 3 no les da servicio—; el turbohélice
+regional pide 1.203 m, y a Vallemí le faltan diez; y los reactores, por la
+pista.
+
+Las rutas: la línea del norte, **tramo a tramo y en los dos sentidos**,
+Concepción ↔ Vallemí ↔ Fuerte Olimpo ↔ Bahía Negra, que es como la vuela el
+transporte militar. Las tres, en avioneta; el tramo de Bahía Negra, no en
+bimotor, que allí no cabe. No se añaden los saltos de un campo al de más allá
+—Concepción–Fuerte Olimpo, Vallemí–Bahía Negra—: pasarían por encima de un
+campo de la línea, y Concepción–Bahía Negra ya está. Las tres, en el plan de
+teselas de Paraguay, y bajadas: 1.672 teselas (58 a z12, 395 a z13 y 1.219 a
+z14, 12 MB), sin un fallo.
+
+### Lo comprobado
+
+- Sin navegador: `vallemi-y-fuerte-olimpo.test.ts` —las pistas con su
+  número, ancho, firme y largo; las cotas contra el relieve; la orilla y las
+  cuatro láminas en orden; el AFIS de Vallemí y nadie en Fuerte Olimpo; sin
+  bomberos; los aviones; las rutas y que caben, con el ancho justo; las
+  teselas; «próximamente» vacío; y el fuerte y la cementera en lo que se
+  señala—, y las de todos los campos con ellos dentro. Hasta que se graben
+  sus frases, `destino-dicho.test.ts` y `guion-grabado.test.ts` piden la
+  toma de cada una, como pasó con Bahía Negra.
+- Y una de «El Chaco a estima» (ADR 0037, H325) que decía que Mariscal
+  Estigarribia es el campo del juego más cercano a Bahía Negra: ya no lo es,
+  Fuerte Olimpo está a 95 km. El alternativo de la misión no cambia, porque
+  se elige entre los campos que se montan en ese vuelo, y Fuerte Olimpo no
+  es destino de Estigarribia; la prueba dice ahora eso. Planear Fuerte
+  Olimpo de alternativo, que es lo que haría quien vuela de verdad, cambia
+  el combustible del plan y los aviones que se ofrecen a la misión: es de la
+  misión, no de este campo, y no se toca aquí.
+- La rejilla del pavimento, horneada y comprobada byte a byte en el
+  navegador, la de los dos y las de Concepción y Bahía Negra, que cambian de
+  destinos.
+- Con la tarjeta de verdad (ANGLE sobre la Iris Xe), desde la final a tres
+  kilómetros y desde el tramo base, por las dos cabeceras de cada uno, con
+  `scripts/ver-vallemi-y-fuerte-olimpo.mjs`. En Vallemí, la franja gris del
+  hormigón junto al pueblo, el río al oeste y, al sur, las canteras claras
+  de la cementera; la final de la 17 cruza la curva del río, y el suelo bajo
+  el punto de los tres kilómetros es el agua. En Fuerte Olimpo, los cerros
+  Tres Hermanos junto al pueblo y el río detrás; la final de la 23 llega por
+  encima del río con los cerros delante a la izquierda. Las dos pistas se
+  leen mejor desde el tramo base que de frente: son veinte y veinticuatro
+  metros de hormigón vistos de punta. La orilla de la lámina sale en
+  escalones donde corta el relieve de cincuenta metros por muestra, como en
+  Bahía Negra.
+- Y dos vuelos enteros del banco en avioneta, con la GPU:
+  `verificar-vuelo-entero.mjs concepcion guyrami 3 jaz-20 vallemi`, **82 de
+  82**: la primera final quedó larga y se fue al aire, y a la segunda tocó
+  por la 35 a 247 m del umbral, en la zona de toma (de 119 a 295 m), a 0,0 m
+  del eje y a 1,11 m/s, con la final estabilizada a mil pies; el AFIS le dio
+  la pista libre en final, sin permisos ni lámpara, y rodó y aparcó en su
+  puesto, con el coche del sígame guiando y a dieciséis metros como mucho.
+  Y `verificar-vuelo-entero.mjs fuerte-olimpo guyrami 3 jaz-20 bahia-negra`,
+  **78 de 78**: salió de Fuerte Olimpo remontando la pista, y en Bahía Negra
+  tocó a la primera a 222 m del umbral, en la zona de toma (de 96 a 295 m),
+  a 0,0 m del eje y a 1,16 m/s, y aparcó en su puesto. Los dos campos quedan
+  en el cuaderno y el panel del final ofrece la vuelta.
+
+## Enmienda H329 (22-12-2026): el coche del sígame, sin sitio para ir delante
+
+El vuelo entero de Vallemí a Fuerte Olimpo daba 78 de 79: al volver a
+arrancar en Fuerte Olimpo, el coche del sígame estaba apartado. No era el de
+la llegada, que el tramo nuevo reinicia (`empezarOtroTramo` en `game.ts`):
+era el del tramo nuevo, que se apartaba él solo. Va treinta metros por
+delante del avión y se para treinta antes del final de la raya (`ADELANTO` y
+`NO_LLEGA` en `sigueme.ts`), y de los dos puestos de Fuerte Olimpo a su doble
+raya hay 54 m: salía con el final de la raya ya encima y a los 2,2 s estaba a
+un lado, sin haber guiado un metro. Lo que dice H326, que las calles miden
+más de cien metros, vale para la llegada; a la salida, la doble raya deducida
+está a noventa metros del eje, a catorce de la plataforma.
+
+Era la segunda mitad de lo de Bahía Negra en H324, y no era cosa de la
+plataforma de un campo. Medido con el plan de cada campo y la avioneta,
+desde cada puesto y por cada cabecera: de 1.526 salidas, quince tienen menos
+de sesenta metros de raya, y en las quince el coche acababa apartado.
+Fuerte Olimpo desde sus dos puestos; Bahía Negra desde el 2 (49 m), Vallemí
+desde el 1 (53), Ayolas desde el 1 (53 y 55) y El Hierro desde tres (de 47 a
+60). Bahía Negra pasaba el banco porque la plataforma de H324 dejó su puesto
+de salida a 63 m; quien aparcara en el 2 lo habría visto igual.
+
+Se arregla en el coche, para todos los campos: con el avión saliendo de su
+puesto, si el coche no tiene sitio para ir delante, no sale, como no sale la
+bici de ida; nadie envía un sígame a cruzar cincuenta metros de una
+plataforma que se ve entera desde el puesto. Las quince salidas se quedan sin
+coche; 1.501 lo sacan como antes, y las diez que faltan ya no lo sacaban:
+ocho de 28 m en Pilar y Villarrica, que no llegan ni a los treinta del
+adelanto, y dos de un puesto de Barajas sin ruta.
+
+**Solo de ida.** Con la regla también a la vuelta, en Bahía Negra el coche
+dejó de salir a recibir al avión al dejar la pista («no llegó a salir», donde
+antes se apartaba a veintitrés metros de él), porque de la calle al puesto
+tampoco hay sesenta metros. A la vuelta llega con el puesto ya cerca y se
+aparta a la vista, que es lo que hace uno de verdad al dejarte en tu sitio;
+lo que no tenía sentido era plantarse delante de un avión parado e irse
+antes de que arrancara. Uno que ya estaba fuera se aparta al final de su
+raya, como antes.
+
+La plataforma de Bahía Negra de H324 se queda como está: arregló también el
+avión que pasaba a tres metros del coche al dejar la pista, que es la
+llegada y otra cosa. Y el banco distingue ahora un coche que falta de uno
+sin sitio: lo segundo es «no se midió», con los metros de raya que hay, y lo
+primero, rojo.
+
+Comprobado sin navegador con `sigueme.test.ts` —la salida sin sitio no
+saca el coche ni lo cuenta apartado, la vuelta sí lo saca, uno que ya estaba
+fuera no se esconde y el tramo siguiente no hereda el de la llegada; sin el
+arreglo, dos de ellas caen— y con las pruebas de tráfico, sígame, rodaje y
+puestos que recorren todos los escenarios. Con la GPU, el vuelo entero de
+Vallemí a Fuerte Olimpo con la avioneta, **78 de 78** con cinco sin medir:
+el coche guía en Vallemí, sale a recibir al avión en Fuerte Olimpo y, al
+volver a arrancar allí, «no se midió: de aquí a la doble raya hay 53 m». Y
+el de Fuerte Olimpo a Bahía Negra, **78 de 78**: en Bahía Negra el coche
+sale al dejar la pista como antes —a 25 m como mucho, nunca a menos de 23—
+y en el tramo siguiente guía, desde el puesto de 63 m.
+
+## Enmienda H330 (22-12-2026): la espera deducida, a la distancia de su pista
+
+Cuando OpenStreetMap no trae los puntos de espera de un campo, el extractor
+los deduce donde cada calle llega a la pista, y los ponía **a noventa metros
+del eje, siempre**: la distancia de las dos primeras pistas del juego,
+grandes y con ILS. En un campo pequeño está mal, y por eso Ayolas, Pilar,
+Villarrica, Coronel Oviedo y Bahía Negra acabaron con la suya puesta a mano.
+Vallemí y Fuerte Olimpo se quedaron con la deducida, y en Fuerte Olimpo la
+doble raya caía a catorce metros de la plataforma: de los puestos a la raya
+había 54 m y el coche del sígame no tenía sitio para ir delante (H329). El
+arreglo del coche vale para cualquier campo; la raya corta era un síntoma.
+
+### La regla
+
+La de la OACI, **Anexo 14, volumen I, tabla 3-2**, «distancia mínima del eje
+de la pista a un apartadero de espera, punto de espera de la pista o punto
+de espera en la vía de vehículos», leída en la novena edición (julio de 2022)
+con la enmienda 18 (27 de noviembre de 2025):
+
+| tipo de pista | clave 1 | clave 2 | clave 3 | clave 4 |
+|---|---|---|---|---|
+| visual | 30 m | 40 m | 55 m | 75 m |
+| de aproximación que no es de precisión | 40 m | 40 m | 75 m | 75 m |
+| de precisión, categoría I | 60 m | 60 m | 90 m | 90 m |
+| de precisión, categorías II y III | — | — | 90 m | 90 m |
+
+Ojo con lo que se venía diciendo: **treinta metros es la clave 1, no «la 1 o
+la 2»**. La 2 pide cuarenta, y la 3 visual cincuenta y cinco, no setenta y
+cinco.
+
+- **La clave, por el largo de la pista** (tabla 1-1: menos de 800 m, de 800 a
+  1.200, de 1.200 a 1.800, y más). Es una aproximación, y así lo dice el
+  comentario: la tabla clasifica aviones por su longitud de campo de
+  referencia, y la clave de un campo es la del avión más exigente que lo
+  usa, que no está en ninguna de las dos fuentes; el largo de la pista sí.
+- **El tipo, por lo publicado de cada cabecera**, que ya está transcrito del
+  AIP en `sendas-publicadas.ts`: con ILS o luces de aproximación de
+  precisión, de precisión; con una senda publicada sin ILS —una RNP con guía
+  vertical barométrica, como las de Pedro Juan Caballero—, de no precisión;
+  sin nada, visual. Y lo mismo si el umbral del propio `.aero.json` trae
+  luces de precisión. Una pista es de precisión aunque lo sea por una sola
+  cabecera: la doble raya protege la pista, no una dirección.
+- La distancia es **la mínima** de la tabla. Las notas que dejan acercarla
+  (espera más baja que el umbral) o piden alejarla (las zonas críticas del
+  ILS) no se aplican: la primera es opcional, y la segunda depende de dónde
+  estén las antenas, que solo dice el plano de cada campo.
+- Lo de antes se queda: si la calle no llega a esa distancia, la raya va
+  donde acaba, y las deducidas siguen marcadas `derivado`.
+
+La regla va en `scripts/esperas-deducidas.mjs`, que usa el extractor, y
+`scripts/rehacer-esperas.mjs` la aplica a un `.aero.json` ya extraído con
+**el mismo código**. Con noventa metros fijos, ese código reproduce las
+esperas guardadas de los nueve campos deducidos, letra a letra; Vallemí sale
+a 1,7 m, porque la suya se dedujo sobre la pista de OpenStreetMap y el campo
+dibuja la de OurAirports (H326). `esperas-deducidas.test.mjs` prueba la tabla
+en sus filas y sus claves, la deducción sobre una pista de laboratorio, y que
+deducir otra vez cada campo da lo que hay en su fichero.
+
+### Los campos
+
+| campo | pista | tipo | antes | ahora |
+|---|---|---|---|---|
+| Fuerte Olimpo | 05/23, 972 m, clave 2 | visual | 90 m | **40 m** |
+| Vallemí | 17/35, 1.193 m, clave 2 | visual | 92 m | **40 m** |
+| Pedro Juan Caballero | 03/21, 1.799 m, clave 3 | no precisión (RNP Z) | 90 m | **75 m** |
+| Concepción | 03/21, 1.843 m, clave 4 | visual | 90 m | **75 m** |
+| Concepción | la de tierra sin número, 1.271 m, clave 3 | visual | 90 m | **55 m** |
+| Asunción | 02/20, ILS a la 20 | precisión | 90 m y donde acaba la calle | igual |
+| Guaraní | 05/23, ILS a la 23 | precisión | donde acaba la calle | igual |
+| Encarnación | 02/20, ILS a la 20 | precisión | donde acaba la calle | igual |
+| Mariscal Estigarribia | 01/19, ILS a la 01 | precisión | donde acaba la calle | igual |
+| Cuatro Vientos | 09/27, 1.612 m, clave 3 | ¿visual? | 90 m | **se deja** |
+
+Pedro Juan Caballero da 75 por los dos lados: su eje mide 1.799 m, clave 3,
+y es de no precisión; con los 1.800 de su AIP sería clave 4, y también 75.
+
+**Cuatro Vientos se deja a noventa.** Con la regla saldría a 55 m en la
+asfaltada y a 40 en la de tierra paralela, como pista visual. Pero tiene NDB
+propio (CVT, en su AD 2.19), y sin su lista de cartas no se sabe si es
+visual (55) o de no precisión (75): las dos dicen que noventa no es, y
+ninguna se puede escoger sin el dato. Y la deducción no está hecha para dos
+pistas paralelas con calles cortas entre las dos: con la raya a 55 m, la de
+la L-1 cae a menos de cuarenta metros de la de la calle de al lado y se
+juntan en una. Una extracción nueva de Cuatro Vientos la pondría a 55 y 40;
+eso queda dicho en su prueba.
+
+**Los puestos a mano no se tocan.** Ayolas (1.855 m) está a 75, lo de su
+tabla; Coronel Oviedo (1.601 m) a 75, más de los 55 mínimos. Villarrica (969
+m) y Bahía Negra (960 m) están a 30, que con la clave por el largo es la 2 y
+pide 40, y con la del avión que va de verdad —la avioneta y el biplano, de
+clave 1— vale 30. Pilar (1.507 m) está a 29.
+
+**Y la extracción de verdad da lo mismo.** Vallemí y Fuerte Olimpo se
+volvieron a extraer con Overpass en una copia aparte, sin tocar el fichero
+del repositorio. Fuerte Olimpo dio la misma doble raya que la regla aplicada
+al fichero. Vallemí la dio a 1,7 m, a 40 m de la pista de OpenStreetMap y
+no de la dibujada: el extractor deducía dentro de `construir`, antes de
+juntar la pista puesta a mano. Ahora deduce después, sobre las pistas y las
+calles que escribe, y extraída otra vez Vallemí da la misma raya que el
+fichero. Lo demás que cambia al extraer es el orden de dos claves y cómo se
+escribe un número («-130» por «-130.0»), nada que el juego lea distinto.
+
+### Lo comprobado
+
+- Sin navegador: `esperas-deducidas.test.mjs`, y las pruebas que recorren
+  todos los escenarios —tráfico, sígame, rodaje, puestos, plan de tierra,
+  pintura y pavimento—, en tres tandas: 19 ficheros y 330 pruebas, 18 y
+  448, y 23 y 455. La única que cayó fue
+  `puesto-de-salida-de-cada-campo.test.ts`, que guarda al centímetro el
+  puesto de salida y la doble raya de cada campo con cada avión y por cada
+  cabecera: es la que tiene que caer si cambia la salida a propósito. Se
+  rehízo con `OGA_REHACER_SALIDAS=1` y el cambio es el que se quería: de
+  sus 528 casos cambian los 88 de los cuatro campos tocados, y en todos la
+  doble raya; el puesto, solo en cuatro de Concepción. En Vallemí, Fuerte
+  Olimpo y Pedro Juan Caballero, la raya de siempre en su sitio nuevo. En
+  Concepción, por la 03, la de la 03/21 a 75 m; y por la 21, todos los
+  aviones salen ahora de la de la pista de tierra, a 55 m de ella, antes de
+  cruzarla —la calle de la plataforma la cruza antes de llegar a la
+  asfaltada—, que es la que ya elegía el plan por la 21 para el JAZ 50, el
+  JAZ 60 y el JAZ 90 desde otro puesto: está más cerca del puesto y deja
+  casi la misma pista por delante. El plan de salida lleva una sola doble
+  raya, la que elige.
+- La rejilla del pavimento de los cuatro campos, horneada otra vez y
+  comprobada byte a byte en el navegador: sale igual que la que había. La
+  rejilla es el asfalto dibujado sobre el relieve aplanado, y la doble raya
+  es pintura encima; no tenía por qué cambiar, y no cambia.
+- Con la tarjeta de verdad (ANGLE sobre la Iris Xe), la lección de rodaje de
+  cada campo con fotos, hasta la doble raya: en Vallemí, 130 m de raya del
+  puesto a la espera, y en Fuerte Olimpo, 104 m, donde H329 midió 54. En
+  las fotos, la avioneta parada en la doble raya con la pista delante.
+- Y los dos vuelos enteros del banco en avioneta, con la GPU.
+  `verificar-vuelo-entero.mjs vallemi guyrami 3 jaz-20 fuerte-olimpo`,
+  **79 de 79** con cuatro sin medir: el coche del sígame guía al salir de
+  Vallemí; la primera final quedó larga y se fue al aire, y a la segunda tocó
+  por la 05 de Fuerte Olimpo a 249 m del umbral, en la zona de toma (de 97 a
+  295 m), a 0,0 m del eje y a 1,13 m/s; y **al volver a arrancar allí, el
+  coche del sígame guía**, «en marcha, delante», donde en H329 se quedaba sin
+  salir con 53 m de raya. Y `verificar-vuelo-entero.mjs fuerte-olimpo guyrami
+  3 jaz-20 bahia-negra`, **78 de 78** con cinco sin medir: sale de Fuerte
+  Olimpo con el coche delante —a 30 m como mucho, nunca a menos de 22—, toca
+  a la primera en Bahía Negra a 224 m del umbral, a 0,0 m del eje y a 1,16
+  m/s, aparca, y en el tramo siguiente el coche vuelve a guiar.
 
 ## Consecuencias
 

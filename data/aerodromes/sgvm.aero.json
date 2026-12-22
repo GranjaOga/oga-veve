@@ -1,0 +1,197 @@
+{
+  "id": "SGVM",
+  "name": "Doctor Juan Plate National Airport",
+  "afis": true,
+  "source": {
+    "osm": "overpass",
+    "extracted": "2026-12-22",
+    "ourairports": "41567",
+    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README. Vallemí sale en OurAirports (41567, VMI, con SGVM en gps_code) con su fila de pista, la 17/35 de 3955 × 60 ft de hormigón, con las dos puntas; y en la lista de cabotaje del AIP Paraguay (AD 3.1-4, 07 APR 2026): «1200X20», «RIGIDO (HORMIGONADO)», sin número («NS»). De OpenStreetMap salen el perímetro (way 168397546, `icao=SGVM`), la pista (way 574867001, `surface=concrete`, sin `ref`), la plataforma y la calle. · El número, el de las puntas de OurAirports: 17/35. El AD 3 no lo da, y por el rumbo —158,8° verdaderos con los 16,4° W de hoy (WMM2025)— caería en la raya entre la 17 y la 18. · El ancho, el del AD 3, 20 m, que manda sobre los 60 ft de OurAirports: ver `PISTAS_DEL_AIP`. · El largo: la pista va de punta a punta de OurAirports, 1.193 m, que casa con los 1.200 del AD 3; OpenStreetMap dibuja 1.160, diecisiete metros más corta por cada lado, y la foto de Sentinel-2, a nueve metros por píxel, no distingue dónde acaba el hormigón. La pista va marcada «manual» por eso. · AFIS: el AD 3 dice en sus observaciones «Servicio AFIS FX 122.5 MHz.», de día. · Los dos puestos están puestos a mano en la plataforma de OpenStreetMap, uno en su mitad norte, ancha, y otro en la sur, a 35 m: OpenStreetMap no trae ninguno. · La cota, la medida: Copernicus GLO-30 bajo el eje, 81 m en los dos umbrales (de 80,9 a 81,2 en todo el eje). OurAirports da 280 ft (85 m); el AD 3, «*44FT», que no casa con el suelo en ninguna unidad. Todo lo puesto a mano va marcado «manual»."
+  },
+  "origin": {
+    "lat": -22.159371,
+    "lon": -57.942395
+  },
+  "elevationM": 81,
+  "runways": [
+    {
+      "ref": "17/35",
+      "widthM": 20,
+      "surface": "concrete",
+      "lit": false,
+      "centerline": [
+        [
+          -227,
+          597.3
+        ],
+        [
+          205.5,
+          -514.7
+        ]
+      ],
+      "thresholds": {
+        "17": {
+          "xy": [
+            -227,
+            597.3
+          ],
+          "elevM": 81,
+          "headingTrue": 158.8,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        },
+        "35": {
+          "xy": [
+            205.5,
+            -514.7
+          ],
+          "elevM": 81,
+          "headingTrue": 338.8,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        }
+      },
+      "markings": null,
+      "magneticVariation": 11.2,
+      "manual": true
+    }
+  ],
+  "taxiways": [
+    {
+      "ref": null,
+      "kind": "taxiway",
+      "widthM": null,
+      "path": [
+        [
+          -121.9,
+          -47.4
+        ],
+        [
+          3,
+          1.3
+        ]
+      ]
+    }
+  ],
+  "aprons": [
+    {
+      "surface": "concrete",
+      "polygon": [
+        [
+          -111.4,
+          -80.8
+        ],
+        [
+          -113.1,
+          -85.2
+        ],
+        [
+          -116.4,
+          -88
+        ],
+        [
+          -112.5,
+          -98.5
+        ],
+        [
+          -121.3,
+          -101.8
+        ],
+        [
+          -131.2,
+          -62.5
+        ],
+        [
+          -136.3,
+          -65.3
+        ],
+        [
+          -142.4,
+          -47.8
+        ],
+        [
+          -136.8,
+          -44.9
+        ],
+        [
+          -135.2,
+          -48.2
+        ],
+        [
+          -122.5,
+          -44.3
+        ],
+        [
+          -118,
+          -57
+        ],
+        [
+          -111.4,
+          -80.8
+        ]
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "kind": "yes",
+      "heightM": null,
+      "polygon": [
+        [
+          -156.5,
+          -52.7
+        ],
+        [
+          -142.4,
+          -47.8
+        ],
+        [
+          -136.3,
+          -65.3
+        ],
+        [
+          -150.3,
+          -70.2
+        ],
+        [
+          -156.5,
+          -52.7
+        ]
+      ]
+    }
+  ],
+  "helipads": [],
+  "parkingPositions": [
+    {
+      "ref": "1",
+      "xy": [
+        -130.0,
+        -52.0
+      ],
+      "manual": true
+    },
+    {
+      "ref": "2",
+      "xy": [
+        -119.0,
+        -85.0
+      ],
+      "manual": true
+    }
+  ],
+  "holdingPositions": [
+    {
+      "xy": [
+        -32.7,
+        -12.6
+      ],
+      "ref": null,
+      "runway": "17/35",
+      "source": "derivado"
+    }
+  ],
+  "windsocks": [],
+  "visualAids": []
+}

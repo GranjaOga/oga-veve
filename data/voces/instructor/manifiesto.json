@@ -235,6 +235,14 @@
       "ms": 997,
       "h": "6b86e39abd"
     },
+    "destino.fuerte-olimpo": {
+      "ms": 875,
+      "h": "ddc81c858a"
+    },
+    "destino.vallemi": {
+      "ms": 705,
+      "h": "73c0950ad3"
+    },
     "destino.villarrica": {
       "ms": 676,
       "h": "e61e73f8ce"
@@ -2287,6 +2295,10 @@
       "ms": 3507,
       "h": "fdb8fe7fd9"
     },
+    "seguir.fuerte-olimpo": {
+      "ms": 3107,
+      "h": "03dd9d33df"
+    },
     "seguir.fuerteventura": {
       "ms": 3207,
       "h": "fe4e32a6eb"
@@ -2330,6 +2342,10 @@
     "seguir.tenerife-sur": {
       "ms": 2847,
       "h": "ffde97ac3b"
+    },
+    "seguir.vallemi": {
+      "ms": 3107,
+      "h": "b892bca543"
     },
     "seguir.villarrica": {
       "ms": 3507,
@@ -2539,6 +2555,10 @@
       "ms": 7007,
       "h": "2af6a9d2c8"
     },
+    "ventanilla.vos.cementera": {
+      "ms": 4807,
+      "h": "9d53c55ad5"
+    },
     "ventanilla.vos.cerro-cora": {
       "ms": 5807,
       "h": "de4166faba"
@@ -2554,6 +2574,10 @@
     "ventanilla.vos.encarnacion": {
       "ms": 4907,
       "h": "0aeb04d72c"
+    },
+    "ventanilla.vos.fuerte-borbon": {
+      "ms": 6507,
+      "h": "ca276fa566"
     },
     "ventanilla.vos.fuerteventura": {
       "ms": 6207,
@@ -8107,6 +8131,24 @@
     ],
     "mission.chaco.rioNegro": [
       "mission.chaco.rioNegro"
+    ],
+    "ventanilla.vos.fuerte-borbon": [
+      "ventanilla.vos.fuerte-borbon"
+    ],
+    "ventanilla.vos.cementera": [
+      "ventanilla.vos.cementera"
+    ],
+    "seguir.vallemi": [
+      "seguir.vallemi"
+    ],
+    "seguir.fuerte-olimpo": [
+      "seguir.fuerte-olimpo"
+    ],
+    "destino.vallemi": [
+      "destino.vallemi"
+    ],
+    "destino.fuerte-olimpo": [
+      "destino.fuerte-olimpo"
     ]
   }
 }

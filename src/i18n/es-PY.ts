@@ -442,6 +442,8 @@ export const ES_PY = {
   "scenario.coronelOviedo.name": "Coronel Oviedo, Caaguazú",
   "scenario.villarrica.name": "Villarrica, Guairá",
   "scenario.bahiaNegra.name": "Bahía Negra, Alto Paraguay",
+  "scenario.vallemi.name": "Vallemí, Concepción",
+  "scenario.fuerteOlimpo.name": "Fuerte Olimpo, Alto Paraguay",
   "scenario.valle.name": "Valle de la Cordillera",
   "scenario.pettirossi.name": "Silvio Pettirossi",
   "scenario.yvytu.name": "Yvytu Rape, Granja Óga",
@@ -898,6 +900,8 @@ export const ES_PY = {
   "lugar.coronel-oviedo": "Coronel Oviedo",
   "lugar.villarrica": "Villarrica",
   "lugar.bahia-negra": "Bahía Negra",
+  "lugar.vallemi": "Vallemí",
+  "lugar.fuerte-olimpo": "Fuerte Olimpo",
   "lugar.tenerife-norte": "Tenerife Norte",
   "lugar.tenerife-sur": "Tenerife Sur",
   "lugar.gran-canaria": "Gran Canaria",
@@ -1055,6 +1059,10 @@ export const ES_PY = {
     "Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Villarrica.",
   "comandante.descenso.hacia.bahia-negra":
     "Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Bahía Negra.",
+  "comandante.descenso.hacia.vallemi":
+    "Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Vallemí.",
+  "comandante.descenso.hacia.fuerte-olimpo":
+    "Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Fuerte Olimpo.",
   "comandante.descenso.hacia.yvytu-rape":
     "Señores pasajeros, les habla nuevamente la comandante. Empezamos a bajar hacia Yvytu Rape, la pista de la Granja Óga.",
   "comandante.descenso.hacia.tenerife-norte":
@@ -1280,6 +1288,10 @@ export const ES_PY = {
     "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Villarrica.",
   "comandante.bienvenida.bahia-negra":
     "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Bahía Negra.",
+  "comandante.bienvenida.vallemi":
+    "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Vallemí.",
+  "comandante.bienvenida.fuerte-olimpo":
+    "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Fuerte Olimpo.",
   "comandante.bienvenida.yvytu-rape":
     "Señores pasajeros, buenas, les habla la comandante Jazlyn. Bienvenidos a bordo de este vuelo a Yvytu Rape, la pista de la Granja Óga.",
   "comandante.bienvenida.tenerife-norte":
@@ -1349,6 +1361,8 @@ export const ES_PY = {
   "comandante.bienvenida.a.coronel-oviedo": "Bienvenidos a bordo de este vuelo a Coronel Oviedo.",
   "comandante.bienvenida.a.villarrica": "Bienvenidos a bordo de este vuelo a Villarrica.",
   "comandante.bienvenida.a.bahia-negra": "Bienvenidos a bordo de este vuelo a Bahía Negra.",
+  "comandante.bienvenida.a.vallemi": "Bienvenidos a bordo de este vuelo a Vallemí.",
+  "comandante.bienvenida.a.fuerte-olimpo": "Bienvenidos a bordo de este vuelo a Fuerte Olimpo.",
   "comandante.bienvenida.a.yvytu-rape":
     "Bienvenidos a bordo de este vuelo a Yvytu Rape, la pista de la Granja Óga.",
   "comandante.bienvenida.a.tenerife-norte": "Bienvenidos a bordo de este vuelo a Tenerife Norte.",
@@ -1389,6 +1403,10 @@ export const ES_PY = {
     "Bienvenidos a bordo: hoy los llevamos a Villarrica, al pie de la cordillera del Ybytyruzú.",
   "comandante.bienvenida.detalle.bahia-negra":
     "Bienvenidos a bordo: hoy los llevamos a Bahía Negra, en el Alto Paraguay, donde se juntan tres países.",
+  "comandante.bienvenida.detalle.vallemi":
+    "Bienvenidos a bordo: hoy los llevamos a Vallemí, el pueblo del cemento, a orillas del río Paraguay.",
+  "comandante.bienvenida.detalle.fuerte-olimpo":
+    "Bienvenidos a bordo: hoy los llevamos a Fuerte Olimpo, el fuerte viejo sobre el río Paraguay, al pie de los cerros.",
   "comandante.bienvenida.detalle.yvytu-rape":
     "Bienvenidos a bordo: hoy los llevamos a Yvytu Rape, la pista de pasto de la Granja Óga.",
   "comandante.bienvenida.detalle.tenerife-norte":
@@ -1591,6 +1609,10 @@ export const ES_PY = {
     "Ahí, donde el Iguazú se junta con el Paraná, se tocan tres países: Paraguay, Argentina y Brasil. Le dicen la Triple Frontera.",
   "ventanilla.rio-negro":
     "Ahí, donde el río Negro le entra al río Paraguay, se juntan tres países: Paraguay, Bolivia y Brasil. En la orilla hay un hito, una pirámide que marca la frontera.",
+  "ventanilla.fuerte-borbon":
+    "Ahí, en la orilla del río, está el fuerte que le da nombre al pueblo: lo levantaron en mil setecientos noventa y dos, con el nombre de fuerte Borbón, y detrás están los cerros Tres Hermanos.",
+  "ventanilla.cementera":
+    "Ahí, junto al río, está la fábrica de cemento de Vallemí. La piedra para hacerlo, la caliza, sale de los cerros de alrededor.",
   "ventanilla.cerro-cora":
     "Esos cerros son Cerro Corá, un parque nacional. Ahí terminó, en mil ochocientos setenta, la guerra más grande de nuestra historia.",
   "ventanilla.chaco":
@@ -1834,6 +1856,10 @@ export const ES_PY = {
     "Ahí se juntan dos ríos y tres países: Paraguay, Argentina y Brasil.",
   "ventanilla.vos.rio-negro":
     "Ahí el río Negro se junta con el Paraguay, y se tocan tres países: Paraguay, Bolivia y Brasil.",
+  "ventanilla.vos.fuerte-borbon":
+    "¿Ves ese fuerte de piedra junto al río? Tiene más de doscientos años. Y atrás, los cerros Tres Hermanos.",
+  "ventanilla.vos.cementera":
+    "Mirá esa fábrica junto al río: ahí se hace cemento, con la piedra de esos cerros.",
   "ventanilla.vos.cerro-cora":
     "Esos cerros son Cerro Corá. Ahí terminó una guerra muy grande, hace mucho, en mil ochocientos setenta.",
   "ventanilla.vos.chaco":
@@ -1963,6 +1989,10 @@ export const ES_PY = {
     "Señores pasajeros, bienvenidos a Villarrica, la capital del Guairá. Gracias por volar con nosotros.",
   "comandante.llegada.bahia-negra":
     "Señores pasajeros, bienvenidos a Bahía Negra, en el Alto Paraguay. Gracias por volar con nosotros.",
+  "comandante.llegada.vallemi":
+    "Señores pasajeros, bienvenidos a Vallemí, en el norte de Concepción. Gracias por volar con nosotros.",
+  "comandante.llegada.fuerte-olimpo":
+    "Señores pasajeros, bienvenidos a Fuerte Olimpo, la capital del Alto Paraguay. Gracias por volar con nosotros.",
   "comandante.llegada.yvytu-rape":
     "Bienvenidos a Yvytu Rape, la pista de la Granja Óga. Acá no hay cintas ni pasillos: se baja, se estira uno y ya está en casa. Gracias por volar con nosotros.",
   "comandante.llegada.valle-cordillera":
@@ -2020,6 +2050,10 @@ export const ES_PY = {
     "Y para los que siguen viaje: este mismo avión sale después hacia Villarrica.",
   "comandante.sigue.bahia-negra":
     "Y para los que siguen viaje: este mismo avión sale después hacia Bahía Negra.",
+  "comandante.sigue.vallemi":
+    "Y para los que siguen viaje: este mismo avión sale después hacia Vallemí.",
+  "comandante.sigue.fuerte-olimpo":
+    "Y para los que siguen viaje: este mismo avión sale después hacia Fuerte Olimpo.",
   "comandante.sigue.yvytu-rape":
     "Y para los que siguen viaje: este mismo avión sale después hacia Yvytu Rape, la pista de la Granja Óga.",
   "comandante.sigue.tenerife-norte":
@@ -2054,6 +2088,8 @@ export const ES_PY = {
   "seguir.coronel-oviedo": "¿Seguimos volando? Desde acá podemos ir hasta Coronel Oviedo.",
   "seguir.villarrica": "¿Seguimos volando? Desde acá podemos ir hasta Villarrica.",
   "seguir.bahia-negra": "¿Seguimos volando? Desde acá podemos ir hasta Bahía Negra.",
+  "seguir.vallemi": "¿Seguimos volando? Desde acá podemos ir hasta Vallemí.",
+  "seguir.fuerte-olimpo": "¿Seguimos volando? Desde acá podemos ir hasta Fuerte Olimpo.",
   "seguir.yvytu-rape": "¿Seguimos volando? Desde acá podemos ir hasta Yvytu Rape, la pista de la Granja Óga.",
   "seguir.tenerife-norte": "¿Seguimos volando? Desde acá podemos ir hasta Tenerife Norte.",
   "seguir.tenerife-sur": "¿Seguimos volando? Desde acá podemos ir hasta Tenerife Sur.",
@@ -3947,6 +3983,8 @@ export const ES_PY = {
   "hangar.nocabe.estrecha": "la pista es muy angosta para sus alas",
   "hangar.nocabe.no-da-la-vuelta": "no puede dar la vuelta en esta pista",
   "hangar.nocabe.bomberos": "los bomberos de este aeropuerto no alcanzan para este avión",
+  // Para el lector de pantalla: la ruta de hoy no se puede volar mirando afuera (H328).
+  "hangar.nocabe.nubes": "con las nubes de hoy este avión no puede ir mirando afuera",
   /*
    * **Y la cuenta, que esta sí sale**: en la ficha de un destino al que el
    * avión no llega, debajo del dibujo, para quien lee. Lo que pide el avión y

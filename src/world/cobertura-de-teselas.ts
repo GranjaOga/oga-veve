@@ -456,6 +456,12 @@ export const RUTAS_DE_PARAGUAY: readonly (readonly [string, string])[] = [
   // Bahía Negra (ADR 0010, enmienda H324): río abajo a Concepción, y al Chaco, que es «El Chaco a estima».
   ["SGCO", "SGBN"],
   ["SGME", "SGBN"],
+  // Vallemí y Fuerte Olimpo (enmienda H326): la línea del norte, tramo a tramo.
+  ["SGCO", "SGVM"],
+  ["SGVM", "SGOL"],
+  ["SGOL", "SGBN"],
+  // Del Chaco a Fuerte Olimpo: el alternativo de «El Chaco a estima» (ADR 0037, enmienda H327).
+  ["SGME", "SGOL"],
   ["SGES", "SGOG"],
   ["SGES", "SGEN"],
   ["SGES", "SGPJ"],

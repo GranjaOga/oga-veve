@@ -1,0 +1,164 @@
+{
+  "id": "SGOL",
+  "name": "Fuerte Olimpo Airport",
+  "sinTorre": true,
+  "source": {
+    "osm": "overpass",
+    "extracted": "2026-12-22",
+    "ourairports": "41565",
+    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README. Fuerte Olimpo sale en OurAirports (41565) con su fila de pista, la 05/23 de 3281 × 78 ft de hormigón, sin las puntas; y en la lista de cabotaje del AIP Paraguay (AD 3.1-2, 08 AUG 2024), «TTE. 1° PAM INOCENCIO HEREBIA», con 1200X40 de «CESPED» y sin número («NS»). De OpenStreetMap salen el perímetro (way 549581604, `icao=SGOL`), la pista (way 286345320, `ref=05/23`, `surface=concrete`, `length=1000`), la plataforma y la calle. · El firme, el hormigón de OpenStreetMap y OurAirports, y no el césped del AD 3: la pista se pavimentó en 2016, y en la foto de Sentinel-2 se lee la franja clara de hormigón, con su ensanche de viraje en cada punta, justo entre las dos puntas de OpenStreetMap, y de unos veinticinco metros de ancho, no de cuarenta. Los 1200X40 de césped son la pista de antes. · El ancho, el de OurAirports, 78 ft (23,8 m). El largo, el dibujado, 972 m entre las dos puntas, que casa con la foto; OurAirports y la etiqueta de OpenStreetMap dicen mil. · Sin torre: el AD 3 no le publica dependencia de tránsito aéreo ni frecuencia; la supervisa la Fuerza Aérea. · Los dos puestos están puestos a mano en la plataforma de OpenStreetMap, a un lado y otro del eje que sale de la calle: OpenStreetMap no trae ninguno. · La cota, la medida: Copernicus GLO-30 bajo el eje, 81 m en el umbral 05 y 80 en el 23 (de 80,0 a 81,0 en todo el eje). OurAirports da 270 ft (82 m) y el AD 3, «**280» ft (85 m) de campo. Todo lo puesto a mano va marcado «manual»."
+  },
+  "origin": {
+    "lat": -21.045724,
+    "lon": -57.882935
+  },
+  "elevationM": 81,
+  "runways": [
+    {
+      "ref": "05/23",
+      "widthM": 23.8,
+      "surface": "concrete",
+      "lit": false,
+      "centerline": [
+        [
+          265.8,
+          405.2
+        ],
+        [
+          -262.9,
+          -410.1
+        ]
+      ],
+      "thresholds": {
+        "23": {
+          "xy": [
+            265.8,
+            405.2
+          ],
+          "elevM": 80,
+          "headingTrue": 213,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        },
+        "05": {
+          "xy": [
+            -262.9,
+            -410.1
+          ],
+          "elevM": 81,
+          "headingTrue": 33,
+          "displacedM": 0,
+          "papi": null,
+          "approachLights": null
+        }
+      },
+      "markings": null,
+      "magneticVariation": 17
+    }
+  ],
+  "taxiways": [
+    {
+      "ref": null,
+      "kind": "taxiway",
+      "widthM": null,
+      "path": [
+        [
+          140.9,
+          21.4
+        ],
+        [
+          60.9,
+          89.2
+        ]
+      ]
+    }
+  ],
+  "aprons": [
+    {
+      "surface": "concrete",
+      "polygon": [
+        [
+          116.9,
+          -17.1
+        ],
+        [
+          175.4,
+          -53.5
+        ],
+        [
+          221.9,
+          21.3
+        ],
+        [
+          163.4,
+          57.6
+        ],
+        [
+          116.9,
+          -17.1
+        ]
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "kind": "yes",
+      "heightM": null,
+      "polygon": [
+        [
+          190.8,
+          388.8
+        ],
+        [
+          196.9,
+          385.5
+        ],
+        [
+          194,
+          380
+        ],
+        [
+          187.8,
+          383.2
+        ],
+        [
+          190.8,
+          388.8
+        ]
+      ]
+    }
+  ],
+  "helipads": [],
+  "parkingPositions": [
+    {
+      "ref": "1",
+      "xy": [
+        180.8,
+        20.2
+      ],
+      "manual": true
+    },
+    {
+      "ref": "2",
+      "xy": [
+        159.6,
+        -13.8
+      ],
+      "manual": true
+    }
+  ],
+  "holdingPositions": [
+    {
+      "xy": [
+        91.7,
+        63.1
+      ],
+      "ref": null,
+      "runway": "05/23",
+      "source": "derivado"
+    }
+  ],
+  "windsocks": [],
+  "visualAids": []
+}

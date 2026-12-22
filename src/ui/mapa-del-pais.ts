@@ -990,6 +990,30 @@ export function repartoDeLaCarta(ancho: number, alto: number, proporcion: number
   return { margen, cenida, caja, ficha };
 }
 
+/** Lo que mide como poco una ficha de destino al lado de la carta ceñida: el `minmax(150px, …)` de su rejilla. */
+const FICHA_DE_DESTINO = 150;
+
+/**
+ * **La caja ceñida cuando las fichas de al lado se reparten el alto** (H331),
+ * en la pantalla apaisada de ordenador.
+ *
+ * Ahí la carta ceñida ocupa el alto entero de la lista, y no el que tenía sin
+ * ceñir —la fila de arriba, con las fichas debajo—: así que puede ser más
+ * ancha que esa región. Lo es tanto como deje sitio a su lado para `columnas`
+ * fichas de destino, y nunca menos que la ficha del aeródromo, que se abre
+ * ahí; y nunca más que la región entera a ese alto. Lo que no llena de ancho
+ * lo deja arriba y abajo, que es papel de la misma carta y no un hueco al
+ * lado que nadie usa.
+ *
+ * `ancho` es la caja sin ceñir, como en `repartoDeLaCarta`; `alto`, el de la
+ * lista, que es lo que mide la carta ceñida.
+ */
+export function cajaConLasFilasRepartidas(ancho: number, alto: number, proporcion: number, columnas: number): number {
+  const alLado = Math.max(MARGEN_PARA_LA_FICHA, columnas * FICHA_DE_DESTINO + (columnas - 1) * HUECO_AL_LADO);
+  const region = Math.max(0, alto - BORDE_DE_LA_CARTA) * proporcion;
+  return Math.max(0, Math.floor(Math.min(region + BORDE_DE_LA_CARTA, ancho - HUECO_AL_LADO - alLado)));
+}
+
 /** La caja de un elemento, en los píxeles del lienzo. */
 function cajaEn(el: Element, origen: DOMRect, agranda = 0): Caja {
   const r = el.getBoundingClientRect();
@@ -1145,6 +1169,44 @@ function medidaSinCenir(pais: HTMLElement, hueco: HTMLElement | null): { ancho: 
 
 const proporcionDe = (pais: HTMLElement): number => parseFloat(pais.style.getPropertyValue("--proporcion")) || 1;
 
+/** Si la lista de destinos pide desplazar para verse entera. */
+const rueda = (hueco: HTMLElement): boolean => hueco.scrollHeight > hueco.clientHeight + 1;
+
+/**
+ * Ciñe la caja a `caja` píxeles, con la ficha del aeródromo en lo que queda
+ * al lado, y cuenta las filas de fichas que van a su lado: todas, para que
+ * debajo de la carta no quede una ficha más ancha que las otras.
+ */
+function cenir(hueco: HTMLElement, pais: HTMLElement, caja: number, ancho: number): void {
+  hueco.style.setProperty("--carta-cenida", `${caja}px`);
+  pais.style.setProperty("--ficha-al-lado", `${Math.floor(Math.min(FICHA_AL_LADO, ancho - caja - HUECO_AL_LADO))}px`);
+  hueco.setAttribute("data-carta-cenida", "");
+  // Las columnas que quedan al lado, ya repartidas por la rejilla.
+  const columnas = Math.max(1, getComputedStyle(hueco).gridTemplateColumns.trim().split(/\s+/).length - 1);
+  const fichas = hueco.childElementCount - 1;
+  hueco.style.setProperty("--filas-de-la-carta", String(Math.max(1, Math.ceil(fichas / columnas))));
+}
+
+/**
+ * Las fichas de al lado, en filas que se reparten el alto de la lista: la
+ * caja con la que caben todas sin desplazar y sin que a ninguna se le corte el
+ * pie, o `null` si no caben de ninguna manera. Ver `ponerElMargen`.
+ */
+function repartirLasFilas(hueco: HTMLElement, pais: HTMLElement, ancho: number): number | null {
+  hueco.setAttribute("data-filas-repartidas", "");
+  const fichas = [...hueco.children].filter((f): f is HTMLElement => f !== pais && f instanceof HTMLElement);
+  for (let columnas = 1; columnas <= fichas.length; columnas++) {
+    const caja = cajaConLasFilasRepartidas(ancho, hueco.clientHeight, proporcionDe(pais), columnas);
+    // Más estrecha que la ficha del aeródromo, la carta ya no es carta.
+    if (caja < MARGEN_PARA_LA_FICHA) break;
+    cenir(hueco, pais, caja, ancho);
+    // Con el plano en su mínimo, lo que no cabe en su fila se corta: eso es no caber.
+    if (!rueda(hueco) && fichas.every((f) => f.scrollHeight <= f.clientHeight + 1)) return caja;
+  }
+  hueco.removeAttribute("data-filas-repartidas");
+  return null;
+}
+
 /**
  * **El sitio de la ficha.** Si a un lado de la región sobra papel —el
  * Paraguay en una tablet tumbada deja dos tercios vacíos—, la región se
@@ -1159,7 +1221,8 @@ const proporcionDe = (pais: HTMLElement): number => parseFloat(pais.style.getPro
  * más grande se deforma o se corta—: lo que sobraba era la caja. Así que en la
  * rejilla de destinos la caja mide lo que la región, las fichas de destino van
  * a su lado, y la ficha del aeródromo se abre encima de ellas, a la derecha de
- * la carta: abrirla y cerrarla no mueve nada, ni la región ni las fichas.
+ * la carta: abrirla y cerrarla no mueve nada, ni la región ni las fichas. Por
+ * eso, ceñida, no se abre sola: solo al tocar un campo.
  *
  * El hueco dice en `--carta-cenida` cuánto mide la caja y en
  * `--filas-de-la-carta` cuántas filas de fichas caben a su lado: todas, para
@@ -1169,27 +1232,82 @@ const proporcionDe = (pais: HTMLElement): number => parseFloat(pais.style.getPro
 function ponerElMargen(pais: HTMLElement): void {
   const hueco = huecoQueCine(pais);
   const { ancho, alto } = medidaSinCenir(pais, hueco);
-  const r = repartoDeLaCarta(ancho, alto, proporcionDe(pais), !!hueco);
+  let r = repartoDeLaCarta(ancho, alto, proporcionDe(pais), !!hueco);
+  if (hueco) {
+    hueco.removeAttribute("data-filas-repartidas");
+    if (r.cenida) {
+      const sinCenir = repartoDeLaCarta(ancho, alto, proporcionDe(pais), false);
+      /*
+       * **En la pantalla apaisada de ordenador, las fichas de al lado se
+       * reparten el alto** (H331). Ahí nada puede desplazarse —ver «"¿A dónde
+       * vas?", entera y sin desplazar» en `style.css`, con la misma media— y
+       * las dos salidas de antes fallaban cada una por un lado. Ceñida con las
+       * fichas a su alto, la carta medía lo que sus filas: con dos destinos,
+       * en Lanzarote a 1280 × 800, ciento sesenta píxeles de alto en una lista
+       * de seiscientos cuarenta, la región en la mitad de su caja y el resto
+       * de la pantalla vacío; y con seis, a 960 × 540, la mitad de las fichas
+       * fuera (`firefox-98`). Sin ceñir, a 1024 × 600 con Canarias quedaban
+       * 427 píxeles de papel en blanco al lado (`verificar-carteles`).
+       *
+       * Así que, como con la carta de pie, la carta mide el alto entero de la
+       * lista, las filas de al lado se lo reparten y el plano de cada ficha se
+       * queda con lo que deja su pie; y la carta se ensancha hasta donde deja
+       * sitio a las fichas. Se prueba con las menos columnas que se pueda, que
+       * es la carta más grande, y se sube una si alguna ficha no cabe en su
+       * fila; si ni así caben, la carta va entera con las fichas debajo: ver
+       * los destinos va antes que el papel en blanco.
+       */
+      const filaDebajo =
+        typeof matchMedia === "function" &&
+        matchMedia("(min-width: 950px) and (min-height: 461px) and (max-height: 820px)").matches;
+      if (filaDebajo) {
+        const caja = repartirLasFilas(hueco, pais, ancho);
+        if (caja === null) {
+          hueco.removeAttribute("data-carta-cenida");
+          r = sinCenir;
+        } else r = { ...r, caja, ficha: Math.min(FICHA_AL_LADO, ancho - caja - HUECO_AL_LADO) };
+      } else {
+        cenir(hueco, pais, r.caja, ancho);
+        /*
+         * **Y si a su lado no caben, no se ciñe** (H328). Ceñida, las fichas
+         * van al lado «en tantas filas como hagan falta para que ninguna caiga
+         * debajo de la carta»; si esas filas no caben en el alto de la lista,
+         * la carta vuelve a ir entera, con las fichas en su fila de debajo.
+         *
+         * Pero solo donde sin ceñir la región llena el ancho. En un teléfono
+         * tumbado la fila de debajo queda fuera de la vista y, sin ceñir, la
+         * región deja de trescientos a seiscientos píxeles de papel en blanco
+         * al cerrar la ficha (`verificar-carteles`, 780×360, 800×360 y
+         * 864×330): ahí sigue ceñida, y la columna de fichas se recorre con el
+         * dedo.
+         */
+        if (rueda(hueco) && !sinCenir.margen) {
+          hueco.removeAttribute("data-carta-cenida");
+          r = sinCenir;
+        }
+      }
+    } else hueco.removeAttribute("data-carta-cenida");
+  }
   const con = r.margen;
   const tenia = pais.dataset.margen === "1";
   pais.classList.toggle("pais--margen", con && !r.cenida);
   pais.classList.toggle("pais--cenida", r.cenida);
-  if (hueco) {
-    if (r.cenida) {
-      hueco.style.setProperty("--carta-cenida", `${r.caja}px`);
-      pais.style.setProperty("--ficha-al-lado", `${Math.floor(r.ficha)}px`);
-      hueco.setAttribute("data-carta-cenida", "");
-      // Las columnas que quedan al lado, ya repartidas por la rejilla.
-      const columnas = Math.max(1, getComputedStyle(hueco).gridTemplateColumns.trim().split(/\s+/).length - 1);
-      const fichas = hueco.childElementCount - 1;
-      hueco.style.setProperty("--filas-de-la-carta", String(Math.max(1, Math.ceil(fichas / columnas))));
-    } else hueco.removeAttribute("data-carta-cenida");
-  }
+  /*
+   * **Ceñida, la ficha no se abre sola** (H328). Ceñida, el papel de al lado
+   * es de las fichas de destino, y la del aeródromo se abre encima de ellas:
+   * abierta sola tapaba la columna entera de destinos sin que nadie la
+   * pidiera —el JAZ 120 en Los Rodeos desde `8b7217f20`, y el biplano desde
+   * que La Palma le sale apagada—, y quien elegía destino no veía ninguno. Así
+   * que ceñida solo se abre al tocar un campo, como cuando no sobra papel, y
+   * los destinos se ven siempre; y si se abrió sola antes de ceñirse, se cierra.
+   */
+  const sola = pais.querySelector<HTMLElement>(".ficha-carta:not([hidden])[data-sola]");
+  if (r.cenida && sola) abrirFichaDeLaCarta(pais, "");
   if (con === tenia) return;
   if (con) pais.dataset.margen = "1";
   else delete pais.dataset.margen;
   const abierta = pais.querySelector<HTMLElement>(".ficha-carta:not([hidden])");
-  if (con && !abierta) {
+  if (con && !r.cenida && !abierta) {
     const elegido = pais.dataset.elegido ?? "";
     const ficha = pais.querySelector<HTMLElement>(`.ficha-carta[data-ficha-de="${elegido}"]`);
     if (ficha) {

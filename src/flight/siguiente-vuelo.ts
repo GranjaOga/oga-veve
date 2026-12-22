@@ -76,7 +76,7 @@ export function rutasDesdeAqui(p: Omit<ParaElSiguiente, "hora" | "ultimo" | "vin
     .filter((id) => id !== p.aqui.id)
     .map((id) => p.escenarios.find((e) => e.id === id))
     .filter((e): e is Scenario => e !== undefined && !!e.aerodrome);
-  return [...destinosParaEsteAvion(p.avion, de)];
+  return [...destinosParaEsteAvion(p.avion, de, p.aqui)];
 }
 
 /**

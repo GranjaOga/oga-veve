@@ -2051,5 +2051,65 @@
   ],
   "destino.bahia-negra": [
     "destino.bahia-negra"
+  ],
+  "ventanilla.fuerte-borbon": [
+    "ventanilla.fuerte-borbon"
+  ],
+  "ventanilla.cementera": [
+    "ventanilla.cementera"
+  ],
+  "comandante.descenso.hacia.vallemi": [
+    "comandante.descenso.hacia.vallemi"
+  ],
+  "comandante.descenso.hacia.fuerte-olimpo": [
+    "comandante.descenso.hacia.fuerte-olimpo"
+  ],
+  "comandante.bienvenida.vallemi": [
+    "comandante.bienvenida.vallemi"
+  ],
+  "comandante.bienvenida.fuerte-olimpo": [
+    "comandante.bienvenida.fuerte-olimpo"
+  ],
+  "comandante.llegada.vallemi": [
+    "comandante.llegada.vallemi"
+  ],
+  "comandante.llegada.fuerte-olimpo": [
+    "comandante.llegada.fuerte-olimpo"
+  ],
+  "comandante.llegada.vallemi~2": [
+    "comandante.llegada.vallemi~2"
+  ],
+  "comandante.llegada.fuerte-olimpo~2": [
+    "comandante.llegada.fuerte-olimpo~2"
+  ],
+  "comandante.llegada.vallemi~3": [
+    "comandante.llegada.vallemi~3"
+  ],
+  "comandante.llegada.fuerte-olimpo~3": [
+    "comandante.llegada.fuerte-olimpo~3"
+  ],
+  "comandante.bienvenida.a.vallemi": [
+    "comandante.bienvenida.a.vallemi"
+  ],
+  "comandante.bienvenida.a.fuerte-olimpo": [
+    "comandante.bienvenida.a.fuerte-olimpo"
+  ],
+  "comandante.bienvenida.detalle.vallemi": [
+    "comandante.bienvenida.detalle.vallemi"
+  ],
+  "comandante.bienvenida.detalle.fuerte-olimpo": [
+    "comandante.bienvenida.detalle.fuerte-olimpo"
+  ],
+  "comandante.sigue.vallemi": [
+    "comandante.sigue.vallemi"
+  ],
+  "comandante.sigue.fuerte-olimpo": [
+    "comandante.sigue.fuerte-olimpo"
+  ],
+  "destino.vallemi": [
+    "destino.vallemi"
+  ],
+  "destino.fuerte-olimpo": [
+    "destino.fuerte-olimpo"
   ]
 }

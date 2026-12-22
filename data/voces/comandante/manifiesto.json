@@ -207,6 +207,10 @@
       "ms": 2735,
       "h": "8590d14c28"
     },
+    "comandante.bienvenida.a.fuerte-olimpo": {
+      "ms": 2479,
+      "h": "18cbcdd36b"
+    },
     "comandante.bienvenida.a.fuerteventura": {
       "ms": 2473,
       "h": "3a42b12eff"
@@ -254,6 +258,10 @@
     "comandante.bienvenida.a.tenerife-sur": {
       "ms": 2483,
       "h": "171b02ccee"
+    },
+    "comandante.bienvenida.a.vallemi": {
+      "ms": 2009,
+      "h": "f694c1c201"
     },
     "comandante.bienvenida.a.villarrica": {
       "ms": 2515,
@@ -319,6 +327,10 @@
       "ms": 4207,
       "h": "17d47845c9"
     },
+    "comandante.bienvenida.detalle.fuerte-olimpo": {
+      "ms": 6807,
+      "h": "7ae73f543a"
+    },
     "comandante.bienvenida.detalle.fuerteventura": {
       "ms": 4407,
       "h": "c55028f184"
@@ -367,6 +379,10 @@
       "ms": 4207,
       "h": "1e08912a8f"
     },
+    "comandante.bienvenida.detalle.vallemi": {
+      "ms": 5207,
+      "h": "57a6735b70"
+    },
     "comandante.bienvenida.detalle.villarrica": {
       "ms": 5107,
       "h": "75d8013ac0"
@@ -386,6 +402,10 @@
     "comandante.bienvenida.estigarribia": {
       "ms": 6207,
       "h": "448ecbb63e"
+    },
+    "comandante.bienvenida.fuerte-olimpo": {
+      "ms": 5607,
+      "h": "cda43b865a"
     },
     "comandante.bienvenida.fuerteventura": {
       "ms": 5507,
@@ -486,6 +506,10 @@
     "comandante.bienvenida.tenerife-sur": {
       "ms": 6207,
       "h": "d15520ee0d"
+    },
+    "comandante.bienvenida.vallemi": {
+      "ms": 5707,
+      "h": "7f763c19d8"
     },
     "comandante.bienvenida.villarrica": {
       "ms": 5807,
@@ -607,6 +631,10 @@
       "ms": 5607,
       "h": "dbb122d72d"
     },
+    "comandante.descenso.hacia.fuerte-olimpo": {
+      "ms": 5607,
+      "h": "e797bd1eca"
+    },
     "comandante.descenso.hacia.fuerteventura": {
       "ms": 5607,
       "h": "b536999bde"
@@ -654,6 +682,10 @@
     "comandante.descenso.hacia.tenerife-sur": {
       "ms": 5207,
       "h": "a4df34dd2c"
+    },
+    "comandante.descenso.hacia.vallemi": {
+      "ms": 4707,
+      "h": "acab4f057b"
     },
     "comandante.descenso.hacia.villarrica": {
       "ms": 4707,
@@ -895,6 +927,18 @@
       "ms": 7807,
       "h": "3dc91ae6bb"
     },
+    "comandante.llegada.fuerte-olimpo": {
+      "ms": 6007,
+      "h": "0137008209"
+    },
+    "comandante.llegada.fuerte-olimpo~2": {
+      "ms": 9807,
+      "h": "c801544c71"
+    },
+    "comandante.llegada.fuerte-olimpo~3": {
+      "ms": 6607,
+      "h": "f38d750a43"
+    },
     "comandante.llegada.fuerteventura": {
       "ms": 7507,
       "h": "989de427be"
@@ -1134,6 +1178,18 @@
     "comandante.llegada.valle-cordillera~5": {
       "ms": 7707,
       "h": "ca8cceabed"
+    },
+    "comandante.llegada.vallemi": {
+      "ms": 5407,
+      "h": "ba9a79fd81"
+    },
+    "comandante.llegada.vallemi~2": {
+      "ms": 7407,
+      "h": "48c5894437"
+    },
+    "comandante.llegada.vallemi~3": {
+      "ms": 9707,
+      "h": "9c44c18fcc"
     },
     "comandante.llegada.villarrica": {
       "ms": 5607,
@@ -1483,6 +1539,10 @@
       "ms": 5507,
       "h": "d997707066"
     },
+    "comandante.sigue.fuerte-olimpo": {
+      "ms": 4207,
+      "h": "b0ba040941"
+    },
     "comandante.sigue.fuerteventura": {
       "ms": 4007,
       "h": "44b9ce6816"
@@ -1526,6 +1586,10 @@
     "comandante.sigue.tenerife-sur": {
       "ms": 4507,
       "h": "b06fdf028a"
+    },
+    "comandante.sigue.vallemi": {
+      "ms": 4107,
+      "h": "629610724b"
     },
     "comandante.sigue.villarrica": {
       "ms": 4007,
@@ -1847,6 +1911,10 @@
       "ms": 1047,
       "h": "0383a56f69"
     },
+    "destino.fuerte-olimpo": {
+      "ms": 960,
+      "h": "eaf956f684"
+    },
     "destino.fuerteventura": {
       "ms": 889,
       "h": "5bf135260e"
@@ -1890,6 +1958,10 @@
     "destino.tenerife-sur": {
       "ms": 803,
       "h": "2f8e29ed4f"
+    },
+    "destino.vallemi": {
+      "ms": 720,
+      "h": "ea2dd395b2"
     },
     "destino.villarrica": {
       "ms": 728,
@@ -2319,6 +2391,10 @@
       "ms": 10507,
       "h": "7482c65ef7"
     },
+    "ventanilla.cementera": {
+      "ms": 6907,
+      "h": "17a8a798c6"
+    },
     "ventanilla.cerro-cora": {
       "ms": 7307,
       "h": "b9c0126c03"
@@ -2334,6 +2410,10 @@
     "ventanilla.encarnacion": {
       "ms": 6807,
       "h": "f1964fb58e"
+    },
+    "ventanilla.fuerte-borbon": {
+      "ms": 10107,
+      "h": "2319adf3bf"
     },
     "ventanilla.fuerteventura": {
       "ms": 9707,
@@ -4609,6 +4689,66 @@
     ],
     "destino.bahia-negra": [
       "destino.bahia-negra"
+    ],
+    "ventanilla.fuerte-borbon": [
+      "ventanilla.fuerte-borbon"
+    ],
+    "ventanilla.cementera": [
+      "ventanilla.cementera"
+    ],
+    "comandante.descenso.hacia.vallemi": [
+      "comandante.descenso.hacia.vallemi"
+    ],
+    "comandante.descenso.hacia.fuerte-olimpo": [
+      "comandante.descenso.hacia.fuerte-olimpo"
+    ],
+    "comandante.bienvenida.vallemi": [
+      "comandante.bienvenida.vallemi"
+    ],
+    "comandante.bienvenida.fuerte-olimpo": [
+      "comandante.bienvenida.fuerte-olimpo"
+    ],
+    "comandante.llegada.vallemi": [
+      "comandante.llegada.vallemi"
+    ],
+    "comandante.llegada.fuerte-olimpo": [
+      "comandante.llegada.fuerte-olimpo"
+    ],
+    "comandante.llegada.vallemi~2": [
+      "comandante.llegada.vallemi~2"
+    ],
+    "comandante.llegada.fuerte-olimpo~2": [
+      "comandante.llegada.fuerte-olimpo~2"
+    ],
+    "comandante.llegada.vallemi~3": [
+      "comandante.llegada.vallemi~3"
+    ],
+    "comandante.llegada.fuerte-olimpo~3": [
+      "comandante.llegada.fuerte-olimpo~3"
+    ],
+    "comandante.bienvenida.a.vallemi": [
+      "comandante.bienvenida.a.vallemi"
+    ],
+    "comandante.bienvenida.a.fuerte-olimpo": [
+      "comandante.bienvenida.a.fuerte-olimpo"
+    ],
+    "comandante.bienvenida.detalle.vallemi": [
+      "comandante.bienvenida.detalle.vallemi"
+    ],
+    "comandante.bienvenida.detalle.fuerte-olimpo": [
+      "comandante.bienvenida.detalle.fuerte-olimpo"
+    ],
+    "comandante.sigue.vallemi": [
+      "comandante.sigue.vallemi"
+    ],
+    "comandante.sigue.fuerte-olimpo": [
+      "comandante.sigue.fuerte-olimpo"
+    ],
+    "destino.vallemi": [
+      "destino.vallemi"
+    ],
+    "destino.fuerte-olimpo": [
+      "destino.fuerte-olimpo"
     ]
   }
 }

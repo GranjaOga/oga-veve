@@ -837,17 +837,20 @@ export const SANGRE_A_CONCEPCION: Mission = {
  * pero fuera de la foto del juego, y lo que no se tiene no se pinta. Lo
  * comprueba `el-chaco-a-estima.test.ts`, volado con un piloto de cinemática.
  *
+ * **El alternativo, Fuerte Olimpo**, a 95 km río abajo de Bahía Negra: el
+ * campo del juego más cercano al destino, y el que pondría quien vuela esta
+ * ruta. Es destino de Estigarribia para eso, así que está en el mundo del
+ * vuelo y se puede ir de verdad si Bahía Negra no se puede usar (ver
+ * `ESTIGARRIBIA` en `world/scenarios.ts`). Hasta la H327 era la vuelta a
+ * Estigarribia, a 325 km, porque Fuerte Olimpo no era un campo del juego.
+ *
  * **Los aviones, por su alcance y su sitio**: los que caben en los 960 m de
  * pasto de Bahía Negra son la avioneta y el biplano (ver `BAHIA_NEGRA` en
- * `world/scenarios.ts`), y de ellos el que lleva el plan entero en el depósito
- * es el JAZ 20: el tramo, los 325 km del alternativo —el campo del juego más
- * cercano a Bahía Negra es la vuelta, Estigarribia—, la maniobra y la reserva,
- * 96 de sus 144 kg. Al JAZ 25 el mismo plan le pide 274 kg y le caben 218: no
- * se le ofrece. El plan pide más que la norma para un vuelo visual de día, que
- * no exige alternativo y se conforma con treinta minutos de reserva al llegar
- * (LAR 91.600 b y 91.610 a 1): con esa, al JAZ 25 le bastarían unos 126 kg,
- * pero el plan del juego es el mismo para todos los vuelos y no se cambia por
- * una misión. Ver el ADR 0037, enmienda H325.
+ * `world/scenarios.ts`), y los dos llevan el plan entero en el depósito —el
+ * tramo, los 95 km del alternativo, la maniobra y la reserva—: el JAZ 20, 71
+ * de sus 144 kg, y el JAZ 25, 202 de sus 218. Con la vuelta de alternativo, al
+ * biplano le pedía 274 y no se le ofrecía. Ver el ADR 0037, enmiendas H325 y
+ * H327.
  *
  * Se cumple aterrizando en Bahía Negra, también tras una frustrada: el reloj
  * no se vuelve a poner por irse al aire. Sin `gentle`: lo que se aprende es a
@@ -986,7 +989,7 @@ export const EL_CHACO_A_ESTIMA: Mission = {
   nameKey: "mission.chaco.name",
   scenario: "estigarribia",
   destino: "bahia-negra",
-  aeronaves: ["jaz-20"],
+  aeronaves: ["jaz-20", "jaz-25"],
   aEstima: {
     referencia: RIO_PARAGUAY_DESDE_ESTIGARRIBIA,
     // A tres kilómetros de la orilla el río está debajo y delante: no se confunde con nada.
