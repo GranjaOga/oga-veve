@@ -932,9 +932,21 @@ cota que pone su corte donde lo pone ese campo:
 
 **Lo que se pisa no cambia**: el mapa de alturas, del que salen
 `sampleHeight`, `esAgua` y el avión que flota, sigue siendo el medido. El
-agua no se toca, ni la cercana ni la lejana: su mapa de orillas se lee de la
-malla (`mapasDeOrillas`), así que sigue a la orilla nueva sola. Y lo que no se
-malla por quedar entero bajo el agua se decide con la cota dibujada.
+sombreador del agua no se toca: su mapa de orillas se lee de la malla
+(`mapasDeOrillas`), así que sigue a la orilla nueva solo. Y lo que no se malla
+por quedar entero bajo el agua se decide con la cota dibujada.
+
+**Y la lámina de un río tapa entera** (`opacidadDelAguaDeCasa`). Cerca de la
+cámara la lámina dejaba ver un 14 % de lo que hay debajo, que en el mar es el
+fondo junto a la costa. En un río no hay fondo que ver —el Paraná y el
+Paraguay son pardos y el río Negro, negro—, y lo que se veía era otra
+escalera: bajo el agua solo se mallan los cuadros con una esquina en tierra
+(`cuadroBajoElAgua`), así que a lo largo de cada orilla salía, a través del
+agua, una banda oscura de un cuadro de ancho con el borde en escalones,
+contra el resto del río sin mallar. Con la orilla ya alisada, era lo que
+quedaba de los dientes en las capturas de Bahía Negra y Fuerte Olimpo. El mar
+de Canarias sigue como estaba. Cuesta lo mismo: es el mismo dibujo con otro
+número.
 
 | Campo | Orilla | Agua dibujada | Nudos dibujados a otra cota | Agua medida dibujada en seco | Tierra dibujada bajo el agua |
 | --- | --- | --- | --- | --- | --- |
