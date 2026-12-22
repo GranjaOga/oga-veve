@@ -3391,8 +3391,14 @@ export const BAHIA_NEGRA: Scenario = {
   seed: 19010101,
   size: 20000,
   segments: 384,
-  // La red por si falta el relieve medido: el llano del río y del Chaco.
-  reliefHeight: 160,
+  /*
+   * La red por si falta el relieve medido: el llano del río y del Chaco. Con
+   * el agua en setenta y nueve, en la misma proporción que Concepción (sesenta
+   * y siete de ciento ochenta): con ciento sesenta, el relieve de repuesto
+   * quedaba medio inundado y su vegetación sin un árbol, porque media ladera
+   * caía por encima de la franja en la que crece algo (`vegetation.test.ts`).
+   */
+  reliefHeight: 220,
   reliefScale: 4.6,
   ridgeMix: 0.06,
   /*
