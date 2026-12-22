@@ -1037,6 +1037,86 @@ entrantes de un nudo, a menos de un metro sobre la lámina.
   de siempre, el alisado corre una vez al cargar, y los vecinos se montan
   también al cargar; en vuelo se dibuja lo mismo que antes.
 
+## Enmienda H334 (22-12-2026): el coche que el peldaño no trae
+
+El vuelo entero de Tenerife Norte a La Gomera con el JAZ 60 daba siempre el
+mismo rojo, con el código de hoy y con el de antes: «y el coche del sígame
+vuelve a guiar — no ha salido, con 90 m de raya». Con 90 m el coche cabe:
+va treinta por delante y se para treinta antes del final, así que no era lo
+de H329.
+
+### Lo medido
+
+El banco iba en **Taguató**, y en Taguató el coche no sale nunca: el plano de
+rodaje es la lección (`Tier.sigueme`, falso en Taguató y en Taguató ruvichá).
+El propio registro lo decía: en las 74 muestras del vuelo la columna del
+coche está vacía, también al salir de Tenerife Norte, y «y no se le
+atropella» daba «no llegó a salir». No faltaba un coche: ese peldaño no lo
+trae. El «volvió: el coche seguía apartado a once metros…» que acompaña al
+rojo es el nombre del fallo que la comprobación vigila, no lo que pasó.
+
+Antes de H329 la comprobación solo miraba que el coche no estuviera apartado,
+y en Taguató daba «en marcha, delante» por un coche que no había salido. H329
+le pidió además que estuviera fuera, que es lo correcto donde hay coche, y en
+Taguató el verde falso pasó a rojo falso. El banco sabía qué peldaños traen
+coche en cuatro comprobaciones, por el nombre del peldaño, y en las demás no
+lo miraba: esta, «y no se le atropella» y las dos de la bici de la granja.
+
+Y para saber si pasaba algo de verdad al encadenar tramos, medido sin
+navegador con el plan de cada campo, desde cada puesto, por cada cabecera y
+con los ocho aviones: el coche de una llegada, apartado al final de su raya;
+el tramo nuevo desde ese puesto (`otroTramoDesde`, que es lo que hace
+`empezarOtroTramo`), con su `reiniciar`; y lo que ve el banco a los dos
+segundos y medio de la llave, comparado con la primera salida desde el mismo
+puesto. De 10.858 salidas, el tramo encadenado da lo mismo que el primero en
+todas; solo cambian los metros guiados en Tenerife Norte, donde la raya desde
+donde para el avión es otra que desde el puesto. En **La Gomera con el JAZ
+60** el coche sale delante desde sus cinco puestos y por las dos cabeceras,
+con 93 a 183 m de raya, y guía de 47 a 138 m.
+
+Las únicas en las que el coche «faltaba» eran catorce: las de **28 m de
+Pilar** (desde su puesto) **y Villarrica** (desde los dos), con el JAZ 20, el
+JAZ 25 y, en Pilar, el JAZ 40. Que no salga está bien —no llegan ni a los
+treinta del adelanto—, pero esa salida del coche estaba antes que la regla de
+H329 y no decía que era por falta de sitio: un vuelo con coche que volviera a
+arrancar allí habría dado el mismo rojo.
+
+### Decisión
+
+- **El banco pregunta al juego**: `siguemeEnEstePeldano` en las sondas, que
+  es `Tier.sigueme` y nada más, y lo miran todas las comprobaciones del sígame
+  y de la bici. Donde el peldaño no trae a nadie, «no se midió», con el
+  porqué; en la granja, sin bastones se sigue pidiendo. El nombre del peldaño
+  queda solo para un juego de antes que no conteste.
+- **El coche dice «sin sitio» también con menos de treinta metros de raya**,
+  al salir del puesto y sin haber salido, como con la regla de H329. Lo demás
+  del coche no cambia: de las 10.858 salidas, las catorce de Pilar y
+  Villarrica pasan de «falta» a «sin sitio» y las otras dan lo mismo.
+
+### Lo comprobado
+
+- **Sin navegador**, la medida de los 10.858 tramos encadenados antes y
+  después: las mismas cifras salida por salida, salvo las catorce de 28 m,
+  que pasan de «falta» a «sin sitio». Y en `sigueme.test.ts`, tres pruebas
+  del caso: en La Gomera con el JAZ 60, desde cada puesto y por cada
+  cabecera, el coche de la llegada se va y el del tramo nuevo sale delante;
+  con 28 m no sale y dice que es por sitio, y de vuelta no lo dice; y sin
+  coche en el peldaño no hay ni uno apartado ni uno sin sitio, que eso solo
+  lo sabe el peldaño. Con las pruebas de tráfico, sígame, rodaje y puestos
+  que recorren todos los escenarios: 37 ficheros, 779 pruebas, todas bien.
+- **Con la GPU**, el mismo vuelo de Tenerife Norte a La Gomera con el JAZ 60
+  en Taguató: **81 de 81**, con seis sin medir. Comparado con la tirada de
+  antes, cambian dos líneas y ninguna más: «y no se le atropella» y «y el
+  coche del sígame vuelve a guiar» pasan a «no se midió: en taguato no sale
+  nadie a guiarte en tierra». Y el mismo vuelo en **Guyrami**, donde el coche
+  sí sale: **86 de 86**, con cinco sin medir, y al volver a arrancar en La
+  Gomera, «en marcha, delante». Y el de Vallemí a Fuerte Olimpo con la
+  avioneta en Guyrami, que no empeora: **79 de 79**, con cuatro sin medir. Al
+  volver a arrancar en Fuerte Olimpo, donde H329 decía «no se midió: hay
+  53 m», ahora el coche guía; no es por esto, sino por H330, que dejó allí la
+  doble raya a 40 m del eje en vez de a 90, y la medida sin navegador ya da
+  más de sesenta metros desde sus dos puestos.
+
 ## Consecuencias
 
 - Desde cualquier campo paraguayo con aeródromo extraído se puede ir a otro,
