@@ -505,6 +505,52 @@ describe("la V2, la de sus flaps de despegue", () => {
     (a) => a.sound.engine !== "piston" && a.motoresA.length > 1,
   );
 
+  /*
+   * **La Vmc de cada multimotor, la de su tipo donde se ha leído**, en nudos
+   * indicados, y lo que la norma cuelga de ella. El modelo no tiene error de
+   * posición, así que se compara con la indicada del manual. Y del 747 lo
+   * único leído es la VMCA2, con los dos de un lado parados. Enmienda H333 del
+   * ADR 0027.
+   */
+  const VMC_DE_SU_TIPO: Record<string, { kt: number; parados: 1 | 2 } | null> = {
+    // Seneca II: 66 KIAS (Piper, VB-1110, § 2.3).
+    "jaz-40": { kt: 66, parados: 1 },
+    // Twin Otter -400: 64 KIAS con los flaps a 10° (EASA.IM.A.575, A.III.9).
+    "jaz-50": { kt: 64, parados: 1 },
+    // 1900D: 92 KIAS con flaps 0° y 17° (AFM, sección II, p. 2-3).
+    "jaz-60": { kt: 92, parados: 1 },
+    // E170 y 787-9: sin cifra leída. Su timón es el de su clase, no el de su manual.
+    "jaz-90": null,
+    "jaz-110": null,
+    // 747-200 con JT9D-7A: VMCA2 de 143 kt, del manual de operaciones de
+    // British Caledonian (02.10.05), citado por H. Horlings (AvioConsult).
+    "jaz-120": { kt: 143, parados: 2 },
+  };
+  const MULTIMOTORES = AIRCRAFT.filter((a) => a.motoresA.length > 1);
+
+  it("cada multimotor tiene su fila: con la Vmc de su tipo o sin fuente, dicho", () => {
+    expect(MULTIMOTORES.map((a) => a.id).sort()).toEqual(Object.keys(VMC_DE_SU_TIPO).sort());
+  });
+
+  for (const a of MULTIMOTORES) {
+    const deSuTipo = VMC_DE_SU_TIPO[a.id];
+    if (deSuTipo)
+      it(`${a.id}: la Vmc del modelo, a nudo y medio de la de su tipo (${deSuTipo.kt} kt${deSuTipo.parados === 2 ? ", con dos parados" : ""})`, () => {
+        expect(Math.abs(vmc(a, undefined, deSuTipo.parados)! / NUDO - deSuTipo.kt)).toBeLessThan(1.5);
+      });
+
+    it(`${a.id}: la Vr a 1,05 veces la Vmc o más, la V1 por encima de ella y la V2 a 1,1 veces`, () => {
+      const m = vmc(a)!;
+      // 14 CFR 25.107 e 1 ii y 23.51 a 1 y c 2 ii.
+      expect(a.rotationSpeed).toBeGreaterThanOrEqual(1.05 * m);
+      // La V1 no baja de la Vmc en tierra (25.107 a), que aquí es la misma.
+      expect(a.decisionSpeed).toBeGreaterThanOrEqual(m);
+      // Y la V2, donde la hay (25.107 b); el de pistón vuela la línea azul.
+      if (conUnMotor(a).nombre === "V2")
+        expect(conUnMotor(a).velocidad).toBeGreaterThanOrEqual(V2_SOBRE_LA_VMC * m);
+    });
+  }
+
   it("el 1900D lleva la de su manual: 108 nudos a 16.000 lb, con la raíz de la masa", () => {
     const aSuMasa = 108 * Math.sqrt(ARASUNU.mass / (16000 * 0.45359237));
     expect(conUnMotor(ARASUNU).velocidad / NUDO).toBeCloseTo(aSuMasa, 1);
@@ -538,10 +584,11 @@ describe("la V2, la de sus flaps de despegue", () => {
     );
   });
 
-  it("el 747 no baja a la de su tipo, 152,6 nudos: la Vmc del modelo pide un 0,5 % más", () => {
-    // La de la NTSB con los flaps de su Vr (AAR-72-17), enmienda H20e.
+  it("el 747 lleva la de su tipo, 152,6 nudos: con la Vmc de su VMCA2, 1,1 veces ella no llega", () => {
+    // La de la NTSB con los flaps de su Vr (AAR-72-17), enmienda H20e. Hasta
+    // la H333 la Vmc del modelo, 139,5, pedía 153,4.
     expect(YVAGA.takeoffSafetySpeed! / NUDO).toBeCloseTo(152.6, 1);
-    expect(conUnMotor(YVAGA).velocidad).toBeCloseTo(vmc(YVAGA)! * V2_SOBRE_LA_VMC, 6);
+    expect(conUnMotor(YVAGA).velocidad).toBeCloseTo(YVAGA.takeoffSafetySpeed!, 6);
   });
 
   it("el monomotor no tiene V2 ni línea azul: no le queda motor con el que seguir (H38g)", () => {

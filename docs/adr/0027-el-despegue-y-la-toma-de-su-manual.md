@@ -15249,3 +15249,182 @@ toma, y la cortante como primer motivo de `porQueNoSeSigue`.
   Los Rodeos con el JAZ 20 ni el vitest entero. Las pruebas dirigidas encontraron dos fallos de la primera versión —el canto y
   la clave del *windshear* se pedían con una variable, y `cabina.test.ts` y `por-grabar.test.ts` los buscan escritos—,
   arreglados antes de commitear el ejercicio y sin volver a pasar.
+
+## Enmienda H333 (22-12-2026): la Vmc del 1900D, la de su manual, y el pie de tecla que mide lo que gira cada avión (#188)
+
+La enmienda H20e leyó la Vmc del 1900D en su manual y no la puso: «Air Minimum Control Speed VMCA — Flaps 0°: 95 KCAS,
+92 KIAS; Flaps 17°: 93 KCAS, 92 KIAS» (manual de vuelo, sección II, p. 2-3). La daba un timón de 0,042, y con él el
+piloto a toques de `carrera-fina.test.ts` tardaba 16,8 s en volver al eje en el peldaño de arriba, donde se piden 8.
+Quedaba por saber qué más movía el pie de tecla en la carrera.
+
+### La Vmc
+
+El timón del JAZ 60 (`cnRudder`) pasa de 0,05 a 0,042, y su Vmc, de 85,1 a **92,1 nudos**. Es la de `vmc` en
+`velocidades-de-despegue.ts`, la cuenta del timón entero contra el motor crítico parado y el otro a tope, y la misma que
+vuela el modelo: en ella hace falta el pedal entero, del 0,97 al 1,03 (`motores.test.ts`). Se pone la indicada porque es
+la que marca el anemómetro; los tres nudos hasta la calibrada son el error de posición del avión de verdad, y el modelo
+no lo tiene.
+
+Lo que cuelga de ella, a la masa de la ficha:
+
+| | Velocidad | Sobre la Vmc | Lo que pide la norma |
+|---|---|---|---|
+| Vr, la de su manual | 102,3 kt | 1,11 | 1,05 (14 CFR 23.51 c 2 ii) |
+| V1, la de su manual | 100,3 kt | 1,09 | no menos que la Vmc (25.107 a) |
+| V2, la de su manual | 108,3 kt | 1,18 | 1,1 (25.107 b) |
+
+Ninguna se mueve: las tres del manual quedan por encima. La parada de la V1 que pide el hangar
+(`acelerarYPararDeSuNorma`) se cuenta desde la mayor de la V1 y la Vmc, que sigue siendo la V1, así que tampoco cambia
+la pista que se le deja. Con un motor parado lo que cambia es el pie: a la V2 hace falta más pedal que antes, que es lo
+que hace el avión de verdad, y el modelo lo sigue dando con margen (`motores.test.ts`, que a su V2 pide entre el 5 y el
+95 %). El anemómetro del juego no pinta la raya roja de la Vmc —en ningún avión de la flota—, y la instructora no dice
+su número: no hay nada más que poner al día. Lo comprueba `motores.test.ts`: la Vmc a menos de medio nudo de 92, la Vr a
+1,05 veces o más, la V1 por encima y la V2 a 1,1 veces o más.
+
+### Qué movía el pie de tecla
+
+Medido con el mismo piloto de `carrera-fina.test.ts`, volcando cada toque con su posición y su rumbo:
+
+- **No era una vuelta lenta, era un vaivén.** Con 0,042 el piloto llegaba a poco más de un metro del eje en 3,5 s, y
+  desde ahí iba y venía entre 0,2 y 1,15 m hasta el final: cada toque giraba la proa 1,27° cuando lo que quería corregir
+  eran tres o cuatro décimas, y el siguiente la devolvía. Con 0,05 el toque era todavía mayor, 1,40°, y entraba en 2,8 s
+  con cuatro toques que cayeron bien. Un número que depende de eso es suerte: con el pie fijo al 80 % del pedal salían
+  7,4 s, y al 90 %, 16,8.
+- **La rueda de morro no era.** El pie de tecla pide en este avión una parte del pedal, `pieDeTecla`, y H20e apuntaba a
+  que esa parte, que con 0,042 pasaba de 0,8 a 0,95, moviera algo más en el suelo. Pero un toque dura tres décimas
+  (`PULSO_EN_LA_CARRERA`) y la rampa de la tecla sube 2,6 por segundo: en un toque el pedal llega a 0,8 como mucho, con
+  el pie limitado a 0,8 o a 0,95. Lo que llegaba al suelo era casi lo mismo; lo que cambiaba era el timón de aire, un 16 %
+  menos.
+- **Lo que no cuadraba era el tamaño del toque**, y no solo en el 1900D. El pie de tecla se medía por el coeficiente del
+  timón, el de un timón corriente, `TIMON_DEL_PIE_DE_TECLA`. Pero lo que gira un avión es el par sobre su inercia,
+  `q·S·b·Cnδr / Izz`: a su Vref, el pedal entero del JAZ 120 da 0,07 rad/s², el del JAZ 90 0,6, el del 1900D 0,65 y el
+  del Seneca 1,7. `carrera-fina.test.ts` solo miraba los tres de arriba, los del día en que se afinó, y los ligeros
+  estaban peor:
+
+| Peldaño de arriba, a su velocidad de recién tocado | Toque, ° de proa | Un segundo mantenida, ° y g | Vuelta al eje, s |
+|---|---|---|---|
+| JAZ 20, 59 kt | 2,04 | 8,4 · 0,46 | 10,3 |
+| JAZ 25, 51 kt | 2,51 | 10,4 · 0,50 | 18,6 |
+| JAZ 40, 81 kt | 2,50 | 9,9 · 0,75 | 20,0, cruzando el eje cuatro veces |
+| JAZ 50, 65 kt | 1,38 | 4,8 · 0,29 | 5,5 |
+| JAZ 60, 103 kt, con 0,042 | 1,28 | 5,1 · 0,49 | 16,8 |
+| JAZ 90, 113 kt | 0,88 | 2,9 · 0,31 | 4,9 |
+| JAZ 120, 130 kt | 0,46 | 1,9 · 0,23 | 4,4 |
+
+La prueba pide el toque entre 0,3 y 1,5°, mantenida menos de 6° y de medio g, y la vuelta en menos de 8 s sin cruzar el
+eje más de una vez.
+
+### Lo que se cambia
+
+- **El toque corto tiene un segundo tope, el de lo que gira**: `GUINADA_DEL_PIE_DE_TECLA`, 0,35 rad/s² a la Vref de cada
+  avión, que es lo que ya daba el pie de tecla del JAZ 90 por su coeficiente. `pieDeTecla` toma el menor de los dos;
+  mira la ficha entera (`TimonDelAvion`: el timón, el ala, la Vref y la inercia) y no solo el coeficiente. Los tres
+  reactores no cambian: el JAZ 90 y el JAZ 110 siguen en su 0,57, por el coeficiente, y el JAZ 120 en el pedal entero.
+  Mantenida, la tecla sigue apretando hasta el pedal entero en dos segundos (`EL_PIE_APRIETA`): el timón entero sigue
+  ahí para el motor parado y el viento cruzado.
+- **El volante no**: en Tukã y Taguató, cuando la rueda de morro ya no dirige, el volante sigue dando el pedal de un
+  timón corriente (`timonCorriente`, la regla de antes). Con el tope también en el volante, el crío que lleva el Seneca
+  por el eje con doce nudos cruzados se torcía 4,0° donde `timon-en-el-suelo.test.ts` pide menos de 3: el volante se
+  gira y se sostiene, y lo que necesita es poder con la veleta.
+- **`carrera-fina.test.ts` mira la flota entera**, a su velocidad de recién tocado y, en los que tocan por encima de
+  noventa nudos, también a ochenta. La flecha de Tukã sigue en los tres con los que se afinó: ver abajo.
+
+Con todo, en el peldaño de arriba:
+
+| A su velocidad de recién tocado | Pie de tecla | Toque, ° | Un segundo, ° y g | Vuelta al eje, s |
+|---|---|---|---|---|
+| JAZ 20 | 0,30 | 0,82 | 2,7 · 0,14 | 5,6 |
+| JAZ 25 | 0,23 | 0,76 | 2,4 · 0,12 | 5,8 |
+| JAZ 40 | 0,21 | 0,71 | 2,3 · 0,17 | 5,0 |
+| JAZ 50 | 0,59 | 1,06 | 3,6 · 0,21 | 5,1 |
+| JAZ 60, con 0,042 | 0,54 | 0,88 | 2,9 · 0,28 | 4,5 |
+| JAZ 90, JAZ 110 y JAZ 120 | 0,57, 0,57 y 1 | sin cambio | sin cambio | sin cambio |
+
+Y en Tukã, de 3,9 a 6,4 s, sin cruzar el eje ninguno de los que cambian.
+
+### Lo que se ha visto y no se toca aquí
+
+- **La Vr del 747 queda por debajo de 1,05 veces su Vmc**: 145,0 nudos con la Vmc del modelo en 139,5, 1,039 veces,
+  donde la norma pide no menos de 1,05 (14 CFR 25.107 e 1 ii). Venía de antes: la Vmc del 747 del modelo es la que H20e
+  discutió. No es de este avión ni de este encargo.
+- **El volante entero en los ligeros, recién tocados**: en Tukã, un segundo de volante gira el Seneca 6,5° a 81 nudos, y
+  en el biplano, a 51, todavía dirige la rueda de morro. No cambia con esto, y por eso la flecha de Tukã en
+  `carrera-fina.test.ts` sigue en los tres con los que se afinó.
+
+### Lo volado en el navegador
+
+Con la tarjeta (Intel Iris Xe por ANGLE), y cada banco también en una copia fija del commit de antes, para comparar:
+
+| Banco | Con esto | Antes |
+|---|---|---|
+| `verificar-vuelo-entero.mjs tenerife-norte taguato 4 jaz-60 la-gomera` | 82 de 83; V1 a 100 kt, rota a 106, toca a 0,1 m del eje y 375 m pasado el umbral | 82 de 83; toca a 0,8 m del eje y 414 m pasado el umbral |
+| `verificar-emergencias.mjs despues gran-canaria jaz-60`, dos tiradas | 13 de 13 las dos; la Vmc del día, 91 kt; tras tocar con un motor, a 8,0 y 6,2 m del eje como mucho, con 0,43 y 0,58 de pie | 13 de 13 las dos; Vmc 84 kt; a 2,7 y 4,6 m, con 0,27 y 0,52 |
+
+El rojo del vuelo entero, «el coche del sígame vuelve a guiar» al arrancar de vuelta en La Gomera con 90 m de raya, sale
+igual sin esto: es del sígame (H329). En el fallo de motor el avión sube con uno, asegura, declara, vuelve y se para en la
+pista; el piloto del banco llega al pedal entero un instante en las cuatro tiradas, con la Vmc de antes y con la de ahora.
+Lo que se nota es la carrera después de tocar con un motor: con menos timón se aparta del eje unos tres metros más, lejos
+de los veinte del listón. Es lo que hace un timón más corto, y dos tiradas por lado no dan para más precisión: el banco no
+vuela dos veces igual.
+
+### Ampliación: la Vmc del 747, de su VMCA2
+
+Lo que se vio de paso arriba no podía quedarse: la Vr del 747, 145 nudos, en 1,039 veces la Vmc del modelo, 139,5, donde
+la norma pide no menos de 1,05 (14 CFR 25.107 e 1 ii). O la Vmc era la de verdad y la Vr estaba mal, o al revés.
+
+**Lo que se ha buscado.** La hoja de tipo, la A20WE de la FAA, no da velocidades mínimas de control: remite a los
+manuales de vuelo aprobados (D6-13703, D6-33747, D6-34747 y D6-35747), que no se han encontrado. La NTSB (AAR-72-17, Pan
+Am 845) da la V1 y la V2 de su tipo, 156 y 171 nudos a 708.002 lb, y eso solo acota por arriba: la VMCG no pasa de 156 y
+la VMCA de 155,5. Lo único con cifra es la VMCA con **dos** motores parados del mismo lado, la VMCA2: «The VMCA2
+(straight flight, 5° bank) is 143 kt resp. 157 kt (for -7A respectively CF6-50 engines)», del manual de operaciones del
+747-200 de British Caledonian (02.10.05), citado por H. Horlings, *Controllability of ElAl 1862, a Boeing 747-258F After
+Separation of Two Engines* (AvioConsult, 2026), 5.8.8. El mismo manual, citado en 5.8.17, dice cómo se establece: «at
+sea level under standard day conditions using full take-off thrust on two engines on one side. Full rudder is used and a
+5° bank towards the operative engines». Es la misma cuenta que `vmc`, con los dos de un lado parados. Y lo que se cita
+en un foro de *Handling the Big Jets* (D. P. Davies) para un 747-100 a una masa de ejemplo, 118 nudos de VMCG y 102 de
+VMCA —otra cita del mismo libro dice 107—, no se ha leído en el libro.
+
+**Lo que dice esa cifra del modelo.** Con el timón de la ficha, 0,04, la cuenta de `vmc` con los dos de un lado parados
+daba **170,6 nudos**, veintiocho por encima de los 143 del JT9D-7A, que es casi el motor de la ficha (los JT9D-7 de la
+NASA CR-2144, 205 kN). La de un motor del modelo, 139,5, era casi la de dos del avión de verdad. Lo que estaba mal era
+el timón, no la Vr: con **0,058** la VMCA2 sale en 142,7 y la de un motor en **116,6**. `vmc` acepta ahora `parados =
+2`, y la prueba fija con ella la VMCA2 del 747 a nudo y medio de 143.
+
+Lo que no se ha podido cerrar: la CR-2144 da su Cnδr, en torno a 0,10 por radián, pero no el recorrido del timón (ver
+H20e), así que no dice si 0,058 cabe en el timón entero del 747. Es la cifra que confirmaría o movería este número.
+
+**Lo que cuelga de ella:**
+
+| | Antes | Ahora | Lo que pide la norma |
+|---|---|---|---|
+| Vmc del modelo | 139,5 kt | 116,6 kt | — |
+| Vr, 145 kt | 1,039 Vmc | 1,24 Vmc | 1,05 (25.107 e 1 ii) |
+| V1, 140 kt | la sujetaba la Vmc | queda por encima | no menos que la Vmc en tierra (25.107 a) |
+| V2 | 153,4, 1,1 Vmc | 152,6, la de su tipo | 1,1 Vmc, 128,2 |
+
+La V1 se queda en 140: la Vmc ya no la sujeta, y está a un 0,6 % de la de su tipo, 156 nudos escalados a la masa de la
+ficha, 139,2. La pista del hangar no cambia: la parada se cuenta desde la mayor de la V1 y la Vmc, que sigue siendo 140.
+
+**El pie de tecla del 747**: con 0,058 lo pide por su coeficiente, 0,69 del pedal (`timonCorriente`), que da en el aire
+lo que antes daba el pedal entero; `carrera-fina.test.ts` sigue en verde con él. Lo que cambia de verdad es el pedal
+entero, que sujeta ahora un motor parado veintitrés nudos más abajo.
+
+**La prueba de la flota multimotor** (`motores.test.ts`): una fila por avión, con la Vmc de su tipo donde se ha leído
+—el Seneca II, 66 KIAS; el Twin Otter, 64; el 1900D, 92; la VMCA2 del 747, 143—, a nudo y medio, y **sin cifra el E170 y
+el 787-9**, cuyo timón es el de su clase y no el de su manual. Y en los seis, la Vr a 1,05 veces la Vmc o más (25.107 e
+1 ii; 23.51 a 1 y c 2 ii), la V1 por encima de ella y, donde hay V2, la V2 a 1,1 veces.
+
+**Volado en el navegador**, `verificar-emergencias.mjs despues gran-canaria jaz-120`, dos tiradas con el cambio y dos en
+una copia fija de antes:
+
+| | Con el timón nuevo | Antes |
+|---|---|---|
+| Comprobaciones | 13 de 13 las dos | 13 de 13 las dos |
+| Lo que dice el juego | V1 140, Vr 145, V2 152, Vmc 115 kt con el aire del día | V2 153, Vmc 138 |
+| Toca con tres motores | a 310 y 169 m del umbral | a 114 y 123 m |
+| Lo más lejos del eje en la carrera | 12,1 y 9,2 m | 3,5 y 2,7 m |
+
+El motor que falla lo echa a suertes el ejercicio (`practica.ts`), y salió el de fuera de la izquierda en las dos
+tiradas con el cambio y el de fuera de la derecha en las dos de antes: con el viento del escenario, la carrera después
+de tocar no se puede comparar de un lado a otro, y el listón son veinte metros. El resto —subir con uno, asegurarlo,
+declarar, la torre, la vuelta y los bomberos— sale igual.

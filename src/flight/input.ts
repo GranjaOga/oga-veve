@@ -54,6 +54,7 @@ import {
   ToquesDeCabeceo,
   palancaEnLaDuda,
   pieDeTecla,
+  type TimonDelAvion,
 } from "./palanca-de-teclado";
 import {
   MANTENER,
@@ -526,12 +527,12 @@ export class InputManager {
 
   /**
    * **El timón de este avión**, para que el pie de tecla en la carrera mueva
-   * lo mismo en toda la flota. Lo pone el juego con el modelo de vuelo; `null`
-   * en el sencillo, que no tiene timón de aire. Ver `pieDeTecla` en
-   * `palanca-de-teclado.ts`.
+   * lo mismo en toda la flota: su coeficiente y lo que gira con él. Lo pone el
+   * juego con el modelo de vuelo; `null` en el sencillo, que no tiene timón de
+   * aire. Ver `pieDeTecla` en `palanca-de-teclado.ts`.
    */
-  ponerTimon(cnRudder: number | null): void {
-    this.pieCorto = cnRudder === null ? 1 : pieDeTecla(cnRudder);
+  ponerTimon(avion: TimonDelAvion | null): void {
+    this.pieCorto = avion === null ? 1 : pieDeTecla(avion);
   }
 
   /**
