@@ -269,19 +269,35 @@ export interface TimonDelAvion {
 }
 
 /**
+ * **La parte del pedal que da lo que da entero un timón corriente**, de 0 a
+ * 1, con este coeficiente de timón (`cnRudder`): entera en todos los que no
+ * pasan de `TIMON_DEL_PIE_DE_TECLA`. Es lo que da el volante en la carrera
+ * cuando la rueda de morro ya no manda (`timonEnTierra` en `fdm.ts`).
+ *
+ * El volante no es un toque: se gira y se sostiene, y en los peldaños que lo
+ * convierten en timón lo que hace falta es poder con la veleta. Con el tope de
+ * lo que gira (`GUINADA_DEL_PIE_DE_TECLA`), el Seneca con doce nudos cruzados
+ * se torcía cuatro grados en la carrera donde un crío con el volante se
+ * quedaba en menos de tres (`timon-en-el-suelo.test.ts`), así que ese tope es
+ * solo de la tecla.
+ */
+export function timonCorriente(cnRudder: number): number {
+  return cnRudder > TIMON_DEL_PIE_DE_TECLA ? TIMON_DEL_PIE_DE_TECLA / cnRudder : 1;
+}
+
+/**
  * **Cuánto pedal pide un pie de tecla corto en la carrera**, de 0 a 1, en
- * este avión: el que da como mucho `TIMON_DEL_PIE_DE_TECLA` de coeficiente y
- * como mucho `GUINADA_DEL_PIE_DE_TECLA` de aceleración de guiñada a su Vref.
- * Entero en el JAZ 120 y el JAZ 110; el JAZ 90 lo tiene por su coeficiente, y
- * los ligeros y el 1900D por lo que giran.
+ * este avión: el de un timón corriente (`timonCorriente`) y como mucho el que
+ * da `GUINADA_DEL_PIE_DE_TECLA` de aceleración de guiñada a su Vref. Entero en
+ * el JAZ 120 y el JAZ 110; el JAZ 90 lo tiene por su coeficiente, y los
+ * ligeros y el 1900D por lo que giran.
  */
 export function pieDeTecla(a: TimonDelAvion): number {
   const cn = a.aero.cnRudder;
-  const porElCoeficiente = cn > TIMON_DEL_PIE_DE_TECLA ? TIMON_DEL_PIE_DE_TECLA / cn : 1;
   const q = 0.5 * SEA_LEVEL_DENSITY * a.approachSpeed * a.approachSpeed;
   const gira = (q * a.wingArea * a.wingSpan * cn) / a.inertia.zz;
   const porLoQueGira = gira > GUINADA_DEL_PIE_DE_TECLA ? GUINADA_DEL_PIE_DE_TECLA / gira : 1;
-  return Math.min(porElCoeficiente, porLoQueGira);
+  return Math.min(timonCorriente(cn), porLoQueGira);
 }
 
 /**

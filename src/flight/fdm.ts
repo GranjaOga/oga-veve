@@ -109,7 +109,7 @@ import {
   CUENTA_DE_LO_QUE_TARDA,
   TARDA_COMO_MUCHO,
 } from "./piloto-automatico";
-import { pieDeTecla } from "./palanca-de-teclado";
+import { timonCorriente } from "./palanca-de-teclado";
 import type {
   ControlInputs,
   FlightModel,
@@ -3190,8 +3190,9 @@ export class CoefficientFlightModel implements FlightModel {
      * **Y el volante entero es el pedal de un timón corriente**, no el del
      * JAZ 90, que es casi el doble porque sujeta un motor parado por encima de
      * su Vmc: con él entero, un segundo de volante a 127 kt tiraba de lado con
-     * 0,58 g. Es lo mismo que pide la tecla de pie (`pieDeTecla`), y por el
-     * mismo motivo: el mismo giro en toda la flota. Lo que sostiene el rumbo,
+     * 0,58 g. Es el mismo timón corriente que pide la tecla de pie
+     * (`timonCorriente`), y por el mismo motivo; sin el tope de lo que gira, que
+     * es solo del toque de la tecla (ver `pieDeTecla`). Lo que sostiene el rumbo,
      * más abajo, sí puede con todo el pedal de la capa, que es lo que hace
      * falta si se para un motor en la carrera.
      */
@@ -3199,7 +3200,7 @@ export class CoefficientFlightModel implements FlightModel {
       return clamp(
         tope *
           (1 - autoridadDeLaRueda(v)) *
-          pieDeTecla(this.aircraft) *
+          timonCorriente(this.aircraft.aero.cnRudder) *
           controls.aileron +
           this.pieEnTierra,
         -tope,
