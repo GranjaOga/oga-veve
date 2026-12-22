@@ -1189,15 +1189,22 @@ function ponerElMargen(pais: HTMLElement): void {
        * carta vuelve a ir entera, con las fichas en su fila de debajo.
        */
       /*
-       * Pero solo si sin ceñir la región llena el ancho. En un teléfono
-       * tumbado la región, limitada por el alto, deja trescientos y hasta
-       * seiscientos píxeles de papel al lado: sin ceñir, ese papel se quedaba
-       * en blanco al cerrar la ficha (`verificar-carteles`, 780×360, 800×360 y
-       * 864×330). Ahí sigue ceñida, como antes, y la columna de fichas se
-       * recorre con el dedo.
+       * Pero solo donde la fila de debajo se ve: en la pantalla apaisada de
+       * ordenador, que pone las fichas en una fila bajo la carta (ver «"¿A
+       * dónde vas?", entera y sin desplazar» en `style.css`, con la misma
+       * media), o donde sin ceñir la región llena el ancho. En un teléfono
+       * tumbado la fila de debajo queda fuera de la vista y, sin ceñir, la
+       * región deja de trescientos a seiscientos píxeles de papel en blanco al
+       * cerrar la ficha (`verificar-carteles`, 780×360, 800×360 y 864×330): ahí
+       * sigue ceñida, como antes, y la columna de fichas se recorre con el
+       * dedo. Y a 960×540 (`firefox-98`), ceñida, la mitad de las fichas
+       * quedaba fuera: ahí se deja de ceñir.
        */
       const sinCenir = repartoDeLaCarta(ancho, alto, proporcionDe(pais), false);
-      if (hueco.scrollHeight > hueco.clientHeight + 1 && !sinCenir.margen) {
+      const filaDebajo =
+        typeof matchMedia === "function" &&
+        matchMedia("(min-width: 950px) and (min-height: 461px) and (max-height: 820px)").matches;
+      if (hueco.scrollHeight > hueco.clientHeight + 1 && (filaDebajo || !sinCenir.margen)) {
         hueco.removeAttribute("data-carta-cenida");
         r = sinCenir;
       }
