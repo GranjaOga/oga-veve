@@ -321,6 +321,82 @@ describe("el coche, esperando fuera de la pista y guiando sin dejarse alcanzar",
   });
 });
 
+/*
+ * **Y en una raya sin sitio para ir delante, el coche no sale.** En Fuerte
+ * Olimpo hay cincuenta y cuatro metros del puesto a la doble raya, desde los
+ * dos puestos, y el coche va treinta por delante del avión y se para treinta
+ * antes del final: salía en medio de la raya y se apartaba él solo a los dos
+ * segundos, y al volver a arrancar allí el banco lo veía apartado (H329).
+ */
+describe("el coche, en una raya más corta de lo que pide ir delante", () => {
+  const cota = (): number => 0;
+  const delPuestoALaEspera: [number, number][] = [
+    [0, 0],
+    [0, -54],
+  ];
+
+  it("no sale, ni parado en el puesto ni rodándola, y no se cuenta como apartado", () => {
+    const coche = new Sigueme();
+    coche.ponerRuta(delPuestoALaEspera);
+    for (let t = 0; t < 4; t += 0.1) coche.paso(0.1, { x: 0, z: 0 }, true, false, cota, null, 0);
+    expect(coche.donde).toBeNull();
+    expect(coche.yaSeAparto).toBe(false);
+    expect(coche.sinSitioParaIrDelante).toBe(true);
+    for (let z = 0; z >= -54; z -= 1) {
+      coche.paso(0.2, { x: 0, z }, true, false, cota, null, -z);
+      expect(coche.donde, `con el avión en ${z}`).toBeNull();
+    }
+  });
+
+  it("y con sitio, sale delante a su distancia, sin apartarse", () => {
+    const coche = new Sigueme();
+    coche.ponerRuta([
+      [0, 0],
+      [0, -78],
+    ]);
+    for (let t = 0; t < 4; t += 0.1) coche.paso(0.1, { x: 0, z: 0 }, true, false, cota, null, 0);
+    expect(coche.donde!.z).toBeCloseTo(-30, 1);
+    expect(coche.yaSeAparto).toBe(false);
+    expect(coche.sinSitioParaIrDelante).toBe(false);
+  });
+
+  it("uno que ya estaba fuera no se esconde con una raya nueva corta: sigue apartado a un lado", () => {
+    const coche = new Sigueme();
+    coche.ponerRuta([
+      [0, 0],
+      [0, -300],
+    ]);
+    for (let z = 0; z >= -260; z -= 2) coche.paso(0.1, { x: 0, z }, true, false, cota, null, -z);
+    for (let t = 0; t < 3; t += 0.1) coche.paso(0.1, { x: 0, z: -260 }, true, false, cota, null, 260);
+    expect(coche.yaSeAparto).toBe(true);
+    // El plan rehace la raya desde donde está el avión: cuarenta metros.
+    coche.ponerRuta([
+      [0, -260],
+      [0, -300],
+    ]);
+    coche.paso(0.1, { x: 0, z: -260 }, true, false, cota, null, 0);
+    expect(coche.donde).not.toBeNull();
+    expect(coche.yaSeAparto).toBe(true);
+  });
+
+  it("y en el tramo siguiente, el de la llegada ya no está: ni apartado ni en medio", () => {
+    const coche = new Sigueme();
+    coche.ponerRuta([
+      [0, 0],
+      [0, -300],
+    ]);
+    for (let z = 0; z >= -290; z -= 2) coche.paso(0.1, { x: 0, z }, true, false, cota, null, -z);
+    for (let t = 0; t < 3; t += 0.1) coche.paso(0.1, { x: 0, z: -290 }, true, false, cota, null, 290);
+    expect(coche.yaSeAparto).toBe(true);
+    // Otro tramo, desde el puesto al que se llegó: ver `empezarOtroTramo` en `game.ts`.
+    coche.reiniciar();
+    coche.ponerRuta(delPuestoALaEspera);
+    for (let t = 0; t < 3; t += 0.1) coche.paso(0.1, { x: 0, z: 0 }, true, false, cota, null, 0);
+    expect(coche.yaSeAparto).toBe(false);
+    expect(coche.donde).toBeNull();
+  });
+});
+
 describe("la bici, que sale a buscarte y te lleva a casa", () => {
   const cota = (): number => 0;
   /** Una recta de cuatrocientos metros al norte. */
