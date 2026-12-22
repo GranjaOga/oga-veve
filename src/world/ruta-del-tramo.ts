@@ -40,6 +40,7 @@ import {
 import { oaciDe, type Scenario } from "./scenarios";
 import { cabeceraEnUso } from "./terrain";
 import { tablaDe } from "../flight/nivel-de-crucero";
+import type { CapaDeNubes } from "./capa-de-nubes";
 import type { DondeSeVuela } from "../flight/trafico-en-ruta";
 import { ANO_DE_HOY } from "../flight/radio-de-navegacion";
 import { declinacion as declinacionWmm } from "../ui/carta/declinacion";
@@ -70,6 +71,11 @@ export interface DelJuego {
    * `nivelQueAhorra` en `flight/nivel-que-ahorra.ts`.
    */
   readonly ficha?: AircraftConfig;
+  /**
+   * **La capa de nubes del día**, la que el juego dibuja: un vuelo visual no
+   * se planea dentro. Ver `flight/nivel-con-la-capa.ts`.
+   */
+  readonly capa?: CapaDeNubes | null;
 }
 
 /**
@@ -234,13 +240,14 @@ export function dondeSeVuela(escenario: Pick<Scenario, "aerodrome" | "magneticVa
 /**
  * **El crucero de este plan**, m: el que usa el plan para el punto de descenso
  * y el que anuncia la comandante, que es el mismo. Ver `cruceroDelPlan` en
- * `flight/ruta.ts`, con la mínima en ruta del relieve que conoce el juego y
- * la tabla de niveles del país de salida.
+ * `flight/ruta.ts`, con la mínima en ruta del relieve que conoce el juego,
+ * la tabla de niveles del país de salida y, en un vuelo visual, la capa de
+ * nubes del día.
  */
 export function cruceroDelTramo(
   ruta: Ruta,
   salida: CampoEnElMundo,
-  juego: Pick<DelJuego, "cotaDePista" | "cota" | "techo" | "visual" | "ficha">,
+  juego: Pick<DelJuego, "cotaDePista" | "cota" | "techo" | "visual" | "ficha" | "capa">,
 ): number {
   const a = ruta.fijos[0];
   if (!a) return 0;
@@ -252,6 +259,7 @@ export function cruceroDelTramo(
       ...dondeSeVuela(salida.escenario),
       visual: juego.visual === true,
       ...(juego.ficha ? { ficha: juego.ficha } : {}),
+      capa: juego.capa ?? null,
     },
     juego.cota ? minimaEnCrucero(ruta, juego.cota, juego.visual === true) : null,
   );

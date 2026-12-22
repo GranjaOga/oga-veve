@@ -32,6 +32,8 @@
  */
 
 import { nivelesDelSentido, nivelPara, type TablaDeNiveles } from "./nivel-de-crucero";
+import { guardaLaNube } from "./nivel-con-la-capa";
+import type { CapaDeNubes } from "../world/capa-de-nubes";
 import {
   altitudDeLaSubida,
   nivelQueAhorra,
@@ -1658,6 +1660,15 @@ export function minimaEnCrucero(
  * de los que van por instrumentos. Ver `MEDIO_NIVEL` en `nivel-de-crucero.ts`.
  * Y nunca por encima de lo que da el avión: un vuelo visual va **a la altura
  * que se pueda**, y si la mínima pidiera más, es que esa ruta no es para él.
+ *
+ * **Y nunca dentro de la nube.** Un vuelo visual guarda trescientos metros
+ * con la capa del día, por debajo de la base o por encima del techo, y por
+ * encima solo si la capa deja ver el suelo: ver `flight/nivel-con-la-capa.ts`.
+ * Si ningún nivel de su sentido queda fuera de la nube, **el plan no tiene
+ * nivel y devuelve cero**, que es lo que ya devolvía una ruta sin puntos: no
+ * se inventa uno, que es lo que haría quien despacha un vuelo visual ese día —
+ * «hoy no hay nivel para ir mirando»—. Los vuelos por instrumentos no miran la
+ * capa: la atraviesan.
  */
 export function cruceroDelPlan(
   r: Ruta,
@@ -1668,6 +1679,12 @@ export function cruceroDelPlan(
     /** La tabla de niveles de donde se vuela; sin ella, la de la OACI. Ver `tablaDe`. */
     readonly tabla?: TablaDeNiveles;
     readonly visual?: boolean;
+    /**
+     * **La capa de nubes del día**, la que el juego dibuja para este vuelo, o
+     * nada si el cielo está raso. Solo la mira un vuelo visual. Ver
+     * `capaDelParte` en `world/capa-de-nubes.ts`.
+     */
+    readonly capa?: CapaDeNubes | null;
     /**
      * **La ficha del avión, para elegir por kilos.** Con ella el nivel es el
      * que menos quema de los legales —ver `nivelQueAhorra`—; sin ella, el de
@@ -1688,6 +1705,8 @@ export function cruceroDelPlan(
   const minimo = minima ?? 0;
   const tope = visual ? avion.techo : Math.max(avion.techo, minimo);
   const suelo = visual ? 1500 : 3000;
+  /** Si el nivel, en pies, guarda la nube del día. Solo para los visuales. */
+  const fueraDeLaNube = (pies: number): boolean => !visual || guardaLaNube(pies * PIE, avion.capa);
   if (avion.ficha) {
     /*
      * Los niveles legales por la derrota, de la mínima al techo: **los de la
@@ -1696,7 +1715,7 @@ export function cruceroDelPlan(
      * oeste (H49). Ver `nivelesDelSentido`.
      */
     const legales = nivelesDelSentido(magnetico, visual, tabla)
-      .filter((n) => n >= suelo && n * PIE >= minimo - 1 && n * PIE <= tope + 1)
+      .filter((n) => n >= suelo && n * PIE >= minimo - 1 && n * PIE <= tope + 1 && fueraDeLaNube(n))
       .map((n) => n * PIE);
     /*
      * La bajada que cuenta el plan, con su perfil: la del punto de descenso.
@@ -1717,7 +1736,18 @@ export function cruceroDelPlan(
   let nivel = nivelPara(magnetico, pedido / PIE, visual, tabla);
   while (nivel * PIE < minimo - 1 && nivel * PIE < avion.techo) nivel += 2000;
   while (nivel * PIE > tope + 1 && nivel > suelo) nivel -= 2000;
-  return nivel * PIE;
+  if (fueraDeLaNube(nivel)) return nivel * PIE;
+  /*
+   * **El de la regla cae en la nube**: el más cercano de su sentido que la
+   * guarde, con lo mismo que se le pide al de la regla —la mínima, el techo
+   * del avión y el suelo de los visuales—. Si no queda ninguno, no hay nivel.
+   */
+  const libres = nivelesDelSentido(magnetico, visual, tabla).filter(
+    (n) => n >= suelo && n * PIE >= minimo - 1 && n * PIE <= tope + 1 && fueraDeLaNube(n),
+  );
+  let cerca: number | null = null;
+  for (const n of libres) if (cerca === null || Math.abs(n - nivel) < Math.abs(cerca - nivel)) cerca = n;
+  return cerca === null ? 0 : cerca * PIE;
 }
 
 /** Lo que el seguimiento necesita saber del avión cada vez. */

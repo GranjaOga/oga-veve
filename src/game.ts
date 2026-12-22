@@ -357,6 +357,7 @@ import {
   type CapaDeNubes,
   cuantoDentro,
   lluviaALaAltura,
+  tapaduraDe,
 } from "./world/capa-de-nubes";
 import { crearJirones, type JironesEnElMundo } from "./world/jirones";
 import {
@@ -22479,6 +22480,16 @@ export class Game {
       this.lloviendo.clase,
     );
     this.capaDeNubes = capa;
+    /*
+     * **Y el plan se rehace en tierra con la capa nueva**: el nivel de un
+     * vuelo visual depende de ella —ver `flight/nivel-con-la-capa.ts`—, y
+     * quien despacha mira el parte antes de salir. En el aire no: el plan ya
+     * está volándose, y cambiarle el nivel por detrás sería otro plan.
+     */
+    // Una clave que no es de ninguna ruta: el siguiente paso la traza otra
+    // vez, y si ya no toca plan, lo quita, porque la clave no está vacía.
+    if (this.claveDeLaRuta && this.flight?.state.onGround && this.aircraft.reglasDeVuelo === "visual")
+      this.claveDeLaRuta = "otra capa";
     this.ventanilla.ponerNubes(capa);
     if (!this.sky) return;
     ponerNubes(
@@ -37797,6 +37808,8 @@ export class Game {
       visual: this.aircraft.reglasDeVuelo === "visual",
       // Y por kilos: el nivel que ahorra. Ver `nivelQueAhorra`.
       ficha: this.aircraft,
+      // Y fuera de la nube que se dibuja. Ver `flight/nivel-con-la-capa.ts`.
+      capa: this.capaDeNubes,
     });
   }
 
@@ -51183,12 +51196,3 @@ function radialFade(): CanvasTexture {
 
 export type { FlightModel };
 
-/**
- * Cuánto tapa el techo de un parte: lo que dice el parte si lo dice —BKN casi
- * todo, OVC todo—, y si no, lo que se suponía por la altura de la capa.
- */
-function tapaduraDe(m: Meteo): number {
-  if (m.techoM === null) return 0;
-  if (m.tapadura !== undefined) return m.tapadura;
-  return m.techoM < 300 ? 0.9 : 0.45;
-}

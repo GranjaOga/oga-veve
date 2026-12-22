@@ -25,7 +25,7 @@
  */
 
 import { mulberry32 } from "./noise";
-import type { Lluvia } from "./meteo";
+import type { Lluvia, Meteo } from "./meteo";
 
 /** La capa que hace techo, en altitudes del mundo, m. */
 export interface CapaDeNubes {
@@ -66,6 +66,30 @@ export function capaDelParte(
 ): CapaDeNubes | null {
   if (base === null) return null;
   return { base, techo: base + grosorDeLaCapa(lluvia), tapadura };
+}
+
+/**
+ * Cuánto tapa el techo de un parte: lo que dice el parte si lo dice —BKN casi
+ * todo, OVC todo—, y si no, lo que se suponía por la altura de la capa.
+ *
+ * Estaba en `game.ts`, y hace falta también fuera del juego: el plan de un
+ * vuelo visual mira la capa del día, y las pruebas que recorren las rutas
+ * tienen que sacarla con la misma cuenta. Ver `capaDelDia`.
+ */
+export function tapaduraDe(m: Meteo): number {
+  if (m.techoM === null) return 0;
+  if (m.tapadura !== undefined) return m.tapadura;
+  return m.techoM < 300 ? 0.9 : 0.45;
+}
+
+/**
+ * **La capa del día de un parte**, sobre el campo que lo da: la que pone el
+ * juego al empezar, con la base del parte sobre la cota de su pista, la
+ * tapadura de `tapaduraDe` y el grosor de su lluvia. Es lo que hace
+ * `colocarLaCapa` en `game.ts` con el tiempo del sitio.
+ */
+export function capaDelDia(m: Meteo, cotaDeLaPista: number): CapaDeNubes | null {
+  return capaDelParte(m.techoM === null ? null : cotaDeLaPista + m.techoM, tapaduraDe(m), m.lluvia);
 }
 
 /**
