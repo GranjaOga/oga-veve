@@ -8,12 +8,14 @@
  * en una orilla inventada y en los cinco campos de río.
  */
 import { describe, expect, it } from "vitest";
-import { Mesh } from "three";
+import { Mesh, ShaderMaterial } from "three";
 import {
   orillaAlisada,
   TOPE_DE_LA_ORILLA,
 } from "./orilla-alisada";
+import { OPACIDAD_DEL_MAR } from "./agua-de-casa";
 import { scenarioById } from "./scenarios";
+import { uniformesDeOrillas } from "./sky";
 import { Terrain } from "./terrain";
 
 // Sin tipos de Node en el juego: el `fs` de la prueba, como en `bahia-negra.test.ts`.
@@ -175,5 +177,27 @@ describe("la orilla alisada", () => {
     }
     expect(apartados).toBeGreaterThan(1000);
     expect(paso).toBeGreaterThan(50);
+  });
+
+  /*
+   * Y la lámina de un río no deja ver el fondo: lo que se veía a través de
+   * ella era la banda de cuadros mallados de la orilla, en escalones, contra
+   * el resto del río sin mallar. La del mar, sí, como siempre.
+   */
+  it("la lámina de un río tapa entera, y la del mar deja ver el fondo", () => {
+    const vestida = (id: string): number => {
+      const material = new ShaderMaterial({
+        uniforms: {
+          ...uniformesDeOrillas(),
+          opacidad: { value: OPACIDAD_DEL_MAR },
+          radioDelAgua: { value: 0 },
+        },
+      });
+      new Terrain(scenarioById(id)).ponerMaterialDelAgua(material);
+      return material.uniforms.opacidad!.value as number;
+    };
+    expect(vestida("bahia-negra")).toBe(1);
+    expect(vestida("pilar")).toBe(1);
+    expect(vestida("tenerife-norte")).toBe(OPACIDAD_DEL_MAR);
   });
 });

@@ -87,7 +87,7 @@ import {
   type GlaciarInventado,
   type Piezas as PiezasDelGlaciar,
 } from "./glaciar-inventado";
-import { esAguaDeCasa } from "./agua-de-casa";
+import { esAguaDeCasa, opacidadDelAguaDeCasa } from "./agua-de-casa";
 import { orillaAlisada } from "./orilla-alisada";
 import { mallarConDetalle } from "./malla-lejana";
 import {
@@ -2068,6 +2068,9 @@ export class Terrain {
       ?.material;
     if (!(material instanceof ShaderMaterial)) return;
     const u = material.uniforms;
+    // Lo que deja ver la lámina cerca: el fondo del mar, y nada de un río.
+    // Ver `opacidadDelAguaDeCasa`.
+    if (u.opacidad) u.opacidad.value = opacidadDelAguaDeCasa(this.scenario.waterLevel);
     /*
      * Y hasta dónde tapa el agua, que la cúpula no calcula el mar que queda
      * detrás de ella. Lo que llega el disco, y no más allá del plano lejano:
