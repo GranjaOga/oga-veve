@@ -61,6 +61,28 @@ export const PAISAJES = {
              M22 23 L21 29 L22 35 M26 23 L27 29 L26 35
              M2 35 Q6 32 10 35 Q14 32 18 35 Q22 32 26 35 Q30 32 34 35 Q36 33.5 38 35" />`,
   /*
+   * Vallemí: la cementera junto al río, con su horno largo, la chimenea y los silos, y detrás el cerro de caliza de
+   * donde sale la piedra.
+   */
+  cementera: `
+    <path class="estampa__tinte" d="M14 29 V20 H19 V29 Z M21 29 V18 H25 V29 Z" />
+    <path d="M1 18 Q7 8 15 12 Q19 6 24 10 Q30 7 39 15
+             M3 29 H37 M5 29 V24 L12 22.5 V29 M8 23.3 V20.5
+             M14 29 V20 H19 V29 M14 20 Q16.5 18 19 20 M21 29 V18 H25 V29 M21 18 Q23 16 25 18
+             M29 29 V6 H32 V29 M29.5 4 Q30.5 2.5 31.5 4 M27 29 V26 H34 V29
+             M2 35 Q6 32 10 35 Q14 32 18 35 Q22 32 26 35 Q30 32 34 35 Q36 33.5 38 35" />`,
+  /*
+   * Fuerte Olimpo: el fuerte Borbón en la orilla, con su muralla almenada y la torre, y detrás los cerros Tres
+   * Hermanos, que son lo único alto en cien kilómetros de llano.
+   */
+  fuerte: `
+    <path class="estampa__tinte" d="M8 29 V20 H30 V29 Z" />
+    <path d="M2 20 Q8 7 14 14 Q19 4 25 13 Q31 6 38 18
+             M8 29 V20 H30 V29 M8 20 V17.5 H11 V20 M14 20 V17.5 H17 V20 M21 20 V17.5 H24 V20 M27 20 V17.5 H30 V20
+             M17 29 V25 Q19 22.5 21 25 V29 M12 23 h0.1 M26 23 h0.1
+             M3 29 H37
+             M2 35 Q6 32 10 35 Q14 32 18 35 Q22 32 26 35 Q30 32 34 35 Q36 33.5 38 35" />`,
+  /*
    * Villarrica: la cordillera del Ybytyruzú vista desde el oeste, que es como se ve desde la pista: larga, con la cara
    * de poniente en cantil y la cumbre, el Tres Kandú, hacia el sur, que mirando al este cae a la derecha. No es un cono
    * ni una loma: es una sierra larga con pared.

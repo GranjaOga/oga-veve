@@ -132,7 +132,7 @@ const PARAGUAY = { id: 'paraguay', nombre: 'Paraguay', caja: CAJA_DE_PARAGUAY };
  */
 function cargarCampos() {
   const out = {};
-  for (const id of ['sgas', 'sgay', 'sgbn', 'sgco', 'sgen', 'sges', 'sgme', 'sgov', 'sgpi', 'sgpj', 'sgvr', 'yvytu']) {
+  for (const id of ['sgas', 'sgay', 'sgbn', 'sgco', 'sgen', 'sges', 'sgme', 'sgov', 'sgpi', 'sgpj', 'sgvr', 'sgvm', 'sgol', 'yvytu']) {
     const aero = JSON.parse(readFileSync(join(RAIZ, 'data', 'aerodromes', `${id}.aero.json`), 'utf8'));
     // Por su identificador, que es como van las rutas: ver `RUTAS_DE_PARAGUAY`.
     out[aero.id] = aero.origin;

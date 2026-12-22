@@ -157,6 +157,17 @@ export const UMBRALES: Readonly<Record<string, Readonly<Record<string, UmbralPub
    */
   SGBN: { "02": { desplazado: 0, lda: 960, tora: 960 }, "20": { desplazado: 0, lda: 960, tora: 960 } },
   /*
+   * Vallemí, solo en el AD 3: «1200X20», sin distancias declaradas. Se
+   * despacha lo dibujado, de punta a punta de OurAirports: 1.193 m.
+   */
+  SGVM: { "17": { desplazado: 0, lda: 1193, tora: 1193 }, "35": { desplazado: 0, lda: 1193, tora: 1193 } },
+  /*
+   * Fuerte Olimpo: el AD 3 publica la pista de césped de antes, 1200X40, y la
+   * de hormigón de hoy mide 972 m entre las puntas de OpenStreetMap, que casan
+   * con la foto. Se despacha lo dibujado.
+   */
+  SGOL: { "05": { desplazado: 0, lda: 972, tora: 972 }, "23": { desplazado: 0, lda: 972, tora: 972 } },
+  /*
    * Barajas, de la ficha AD 2-LEMD leída el 9 de noviembre de 2026 (en vigor
    * desde el 29 de octubre). 2.12: «THR RWY 18R displaced 814 m», «32L
    * displaced 928 m», «18L displaced 500 m» y «32R displaced 500 m». 2.13,

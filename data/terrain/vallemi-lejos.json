@@ -1,0 +1,13 @@
+{
+  "id": "vallemi-lejos",
+  "fuente": "Copernicus DEM GLO-30",
+  "atribucion": "© DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "origen": {
+    "lat": -22.159371,
+    "lon": -57.942395
+  },
+  "tamanoM": 320000,
+  "resolucion": 385,
+  "minM": 66,
+  "maxM": 807
+}

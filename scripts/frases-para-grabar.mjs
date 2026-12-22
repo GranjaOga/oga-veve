@@ -4329,6 +4329,8 @@ const DE_LA_AUTOINFORMACION = [
   ["instructor", "destino.coronel-oviedo", "Coronel Oviedo", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
   ["instructor", "destino.villarrica", "Villarrica", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
   ["instructor", "destino.bahia-negra", "Bahía Negra", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
+  ["instructor", "destino.vallemi", "Vallemí", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
+  ["instructor", "destino.fuerte-olimpo", "Fuerte Olimpo", "la instructora por quien vuela, en la autoinformación: el campo, al principio y al final"],
 ];
 for (const [voz, id, texto, para] of DE_LA_AUTOINFORMACION) {
   if (filas.some((f) => f.id === id && f.voz === voz)) continue;
@@ -5072,6 +5074,24 @@ for (const [id, voz, quien, speed] of [
     ajustes: { ...AJUSTES_DE_LA_VOZ, speed },
   });
   total += texto.length;
+}
+
+/*
+ * **Y Vallemí y Fuerte Olimpo, detrás de todo** (H326): los dos campos que
+ * quedaban entre Concepción y Bahía Negra entraron con todo lo de antes ya
+ * grabado, el río Negro de «El Chaco a estima» incluido. Sus frases, y las de
+ * lo que se señala desde allí —el fuerte Borbón y la cementera—, van al final
+ * de cada voz, en el orden en que salían, para que nada de lo grabado cambie
+ * de número. Lo que entre después va en una lista nueva detrás de esta.
+ */
+const LO_QUE_ENTRO_DESPUES_DE_BAHIA_NEGRA = ["vallemi", "fuerte-olimpo", "fuerte-borbon", "cementera"];
+const deLaLineaDelNorte = new RegExp(
+  `(?:^|\\.)(?:${LO_QUE_ENTRO_DESPUES_DE_BAHIA_NEGRA.join("|")})(?:~\\d+)?$`,
+);
+{
+  const nuevas = filas.filter((f) => deLaLineaDelNorte.test(f.id));
+  const antes = filas.filter((f) => !deLaLineaDelNorte.test(f.id));
+  filas.splice(0, filas.length, ...antes, ...nuevas);
 }
 
 /*

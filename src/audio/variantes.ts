@@ -233,6 +233,14 @@ export const VARIANTES: Partial<Record<TranslationKey, readonly string[]>> = {
     "Bienvenidos a Bahía Negra. Enfrente, del otro lado del río Paraguay, está el Brasil, y río arriba entra el río Negro, que viene de Bolivia. Gracias por acompañarnos.",
     "Señores pasajeros, Bahía Negra. Aterrizamos en una pista de pasto: por eso hoy vinimos en un avión chico. Gracias por volar con nosotros.",
   ],
+  "comandante.llegada.vallemi": [
+    "Bienvenidos a Vallemí. De esos cerros sale la piedra caliza para el cemento de la fábrica que se ve junto al río. Gracias por acompañarnos.",
+    "Señores pasajeros, Vallemí. Del otro lado del río Paraguay está el Brasil, y un poco al norte entra el río Apa, que hace de frontera. Gracias por volar con nosotros.",
+  ],
+  "comandante.llegada.fuerte-olimpo": [
+    "Bienvenidos a Fuerte Olimpo. Ese fuerte de piedra junto al río lo levantaron hace más de doscientos años, y los cerros de atrás son los Tres Hermanos. Gracias por acompañarnos.",
+    "Señores pasajeros, Fuerte Olimpo. Enfrente, del otro lado del río Paraguay, está el Brasil. Gracias por volar con nosotros.",
+  ],
   "comandante.llegada.yvytu-rape": [
     "Señores pasajeros, estamos en Yvytu Rape. El nombre quiere decir camino del viento, y hoy el viento nos dejó pasar. Gracias por acompañarnos.",
     "Bienvenidos a la pista de la Granja Óga. Cuidado al bajar, que acá el pasto se moja de noche. Gracias por volar con nosotros.",
