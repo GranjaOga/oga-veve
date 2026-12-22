@@ -149,8 +149,8 @@ try {
     await alInicio();
     await hangar.click('[data-pantalla="adonde"]');
     const ficha = 'button.ficha--destino[data-destino="bahia-negra"]';
+    // Se lee y se fotografía sin tocarla: al elegirla, la pantalla vuelve al inicio.
     await hangar.waitForSelector(ficha, { timeout: 10000 });
-    await hangar.click(ficha);
     await pausa(600);
     const dice = (await hangar.locator(ficha).first().textContent())?.replace(/\s+/g, " ").trim() ?? "";
     const tarjetaDelHangar = await hangar.evaluate(() => {
@@ -255,11 +255,23 @@ try {
     o.colocar(0, y, 0, v, rumbo);
   }, [r.e.crucero, plan.velocidad, morro]);
   await page.evaluate(() => globalThis.__oga.pilotoAutomatico(true));
+  /*
+   * **El rumbo y la altura del plan, a la mano del banco** (H327). El JAZ 25
+   * es el fumigador, de radial, y no lleva automático (`llevaPilotoAutomatico`):
+   * el botón no engancha, y el banco, que escribía solo el rumbo en los
+   * objetivos, lo volaba con rumbo y sin altura. Con el gas a fondo buscando la
+   * verdadera del plan subió de 2.286 a 6.076 m, a 103 nudos, y el río salió
+   * cuatro minutos tarde. Así que el banco sostiene también la altura del plan,
+   * como la sostiene a mano quien vuela; en la avioneta, que sí lo lleva, es la
+   * que ya tenía el automático.
+   */
   const alAutomatico = (rumbo) =>
-    page.evaluate((h) => {
+    page.evaluate(([h, y]) => {
       const j = globalThis.__oga.juegoParaTrazas();
-      if (j.objetivos) j.objetivos.rumbo = h;
-    }, rumbo);
+      if (!j.objetivos) return;
+      j.objetivos.rumbo = h;
+      if (j.objetivos.altitud === null) j.objetivos.altitud = y;
+    }, [rumbo, r.e.crucero]);
   await alAutomatico(morro);
   await pausa(1500);
   r = await leer(page);
