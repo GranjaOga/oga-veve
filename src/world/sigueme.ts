@@ -524,6 +524,17 @@ export class Sigueme {
   get esperando(): boolean {
     return this.grupo.visible && this.esperandoEnLaSalida;
   }
+  /** Si en el último fotograma no salió porque la raya no le deja ir delante. Ver `paso`. */
+  private sinSitio = false;
+  /**
+   * **Si no ha salido porque en esta raya no puede ir por delante del avión.**
+   *
+   * Lo pregunta el banco: un coche que no está puede ser uno que falta o uno
+   * que, con razón, no ha salido, y solo lo segundo vale por bueno.
+   */
+  get sinSitioParaIrDelante(): boolean {
+    return this.sinSitio;
+  }
   /** A cuánto estaba el avión en el fotograma anterior, m; o nada. */
   private antes: number | null = null;
   /** Lo deprisa que se le viene encima el avión, m/s, suavizado. */
@@ -608,6 +619,11 @@ export class Sigueme {
       adelanto?: number;
       /** Si pisa todavía la pista. Solo lo mira la bici: ver `alLado`. */
       enPista?: boolean;
+      /**
+       * Si sale de su puesto, de ida, y no viene de tocar tierra. Solo lo
+       * mira el coche sin sitio para ir delante: ver más abajo.
+       */
+      deSalida?: boolean;
     },
     activo: boolean,
     cediendo: boolean,
@@ -633,6 +649,7 @@ export class Sigueme {
      */
     hastaAqui = Infinity,
   ): void {
+    this.sinSitio = false;
     if (!activo || this.ruta.length < 2 || this.largo < ADELANTO) {
       this.grupo.visible = false;
       // Sin estar, no se mide lo deprisa que se acerca nadie.
@@ -640,8 +657,6 @@ export class Sigueme {
       this.seAcerca = 0;
       return;
     }
-    this.grupo.visible = true;
-    this.t += dt;
 
     const pideElAvion = Math.max(ADELANTO, avion.adelanto ?? 0);
     // La bici, algo más lejos que el coche: ver `DELANTE_EN_BICI`.
@@ -650,6 +665,51 @@ export class Sigueme {
       : pideElAvion;
     const alLlegar = avanceDelAvion ?? this.enLaRuta(avion);
     const noLlega = this.enBici ? NO_LLEGA_EN_BICI : NO_LLEGA;
+    /*
+     * **Y el coche no sale a guiar por una raya en la que no puede ir
+     * delante.**
+     *
+     * Va `adelanto` por delante del avión y se para `NO_LLEGA` antes del
+     * final, así que en una raya más corta que las dos cosas juntas —sesenta
+     * metros con una avioneta— no hay sitio donde ponerse: el coche salía en
+     * medio de la raya, `alFinalDeLaRuta` ya era verdad en el primer
+     * fotograma y se echaba a un lado él solo, sin haber guiado un metro. Y
+     * el banco lo leía, con razón, como el coche de la llegada que se había
+     * quedado apartado. Medido el 22-12-2026 con el plan de cada campo y la
+     * avioneta, desde cada puesto y por cada cabecera: de 1.526 salidas,
+     * quince tienen menos de sesenta metros hasta la doble raya, y en las
+     * quince el coche estaba apartado a los 2,2 s. Fuerte Olimpo, desde sus
+     * dos puestos (54 m); Bahía Negra, Vallemí y Ayolas desde uno de los
+     * suyos (49 a 55 m), y El Hierro desde tres (47 a 60 m).
+     *
+     * Así que no sale: nadie envía un sígame a cruzar cincuenta metros de una
+     * plataforma que se ve entera desde el puesto, como no sale la bici de
+     * ida. Se decide **al salir**, no a cada fotograma: un coche que ya está
+     * fuera y llega al final de su raya se aparta, como siempre, y una raya
+     * nueva no lo esconde (ver `ponerRuta`). La bici no entra aquí: no va
+     * delante de nadie, te espera en el puesto (ver `NO_LLEGA_EN_BICI`).
+     *
+     * **Y solo de ida**, con el avión saliendo de su puesto. A la vuelta el
+     * coche sale a recibirte al dejar la pista, y en una plataforma corta
+     * llega con el puesto ya cerca y se aparta a la vista, que es lo que hace
+     * uno de verdad al dejarte en tu sitio. Lo primero que probé fue la regla
+     * en las dos, y en Bahía Negra, de la calle al puesto, el coche dejó de
+     * salir: «no llegó a salir», donde antes salía y se apartaba a veintitrés
+     * metros del avión.
+     */
+    if (
+      !this.enBici &&
+      avion.deSalida === true &&
+      !this.grupo.visible &&
+      this.alFinalDeLaRuta(alLlegar, noLlega, adelanto)
+    ) {
+      this.sinSitio = true;
+      this.antes = null;
+      this.seAcerca = 0;
+      return;
+    }
+    this.grupo.visible = true;
+    this.t += dt;
     const hastaDondeLlega = Math.max(0, this.largo - noLlega);
     /*
      * **Dónde tiene que estar: por delante del avión, o esperándolo en la
@@ -832,6 +892,7 @@ export class Sigueme {
     this.alLado = 0;
     this.enElPuesto = 0;
     this.esperandoEnLaSalida = false;
+    this.sinSitio = false;
     this.antes = null;
     this.seAcerca = 0;
     this.grupo.visible = false;
