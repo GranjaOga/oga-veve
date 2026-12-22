@@ -22,7 +22,7 @@ import { camposDeLaRuta, tramosDelPlan } from "../flight/alterno";
 import { vecinosQueSeMontan } from "../world/vecinos-del-vuelo";
 import { AIRCRAFT } from "../flight/aircraft";
 import { destinosParaEsteAvion } from "../flight/cabe";
-import { combustibleDelPlan, loQueCabe, quemaDeCrucero } from "../flight/combustible";
+import { combustibleDelPlan, loQueCabe, loQueDejaElPeso } from "../flight/combustible";
 import { colocacionDeLaEstima } from "../flight/estima";
 import { dondeCae, distanciaEntre } from "../world/entre-aerodromos";
 import { relieveDe } from "../world/relieve-en-disco";
@@ -108,6 +108,7 @@ describe("El Chaco a estima", () => {
   it("está en la lista y se ofrece en Mariscal Estigarribia", () => {
     expect(MISSIONS).toContain(m);
     expect(missionsFor("estigarribia", "jaz-20").map((x) => x.id)).toContain("el-chaco-a-estima");
+    expect(missionsFor("estigarribia", "jaz-25").map((x) => x.id)).toContain("el-chaco-a-estima");
   });
 
   it("acaba en Bahía Negra, que Estigarribia trae como destino y se monta con el vuelo", () => {
@@ -227,41 +228,56 @@ describe("El Chaco a estima", () => {
     expect(queda).toBeLessThan(4000);
   });
 
-  it("los aviones, por su alcance y su sitio: los que caben en Bahía Negra y llevan el plan en el depósito", () => {
+  it("el alternativo es Fuerte Olimpo, el campo más cercano a Bahía Negra, y se monta con el vuelo", () => {
     const t = tramosDelPlan(campos[0]!, bahia, campos);
-    // El alternativo es la vuelta: Estigarribia es, de los campos que se montan en este vuelo, el
-    // más cercano a Bahía Negra. Del juego entero ya no lo es: Fuerte Olimpo está a 95 km (enmienda
-    // H326 del ADR 0010), pero no es destino de Estigarribia y no se monta.
-    expect(t.alterno?.id).toBe("estigarribia");
+    // El que pondría quien vuela: a 95 km río abajo, la parada de antes de la línea del norte.
+    expect(t.alterno?.id).toBe("fuerte-olimpo");
+    expect(t.alAlterno / 1000).toBeCloseTo(95.2, 0);
+    // Y es el más cercano a Bahía Negra de todo el juego, no solo de los que se montan.
     const ob = destino.aerodrome!.origin;
-    const masCerca = montados
-      .concat([salida])
-      .filter((s) => s.aerodrome?.origin && s.id !== destino.id)
-      .sort((a, b) => distanciaEntre(ob, a.aerodrome!.origin) - distanciaEntre(ob, b.aerodrome!.origin))[0]!;
-    expect(masCerca.id).toBe("estigarribia");
     const delJuego = SCENARIOS.filter((s) => s.aerodrome?.origin && s.id !== destino.id).sort(
       (a, b) => distanciaEntre(ob, a.aerodrome!.origin) - distanciaEntre(ob, b.aerodrome!.origin),
     )[0]!;
     expect(delJuego.id).toBe("fuerte-olimpo");
-    expect(montados.some((s) => s.id === "fuerte-olimpo")).toBe(false);
-    expect(t.alAlterno / 1000).toBeCloseTo(324.6, 0);
+    // Está en el mundo del vuelo porque es destino de Estigarribia: se puede ir de verdad si hace falta.
+    expect(destinosDe(salida)).toContain("fuerte-olimpo");
+    expect(montados.map((s) => s.id)).toContain("fuerte-olimpo");
+    const olimpo = scenarioById("fuerte-olimpo");
+    const medio = (salida.size * vecesLejosDe(salida)) / 2;
+    const fo = campos.find((c) => c.id === "fuerte-olimpo")!;
+    expect(Math.hypot(fo.x, fo.z) / 1000).toBeCloseTo(304.3, 0);
+    expect(Math.max(Math.abs(fo.x), Math.abs(fo.z))).toBeLessThan(medio - 9000);
+    // Y los dos aviones de la misión caben en su pista.
+    for (const id of m.aeronaves!) {
+      const a = AIRCRAFT.find((x) => x.id === id)!;
+      expect(destinosParaEsteAvion(a, [olimpo]).length, id).toBe(1);
+    }
+  });
+
+  it("los aviones, por su alcance y su sitio: los que caben en Bahía Negra y llevan el plan en el depósito", () => {
+    const t = tramosDelPlan(campos[0]!, bahia, campos);
     const caben = AIRCRAFT.filter((a) => !a.helicoptero && destinosParaEsteAvion(a, [destino]).length > 0).map(
       (a) => a.id,
     );
     expect(caben).toEqual(["jaz-20", "jaz-25"]);
     const llegan = caben.filter((id) => {
       const a = AIRCRAFT.find((x) => x.id === id)!;
-      return combustibleDelPlan(a, t) <= loQueCabe(a);
+      const plan = combustibleDelPlan(a, t);
+      return plan <= loQueCabe(a) && plan <= loQueDejaElPeso(a);
     });
-    expect(llegan).toEqual(["jaz-20"]);
+    expect(llegan).toEqual(["jaz-20", "jaz-25"]);
     expect(m.aeronaves).toEqual(llegan);
-    // El biplano cabe en la pista, pero el plan le pide más de lo que le cabe: no se le ofrece.
+    const avioneta = AIRCRAFT.find((a) => a.id === "jaz-20")!;
     const biplano = AIRCRAFT.find((a) => a.id === "jaz-25")!;
-    expect(combustibleDelPlan(biplano, t)).toBeGreaterThan(loQueCabe(biplano));
-    // Con la norma de un vuelo visual de día —sin alternativo y media hora al llegar— le bastaría.
-    const visual = quemaDeCrucero(biplano) * (t.alDestino / biplano.cruiseSpeed + 30 * 60);
-    expect(visual).toBeLessThan(loQueCabe(biplano));
-    expect(missionsFor("estigarribia", "jaz-25").map((x) => x.id)).not.toContain("el-chaco-a-estima");
+    expect(combustibleDelPlan(avioneta, t)).toBeCloseTo(71.3, 0);
+    expect(combustibleDelPlan(biplano, t)).toBeCloseTo(202.4, 0);
+    expect(loQueCabe(biplano)).toBe(218);
+    // Con la vuelta a Estigarribia de alternativo, el de antes, al biplano no le cabía: 274 kg.
+    const conLaVuelta = combustibleDelPlan(biplano, { alDestino: t.alDestino, alAlterno: t.alDestino });
+    expect(conLaVuelta).toBeCloseTo(274.1, 0);
+    expect(conLaVuelta).toBeGreaterThan(loQueCabe(biplano));
+    expect(missionsFor("estigarribia", "jaz-25").map((x) => x.id)).toContain("el-chaco-a-estima");
+    expect(missionsFor("estigarribia", "jaz-40").map((x) => x.id)).not.toContain("el-chaco-a-estima");
     expect(missionsFor("estigarribia").map((x) => x.id)).not.toContain("el-chaco-a-estima");
   });
 
@@ -330,6 +346,43 @@ describe("El Chaco a estima", () => {
     for (const k of [0.5, 2, 3]) expect(volar(p, p.curso, veces(DEL_SITIO, k)).e.alVerla?.cual, `${k}`).toBe(0);
     for (const k of [0.5, 1.25]) expect(volar(p, p.curso, veces(alOtroLado(p), k)).e.alVerla?.cual, `${k}`).toBe(1);
     // Más al norte, el río Negro sigue, pero fuera de la foto del juego: no se pinta lo que no se tiene.
+    expect(volar(p, p.curso, veces(alOtroLado(p), 1.5)).e.alVerla).toBeNull();
+  });
+
+  it("y con el biplano, lo mismo: más lento, más tiempo y más deriva, y los dos ríos la recogen", () => {
+    const p = planCon("jaz-25");
+    // A 107 nudos de su ficha: el mismo rumbo redondeado, un poco más de corrección y nueve minutos más.
+    expect(p.rumboMagnetico).toBe(61);
+    expect(p.correccion).toBeLessThan(planCon("jaz-20").correccion);
+    expect(p.tiempo / 60).toBeGreaterThan(100);
+    expect(p.tiempo / 60).toBeLessThan(110);
+    expect(p.sinCorregir).toBeGreaterThan(planCon("jaz-20").sinCorregir);
+    // Con el rumbo del plan, el Paraguay con Bahía Negra delante.
+    const conPlan = volar(p, p.rumbo);
+    expect(conPlan.e.alVerla?.cual).toBe(0);
+    expect(conPlan.e.alVerla?.donde).toBe("delante");
+    expect(Math.abs(conPlan.e.alVerla!.lateral)).toBeLessThan(0.5 * GRADO * p.lejos);
+    expect(conPlan.e.queda).toBeLessThan(120);
+    // Sin corregir, al Paraguay al sur del pueblo; con la deriva al otro lado, al río Negro.
+    const sur = volar(p, p.curso);
+    expect(sur.e.alVerla?.cual).toBe(0);
+    expect(sur.e.alVerla?.donde).toBe("izquierda");
+    expect(sur.desde.norte).toBeLessThan(-12);
+    expect(sur.desde.norte).toBeGreaterThan(-20);
+    const norte = volar(p, p.curso, alOtroLado(p));
+    expect(norte.e.alVerla?.cual).toBe(1);
+    expect(norte.dicho).toBe("mission.chaco.rioNegro");
+    expect(norte.e.alVerla?.donde).toBe("derecha");
+    expect(norte.desde.norte).toBeGreaterThan(15);
+    expect(norte.desde.norte).toBeLessThan(24);
+    const veces = (w: { x: number; z: number }, k: number) => {
+      const u = { x: Math.sin(p.curso), z: -Math.cos(p.curso) };
+      const deCara = w.x * u.x + w.z * u.z;
+      return { x: deCara * u.x + k * (w.x - deCara * u.x), z: deCara * u.z + k * (w.z - deCara * u.z) };
+    };
+    // Y los márgenes, los de la avioneta: al sur el triple, al norte un cuarto más.
+    for (const k of [0.5, 2, 3]) expect(volar(p, p.curso, veces(DEL_SITIO, k)).e.alVerla?.cual, `${k}`).toBe(0);
+    for (const k of [0.5, 1.25]) expect(volar(p, p.curso, veces(alOtroLado(p), k)).e.alVerla?.cual, `${k}`).toBe(1);
     expect(volar(p, p.curso, veces(alOtroLado(p), 1.5)).e.alVerla).toBeNull();
   });
 

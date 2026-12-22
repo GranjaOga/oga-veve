@@ -460,6 +460,8 @@ export const RUTAS_DE_PARAGUAY: readonly (readonly [string, string])[] = [
   ["SGCO", "SGVM"],
   ["SGVM", "SGOL"],
   ["SGOL", "SGBN"],
+  // Del Chaco a Fuerte Olimpo: el alternativo de «El Chaco a estima» (ADR 0037, enmienda H327).
+  ["SGME", "SGOL"],
   ["SGES", "SGOG"],
   ["SGES", "SGEN"],
   ["SGES", "SGPJ"],

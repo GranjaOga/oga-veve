@@ -2796,8 +2796,16 @@ export const ESTIGARRIBIA: Scenario = {
    * kilómetros de una mesa sin nada que se reconozca, hasta el río. Cabe en el
    * mismo mundo con sitio de sobra para la aproximación. Ver el ADR 0037,
    * enmienda H325.
+   *
+   * **Y a Fuerte Olimpo**, cruzando el Chaco hasta los cerros Tres Hermanos:
+   * 304 km a 069° verdaderos, eje 283. Entra por la misma misión: es el
+   * alternativo que pone quien vuela de Estigarribia a Bahía Negra, a 95 km
+   * río abajo del destino, y el juego elige el alternativo entre los campos de
+   * la ruta, que son los destinos de la salida. Como ruta, se vuela de ida,
+   * como la de Concepción: el mundo de Fuerte Olimpo es de 280 km y no llega
+   * aquí. Ver el ADR 0037, enmienda H327.
    */
-  destino: ["pettirossi", "concepcion", "bahia-negra"],
+  destino: ["pettirossi", "concepcion", "bahia-negra", "fuerte-olimpo"],
   vecesLejos: 37,
 };
 
