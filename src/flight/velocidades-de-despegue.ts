@@ -214,14 +214,24 @@ function alargamiento(a: AircraftConfig): number {
  * en bandera si el avión la pone solo. Y sin el alabeo de cinco grados hacia
  * el motor bueno que la norma deja usar: aquí el derrape es cero, que es lo
  * que ese alabeo consigue, así que la cuenta ya es la de ese caso.
+ *
+ * **Con `parados` en dos, la VMCA2** del cuatrimotor: los dos de un lado
+ * parados, el crítico y el de dentro. La norma ya no pide publicarla, pero los
+ * manuales del 747 clásico la traen, y es la única Vmc suya que se ha leído:
+ * con ella se ha puesto su timón (ADR 0027, enmienda H333). `null` si no hay
+ * dos motores de ese lado.
  */
 export function vmc(
   a: AircraftConfig,
   densidad: number = SEA_LEVEL_DENSITY,
+  parados: 1 | 2 = 1,
 ): number | null {
   const k = motorCritico(a);
   if (k < 0) return null;
-  const brazo = Math.abs(a.motoresA[k]!);
+  const lado = Math.sign(a.motoresA[k]!);
+  const delLado = a.motoresA.filter((y, i) => i !== k && Math.sign(y) === lado).map(Math.abs);
+  if (parados === 2 && delLado.length === 0) return null;
+  const brazo = Math.abs(a.motoresA[k]!) + (parados === 2 ? Math.max(...delLado) : 0);
   const n = a.motoresA.length;
   const area = areaDelMotor(
     a,

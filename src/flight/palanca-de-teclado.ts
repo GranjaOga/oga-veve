@@ -219,8 +219,8 @@ export const DEPRISA_EN_TIERRA = 15;
 
 /**
  * **El timón que da entero un pie de tecla en la carrera**, como coeficiente
- * de guiñada con el pedal a fondo: el del JAZ 120, el mayor de los timones con
- * los que se afinó el toque de pie. Ver `carrera-fina.test.ts`.
+ * de guiñada con el pedal a fondo: el que llevaba el JAZ 120 cuando se afinó
+ * el toque de pie, el mayor de los de entonces. Ver `carrera-fina.test.ts`.
  *
  * El JAZ 90 lleva casi el doble, 0,07, que es el de un birreactor de línea y
  * el que hace falta para sujetar un motor parado por encima de su Vmc —ver
@@ -240,10 +240,10 @@ export const TIMON_DEL_PIE_DE_TECLA = 0.04;
  * El coeficiente solo no dice lo que gira un avión. Lo que gira es el par del
  * timón sobre la inercia, `q·S·b·Cnδr / Izz`, y el ala corta y la inercia
  * pequeña de un avión ligero hacen que el mismo coeficiente gire mucho más: a
- * la velocidad de su Vref, el pedal entero del JAZ 120 da 0,07 rad/s², el del
+ * la velocidad de su Vref, el pedal entero del JAZ 120 da 0,1 rad/s², el del
  * JAZ 90 0,6, el del 1900D 0,65 y el del Seneca 1,7. Medido con el piloto a
  * toques de `carrera-fina.test.ts` en el peldaño de arriba, un toque giraba la
- * proa 0,46° en el JAZ 120 y **2,5° en el Seneca y en el biplano**, y
+ * proa medio grado en el JAZ 120 y **2,5° en el Seneca y en el biplano**, y
  * mantenida un segundo, diez grados, con tres cuartos de g de lado en el
  * Seneca: el piloto iba de un lado al otro y en veinte segundos no se quedaba
  * en el eje. Y en el 1900D, con el timón de su Vmc (ADR 0027, enmienda H333),
@@ -288,9 +288,9 @@ export function timonCorriente(cnRudder: number): number {
 /**
  * **Cuánto pedal pide un pie de tecla corto en la carrera**, de 0 a 1, en
  * este avión: el de un timón corriente (`timonCorriente`) y como mucho el que
- * da `GUINADA_DEL_PIE_DE_TECLA` de aceleración de guiñada a su Vref. Entero en
- * el JAZ 120; el JAZ 90 y el JAZ 110 lo tienen por su coeficiente, y los
- * ligeros y el 1900D por lo que giran.
+ * da `GUINADA_DEL_PIE_DE_TECLA` de aceleración de guiñada a su Vref. Los tres
+ * reactores lo tienen por su coeficiente, y los ligeros y el 1900D por lo que
+ * giran.
  */
 export function pieDeTecla(a: TimonDelAvion): number {
   const cn = a.aero.cnRudder;

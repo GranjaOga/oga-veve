@@ -19,6 +19,7 @@ import {
   GUINADA_DEL_PIE_DE_TECLA,
   TIMON_DEL_PIE_DE_TECLA,
   pieDeTecla,
+  timonCorriente,
   ToquesDeCabeceo,
   palancaEnLaDuda,
 } from "./palanca-de-teclado";
@@ -171,11 +172,12 @@ describe("el pie de tecla en la carrera, el mismo en toda la flota", () => {
   const gira = (a: (typeof AIRCRAFT)[number]): number =>
     (0.5 * SEA_LEVEL_DENSITY * a.approachSpeed ** 2 * a.wingArea * a.wingSpan * a.aero.cnRudder) / a.inertia.zz;
 
-  it("entero en el cuatrimotor; con más timón, la parte que da lo mismo", () => {
-    expect(pieDeTecla(YVAGA)).toBe(1);
-    expect(YVAGA.aero.cnRudder).toBe(TIMON_DEL_PIE_DE_TECLA);
-    // El JAZ 90, con el timón de un birreactor de línea.
-    expect(pieDeTecla(ARAI) * ARAI.aero.cnRudder).toBeCloseTo(TIMON_DEL_PIE_DE_TECLA, 9);
+  it("entero con un timón corriente; con más timón, la parte que da lo mismo", () => {
+    expect(timonCorriente(0.028)).toBe(1);
+    expect(timonCorriente(TIMON_DEL_PIE_DE_TECLA)).toBe(1);
+    // El JAZ 90, con el timón de un birreactor de línea, y el 747, con el de su VMCA2.
+    for (const a of [ARAI, YVAGA])
+      expect(pieDeTecla(a) * a.aero.cnRudder, a.id).toBeCloseTo(TIMON_DEL_PIE_DE_TECLA, 9);
   });
 
   it("y en el que gira más con el mismo timón, la parte que gira lo mismo", () => {

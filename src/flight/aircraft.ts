@@ -4904,8 +4904,10 @@ export const YVAGA: AircraftConfig = {
    * motores por 1,15 da 1.715 m de pista, donde Boeing da unos 1.710 a este peso
    * (D6-58326, 3.3.1, 564.000 lb, nivel del mar y día estándar): dos fuentes
    * que no se conocen y dicen lo mismo. El hangar le pide 1.869, la de abortar
-   * desde su V1, que es más larga: ver `acelerarYPararDeSuNorma`. La V1 baja de 155 a 140, y no más: su Vmc es de 139,5, y la V1 no
-   * puede ir por debajo (CS 25.107 a; ver `vmc`) (H7, 13-11-2026).
+   * desde su V1, que es más larga: ver `acelerarYPararDeSuNorma`. La V1 bajó de 155 a 140, y no más, porque la
+   * Vmc del modelo era de 139,5 y la V1 no puede ir por debajo (CS 25.107 a; ver `vmc`) (H7, 13-11-2026). Con el
+   * timón de su VMCA2 (ver `cnRudder`) la Vmc es de 116,6 y ya no la sujeta: 140 queda a un 0,6 % de la de su
+   * tipo, 156 nudos a 708.002 lb (NTSB, AAR-72-17), que a esta masa son 139,2.
    */
   decisionSpeed: 140 * 0.514444,
   rotationSpeed: 145 * 0.514444,
@@ -4913,9 +4915,10 @@ export const YVAGA: AircraftConfig = {
    * **La V2 de su tipo, la de los flaps de su Vr**: 171 nudos a 708.002 lb
    * con flaps a diez (NTSB, AAR-72-17, Pan Am 845, p. 3), el mismo documento
    * y los mismos flaps que la Vr de 164 de la que sale la de arriba; a la
-   * masa de la ficha, 152,6. **No es la que enseña**, por poco: la V2 no puede
-   * bajar de 1,1 veces la Vmc (CS 25.107 b), y la del modelo, 139,5, pide
-   * 153,4, un 0,5 % más.
+   * masa de la ficha, 152,6, y es la que enseña: está por encima de 1,1 veces
+   * la Vmc (CS 25.107 b), que con la del modelo, 116,6, son 128,3. Hasta la
+   * enmienda H333 no lo era, por poco: la Vmc del modelo era de 139,5 y pedía
+   * 153,4.
    *
    * Era la de Jenkinson de arriba, 169 nudos a 340.195 kg sin decir con qué
    * flaps, que escalada daba 146,6 y hacía parecer alta la Vmc: «no pasa de
@@ -5099,7 +5102,30 @@ export const YVAGA: AircraftConfig = {
     clAileron: 0.035, // ~25 °/s, que es lo que rueda un avión de este tamaño.
     cnBeta: 0.13,
     cnR: -0.26,
-    cnRudder: 0.04,
+    /*
+     * **El timón que da su VMCA con dos motores parados**, la única Vmc de un
+     * 747 clásico con fuente leída: «The VMCA2 (straight flight, 5° bank) is
+     * 143 kt resp. 157 kt (for -7A respectively CF6-50 engines)», del manual de
+     * operaciones del 747-200 de British Caledonian (02.10.05), citado por H.
+     * Horlings, *Controllability of ElAl 1862, a Boeing 747-258F After
+     * Separation of Two Engines* (AvioConsult, 2026), 5.8.8. Con la cuenta de
+     * `vmc` y los dos de un lado
+     * parados, este timón la da en 143 con los JT9D de la ficha, y con uno
+     * parado, 116,6 nudos.
+     *
+     * Era 0,04, que daba 139,5 con uno y 170,6 con dos: la de un motor, casi la
+     * de dos del avión de verdad. Con ella la Vr de la ficha, 145, quedaba en
+     * 1,039 veces la Vmc, donde la norma pide 1,05 (14 CFR 25.107 e 1 ii); ahora
+     * en 1,24. Lo que da *Handling the Big Jets* (D. P. Davies) para un 747-100
+     * a una masa de ejemplo, 118 nudos de VMCG y 102 de VMCA, solo se ha leído
+     * citado en un foro, y con los JT9D-3, que empujan menos; cuadra con esto.
+     * ADR 0027, enmienda H333.
+     *
+     * La tecla y el volante en la carrera piden la parte del pedal que da un
+     * timón corriente (`timonCorriente`), así que lo que gira un toque no lo
+     * pone este número: con él cambia lo que da el pedal entero.
+     */
+    cnRudder: 0.058,
     cnAileron: -0.002,
   },
 };
