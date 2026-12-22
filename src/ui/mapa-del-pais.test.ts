@@ -15,6 +15,7 @@ import { AIRCRAFT } from "../flight/aircraft";
 import { SILUETAS, type Anillo } from "./siluetas";
 import {
   anchoDeNumeroDePista,
+  cajaConLasFilasRepartidas,
   CAJA_DEL_NORTE,
   MARGEN_PARA_LA_FICHA,
   mapaDelPais,
@@ -326,5 +327,62 @@ describe("la caja de la carta del país, en su hueco", () => {
     expect(r.cenida).toBe(false);
     expect(r.caja).toBe(TELEFONO_TUMBADO.ancho);
     expect(r.ficha).toBeGreaterThanOrEqual(MARGEN_PARA_LA_FICHA);
+  });
+});
+
+/*
+ * **En la pantalla apaisada de ordenador, ceñida, la carta mide el alto
+ * entero de la lista** (H331), y se ensancha hasta donde deja sitio a las
+ * fichas de al lado, que se reparten ese alto. Con las filas a lo que medía
+ * cada ficha, en Lanzarote a 1280 × 800 la carta se quedaba en 160 px de alto
+ * con la región en la mitad de su caja; sin ceñir, a 1024 × 600 con Canarias,
+ * quedaban 427 px de papel en blanco al lado.
+ */
+describe("la caja ceñida con las filas repartidas", () => {
+  /** Lo que mide la carta sin ceñir a lo ancho y la lista a lo alto, medidos en el navegador. */
+  const PANTALLAS = {
+    "1024 × 600": { ancho: 982, lista: 440 },
+    "960 × 540": { ancho: 918, lista: 380 },
+    "1280 × 600": { ancho: 1238, lista: 440 },
+    "1280 × 800": { ancho: 1238, lista: 640 },
+    "1366 × 768": { ancho: 1324, lista: 608 },
+  } as const;
+  const proporcion = (id: "paraguay" | "canarias"): number => {
+    const { ancho, alto } = proyeccionDe(id);
+    return ancho / alto;
+  };
+  /** La región encajada sin deformar en una caja, con su borde de ocho por lado. */
+  const region = (ancho: number, alto: number, p: number): { ancho: number; alto: number } => {
+    const a = Math.min(alto - 16, (ancho - 16) / p);
+    return { ancho: a * p, alto: a };
+  };
+
+  for (const [nombre, { ancho, lista }] of Object.entries(PANTALLAS))
+    for (const id of ["paraguay", "canarias"] as const)
+      for (const columnas of [1, 2, 3])
+        it(`${id} en ${nombre}, ${columnas} columna${columnas > 1 ? "s" : ""} al lado: sin papel al lado, y sitio para las fichas y la del aeródromo`, () => {
+          const p = proporcion(id);
+          const caja = cajaConLasFilasRepartidas(ancho, lista, p, columnas);
+          const dentro = region(caja, lista, p);
+          // Ningún papel al lado de la región: la caja la ciñe a lo ancho, o la región llena el alto.
+          expect(caja - 16 - dentro.ancho).toBeLessThan(1);
+          // Al lado caben las columnas de fichas, y la ficha del aeródromo con su sello, su pista y su avión.
+          const alLado = ancho - caja - 12;
+          expect(alLado).toBeGreaterThanOrEqual(columnas * 150 + (columnas - 1) * 12);
+          expect(alLado).toBeGreaterThanOrEqual(MARGEN_PARA_LA_FICHA);
+          // Y la región, nunca más alta que la lista.
+          expect(dentro.alto).toBeLessThanOrEqual(lista - 16 + 1e-9);
+        });
+
+  it("con Canarias en 1024 × 600 y dos columnas, la región es más grande que sin ceñir con las fichas debajo", () => {
+    // Sin ceñir, la carta iba en la fila de arriba: 539 px de región y 427 de papel al lado.
+    const caja = cajaConLasFilasRepartidas(982, 440, proporcion("canarias"), 2);
+    expect(region(caja, 440, proporcion("canarias")).ancho).toBeGreaterThan(539);
+  });
+
+  it("con el Paraguay la región llena el alto de la lista: es estrecha y le sobra sitio al lado", () => {
+    const p = proporcion("paraguay");
+    const caja = cajaConLasFilasRepartidas(1238, 440, p, 2);
+    expect(region(caja, 440, p).alto).toBeCloseTo(440 - 16, 0);
   });
 });

@@ -11020,6 +11020,54 @@ button.motor__tecla::after {
     aspect-ratio: auto;
     min-height: 0;
   }
+
+  /*
+   * **Ceñida, la carta mide el alto entero y las fichas de al lado se lo
+   * reparten** (H331), como con la carta de pie. Con las filas a lo que mide
+   * cada ficha, la carta medía lo que sus filas —con dos destinos, ciento
+   * sesenta píxeles de alto en una lista de seiscientos cuarenta— y con seis
+   * se salían por abajo. La caja y las columnas las pone `ponerElMargen`, que
+   * escribe `data-filas-repartidas` solo cuando caben así.
+   *
+   * El plano se queda con lo que deja el pie, y nunca menos de treinta
+   * píxeles: con menos, la ficha no cabe en su fila, y `ponerElMargen` lo ve
+   * porque lo que se sale de la ficha se corta, y prueba con otra columna.
+   */
+  .hangar .hangar__rejilla--destinos[data-carta-cenida][data-filas-repartidas] {
+    grid-template-rows: repeat(var(--filas-de-la-carta, 2), minmax(0, 1fr));
+  }
+
+  .hangar .hangar__rejilla--destinos[data-carta-cenida][data-filas-repartidas] > :not(.pais) {
+    align-self: stretch;
+  }
+
+  .hangar .hangar__rejilla--destinos[data-carta-cenida][data-filas-repartidas] .ficha__lienzo {
+    flex: 1 1 0;
+    aspect-ratio: auto;
+    min-height: 30px;
+  }
+
+  /* Y el pie apretado, como con la carta de pie: un renglón por dato, sin la comarca. */
+  .hangar .hangar__rejilla--destinos[data-carta-cenida][data-filas-repartidas] .ficha__pie {
+    gap: 4px;
+    padding: 7px 10px 8px;
+  }
+
+  .hangar .hangar__rejilla--destinos[data-carta-cenida][data-filas-repartidas] .ficha__nombre {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: calc(14px * var(--escala-hud));
+  }
+
+  .hangar .hangar__rejilla--destinos[data-carta-cenida][data-filas-repartidas] .ficha__comarca {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /*
