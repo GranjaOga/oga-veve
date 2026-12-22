@@ -25,12 +25,13 @@
  * tres— y, **solo en la franja de la orilla**, cada nudo se dibuja a la cota
  * que pone su corte donde lo pone ese campo:
  *
- * - La tierra baja, la de hasta `TOPE` sobre la lámina, y lo que queda justo
- *   a su cota, a la cota del campo: como mucho un metro por encima de la
- *   lámina o uno y medio por debajo de donde estaba.
- * - El agua medida —lo que queda por debajo de la lámina— no pasa nunca a
- *   tierra: si el campo la da por tierra, se queda somera, a un cuarto de su
- *   hondura. Es agua para el avión, y en el dibujo también.
+ * - La tierra baja, la de hasta `TOPE` sobre la lámina, y el agua que el
+ *   campo da por tierra, a la cota del campo: como mucho un metro sobre la
+ *   lámina, y la tierra, como mucho un metro y dos tercios por debajo de donde
+ *   estaba. Así se rellenan los entrantes de un nudo, que son el escalón.
+ * - Menos el agua de las cintas de una muestra —tierra a los dos lados y agua
+ *   por delante y por detrás—, que se queda somera, a un cuarto de su hondura:
+ *   el brazo del río Negro en Bahía Negra no se corta.
  * - El agua que el campo da por agua, a la del campo por una escala: la de la
  *   tierra que tiene al lado. Junto a una barranca de cinco metros que no se
  *   toca, el nudo de agua se hunde lo que haga falta para que el corte de la
@@ -183,11 +184,10 @@ export function orillaAlisada(
         if (cuantas) escala = Math.min(ESCALA_MAXIMA, Math.max(1, suma / cuantas));
       }
       /*
-       * Y el agua medida no se seca: un nudo por debajo de la lámina, que es
-       * agua para el avión, sigue bajo ella aunque el campo diga tierra, a
-       * un cuarto de su hondura. Con eso los entrantes de un nudo quedan en
-       * una muesca de diez metros en vez de un cuadro, y las cintas de una
-       * muestra —el brazo del río Negro en Bahía Negra— no se cortan.
+       * Y una cinta de agua de una muestra no se seca, aunque el campo la dé
+       * por tierra: se queda bajo la lámina, a un cuarto de su hondura. El
+       * filtro se come lo que mide un nudo de ancho, y un brazo de río cortado
+       * a trozos se ve más que un escalón.
        */
       const nueva =
         b > 0 && s < 0 && esCinta(sobre, n, f, c)
