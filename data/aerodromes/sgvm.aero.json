@@ -1,31 +1,32 @@
 {
   "id": "SGVM",
   "name": "Doctor Juan Plate National Airport",
+  "afis": true,
   "source": {
     "osm": "overpass",
     "extracted": "2026-12-22",
     "ourairports": "41567",
-    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README."
+    "note": "Geometría © colaboradores de OpenStreetMap, ODbL 1.0. Ver README. Vallemí sale en OurAirports (41567, VMI, con SGVM en gps_code) con su fila de pista, la 17/35 de 3955 × 60 ft de hormigón, con las dos puntas; y en la lista de cabotaje del AIP Paraguay (AD 3.1-4, 07 APR 2026): «1200X20», «RIGIDO (HORMIGONADO)», sin número («NS»). De OpenStreetMap salen el perímetro (way 168397546, `icao=SGVM`), la pista (way 574867001, `surface=concrete`, sin `ref`), la plataforma y la calle. · El número, el de las puntas de OurAirports: 17/35. El AD 3 no lo da, y por el rumbo —158,8° verdaderos con los 16,4° W de hoy (WMM2025)— caería en la raya entre la 17 y la 18. · El ancho, el del AD 3, 20 m, que manda sobre los 60 ft de OurAirports: ver `PISTAS_DEL_AIP`. · El largo: la pista va de punta a punta de OurAirports, 1.193 m, que casa con los 1.200 del AD 3; OpenStreetMap dibuja 1.160, diecisiete metros más corta por cada lado, y la foto de Sentinel-2, a nueve metros por píxel, no distingue dónde acaba el hormigón. La pista va marcada «manual» por eso. · AFIS: el AD 3 dice en sus observaciones «Servicio AFIS FX 122.5 MHz.», de día. · Los dos puestos están puestos a mano en la plataforma de OpenStreetMap, uno en su mitad norte, ancha, y otro en la sur, a 35 m: OpenStreetMap no trae ninguno. · La cota, la medida: Copernicus GLO-30 bajo el eje, 81 m en los dos umbrales (de 80,9 a 81,2 en todo el eje). OurAirports da 280 ft (85 m); el AD 3, «*44FT», que no casa con el suelo en ninguna unidad. Todo lo puesto a mano va marcado «manual»."
   },
   "origin": {
     "lat": -22.159371,
     "lon": -57.942395
   },
-  "elevationM": 85.3,
+  "elevationM": 81,
   "runways": [
     {
       "ref": "17/35",
-      "widthM": 18.3,
+      "widthM": 20,
       "surface": "concrete",
       "lit": false,
       "centerline": [
         [
-          -221.4,
-          581.6
+          -227,
+          597.3
         ],
         [
-          196.8,
-          -500.1
+          205.5,
+          -514.7
         ]
       ],
       "thresholds": {
@@ -34,7 +35,7 @@
             -227,
             597.3
           ],
-          "elevM": null,
+          "elevM": 81,
           "headingTrue": 158.8,
           "displacedM": 0,
           "papi": null,
@@ -45,7 +46,7 @@
             205.5,
             -514.7
           ],
-          "elevM": null,
+          "elevM": 81,
           "headingTrue": 338.8,
           "displacedM": 0,
           "papi": null,
@@ -53,7 +54,8 @@
         }
       },
       "markings": null,
-      "magneticVariation": 11.2
+      "magneticVariation": 11.2,
+      "manual": true
     }
   ],
   "taxiways": [
@@ -161,7 +163,24 @@
     }
   ],
   "helipads": [],
-  "parkingPositions": [],
+  "parkingPositions": [
+    {
+      "ref": "1",
+      "xy": [
+        -130.0,
+        -52.0
+      ],
+      "manual": true
+    },
+    {
+      "ref": "2",
+      "xy": [
+        -119.0,
+        -85.0
+      ],
+      "manual": true
+    }
+  ],
   "holdingPositions": [
     {
       "xy": [

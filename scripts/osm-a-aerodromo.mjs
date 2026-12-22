@@ -189,6 +189,29 @@ const COTAS_MEDIDAS = {
       "SGBN, medida: Copernicus GLO-30 bajo el eje, 82 m en el umbral 02 y 81 en el 20 (mediana 81,7). " +
       "OurAirports da 277 ft (84 m); el AD 3, «*45 FT», que no casa con el suelo en ninguna unidad.",
   },
+  /*
+   * Vallemí: la pista es llana —de 80,9 a 81,2 m en todo el eje—. OurAirports
+   * da 280 ft (85 m), cuatro metros por encima del suelo; el AD 3, «*44FT»,
+   * que no casa en ninguna unidad, como el de Bahía Negra.
+   */
+  SGVM: {
+    campoM: 81,
+    umbralesM: { "17": 81, "35": 81 },
+    fuente:
+      "SGVM, medida: Copernicus GLO-30 bajo el eje, 81 m en los dos umbrales (de 80,9 a 81,2). " +
+      "OurAirports da 280 ft (85 m); el AD 3, «*44FT», que no casa con el suelo en ninguna unidad.",
+  },
+  /*
+   * Fuerte Olimpo: de 80,0 a 81,0 m en todo el eje. OurAirports da 270 ft
+   * (82 m) y el AD 3, «**280» ft (85 m) de campo; ninguno da los umbrales.
+   */
+  SGOL: {
+    campoM: 81,
+    umbralesM: { "05": 81, "23": 80 },
+    fuente:
+      "SGOL, medida: Copernicus GLO-30 bajo el eje, 81 m en el umbral 05 y 80 en el 23 (mediana 80,7). " +
+      "OurAirports da 270 ft (82 m) y el AD 3, «**280» ft (85 m).",
+  },
 };
 
 /**
