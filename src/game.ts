@@ -7754,6 +7754,18 @@ export class Game {
    */
   sigueme: Sigueme;
   /**
+   * **Si en este peldaño sale alguien a guiarte en tierra**, coche o bici.
+   *
+   * Lo pregunta el banco, que lo decidía por el nombre del peldaño en unas
+   * comprobaciones y en otras no lo miraba: en Taguató el coche no sale
+   * nunca, y «el coche del sígame vuelve a guiar» se daba por rojo al volver
+   * a arrancar en La Gomera, donde con 90 m de raya cabe de sobra (H334). Lo
+   * que sale y lo que no lo dice `Tier.sigueme`, y nadie más.
+   */
+  get siguemeEnEstePeldano(): boolean {
+    return this.tier.sigueme;
+  }
+  /**
    * La vaca que se cruza en la pista, en los campos de hierba.
    *
    * Es la razón número uno por la que se frustra una aproximación en un

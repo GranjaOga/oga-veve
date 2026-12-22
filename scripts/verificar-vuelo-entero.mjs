@@ -11274,6 +11274,8 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
       ? Math.round(cocheCercaEnPista)
       : null,
     lejosDondeCoche,
+    // Si este peldaño trae coche o bici: lo dice el juego. Ver `CON_SIGUEME`.
+    conSigueme: o.siguemeEnEstePeldano?.() ?? null,
     enBici: o.enBici?.() ?? false,
     biciGuiando: +biciGuiando.toFixed(1),
     biciVista: +biciVista.toFixed(1),
@@ -11430,6 +11432,7 @@ const vuelo = await page.evaluate(async ([vecesPedidas, destino, peldano, crucer
       fase: o.fase(),
       raya: (o.ruta?.() ?? []).length,
       apartado: o.cocheApartado?.() ?? null,
+      conSigueme: o.siguemeEnEstePeldano?.() ?? null,
       /*
        * Y si está fuera, y si no, por qué: un coche que no ha salido puede ser uno que falta o uno que no
        * tiene sitio para ir delante del avión, y el «apartado: false» de los dos se leía igual (H329).
@@ -13156,6 +13159,26 @@ comprobar(
 );
 
 /*
+ * **Si en este vuelo sale alguien a guiarte en tierra, coche o bici: lo dice
+ * el juego, y lo miran todas las comprobaciones del sígame.**
+ *
+ * En Guyrami y Tukã sale; en Taguató y arriba, no, y ahí el plano de rodaje es
+ * la lección (`Tier.sigueme`). El banco lo sabía en un sitio —las cuatro de
+ * más abajo, por el nombre del peldaño— y en otros no lo miraba: al volver a
+ * arrancar en La Gomera con el JAZ 60 en Taguató, «el coche del sígame vuelve
+ * a guiar» salía en rojo en todas las tiradas, «no ha salido, con 90 m de
+ * raya», con el coche ausente en las 74 muestras del vuelo y también al salir
+ * de Tenerife Norte. Era un coche que ese peldaño no trae (H334). Antes de
+ * H329 pasaba al revés: solo miraba que no estuviera apartado, y en Taguató
+ * daba «en marcha, delante» por un coche que no había salido nunca.
+ *
+ * Con el juego de antes, que no lo dice, el nombre del peldaño.
+ */
+const CON_SIGUEME = vuelo.conSigueme ?? (TRAMO === "guyrami" || TRAMO === "tuka");
+/** Lo que dice una comprobación del sígame en un peldaño que no lo trae. */
+const SIN_SIGUEME_EN_EL_PELDANO = `no se midió: en ${TRAMO} no sale nadie a guiarte en tierra, que el plano de rodaje es la lección`;
+
+/*
  * **Y que haya alguien esperando en el puesto.**
  *
  * Es «lo único que hace un aeropuerto cuando el avión ya no vuela», y no lo
@@ -13175,17 +13198,20 @@ comprobar(
  * Jazlyn, que salió en bici a buscarte y se queda a un lado del hueco.
  */
 if (vuelo.enBici) {
+  // Sin bastones siempre; la bici, solo en el peldaño que la trae. Ver `CON_SIGUEME`.
   comprobar(
     "y en la granja te recibe quien salió en bici, sin bastones",
     !vuelo.senalero?.visto &&
-      !!vuelo.quienRecibe?.biciALaVista &&
-      (vuelo.quienRecibe?.biciA ?? Infinity) < 30,
+      (!CON_SIGUEME ||
+        (!!vuelo.quienRecibe?.biciALaVista && (vuelo.quienRecibe?.biciA ?? Infinity) < 30)),
     `señalero: ${vuelo.senalero?.visto ? `visto, con ${vuelo.senalero?.gestos?.join(", ") || "ningún gesto"}` : "ninguno"} · la bici al llegar al puesto: ${
-      vuelo.quienRecibe === null
-        ? "no se llegó al puesto"
-        : vuelo.quienRecibe.biciALaVista
-          ? `a ${vuelo.quienRecibe.biciA} m del avión`
-          : "no estaba"
+      !CON_SIGUEME
+        ? `en ${TRAMO} no sale`
+        : vuelo.quienRecibe === null
+          ? "no se llegó al puesto"
+          : vuelo.quienRecibe.biciALaVista
+            ? `a ${vuelo.quienRecibe.biciA} m del avión`
+            : "no estaba"
     }`,
     "«en una granja el señalero no pinta nada: allí quien recibe es Jazlyn, en bici»",
   );
@@ -13521,7 +13547,8 @@ comprobarSiVolo(
   "«cuando doy el giro dejo de ver la línea verde… había desaparecido hasta A3»",
 );
 
-if (TRAMO === "guyrami" || TRAMO === "tuka") {
+// Solo donde sale el coche, que lo dice el juego: ver `CON_SIGUEME`.
+if (CON_SIGUEME) {
   /*
    * **Y el sígame no se mete en la pista contigo dentro.**
    *
@@ -13596,7 +13623,7 @@ if (TRAMO === "guyrami" || TRAMO === "tuka") {
  * raya sin guiar a nadie. Cuatro segundos, que en la granja son la mitad de
  * lo que hay entre la salida y el puesto.
  */
-if (vuelo.enBici)
+if (vuelo.enBici && CON_SIGUEME)
   comprobar(
     "y en un campo particular sale alguien en bici a buscarte, y te guía",
     vuelo.biciGuiando >= 4,
@@ -13604,7 +13631,10 @@ if (vuelo.enBici)
     "«ya no sale ni Jazlyn a buscarme con la bici»",
   );
 
-comprobar(
+// Y donde el peldaño no trae coche, no se mide: «no llegó a salir» se leía como un coche que se esquivó.
+if (!CON_SIGUEME)
+  resultados.push({ nombre: "y no se le atropella", ok: true, sinMedir: true, detalle: SIN_SIGUEME_EN_EL_PELDANO });
+else comprobar(
   "y no se le atropella",
   vuelo.enBici || vuelo.cercaDelCoche < 0 || vuelo.cercaDelCoche > 8,
   vuelo.cercaDelCoche < 0
@@ -14762,7 +14792,20 @@ if (DESTINO) {
    * midió. Pero un coche que falta con sitio de sobra, sí es un rojo. Ver H329.
    */
   const sinSitioParaElCoche = v.apartado === false && v.cocheFuera === false && v.cocheSinSitio === true;
-  if (sinSitioParaElCoche)
+  /*
+   * **Y si el peldaño no trae coche, tampoco.** Es el tercer coche que no está, y el que se le escapó a H329:
+   * en Taguató no sale nunca, y al volver a arrancar en La Gomera con el JAZ 60 esto daba «no ha salido, con
+   * 90 m de raya» en todas las tiradas. Ver `CON_SIGUEME` (H334).
+   */
+  if (v.conSigueme === false || (v.conSigueme == null && !CON_SIGUEME))
+    resultados.push({
+      nombre: "y el coche del sígame vuelve a guiar",
+      ok: true,
+      sinMedir: true,
+      detalle: SIN_SIGUEME_EN_EL_PELDANO,
+      porque: "el coche seguía apartado a once metros de la raya, donde lo dejó la llegada",
+    });
+  else if (sinSitioParaElCoche)
     resultados.push({
       nombre: "y el coche del sígame vuelve a guiar",
       ok: true,

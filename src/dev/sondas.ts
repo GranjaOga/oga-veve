@@ -507,6 +507,13 @@ export function abrirLaVentanaDePruebas(juego: Game): void {
      */
     cocheApartado: () => juego.sigueme.yaSeAparto,
     /**
+     * Si en este peldaño sale alguien a guiarte en tierra. Para el banco: un
+     * coche que no está puede ser uno que falta, uno sin sitio para ir delante
+     * o uno que este peldaño no trae, y solo lo primero es un fallo. Ver
+     * `siguemeEnEstePeldano` en `Game`.
+     */
+    siguemeEnEstePeldano: () => juego.siguemeEnEstePeldano,
+    /**
      * A cuánto va el coche por delante de este avión, m. Para el banco: es lo
      * que dice si un «a treinta metros» es cerca o es debajo del morro. Ver
      * `adelantoDelSigueme`.
