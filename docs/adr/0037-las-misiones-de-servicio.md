@@ -1173,7 +1173,8 @@ Lo que dice:
   del redondeo dejaron la avioneta 1,36 km a la izquierda, y el río salió con
   la pista a 1,83 km, dentro de la milla en la que la estima dice «debajo». El
   pueblo está a trescientos metros del agua: a tres kilómetros del río, la
-  pista queda delante o debajo, y el banco pide ahora una de las dos.
+  pista queda delante o debajo, y el banco pide ahora una de las dos. Con
+  la regla así, la misma tirada da **18 de 18**, con los mismos 1,83 km.
 - **Hacia un lado y hacia el otro, como en la cuenta**: al sur, el Paraguay;
   al norte, el río Negro, con la instructora diciéndolo. La deriva medida, 13,7
   y 17,3 km para una cuenta de 15,6, y 1,36 km con el plan: las tres llevan
@@ -1183,7 +1184,11 @@ Lo que dice:
   sus vueltas; la foto del momento del río Negro no lo enseña, porque a 2.900 m
   y a dos kilómetros queda a cincuenta grados por debajo del horizonte, detrás
   del cuadro. El banco saca ahora una foto dos minutos antes y otra dos
-  minutos después del cero.
+  minutos después del cero: dos minutos antes, con el plan, el Paraguay sale
+  delante y a la derecha con sus vueltas y el pueblo en la orilla; dos minutos
+  después, en la que se fue al norte, el río Negro es una línea oscura y
+  sinuosa delante a la derecha. Las dos con la Intel. La segunda tirada al
+  otro lado, también 18 de 18.
 
 Y **el vuelo entero, aterrizando de verdad**:
 `OGA_MISION=el-chaco-a-estima node scripts/verificar-vuelo-entero.mjs
@@ -1197,7 +1202,10 @@ del umbral, en la zona de toma de 96 a 295 m, firme a 1,43 m/s; rueda, sale y
 aparca. **La misión, cumplida, 2 de 2**, con el cierre de la instructora. 72
 de 73 comprobaciones, seis sin medir. La que falla tampoco es de la misión:
 el banco pedía a la torre un «cleared to land» al aterrizar, y en Bahía Negra
-no hay nadie en la radio. Ahora no lo pide donde no hay torre ni AFIS.
+no hay nadie en la radio. Ahora no lo pide donde no hay torre ni AFIS, y
+escribe con qué tarjeta saca las fotos. Volado otra vez: **73 de 73**, seis
+sin medir, con la Intel; otra frustrada por toma larga y en la segunda la
+toma a 164 m del umbral, firme a 1,47 m/s, y la misión cumplida.
 
 ### Lo que no hace
 
