@@ -2,7 +2,8 @@
 
 Fecha: 2026-09-27
 Estado: aceptado · revisa el ancho del mundo del ADR 0007 · enmienda H321,
-Coronel Oviedo y Villarrica · enmienda H324, Bahía Negra
+Coronel Oviedo y Villarrica · enmienda H324, Bahía Negra · enmienda H326,
+Vallemí y Fuerte Olimpo
 
 ## Contexto
 
@@ -483,6 +484,162 @@ issue. Las dos en el plan de teselas de Paraguay, y las teselas bajadas.
   coche guía, no se le pasa a menos de dieciséis metros y vuelve a guiar en
   el tramo siguiente. La rejilla del pavimento, horneada otra vez y
   comprobada.
+
+## Enmienda H326 (22-12-2026): Vallemí y Fuerte Olimpo
+
+Los dos campos que quedaban entre Concepción y Bahía Negra, y con ellos la
+línea del transporte aéreo militar entera —Asunción, Concepción, Vallemí,
+Fuerte Olimpo, Bahía Negra— y el plan de este ADR acabado: ya no queda nada
+en «próximamente». Entran con la receta de Bahía Negra: el extractor de
+siempre, lo que falta del AIP de la DINAC (el mismo paquete de la AMDT AIRAC
+02/2026) y del relieve medido, y lo puesto a mano marcado «manual» con su
+fuente.
+
+### De dónde sale cada dato
+
+| | Vallemí (SGVM) | Fuerte Olimpo (SGOL) |
+|---|---|---|
+| ficha | OurAirports `41567` (VMI, con SGVM en `gps_code`), con fila de pista y sus dos puntas | OurAirports `41565`, con fila de pista y sin puntas |
+| AD 3 | AD 3.1-4, 07 APR 2026: «1200X20», «RIGIDO (HORMIGONADO)», RWY «NS» | AD 3.1-2, 08 AUG 2024: «1200X40», «CESPED», RWY «NS» |
+| perímetro y pista | OpenStreetMap, way 168397546 y 574867001 (`concrete`, sin `ref`) | OpenStreetMap, way 549581604 y 286345320 (`concrete`, `ref=05/23`) |
+| pista | 17/35 (OurAirports), hormigón, 20 m (AD 3), 1.193 m de punta a punta de OurAirports | 05/23, hormigón, 23,8 m (OurAirports), 972 m (OSM) |
+| umbrales | las puntas de OurAirports | las puntas del eje de OSM |
+| cota | Copernicus: 81 m en los dos | Copernicus: 81 m en el 05 y 80 en el 23 |
+| radio | AFIS, 122.5 MHz, de día (observaciones del AD 3) | nada publicado; la supervisa la Fuerza Aérea |
+| a mano | dos puestos en la plataforma de OSM | dos puestos en la plataforma de OSM |
+
+Lo que se decidió, y queda en el extractor para la próxima vez:
+
+- **El número de Vallemí, el de OurAirports.** El AD 3 no lo da —«NS»— y
+  OpenStreetMap tampoco. Por el rumbo, 158,8° verdaderos con los 16,4° W del
+  WMM2025, sale 175°: en la raya entre la 17 y la 18. OurAirports la tiene
+  como 17/35, con las dos puntas, y es lo que casa con cualquier declinación
+  de los últimos decenios, cuando el norte magnético estaba más al este, como
+  el 20 de Bahía Negra. El escenario lleva once grados, los que hacen que el
+  HDG en final y el número digan lo mismo.
+- **El ancho de Vallemí, el del AD 3**, 20 m, que manda sobre los 60 ft
+  (18,3 m) de OurAirports, como las cotas oficiales mandan sobre las suyas;
+  la foto, a nueve metros por píxel, no distingue los dos. En
+  `PISTAS_DEL_AIP`, que ahora manda sobre OurAirports también en el ancho.
+- **El largo de Vallemí, el de OurAirports.** OpenStreetMap dibuja 1.160 m y
+  OurAirports pone las puntas diecisiete metros más allá por cada lado: 1.193
+  m, que casa con los 1.200 del AD 3 (Wikipedia en castellano da 1.205). La
+  pista va de punta a punta de OurAirports, marcada «manual» para que la
+  próxima extracción no la vuelva a acortar, y `umbrales-publicados.ts`
+  despacha 1.193.
+- **El firme de Fuerte Olimpo, el hormigón**, y no el césped del AD 3.
+  OpenStreetMap y OurAirports la dan de hormigón, Wikipedia dice que se
+  pavimentó en 2016, y en la foto de Sentinel-2 se lee la franja clara con un
+  ensanche de viraje en cada punta, justo entre las dos puntas de
+  OpenStreetMap y de unos veinticinco metros de ancho, no de cuarenta. Los
+  1.200 × 40 de césped del AD 3 son la pista de antes, y la página es de
+  2024: una lista que no se ha puesto al día. Se dibuja y se despacha lo que
+  se ve, 972 m.
+- **Las cotas, del relieve**, en `COTAS_MEDIDAS`. Las dos pistas son llanas:
+  de 80,9 a 81,2 m la de Vallemí y de 80,0 a 81,0 la de Fuerte Olimpo.
+  OurAirports da 85 y 82 m de campo; el AD 3, «*44FT» en Vallemí, que no casa
+  en ninguna unidad, como el «*45 FT» de Bahía Negra, y «**280» ft (85 m) en
+  Fuerte Olimpo.
+- **El AFIS de Vallemí, el que dice el AD 3**: «Servicio AFIS FX 122.5 MHz.»
+  en sus observaciones. El de Coronel Oviedo no se dio por AFIS porque no lo
+  decía; este sí lo dice. Sin indicativo publicado.
+
+### Lo que no tiene fuente
+
+- **Los puestos.** OpenStreetMap da a los dos campos plataforma y calle, y
+  ningún puesto: van dos en cada plataforma, marcados «manual». En Vallemí,
+  uno en la mitad norte de la plataforma, la ancha, y otro en la sur; en
+  Fuerte Olimpo, a un lado y otro del eje que sale de la calle. Las dos
+  calles miden más de cien metros, así que el coche del sígame tiene sitio
+  delante del avión entre la pista y el puesto.
+- **Dónde acaba de verdad el hormigón de Vallemí**, si en los 1.160 m de
+  OpenStreetMap o en los 1.193 de OurAirports. Ver arriba.
+
+### El mundo
+
+**Vallemí**: el mapa fino va de 69 a 248 m, el río y los cerros de caliza de
+la cementera. **La lámina, a 71 m**, medida como la de Concepción: por debajo
+de 71 sale una cinta continua de norte a sur, el río Paraguay, a 1,3 km al
+oeste de la pista; con 70 se corta en cinco charcos, y con 75 entran los
+bañados. La pista queda diez metros por encima: `orilla: 8`, como Concepción.
+
+**Fuerte Olimpo**: de 72 a 217 m, el río, el bañado del Chaco y los cerros
+Tres Hermanos. **La lámina, a 73 m**: la cinta del río, a 1,2 km al este de
+la pista, que es donde está el pueblo; con 72 no sale nada. La pista queda a
+siete metros: `orilla: 6`. Las cuatro láminas del norte bajan como baja el
+río: Bahía Negra 79, Fuerte Olimpo 73, Vallemí 71, Concepción 67.
+
+El relieve de repuesto de los dos, de 200 m, con el agua en la misma
+proporción que Concepción y Bahía Negra (`vegetation.test.ts`, la lección de
+`90b6b04a`).
+
+El lejano: Vallemí, dieciséis veces, 320 km —Concepción está a 152 km con el
+eje de 143, norte-sur—; Fuerte Olimpo, catorce, 280 km —Vallemí, a 124 con el
+eje de 124—. Con una vez menos, ninguno de los dos llega con sitio para la
+aproximación. Concepción y Bahía Negra, de 740 km, ya llegan. Todo dentro de
+lo medido arriba.
+
+Las tres fotos de Sentinel-2 de cada uno, con la exposición casada (el
+horizonte de Fuerte Olimpo, 0,952; lo demás, 1). Las ciudades, las de
+OpenStreetMap. Y lo que se señala por la ventanilla, de OpenStreetMap: **el
+fuerte**, el way 1084281477 (`historic=castle`, «Fuerte Olimpo»), a kilómetro
+y medio al nordeste de la pista, con los cerros Tres Hermanos detrás (node
+2128671698, 221 m); y **la cementera**, la Industria Nacional del Cemento (way
+168398255 y relation 18890080), a un par de kilómetros al sudoeste de la de
+Vallemí. El río Paraguay ya se señalaba hasta Bahía Negra.
+
+### Los aviones y las rutas
+
+Por la regla de `cabe.ts` y sin tocar ninguna ficha: a los dos, la avioneta,
+el biplano y el bimotor (pide 949 m, y Fuerte Olimpo tiene 972). El de ala
+alta no, por los bomberos —el AD 3 no les da servicio—; el turbohélice
+regional pide 1.203 m, y a Vallemí le faltan diez; y los reactores, por la
+pista.
+
+Las rutas: la línea del norte, **tramo a tramo y en los dos sentidos**,
+Concepción ↔ Vallemí ↔ Fuerte Olimpo ↔ Bahía Negra, que es como la vuela el
+transporte militar. Las tres, en avioneta; el tramo de Bahía Negra, no en
+bimotor, que allí no cabe. No se añaden los saltos de un campo al de más allá
+—Concepción–Fuerte Olimpo, Vallemí–Bahía Negra—: pasarían por encima de un
+campo de la línea, y Concepción–Bahía Negra ya está. Las tres, en el plan de
+teselas de Paraguay, y bajadas: 1.672 teselas (58 a z12, 395 a z13 y 1.219 a
+z14, 12 MB), sin un fallo.
+
+### Lo comprobado
+
+- Sin navegador: `vallemi-y-fuerte-olimpo.test.ts` —las pistas con su
+  número, ancho, firme y largo; las cotas contra el relieve; la orilla y las
+  cuatro láminas en orden; el AFIS de Vallemí y nadie en Fuerte Olimpo; sin
+  bomberos; los aviones; las rutas y que caben, con el ancho justo; las
+  teselas; «próximamente» vacío; y el fuerte y la cementera en lo que se
+  señala—, y las de todos los campos con ellos dentro.
+- La rejilla del pavimento, horneada y comprobada byte a byte en el
+  navegador, la de los dos y las de Concepción y Bahía Negra, que cambian de
+  destinos.
+- Con la tarjeta de verdad (ANGLE sobre la Iris Xe), desde la final a tres
+  kilómetros y desde el tramo base, por las dos cabeceras de cada uno, con
+  `scripts/ver-vallemi-y-fuerte-olimpo.mjs`. En Vallemí, la franja gris del
+  hormigón junto al pueblo, el río al oeste y, al sur, las canteras claras
+  de la cementera; la final de la 17 cruza la curva del río, y el suelo bajo
+  el punto de los tres kilómetros es el agua. En Fuerte Olimpo, los cerros
+  Tres Hermanos junto al pueblo y el río detrás; la final de la 23 llega por
+  encima del río con los cerros delante a la izquierda. Las dos pistas se
+  leen mejor desde el tramo base que de frente: son veinte y veinticuatro
+  metros de hormigón vistos de punta. La orilla de la lámina sale en
+  escalones donde corta el relieve de cincuenta metros por muestra, como en
+  Bahía Negra.
+- Y dos vuelos enteros del banco en avioneta, con la GPU:
+  `verificar-vuelo-entero.mjs concepcion guyrami 3 jaz-20 vallemi`, **82 de
+  82**: la primera final quedó larga y se fue al aire, y a la segunda tocó
+  por la 35 a 247 m del umbral, en la zona de toma (de 119 a 295 m), a 0,0 m
+  del eje y a 1,11 m/s, con la final estabilizada a mil pies; el AFIS le dio
+  la pista libre en final, sin permisos ni lámpara, y rodó y aparcó en su
+  puesto, con el coche del sígame guiando y a dieciséis metros como mucho.
+  Y `verificar-vuelo-entero.mjs fuerte-olimpo guyrami 3 jaz-20 bahia-negra`,
+  **78 de 78**: salió de Fuerte Olimpo remontando la pista, y en Bahía Negra
+  tocó a la primera a 222 m del umbral, en la zona de toma (de 96 a 295 m),
+  a 0,0 m del eje y a 1,16 m/s, y aparcó en su puesto. Los dos campos quedan
+  en el cuaderno y el panel del final ofrece la vuelta.
 
 ## Consecuencias
 
