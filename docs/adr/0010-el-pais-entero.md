@@ -439,6 +439,50 @@ militar río abajo; y **Mariscal Estigarribia–Bahía Negra**, cruzando el Chac
 para que la tanda siguiente lleve «El Chaco a estima» adonde la ponía el
 issue. Las dos en el plan de teselas de Paraguay, y las teselas bajadas.
 
+### Lo comprobado
+
+- Sin navegador: `bahia-negra.test.ts` —la pista con su número, su ancho, su
+  firme y su largo; las cotas contra el relieve; la orilla; sin torre ni
+  bomberos; los aviones que van; las rutas y que caben en los dos mundos; las
+  teselas; que ya no es «próximamente»; y el río Paraguay y la boca del río
+  Negro en lo que se señala—, y las de todos los campos con él dentro: cota de
+  pista, circuito sobre el terreno con el relieve lejano, terreno, rodaje por
+  el asfalto, salidas a un puesto, puesto de salida, radio, radioayudas,
+  sellos, voces, vecinos y lo destacado.
+- La rejilla del pavimento, horneada y comprobada byte a byte en el
+  navegador, la de Bahía Negra y las de Concepción y Mariscal Estigarribia.
+- Con la tarjeta de verdad (ANGLE sobre la Iris Xe), desde la final a tres
+  kilómetros y desde el tramo base, por las dos cabeceras, con
+  `scripts/ver-bahia-negra.mjs`. El río se lee siempre, con el pueblo en la
+  orilla. La pista de pasto, de frente desde el sur, apenas se distingue del
+  campo; desde el norte, con el pueblo detrás, se lee la franja clara; y desde
+  el tramo base, la fila de balizas. Desde el tramo base de la 20, que cae
+  encima del río, la orilla de la lámina sale en escalones donde corta el
+  relieve de cincuenta metros por muestra.
+- Y el vuelo entero del banco de Concepción a Bahía Negra con la avioneta
+  (`verificar-vuelo-entero.mjs concepcion guyrami 3 jaz-20 bahia-negra`, con
+  la GPU), dos veces: 77 de 79 las dos, con cuatro sin medir. El banco salta
+  el crucero a la final de allí; las dos veces la primera final quedó larga
+  para 960 m y se fue al aire, y a la segunda tocó por la 02 a 225 y 222 m del
+  umbral, en la zona de toma (de 96 a 295 m), a 0,0 m del eje y a 1,12 m/s;
+  rodó hasta la punta norte, salió por la calle y aparcó en su puesto. La
+  final, estabilizada a mil pies, a 70 y 69 kt (Vref 64). El campo queda en
+  el cuaderno y el panel del final ofrece seguir a Mariscal Estigarribia.
+
+### Lo que queda abierto: el coche del sígame no tiene sitio
+
+Las dos comprobaciones que fallan, las dos veces igual, son del coche del
+sígame: el avión le pasa a tres metros, a 4 m/s, justo al dejar la pista (a
+los 512 y 513 s), y en el tramo siguiente el coche sigue apartado y no vuelve
+a guiar. El juego no dio el percance —las dos veces el vuelo acabó apagado
+en el puesto—, pero el banco lo cuenta, y con razón: un coche que se queda en
+la raya no guía a nadie. Lo que se ve en las muestras apunta a la geometría
+del campo, sin haberlo aislado: la calle sale a ocho metros de la punta norte
+y el puesto está a 43 m del eje, así que entre la pista y el puesto no hay
+sitio para que el coche, que espera junto a la boca de la calle, se ponga
+delante; el avión deja la pista con él a seis metros y a un metro de la raya.
+No se arregla en esta enmienda.
+
 ## Consecuencias
 
 - Desde cualquier campo paraguayo con aeródromo extraído se puede ir a otro,
