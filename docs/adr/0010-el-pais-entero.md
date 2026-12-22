@@ -3,7 +3,7 @@
 Fecha: 2026-09-27
 Estado: aceptado · revisa el ancho del mundo del ADR 0007 · enmienda H321,
 Coronel Oviedo y Villarrica · enmienda H324, Bahía Negra · enmienda H326,
-Vallemí y Fuerte Olimpo
+Vallemí y Fuerte Olimpo · enmienda H329, el coche del sígame sin sitio
 
 ## Contexto
 
@@ -650,6 +650,63 @@ z14, 12 MB), sin un fallo.
   tocó a la primera a 222 m del umbral, en la zona de toma (de 96 a 295 m),
   a 0,0 m del eje y a 1,16 m/s, y aparcó en su puesto. Los dos campos quedan
   en el cuaderno y el panel del final ofrece la vuelta.
+
+## Enmienda H329 (22-12-2026): el coche del sígame, sin sitio para ir delante
+
+El vuelo entero de Vallemí a Fuerte Olimpo daba 78 de 79: al volver a
+arrancar en Fuerte Olimpo, el coche del sígame estaba apartado. No era el de
+la llegada, que el tramo nuevo reinicia (`empezarOtroTramo` en `game.ts`):
+era el del tramo nuevo, que se apartaba él solo. Va treinta metros por
+delante del avión y se para treinta antes del final de la raya (`ADELANTO` y
+`NO_LLEGA` en `sigueme.ts`), y de los dos puestos de Fuerte Olimpo a su doble
+raya hay 54 m: salía con el final de la raya ya encima y a los 2,2 s estaba a
+un lado, sin haber guiado un metro. Lo que dice H326, que las calles miden
+más de cien metros, vale para la llegada; a la salida, la doble raya deducida
+está a noventa metros del eje, a catorce de la plataforma.
+
+Era la segunda mitad de lo de Bahía Negra en H324, y no era cosa de la
+plataforma de un campo. Medido con el plan de cada campo y la avioneta,
+desde cada puesto y por cada cabecera: de 1.526 salidas, quince tienen menos
+de sesenta metros de raya, y en las quince el coche acababa apartado.
+Fuerte Olimpo desde sus dos puestos; Bahía Negra desde el 2 (49 m), Vallemí
+desde el 1 (53), Ayolas desde el 1 (53 y 55) y El Hierro desde tres (de 47 a
+60). Bahía Negra pasaba el banco porque la plataforma de H324 dejó su puesto
+de salida a 63 m; quien aparcara en el 2 lo habría visto igual.
+
+Se arregla en el coche, para todos los campos: con el avión saliendo de su
+puesto, si el coche no tiene sitio para ir delante, no sale, como no sale la
+bici de ida; nadie envía un sígame a cruzar cincuenta metros de una
+plataforma que se ve entera desde el puesto. Las quince salidas se quedan sin
+coche; 1.501 lo sacan como antes, y las diez que faltan ya no lo sacaban:
+ocho de 28 m en Pilar y Villarrica, que no llegan ni a los treinta del
+adelanto, y dos de un puesto de Barajas sin ruta.
+
+**Solo de ida.** Con la regla también a la vuelta, en Bahía Negra el coche
+dejó de salir a recibir al avión al dejar la pista («no llegó a salir», donde
+antes se apartaba a veintitrés metros de él), porque de la calle al puesto
+tampoco hay sesenta metros. A la vuelta llega con el puesto ya cerca y se
+aparta a la vista, que es lo que hace uno de verdad al dejarte en tu sitio;
+lo que no tenía sentido era plantarse delante de un avión parado e irse
+antes de que arrancara. Uno que ya estaba fuera se aparta al final de su
+raya, como antes.
+
+La plataforma de Bahía Negra de H324 se queda como está: arregló también el
+avión que pasaba a tres metros del coche al dejar la pista, que es la
+llegada y otra cosa. Y el banco distingue ahora un coche que falta de uno
+sin sitio: lo segundo es «no se midió», con los metros de raya que hay, y lo
+primero, rojo.
+
+Comprobado sin navegador con `sigueme.test.ts` —la salida sin sitio no
+saca el coche ni lo cuenta apartado, la vuelta sí lo saca, uno que ya estaba
+fuera no se esconde y el tramo siguiente no hereda el de la llegada; sin el
+arreglo, dos de ellas caen— y con las pruebas de tráfico, sígame, rodaje y
+puestos que recorren todos los escenarios. Con la GPU, el vuelo entero de
+Vallemí a Fuerte Olimpo con la avioneta, **78 de 78** con cinco sin medir:
+el coche guía en Vallemí, sale a recibir al avión en Fuerte Olimpo y, al
+volver a arrancar allí, «no se midió: de aquí a la doble raya hay 53 m». Y
+el de Fuerte Olimpo a Bahía Negra, **78 de 78**: en Bahía Negra el coche
+sale al dejar la pista como antes —a 25 m como mucho, nunca a menos de 23—
+y en el tramo siguiente guía, desde el puesto de 63 m.
 
 ## Consecuencias
 
