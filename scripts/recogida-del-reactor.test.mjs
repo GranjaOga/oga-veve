@@ -320,8 +320,14 @@ describe("la recogida de un reactor", () => {
      * Y sosteniendo la actitud y no la palanca (H64), las dos mejoran: la de
      * ahora a 9 (ninguna larga y 9 duras) y la de antes a 14 (2 y 12). Con el
      * tamaño, menos que sin él, y menos duras.
+     *
+     * Y con el timón del 747 en su VMCA2 (ADR 0027, enmienda H333), que sujeta
+     * mejor la guiñada de las rachas, las dos mejoran otra vez: la de ahora a 4
+     * (ninguna larga y 4 duras) y la de antes a 10 (1 larga y 9 duras). El
+     * listón de la de antes baja de diez a ocho: lo que se mira es que este
+     * aire todavía la tumbe —una de cada seis— y que la de ahora falle menos.
      */
-    expect(antes.largas + antes.duras).toBeGreaterThan(10);
+    expect(antes.largas + antes.duras).toBeGreaterThan(8);
     expect(ahora.largas + ahora.duras).toBeLessThan(antes.largas + antes.duras);
     expect(ahora.largas).toBeLessThan(antes.largas);
     expect(ahora.duras).toBeLessThan(antes.duras);
