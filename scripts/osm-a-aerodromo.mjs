@@ -1130,15 +1130,7 @@ async function construir(icao, pistas, aeropuertos) {
       .map(({ tipo, punto }) => ({ tipo, xy: proj(punto[0], punto[1]) })),
   };
 
-  // Si OSM no trae ninguno, se deducen. Va aquí y no arriba porque hacen falta
-  // las calles de rodaje ya proyectadas, y esas se construyen en el objeto.
-  if (!salida.holdingPositions.length) {
-    salida.holdingPositions = esperaDeducida(
-      salida.taxiways,
-      salida.runways,
-      segunLaTabla(icao),
-    );
-  }
+  // Si OSM no trae ninguno, se deducen, pero no aquí: ver el bucle de abajo.
   return salida;
 }
 
@@ -1279,6 +1271,22 @@ for (const icao of icaos) {
     if (typeof conLuces === "boolean") pista.lit = conLuces;
   }
   /*
+   * **Las esperas que OpenStreetMap no trae, deducidas sobre la pista que se
+   * dibuja.** Se deducían dentro de `construir`, con la pista de OSM, antes de
+   * que entrara la puesta a mano: la de Vallemí va de punta a punta de
+   * OurAirports (H326), y su doble raya quedaba a 91,7 m de ella y no a los
+   * noventa de entonces. Aquí van ya sobre las pistas y las calles que se
+   * escriben, con la regla de `esperas-deducidas.mjs` —la misma que aplica
+   * `rehacer-esperas.mjs` a un fichero ya extraído—, y las puestas a mano se
+   * quedan.
+   */
+  if (!salida.holdingPositions.some((h) => h.source === "osm")) {
+    salida.holdingPositions = [
+      ...esperaDeducida(salida.taxiways, salida.runways, segunLaTabla(icao)),
+      ...salida.holdingPositions.filter((h) => h.source !== "derivado"),
+    ];
+  }
+  /*
    * Y la nota escrita a mano se queda.
    *
    * `source.note` lleva la atribución obligatoria, pero en algunos ficheros
@@ -1348,7 +1356,7 @@ for (const icao of icaos) {
     `  ${ficha.name}\n` +
       `  pista ${r?.ref ?? "—"} · ${r?.widthM ?? "?"} m de ancho · ${r?.surface ?? "?"}\n` +
       `  ${ficha.taxiways.length} rodaduras · ${ficha.aprons.length} plataformas · ` +
-      `${ficha.windsocks.length} mangas · ${ficha.holdingPositions.length} puntos de espera\n` +
+      `${ficha.windsocks.length} mangas · ${salida.holdingPositions.length} puntos de espera\n` +
       `  → ${destino}\n`,
   );
 }
