@@ -16,11 +16,14 @@ import {
   PULSO_EN_LA_CARRERA,
   PulsoDeTecla,
   RECORRIDO_EN_LA_DUDA,
+  GUINADA_DEL_PIE_DE_TECLA,
   TIMON_DEL_PIE_DE_TECLA,
   pieDeTecla,
   ToquesDeCabeceo,
   palancaEnLaDuda,
 } from "./palanca-de-teclado";
+import { AIRCRAFT, ARAI, ARASUNU, PANAMBI, YVAGA } from "./aircraft";
+import { SEA_LEVEL_DENSITY } from "./atmosphere";
 
 describe("el toque corto de la flecha", () => {
   it("un toque arriba deja un paso de compensador morro arriba", () => {
@@ -164,16 +167,33 @@ describe("el toque de pie en la carrera", () => {
 });
 
 describe("el pie de tecla en la carrera, el mismo en toda la flota", () => {
-  it("entero con el timón de siempre; con más timón, la parte que da lo mismo", () => {
-    expect(pieDeTecla(0.028)).toBe(1);
-    expect(pieDeTecla(TIMON_DEL_PIE_DE_TECLA)).toBe(1);
+  /** Lo que gira el pedal entero a la Vref de este avión, rad/s². */
+  const gira = (a: (typeof AIRCRAFT)[number]): number =>
+    (0.5 * SEA_LEVEL_DENSITY * a.approachSpeed ** 2 * a.wingArea * a.wingSpan * a.aero.cnRudder) / a.inertia.zz;
+
+  it("entero en el cuatrimotor; con más timón, la parte que da lo mismo", () => {
+    expect(pieDeTecla(YVAGA)).toBe(1);
+    expect(YVAGA.aero.cnRudder).toBe(TIMON_DEL_PIE_DE_TECLA);
     // El JAZ 90, con el timón de un birreactor de línea.
-    expect(pieDeTecla(0.07) * 0.07).toBeCloseTo(TIMON_DEL_PIE_DE_TECLA, 9);
+    expect(pieDeTecla(ARAI) * ARAI.aero.cnRudder).toBeCloseTo(TIMON_DEL_PIE_DE_TECLA, 9);
+  });
+
+  it("y en el que gira más con el mismo timón, la parte que gira lo mismo", () => {
+    // El Seneca y el 1900D, con poca inercia para su timón.
+    for (const a of [PANAMBI, ARASUNU]) {
+      expect(pieDeTecla(a)).toBeLessThan(TIMON_DEL_PIE_DE_TECLA / a.aero.cnRudder);
+      expect(pieDeTecla(a) * gira(a)).toBeCloseTo(GUINADA_DEL_PIE_DE_TECLA, 9);
+    }
+    // Y ninguno pasa de ahí ni del coeficiente.
+    for (const a of AIRCRAFT) {
+      expect(pieDeTecla(a) * gira(a), a.id).toBeLessThanOrEqual(GUINADA_DEL_PIE_DE_TECLA + 1e-9);
+      expect(pieDeTecla(a) * a.aero.cnRudder, a.id).toBeLessThanOrEqual(TIMON_DEL_PIE_DE_TECLA + 1e-9);
+    }
   });
 
   it("y mantenida, aprieta hasta el fondo: es el pie que sujeta un motor parado", () => {
     const p = new PulsoDeTecla();
-    const corto = pieDeTecla(0.07);
+    const corto = pieDeTecla(ARAI);
     expect(p.paso(1, 0, true, corto)).toBeCloseTo(corto, 9);
     expect(p.paso(1, 0.9, true, corto)).toBeCloseTo(corto, 9);
     expect(p.paso(1, 1.5, true, corto)).toBeGreaterThan(corto);

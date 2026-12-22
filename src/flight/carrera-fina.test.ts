@@ -104,7 +104,7 @@ function rueda(
     p.mandos.throttle = Math.max(0, Math.min(1, 0.3 + 0.3 * (p.v0 - v)));
     const carrera = !sinPulso && s.onGround && v > DEPRISA_EN_TIERRA;
     // Con el pie de tecla de este avión, como en `input.ts`: ver `pieDeTecla`.
-    const pie = p.modelo instanceof ArcadeFlightModel ? 1 : pieDeTecla(p.a.aero.cnRudder);
+    const pie = p.modelo instanceof ArcadeFlightModel ? 1 : pieDeTecla(p.a);
     p.mandos.rudder = rampa(p.mandos.rudder, p.pedal.paso(k.timon ?? 0, p.reloj, carrera, pie));
     p.mandos.aileron = rampa(p.mandos.aileron, p.volante.paso(k.flecha ?? 0, p.reloj, carrera));
     p.modelo.step(DT, p.mandos);
@@ -233,9 +233,21 @@ const medir = import.meta.env.OGA_MEDIR || entorno.OGA_MEDIR;
 const sinPulso = Boolean(entorno.OGA_SIN_PULSO);
 const f1 = (n: number, d = 1) => (Number.isFinite(n) ? n.toFixed(d) : "∞").padStart(6);
 const avion = (id: string): AircraftConfig => AIRCRAFT.find((a) => a.id === id)!;
-const AVIONES = ["jaz-120", "jaz-90", "jaz-60"];
+/*
+ * **Toda la flota.** Eran los tres de arriba, los del día en que se afinó el
+ * toque, y el pie de tecla de los ligeros no pasaba por aquí: en el peldaño de
+ * arriba el Seneca no volvía al eje en veinte segundos y un toque giraba 2,5°
+ * en él y en el biplano. Ver `GUINADA_DEL_PIE_DE_TECLA`.
+ */
+const AVIONES = AIRCRAFT.map((a) => a.id);
 /** Recién tocado: 130 nudos, o cinco menos que su Vref el que va más despacio. */
 const deprisa = (a: AircraftConfig): number => Math.round(Math.min(130, a.approachSpeed / NUDO - 5));
+/**
+ * Las velocidades de la carrera a las que se mira: la de recién tocado y, en el
+ * que toca por encima de noventa nudos, ochenta, frenando. El ligero toca
+ * despacio, y más abajo ya gira con la rueda de morro (`autoridadDeLaRueda`).
+ */
+const velocidades = (a: AircraftConfig): number[] => (deprisa(a) > 90 ? [deprisa(a), 80] : [deprisa(a)]);
 const PELDANOS: readonly Tier[] = [GUYRAMI, TUKA, TAGUATO_RUVICHA];
 
 describe.runIf(medir)("la carrera, medida", () => {
@@ -245,7 +257,7 @@ describe.runIf(medir)("la carrera, medida", () => {
     ];
     for (const id of AVIONES)
       for (const tier of PELDANOS)
-        for (const kt of [deprisa(avion(id)), 80, 30])
+        for (const kt of [...velocidades(avion(id)), 30])
           for (const eje of ["timon", "flecha"] as const) {
             const r = delToque(avion(id), tier, kt, eje);
             filas.push(
@@ -259,7 +271,7 @@ describe.runIf(medir)("la carrera, medida", () => {
     const filas = ["\navión    peldaño          kt  eje    | dentro s · cruces · lo más lejos m · toques · pico de giro °/s"];
     for (const id of AVIONES)
       for (const tier of PELDANOS)
-        for (const kt of [deprisa(avion(id)), 80])
+        for (const kt of velocidades(avion(id)))
           for (const eje of ["timon", "flecha"] as const) {
             const r = alEje(avion(id), tier, kt, 5, eje);
             filas.push(
@@ -274,7 +286,9 @@ describe.runIf(medir)("la carrera, medida", () => {
 
 describe("el pedal en la carrera", () => {
   const casos = AVIONES.flatMap((id) =>
-    PELDANOS.flatMap((tier) => [deprisa(avion(id)), 80].map((kt) => ({ a: avion(id), tier, kt }))),
+    PELDANOS.flatMap((tier) =>
+      velocidades(avion(id)).map((kt) => ({ a: avion(id), tier, kt })),
+    ),
   );
   const donde = (c: { a: AircraftConfig; tier: Tier; kt: number }): string =>
     `${c.a.id} en ${c.tier.id} a ${c.kt} kt`;

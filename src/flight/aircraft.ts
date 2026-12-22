@@ -3933,22 +3933,28 @@ export const ARASUNU: AircraftConfig = {
     cnBeta: 0.09,
     cnR: -0.16,
     /*
-     * **El timón que da su Vmc por debajo de lo que su manual permite.** Sus
-     * velocidades de despegue la acotan: la Vr no puede bajar de 1,05 veces
-     * la Vmc (14 CFR 23.51 c 2 ii), y su manual rota a 102 nudos a 16.000 lb
-     * (TSB, A97C0229). Con este timón, la del modelo sale en 85. Era 0,035,
-     * que con el empuje y el ala del 1900D la subía por encima de su V1.
+     * **El timón que da la Vmc de su manual**, 92 nudos indicados: «Air
+     * Minimum Control Speed VMCA, Flaps 0°: 95 KCAS, 92 KIAS; Flaps 17°: 93
+     * KCAS, 92 KIAS» (Raytheon, *1900D Airliner* AFM, sección II,
+     * *Limitations*, p. 2-3). Con este timón, la del modelo (`vmc` en
+     * `velocidades-de-despegue.ts`) sale en 92,1. Se lee la indicada porque es
+     * la que marca el anemómetro, y el modelo no tiene error de posición.
      *
-     * **La de su manual son 92 nudos indicados**, y no se ha puesto todavía:
-     * «Air Minimum Control Speed VMCA, Flaps 0°: 95 KCAS, 92 KIAS; Flaps 17°:
-     * 93 KCAS, 92 KIAS» (Raytheon, *1900D Airliner* AFM, sección II,
-     * *Limitations*, p. 2-3). La da un timón de 0,042, y con él el pie de
-     * tecla en la carrera —que en este avión pide `pieDeTecla` del pedal—
-     * deja de volver al eje a tiempo en el peldaño de arriba
-     * (`carrera-fina.test.ts`, 16,8 s donde se piden 8). Ponerla es afinar
-     * antes ese pie. ADR 0027, enmienda H20e.
+     * Era 0,05, que la dejaba en 85,1: se había puesto solo para que no pasara
+     * de lo que permiten sus velocidades de despegue —la Vr no puede bajar de
+     * 1,05 veces la Vmc (14 CFR 23.51 c 2 ii), y su manual rota a 102 nudos a
+     * 16.000 lb—, y antes era 0,035, que la subía por encima de su V1. Con 92,
+     * la Vr de la ficha, 102,3, queda en 1,11 veces la Vmc; la V1, 100,3, por
+     * encima, y la V2, 108,3, en 1,18.
+     *
+     * No se había puesto porque con él el pie de tecla en la carrera no volvía
+     * al eje a tiempo en el peldaño de arriba (`carrera-fina.test.ts`, 16,8 s
+     * donde se piden 8): un toque giraba la proa 1,3°, cuatro veces la
+     * corrección que buscaba el piloto. El pie de tecla mide ahora también lo
+     * que gira el avión (`GUINADA_DEL_PIE_DE_TECLA` en `palanca-de-teclado.ts`).
+     * ADR 0027, enmiendas H20e y H333.
      */
-    cnRudder: 0.05,
+    cnRudder: 0.042,
     cnAileron: -0.003,
   },
 };

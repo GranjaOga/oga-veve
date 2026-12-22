@@ -3199,7 +3199,7 @@ export class CoefficientFlightModel implements FlightModel {
       return clamp(
         tope *
           (1 - autoridadDeLaRueda(v)) *
-          pieDeTecla(this.aircraft.aero.cnRudder) *
+          pieDeTecla(this.aircraft) *
           controls.aileron +
           this.pieEnTierra,
         -tope,
