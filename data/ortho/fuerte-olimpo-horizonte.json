@@ -1,0 +1,25 @@
+{
+  "id": "fuerte-olimpo",
+  "encuadre": "horizonte",
+  "fuente": "Sentinel-2 cloudless · EOX IT Services, sobre datos Copernicus/ESA",
+  "licencia": "CC BY-NC-SA 4.0 · EOX s2cloudless, uso no comercial —juego gratuito, de código abierto y sin fines de lucro—. Consultado 2026-09-12 en cloudless.eox.at/documentation/license",
+  "servicio": "https://tiles.maps.eox.at/wmts",
+  "capa": "s2cloudless-2025_3857",
+  "esquina": {
+    "col": 343,
+    "fila": 569
+  },
+  "origen": {
+    "lat": -21.045724,
+    "lon": -57.882935
+  },
+  "tamanoM": 280000,
+  "zoom": 10,
+  "metrosPorPixel": 142.676,
+  "pixeles": {
+    "ancho": 2304,
+    "alto": 2304
+  },
+  "huecos": 0,
+  "exposicion": 0.952
+}

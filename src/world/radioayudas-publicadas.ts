@@ -371,6 +371,17 @@ export const RADIOAYUDAS: Readonly<Record<string, RadioayudasDelCampo>> = {
     ayudas: [],
     sinNinguna: "AD 3: NIL",
   },
+  // Vallemí y Fuerte Olimpo, también solo en el AD 3: ver SGAY.
+  SGVM: {
+    fuente: [PY, "AD 3.1-4", "07 APR 2026"],
+    ayudas: [],
+    sinNinguna: "AD 3: NIL",
+  },
+  SGOL: {
+    fuente: [PY, "AD 3.1-2", "08 AUG 2024"],
+    ayudas: [],
+    sinNinguna: "AD 3: NIL",
+  },
 };
 
 // ── De la página a la carta ────────────────────────────────────────────────

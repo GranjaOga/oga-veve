@@ -229,13 +229,21 @@ describe("El Chaco a estima", () => {
 
   it("los aviones, por su alcance y su sitio: los que caben en Bahía Negra y llevan el plan en el depósito", () => {
     const t = tramosDelPlan(campos[0]!, bahia, campos);
-    // El alternativo es la vuelta: Estigarribia es el campo del juego más cercano a Bahía Negra.
+    // El alternativo es la vuelta: Estigarribia es, de los campos que se montan en este vuelo, el
+    // más cercano a Bahía Negra. Del juego entero ya no lo es: Fuerte Olimpo está a 95 km (enmienda
+    // H326 del ADR 0010), pero no es destino de Estigarribia y no se monta.
     expect(t.alterno?.id).toBe("estigarribia");
     const ob = destino.aerodrome!.origin;
-    const masCerca = SCENARIOS.filter((s) => s.aerodrome?.origin && s.id !== destino.id).sort(
+    const masCerca = montados
+      .concat([salida])
+      .filter((s) => s.aerodrome?.origin && s.id !== destino.id)
+      .sort((a, b) => distanciaEntre(ob, a.aerodrome!.origin) - distanciaEntre(ob, b.aerodrome!.origin))[0]!;
+    expect(masCerca.id).toBe("estigarribia");
+    const delJuego = SCENARIOS.filter((s) => s.aerodrome?.origin && s.id !== destino.id).sort(
       (a, b) => distanciaEntre(ob, a.aerodrome!.origin) - distanciaEntre(ob, b.aerodrome!.origin),
     )[0]!;
-    expect(masCerca.id).toBe("estigarribia");
+    expect(delJuego.id).toBe("fuerte-olimpo");
+    expect(montados.some((s) => s.id === "fuerte-olimpo")).toBe(false);
     expect(t.alAlterno / 1000).toBeCloseTo(324.6, 0);
     const caben = AIRCRAFT.filter((a) => !a.helicoptero && destinosParaEsteAvion(a, [destino]).length > 0).map(
       (a) => a.id,

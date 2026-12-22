@@ -152,7 +152,8 @@ describe("qué aviones van", () => {
 
 describe("las rutas", () => {
   it("Bahía Negra–Concepción en los dos sentidos, y de Mariscal Estigarribia a Bahía Negra", () => {
-    expect(destinosDe(BAHIA_NEGRA)).toEqual(["concepcion", "estigarribia"]);
+    // Y Fuerte Olimpo, río abajo, desde que entró (enmienda H326).
+    expect(destinosDe(BAHIA_NEGRA)).toEqual(["concepcion", "estigarribia", "fuerte-olimpo"]);
     expect(destinosDe(CONCEPCION)).toContain("bahia-negra");
     expect(destinosDe(ESTIGARRIBIA)).toContain("bahia-negra");
   });

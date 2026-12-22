@@ -189,6 +189,29 @@ const COTAS_MEDIDAS = {
       "SGBN, medida: Copernicus GLO-30 bajo el eje, 82 m en el umbral 02 y 81 en el 20 (mediana 81,7). " +
       "OurAirports da 277 ft (84 m); el AD 3, «*45 FT», que no casa con el suelo en ninguna unidad.",
   },
+  /*
+   * Vallemí: la pista es llana —de 80,9 a 81,2 m en todo el eje—. OurAirports
+   * da 280 ft (85 m), cuatro metros por encima del suelo; el AD 3, «*44FT»,
+   * que no casa en ninguna unidad, como el de Bahía Negra.
+   */
+  SGVM: {
+    campoM: 81,
+    umbralesM: { "17": 81, "35": 81 },
+    fuente:
+      "SGVM, medida: Copernicus GLO-30 bajo el eje, 81 m en los dos umbrales (de 80,9 a 81,2). " +
+      "OurAirports da 280 ft (85 m); el AD 3, «*44FT», que no casa con el suelo en ninguna unidad.",
+  },
+  /*
+   * Fuerte Olimpo: de 80,0 a 81,0 m en todo el eje. OurAirports da 270 ft
+   * (82 m) y el AD 3, «**280» ft (85 m) de campo; ninguno da los umbrales.
+   */
+  SGOL: {
+    campoM: 81,
+    umbralesM: { "05": 81, "23": 80 },
+    fuente:
+      "SGOL, medida: Copernicus GLO-30 bajo el eje, 81 m en el umbral 05 y 80 en el 23 (mediana 80,7). " +
+      "OurAirports da 270 ft (82 m) y el AD 3, «**280» ft (85 m).",
+  },
 };
 
 /**
@@ -255,6 +278,21 @@ const PISTAS_DEL_AIP = {
     fuente:
       "AIP Paraguay (DINAC), AMDT AIRAC 02/2026, AD 3, lista de aeródromos para vuelo de " +
       "cabotaje: Bahía Negra SGBN, RWY 02/20, «1000X45», «SUELO COMPACTADO (CUBIERTO DE CESPED)».",
+  },
+  /*
+   * Vallemí: el AD 3 no le da número —«NS» en la columna del designador—, y
+   * el número sale de las puntas de OurAirports, la 17/35 (`refPorLasPuntas`).
+   * De aquí, el ancho y el firme, «1200X20» y «RIGIDO (HORMIGONADO)», que
+   * OpenStreetMap también etiqueta `concrete`. El ancho publicado manda sobre
+   * los 60 ft de OurAirports, como las cotas de `COTAS_OFICIALES`: la foto, a
+   * nueve metros por píxel, no distingue dieciocho de veinte.
+   */
+  SGVM: {
+    anchoM: 20,
+    surface: "concrete",
+    fuente:
+      "AIP Paraguay (DINAC), AMDT AIRAC 02/2026, AD 3, lista de aeródromos para vuelo de " +
+      "cabotaje: Puerto Vallemí «Dr. Juan Plate» SGVM, RWY «NS», «1200X20», «RIGIDO (HORMIGONADO)».",
   },
 };
 
@@ -825,12 +863,12 @@ async function construir(icao, pistas, aeropuertos) {
     };
     return {
       ref,
-      // OSM casi nunca trae la anchura; OurAirports sí.
+      // OSM casi nunca trae la anchura; OurAirports sí. Y la publicada en el
+      // AIP manda sobre la de OurAirports, como las cotas: ver Vallemí.
       widthM: w.tags.width
         ? Number(w.tags.width)
-        : anchoPies === null
-          ? (ANCHOS[icao]?.[ref]?.anchoM ?? PISTAS_DEL_AIP[icao]?.anchoM ?? null)
-          : redondear(anchoPies * 0.3048),
+        : (PISTAS_DEL_AIP[icao]?.anchoM ??
+          (anchoPies === null ? (ANCHOS[icao]?.[ref]?.anchoM ?? null) : redondear(anchoPies * 0.3048))),
       // El firme publicado manda sobre el `unpaved` de OpenStreetMap, que no
       // dice de qué: el de Bahía Negra es tierra cubierta de césped.
       surface: PISTAS_DEL_AIP[icao]?.surface ?? w.tags.surface ?? suya?.surface ?? null,

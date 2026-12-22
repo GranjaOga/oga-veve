@@ -34,12 +34,10 @@ export interface Proximamente {
  * el escenario se llama `estigarribia`.
  */
 /*
- * Pilar salió de aquí el día que se construyó, con Ayolas, y Bahía Negra el
- * suyo (ADR 0010, enmienda H324). Lo que viene es lo que dice el plan del ADR
- * 0010: el resto del norte del transporte aéreo militar, los dos campos que
- * quedan entre Concepción y Bahía Negra, río arriba.
+ * Pilar salió de aquí el día que se construyó, con Ayolas; Bahía Negra, el
+ * suyo (ADR 0010, enmienda H324), y Vallemí y Fuerte Olimpo, el suyo
+ * (enmienda H326). Con ellos se acabó el plan del ADR 0010 y la lista se
+ * queda vacía: el hangar pinta cada grupo con lo construido y nada detrás,
+ * sin hueco. Lo próximo que se prometa entra aquí.
  */
-export const PROXIMAMENTE: readonly Proximamente[] = [
-  { id: "vallemi", ciudad: "Vallemí", pais: "py" },
-  { id: "fuerte-olimpo", ciudad: "Fuerte Olimpo", pais: "py" },
-];
+export const PROXIMAMENTE: readonly Proximamente[] = [];

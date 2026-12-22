@@ -101,6 +101,9 @@ export const BOMBEROS: Readonly<Record<string, BomberosPublicados>> = {
   SGVR: { categoria: 0 },
   // Solo en el AD 3, sin servicio de salvamento publicado: la pista de la base naval.
   SGBN: { categoria: 0 },
+  // Vallemí y Fuerte Olimpo, solo en el AD 3, sin salvamento publicado.
+  SGVM: { categoria: 0 },
+  SGOL: { categoria: 0 },
   // La pista de la granja: no sale en ningún AIP, y es privada.
   SGOG: { categoria: 0, privada: true },
 };
