@@ -21,7 +21,10 @@ import { colocarModelo, ojoDelModelo } from "./aeronave-modelo";
 import { Sigueme, adelantoDelSigueme, salidaDeLaRuta } from "./sigueme";
 import { DE_TRANSPORTE } from "../flight/velocidades-en-tierra";
 import { cabeEn, campoDe } from "../flight/cabe";
-import { SCENARIOS } from "./scenarios";
+import { conSuAerodromo, SCENARIOS } from "./scenarios";
+import { PlanDeVuelo } from "./plan-de-vuelo";
+import { DIA_DE_TABLAS } from "../flight/carrera";
+import { TIERS } from "../flight/tiers";
 import { medirVistaAlFrente, type VistaAlFrente } from "./vista-al-frente";
 
 /* El `fs` de Node pedido en marcha. Ver `flaps-del-modelo.test.ts`. */
@@ -405,6 +408,107 @@ describe("el coche, en una raya más corta de lo que pide ir delante", () => {
     for (let t = 0; t < 3; t += 0.1) coche.paso(0.1, { x: 0, z: 0, deSalida: true }, true, false, cota, null, 0);
     expect(coche.yaSeAparto).toBe(false);
     expect(coche.donde).toBeNull();
+  });
+});
+
+/*
+ * **Y al volver a arrancar en La Gomera, con sitio para ir delante, el coche
+ * sale y guía.** El banco del vuelo de Tenerife Norte a La Gomera con el JAZ 60
+ * lo daba en rojo en todas las tiradas —«no ha salido, con 90 m de raya»—, y
+ * el banco iba en Taguató, que no trae coche: el coche no faltaba, no estaba
+ * en ese peldaño (H334). Esto es lo que sí tiene que pasar donde lo hay: con
+ * el plan de La Gomera, desde cada uno de sus puestos y por cada cabecera, el
+ * coche de la llegada se va y el del tramo nuevo sale delante del avión.
+ */
+describe("el coche, al volver a arrancar donde se llegó", async () => {
+  const cota = (): number => 0;
+  const gomera = await conSuAerodromo(SCENARIOS.find((e) => e.id === "la-gomera")!);
+  const jaz60 = AIRCRAFT.find((a) => a.id === "jaz-60")!;
+
+  /** El coche de la llegada: guió hasta el puesto y se apartó. */
+  function llegado(): Sigueme {
+    const coche = new Sigueme();
+    coche.ponerRuta([
+      [0, 0],
+      [0, -300],
+    ]);
+    for (let z = 0; z >= -290; z -= 2) coche.paso(0.1, { x: 0, z }, true, false, cota, null, -z);
+    for (let t = 0; t < 3; t += 0.1) coche.paso(0.1, { x: 0, z: -290 }, true, false, cota, null, 290);
+    expect(coche.yaSeAparto).toBe(true);
+    return coche;
+  }
+
+  it("La Gomera con el JAZ 60, desde cada puesto: sale delante, a su distancia, y guía", () => {
+    let vistas = 0;
+    for (const rumbo of [gomera.runway.heading, (gomera.runway.heading + 180) % 360]) {
+      const plan = new PlanDeVuelo(gomera.aerodrome!, { ...gomera.runway, heading: rumbo }, () => 600, jaz60);
+      plan.diaDeDespegue = () => DIA_DE_TABLAS;
+      for (const puesto of plan.puestosPorOrden()) {
+        // Apagado en ese puesto, y la llave: ver `empezarOtroTramo` en `game.ts`.
+        if (!plan.otroTramoDesde(puesto.xy)) continue;
+        const ruta = plan.rutaVisible();
+        let largo = 0;
+        for (let i = 1; i < ruta.length; i++)
+          largo += Math.hypot(ruta[i]![0] - ruta[i - 1]![0], ruta[i]![1] - ruta[i - 1]![1]);
+        const cual = `${rumbo.toFixed(0)} desde ${puesto.ref ?? "?"} (${largo.toFixed(0)} m)`;
+        // Más de treinta por delante y treinta antes del final: no es el caso de H329.
+        expect(largo, cual).toBeGreaterThan(60);
+        const coche = llegado();
+        coche.reiniciar();
+        coche.ponerRuta(ruta);
+        const [x, z] = ruta[0]!;
+        // Los dos segundos y medio que deja el banco después de la llave.
+        for (let t = 0; t < 2.5; t += 0.1)
+          coche.paso(0.1, { x, z, adelanto: 30, deSalida: true }, true, false, cota, null, 0);
+        expect(coche.donde, cual).not.toBeNull();
+        expect(coche.yaSeAparto, cual).toBe(false);
+        expect(coche.sinSitioParaIrDelante, cual).toBe(false);
+        // Delante, a los treinta del turbohélice: ver «y ni un metro más lejos».
+        expect(Math.hypot(coche.donde!.x - x, coche.donde!.z - z), cual).toBeGreaterThan(20);
+        vistas++;
+      }
+    }
+    expect(vistas).toBeGreaterThan(5);
+  });
+
+  it("y con menos raya que lo menos que va delante —28 m, Pilar y Villarrica— no sale, y se dice sin sitio", () => {
+    const coche = llegado();
+    coche.reiniciar();
+    coche.ponerRuta([
+      [0, 0],
+      [0, -28],
+    ]);
+    for (let t = 0; t < 2.5; t += 0.1)
+      coche.paso(0.1, { x: 0, z: 0, adelanto: 30, deSalida: true }, true, false, cota, null, 0);
+    expect(coche.donde).toBeNull();
+    expect(coche.yaSeAparto).toBe(false);
+    // Lo que lee el banco: un coche sin sitio, no uno que falta.
+    expect(coche.sinSitioParaIrDelante).toBe(true);
+    // Y de vuelta, sin sitio no se dice: no se decide nada al salir.
+    const deVuelta = new Sigueme();
+    deVuelta.ponerRuta([
+      [0, 0],
+      [0, -28],
+    ]);
+    deVuelta.paso(0.1, { x: 0, z: 0 }, true, false, cota, null, 0);
+    expect(deVuelta.donde).toBeNull();
+    expect(deVuelta.sinSitioParaIrDelante).toBe(false);
+  });
+
+  it("y en un peldaño sin coche no sale, y no es ni uno apartado ni uno sin sitio: eso lo dice el peldaño", () => {
+    // Por eso el banco pregunta al juego por el peldaño: ver `siguemeEnEstePeldano` en `game.ts`.
+    expect(TIERS.filter((t) => !t.sigueme).map((t) => t.id)).toEqual(["taguato", "taguato-ruvicha"]);
+    const coche = llegado();
+    coche.reiniciar();
+    coche.ponerRuta([
+      [0, 0],
+      [0, -90],
+    ]);
+    for (let t = 0; t < 2.5; t += 0.1)
+      coche.paso(0.1, { x: 0, z: 0, adelanto: 30, deSalida: true }, false, false, cota, null, 0);
+    expect(coche.donde).toBeNull();
+    expect(coche.yaSeAparto).toBe(false);
+    expect(coche.sinSitioParaIrDelante).toBe(false);
   });
 });
 

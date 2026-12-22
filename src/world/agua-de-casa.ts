@@ -33,3 +33,26 @@ export function esAguaDeCasa(h: number, nivel: number): boolean {
   if (h > nivel) return false;
   return nivel < NIVEL_DEL_MAR || h >= nivel - CAIDA_DEL_RIO;
 }
+
+/**
+ * Lo que tapa la lámina del mar cerca, de 0 a 1: deja ver el fondo junto a la
+ * costa, como el agua clara de las islas. Ver `opacidadDelAguaDeCasa`.
+ */
+export const OPACIDAD_DEL_MAR = 0.86;
+
+/**
+ * **Lo que tapa la lámina de agua de casa cerca**, de 0 a 1: la del mar en el
+ * mar, y entera en un río.
+ *
+ * Los ríos del juego son el Paraná y el Paraguay, pardos, y el río Negro,
+ * negro: no dejan ver el fondo. Y lo que se veía a través de la lámina no era
+ * ningún fondo: el relieve mide la superficie del río, y bajo el agua solo se
+ * mallan los cuadros con una esquina en tierra —ver `cuadroBajoElAgua` en
+ * `terrain.ts`—, así que a lo largo de cada orilla se veía una banda oscura de
+ * un cuadro de ancho, en escalones, contra el resto del río sin mallar. Era la
+ * mitad de los escalones de la orilla en las capturas de Bahía Negra y Fuerte
+ * Olimpo (ADR 0010, enmienda H332).
+ */
+export function opacidadDelAguaDeCasa(nivel: number): number {
+  return nivel < NIVEL_DEL_MAR ? OPACIDAD_DEL_MAR : 1;
+}

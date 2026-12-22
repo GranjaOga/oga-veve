@@ -3,7 +3,8 @@
 Fecha: 2026-09-27
 Estado: aceptado · revisa el ancho del mundo del ADR 0007 · enmienda H321,
 Coronel Oviedo y Villarrica · enmienda H324, Bahía Negra · enmienda H326,
-Vallemí y Fuerte Olimpo · enmienda H329, el coche del sígame sin sitio
+Vallemí y Fuerte Olimpo · enmienda H329, el coche del sígame sin sitio ·
+enmienda H332, la orilla sin escalones
 
 ## Contexto
 
@@ -850,6 +851,271 @@ escribe un número («-130» por «-130.0»), nada que el juego lea distinto.
   Olimpo con el coche delante —a 30 m como mucho, nunca a menos de 22—, toca
   a la primera en Bahía Negra a 224 m del umbral, a 0,0 m del eje y a 1,16
   m/s, aparca, y en el tramo siguiente el coche vuelve a guiar.
+
+## Enmienda H332 (22-12-2026): la orilla sin escalones
+
+Desde el aire, a la altura del circuito, el borde de la lámina salía en
+escalones: dientes rectos del tamaño de un cuadro del relieve, que no son
+ninguna orilla. Se vio en Bahía Negra, Vallemí y Fuerte Olimpo (lo comprobado
+de H324 y H326), y por la misma causa estaba en todos los campos con lámina.
+
+### Lo medido
+
+La orilla que se ve es la raya en la que la lámina, un plano a la cota del
+río, corta la malla del mapa fino: en cada triángulo, donde la cota repartida
+entre sus tres nudos pasa por la del agua. El relieve de Copernicus viene en
+**metros enteros** y a **52,1 m por muestra**, y el llano del río es lo más
+llano del juego. Las aristas de la malla que cruzan el agua, por la cota de
+sus dos nudos sobre la lámina:
+
+| Campo | Aristas de orilla | La más común | Las siguientes |
+| --- | --- | --- | --- |
+| Bahía Negra | 7.600 | 1 \| 0: 41 % | 1 \| −1: 23 %; 2 \| −1: 11 %; 2 \| 0: 10 % |
+| Vallemí | 4.448 | 3 \| −1: 31 % | 3 \| 0: 25 %; 2 \| −1: 15 %; 1 \| −1: 15 % |
+| Fuerte Olimpo | 3.764 | 3 \| −1: 32 % | 3 \| 0: 20 %; 1 \| −1: 17 %; 2 \| −1: 17 % |
+| Pilar | 18.319 | 1 \| 0: 49 % | 3 \| 0: 12 %; 2 \| 0: 10 %; 1 \| −1: 10 % |
+| Concepción | 7.802 | 1 \| 0: 55 % | 2 \| 0: 19 %; 3 \| 0: 15 % |
+
+En una arista de un metro sobre la lámina a justo su cota, el corte cae **en
+el propio nudo**; de uno arriba a uno abajo, en la mitad; de tres arriba a uno
+abajo, a un cuarto del nudo de agua. La orilla solo puede pasar por nudos y
+medios de arista, y copia la escalera de la rejilla: **dientes de 52 m**. Con
+el campo de visión de la cámara (62° de alto) en una pantalla de 720 píxeles,
+un diente de 52 m de través mide 31 píxeles a un kilómetro, 10 a tres y 3 a
+diez: desde el tramo base, con el río a uno o tres kilómetros, se ve entero.
+Y los escalones alargan la raya: 183 km de orilla en el mapa fino de Bahía
+Negra, 108 en Vallemí, 98 en Fuerte Olimpo, 471 en Pilar y 191 en Concepción.
+
+### Lo que se descartó
+
+- **Que el agua funda su borde con la profundidad**, leída del relieve con
+  filtro en el sombreador. El sombreador del agua solo puede **quitar** agua,
+  nunca ponerla: el diente es malla un metro por encima de la lámina, y el
+  fondo de profundidad corta la lámina en su borde se pinte como se pinte.
+  Para que no quedara un borde duro, la lámina tendría que llegar a cero en
+  toda la raya de la malla, o sea retirarse un cuadro entero de cada orilla, y
+  el 40 % de los nudos de agua lindan con tierra: las cintas de una o dos
+  muestras —el brazo del río Negro— desaparecerían. Y la profundidad no está
+  en el dato: el relieve mide la superficie del río, no su fondo; con el río a
+  78 y 79 m y la lámina a 79, el río entero estaría a menos de un metro y la
+  lámina se quedaría medio transparente de orilla a orilla.
+- **Engañar al fondo de profundidad** —subir solo la profundidad de la
+  lámina, `polygonOffset` o `gl_FragDepth`—. Subirla entierra los barcos y los
+  flotadores lo mismo que sube, y escribir la profundidad, como `discard`,
+  quita a la tarjeta el descarte previo, que en el mar de Gran Canaria costó
+  casi dos milisegundos (ver `GLSL_DE_LAS_ORILLAS` en `world/sky.ts`).
+- **Alisar el mapa de alturas.** Cambiaría lo que se pisa y dónde hay agua
+  para el avión, y eso no se toca.
+
+### Decisión
+
+**Se alisa la malla que se dibuja, y solo en la franja de la orilla**
+(`world/orilla-alisada.ts`). Se saca un campo suave de «tierra o agua» —la
+cota sobre la lámina recortada a ±1 m, con lo que está justo a su cota a medio
+metro de agua, y pasada dos veces por un filtro binomial de tres por tres— y
+cada nudo de la franja (tierra y agua a menos de dos nudos) se dibuja a la
+cota que pone su corte donde lo pone ese campo:
+
+- la tierra baja —hasta un metro sobre la lámina— y el agua que el campo da
+  por tierra, a la cota del campo: como mucho un metro sobre la lámina;
+- el agua que el campo da por agua, a la del campo por la escala de la tierra
+  que tiene al lado: junto a una barranca de tres metros, que no se toca, el
+  nudo de agua se hunde —hasta cuatro metros bajo la lámina— para que el corte
+  de la arista caiga donde lo pone el campo, y no pegado a él. Más hondo, el
+  cuadro de la orilla caería en picado y se vería a través del agua cercana,
+  como la falda de dientes de la isla inventada (`docs/pipeline-terreno.md`);
+- el agua de una cinta de una muestra —tierra a los dos lados y agua por
+  delante y por detrás— no se seca nunca: el filtro se come lo que mide un
+  nudo de ancho, y un brazo de río a trozos se ve más que un escalón;
+- la tierra de más de un metro, nunca. Las pistas van como poco a dos metros
+  del agua (`orilla`), así que ningún nudo de pavimento cambia de cota.
+
+**Lo que se pisa no cambia**: el mapa de alturas, del que salen
+`sampleHeight`, `esAgua` y el avión que flota, sigue siendo el medido. El
+sombreador del agua no se toca: su mapa de orillas se lee de la malla
+(`mapasDeOrillas`), así que sigue a la orilla nueva solo. Y lo que no se malla
+por quedar entero bajo el agua se decide con la cota dibujada.
+
+**Y la lámina de un río tapa entera** (`opacidadDelAguaDeCasa`). Cerca de la
+cámara la lámina dejaba ver un 14 % de lo que hay debajo, que en el mar es el
+fondo junto a la costa. En un río no hay fondo que ver —el Paraná y el
+Paraguay son pardos y el río Negro, negro—, y lo que se veía era otra
+escalera: bajo el agua solo se mallan los cuadros con una esquina en tierra
+(`cuadroBajoElAgua`), así que a lo largo de cada orilla salía, a través del
+agua, una banda oscura de un cuadro de ancho con el borde en escalones,
+contra el resto del río sin mallar. Con la orilla ya alisada, era lo que
+quedaba de los dientes en las capturas de Bahía Negra y Fuerte Olimpo. El mar
+de Canarias sigue como estaba. Cuesta lo mismo: es el mismo dibujo con otro
+número.
+
+| Campo | Orilla | Agua dibujada | Nudos dibujados a otra cota | Agua medida dibujada en seco | Tierra dibujada bajo el agua |
+| --- | --- | --- | --- | --- | --- |
+| Bahía Negra | 183 → 130 km (−29 %) | 17,87 → 18,03 km² (+0,9 %) | 10.835 de 148.225 | 53 | 38 |
+| Vallemí | 108 → 86 km (−20 %) | 13,42 → 13,50 km² (+0,6 %) | 3.771 | 76 | 15 |
+| Fuerte Olimpo | 98 → 82 km (−17 %) | 10,78 → 10,96 km² (+1,7 %) | 3.860 | 50 | 13 |
+| Pilar | 471 → 270 km (−43 %) | 45,76 → 47,09 km² (+2,9 %) | 20.368 | 87 | 409 |
+| Concepción | 191 → 122 km (−36 %) | 18,24 → 18,79 km² (+3,0 %) | 9.666 | 12 | 35 |
+
+El agua dibujada crece un poco porque en las barrancas el corte pasa del
+nudo de agua a media arista. La tierra que cambia de cota lo hace como mucho
+1,66 m (Fuerte Olimpo y Pilar); el agua que se seca en el dibujo son los
+entrantes de un nudo, a menos de un metro sobre la lámina.
+
+### Lo que se pierde
+
+- La raya sigue siendo de triángulos, con tramos de hasta 52 m, pero ya no
+  copia la rejilla: dobla poco a poco, como dobla la orilla.
+- Los charcos de un nudo sueltos en el llano y las rayas de agua de medio
+  cuadro que dejaban las aristas de 1 | 0 en diagonal ya no se dibujan: eran
+  el mismo escalón. Siguen en la foto y, para el avión, siguen siendo agua.
+- Lo que se apoya con la cota del mapa justo en la orilla —un árbol, una casa
+  del borde— puede quedar hasta 1,7 m por encima o por debajo del suelo
+  dibujado. Solo en la franja, de uno o dos nudos.
+- Al cargar, el alisado cuesta unos doce milisegundos por mapa fino en el
+  portátil; en la tarjeta, nada: los mismos triángulos y el mismo sombreador.
+
+### Lo comprobado
+
+- Sin navegador: `orilla-alisada.test.ts` —una orilla inventada en diagonal,
+  de metros enteros, cuya raya pasa de un 15 % más larga que la recta a menos
+  de un 3 %; una orilla recta a lo largo de la rejilla, que no se mueve; y los
+  cinco campos de río, con la orilla un 15 % más corta como poco, el agua
+  dibujada a menos de un 8 % de la de antes, la tierra de más de un metro sin
+  tocar y la baja a menos de 1,75 m; en el juego, la malla de Bahía Negra
+  apartada del suelo que se pisa solo en nudos a un metro de la lámina; y la
+  lámina de Bahía Negra y Pilar entera, y la de Tenerife Norte como
+  estaba—, y las 25 pruebas que construyen el terreno o miran el agua: 703
+  pruebas.
+  Cayeron tres de `terrain.test.ts` que miraban la malla como si fuera el
+  mapa, y se cambiaron por lo que querían decir: «ningún nudo de mar sale del
+  agua sin pavimento» deja pasar lo que la orilla sube hasta un metro, que el
+  recinto de un aeródromo va como poco a dos; «el borde fundido» compara el
+  mapa de alturas y no la malla, porque un nudo fundido cambia el dibujo de
+  los de orilla de dos o tres nudos más adentro; y «el mar abierto» se cumple
+  al decidir con la cota dibujada lo que no se malla.
+- Con la tarjeta de verdad (ANGLE sobre la Iris Xe), la final a tres
+  kilómetros y el tramo base a mil pies de los cinco campos, a las once y
+  desde el mismo sitio, con `scripts/ver-orillas-del-rio.mjs`: la 20 de Bahía
+  Negra, la 17 de Vallemí, la 23 de Fuerte Olimpo, la 02 de Pilar y la 03 de
+  Concepción. Antes, desde el tramo base de Bahía Negra, la orilla de la
+  izquierda en dientes, una banda oscura en escalones a través del agua a lo
+  largo de ella y rayas de agua de medio cuadro por el llano; desde la final de
+  Fuerte Olimpo, la orilla de delante en escalones con su banda; en Vallemí,
+  las dos orillas; en Concepción, bandas en escalones alrededor de la isla.
+  Con la orilla alisada sola, la raya de tierra ya doblaba suave pero la banda
+  oscura seguía en escalones: de ahí la lámina entera en los ríos. Con las
+  dos, la orilla es una raya que dobla poco a poco, sin banda, y las rayas del
+  llano no están. En Pilar el río queda a más de dos kilómetros de los dos
+  sitios y se ve igual; se ven más pequeños dos charcos junto a la pista.
+- **El rendimiento**, con `verificar-rendimiento.mjs bahia-negra pilar
+  tenerife-norte` y la tarjeta, contra una copia fija de antes en la misma
+  máquina. La media de las medianas de los cinco sitios, en milisegundos por
+  cuadro, con el tiempo de la tarjeta entre paréntesis:
+
+  | Peldaño | Campo | Antes | Ahora |
+  | --- | --- | --- | --- |
+  | ×1 | Bahía Negra | 2,3 (1,99) | 2,3 (1,99) |
+  | ×1 | Pilar | 2,8 (2,89) | 2,7 (2,51) |
+  | ×1 | Tenerife Norte | 2,8 (2,68) | 3,5 (4,96) |
+  | ×4, tablet de gama media | Bahía Negra | 10,0 (3,21) | 9,9 (3,03) |
+  | ×4, tablet de gama media | Pilar | 11,3 (3,29) | 11,2 (3,16) |
+  | ×4, tablet de gama media | Tenerife Norte | 12,8 y 13,3 (4,07 y 3,57) | 13,1 y 14,5 (3,30 y 3,08) |
+  | ×6 | Bahía Negra | 15,6 (3,86) | 14,9 (4,04) |
+  | ×6 | Pilar | 17,3 (3,94) | 17,2 (3,62) |
+  | ×6 | Tenerife Norte | 17,8 (3,71) | 20,2 (4,49) |
+
+  Los mismos triángulos en las dos, a un millar como mucho (690 mil en Bahía
+  Negra, 665 en Pilar, 797 en Tenerife Norte), y todo dentro de lo que se
+  exige a la tablet (mediana ≤ 33,3 ms). Lo que se mueve es ruido de la
+  máquina, que estaba compartida con otro banco y con un navegador abierto
+  sobre la misma tarjeta: dos tiradas iguales de antes dieron en Pilar 10,5 y
+  11,3 ms a ×4. Tenerife Norte salió peor en la tirada de ahora a los tres
+  peldaños, la última de la tanda; repetido a ×4 alternando antes y ahora dos
+  veces seguidas, subió en cada tirada sin importar cuál fuera —12,8, 13,1,
+  13,3 y 14,5—, con la tarjeta por debajo en las dos de ahora. A ×1 y ×6 no se
+  repitió. Y no hay por dónde: en Tenerife Norte el mar sigue con la opacidad
+  de siempre, el alisado corre una vez al cargar, y los vecinos se montan
+  también al cargar; en vuelo se dibuja lo mismo que antes.
+
+## Enmienda H334 (22-12-2026): el coche que el peldaño no trae
+
+El vuelo entero de Tenerife Norte a La Gomera con el JAZ 60 daba siempre el
+mismo rojo, con el código de hoy y con el de antes: «y el coche del sígame
+vuelve a guiar — no ha salido, con 90 m de raya». Con 90 m el coche cabe:
+va treinta por delante y se para treinta antes del final, así que no era lo
+de H329.
+
+### Lo medido
+
+El banco iba en **Taguató**, y en Taguató el coche no sale nunca: el plano de
+rodaje es la lección (`Tier.sigueme`, falso en Taguató y en Taguató ruvichá).
+El propio registro lo decía: en las 74 muestras del vuelo la columna del
+coche está vacía, también al salir de Tenerife Norte, y «y no se le
+atropella» daba «no llegó a salir». No faltaba un coche: ese peldaño no lo
+trae. El «volvió: el coche seguía apartado a once metros…» que acompaña al
+rojo es el nombre del fallo que la comprobación vigila, no lo que pasó.
+
+Antes de H329 la comprobación solo miraba que el coche no estuviera apartado,
+y en Taguató daba «en marcha, delante» por un coche que no había salido. H329
+le pidió además que estuviera fuera, que es lo correcto donde hay coche, y en
+Taguató el verde falso pasó a rojo falso. El banco sabía qué peldaños traen
+coche en cuatro comprobaciones, por el nombre del peldaño, y en las demás no
+lo miraba: esta, «y no se le atropella» y las dos de la bici de la granja.
+
+Y para saber si pasaba algo de verdad al encadenar tramos, medido sin
+navegador con el plan de cada campo, desde cada puesto, por cada cabecera y
+con los ocho aviones: el coche de una llegada, apartado al final de su raya;
+el tramo nuevo desde ese puesto (`otroTramoDesde`, que es lo que hace
+`empezarOtroTramo`), con su `reiniciar`; y lo que ve el banco a los dos
+segundos y medio de la llave, comparado con la primera salida desde el mismo
+puesto. De 10.858 salidas, el tramo encadenado da lo mismo que el primero en
+todas; solo cambian los metros guiados en Tenerife Norte, donde la raya desde
+donde para el avión es otra que desde el puesto. En **La Gomera con el JAZ
+60** el coche sale delante desde sus cinco puestos y por las dos cabeceras,
+con 93 a 183 m de raya, y guía de 47 a 138 m.
+
+Las únicas en las que el coche «faltaba» eran catorce: las de **28 m de
+Pilar** (desde su puesto) **y Villarrica** (desde los dos), con el JAZ 20, el
+JAZ 25 y, en Pilar, el JAZ 40. Que no salga está bien —no llegan ni a los
+treinta del adelanto—, pero esa salida del coche estaba antes que la regla de
+H329 y no decía que era por falta de sitio: un vuelo con coche que volviera a
+arrancar allí habría dado el mismo rojo.
+
+### Decisión
+
+- **El banco pregunta al juego**: `siguemeEnEstePeldano` en las sondas, que
+  es `Tier.sigueme` y nada más, y lo miran todas las comprobaciones del sígame
+  y de la bici. Donde el peldaño no trae a nadie, «no se midió», con el
+  porqué; en la granja, sin bastones se sigue pidiendo. El nombre del peldaño
+  queda solo para un juego de antes que no conteste.
+- **El coche dice «sin sitio» también con menos de treinta metros de raya**,
+  al salir del puesto y sin haber salido, como con la regla de H329. Lo demás
+  del coche no cambia: de las 10.858 salidas, las catorce de Pilar y
+  Villarrica pasan de «falta» a «sin sitio» y las otras dan lo mismo.
+
+### Lo comprobado
+
+- **Sin navegador**, la medida de los 10.858 tramos encadenados antes y
+  después: las mismas cifras salida por salida, salvo las catorce de 28 m,
+  que pasan de «falta» a «sin sitio». Y en `sigueme.test.ts`, tres pruebas
+  del caso: en La Gomera con el JAZ 60, desde cada puesto y por cada
+  cabecera, el coche de la llegada se va y el del tramo nuevo sale delante;
+  con 28 m no sale y dice que es por sitio, y de vuelta no lo dice; y sin
+  coche en el peldaño no hay ni uno apartado ni uno sin sitio, que eso solo
+  lo sabe el peldaño. Con las pruebas de tráfico, sígame, rodaje y puestos
+  que recorren todos los escenarios: 37 ficheros, 779 pruebas, todas bien.
+- **Con la GPU**, el mismo vuelo de Tenerife Norte a La Gomera con el JAZ 60
+  en Taguató: **81 de 81**, con seis sin medir. Comparado con la tirada de
+  antes, cambian dos líneas y ninguna más: «y no se le atropella» y «y el
+  coche del sígame vuelve a guiar» pasan a «no se midió: en taguato no sale
+  nadie a guiarte en tierra». Y el mismo vuelo en **Guyrami**, donde el coche
+  sí sale: **86 de 86**, con cinco sin medir, y al volver a arrancar en La
+  Gomera, «en marcha, delante». Y el de Vallemí a Fuerte Olimpo con la
+  avioneta en Guyrami, que no empeora: **79 de 79**, con cuatro sin medir. Al
+  volver a arrancar en Fuerte Olimpo, donde H329 decía «no se midió: hay
+  53 m», ahora el coche guía; no es por esto, sino por H330, que dejó allí la
+  doble raya a 40 m del eje en vez de a 90, y la medida sin navegador ya da
+  más de sesenta metros desde sus dos puestos.
 
 ## Consecuencias
 

@@ -56,6 +56,8 @@
  * `fdm.ts`—, y un gesto de palanca solo llega una décima de segundo tarde.
  */
 
+import { SEA_LEVEL_DENSITY } from "./atmosphere";
+
 /**
  * Lo que dura como mucho un toque, en segundos.
  *
@@ -217,8 +219,8 @@ export const DEPRISA_EN_TIERRA = 15;
 
 /**
  * **El timón que da entero un pie de tecla en la carrera**, como coeficiente
- * de guiñada con el pedal a fondo: el del JAZ 120 y el del JAZ 40, el mayor de
- * los timones con los que se afinó el toque de pie. Ver `carrera-fina.test.ts`.
+ * de guiñada con el pedal a fondo: el que llevaba el JAZ 120 cuando se afinó
+ * el toque de pie, el mayor de los de entonces. Ver `carrera-fina.test.ts`.
  *
  * El JAZ 90 lleva casi el doble, 0,07, que es el de un birreactor de línea y
  * el que hace falta para sujetar un motor parado por encima de su Vmc —ver
@@ -226,18 +228,76 @@ export const DEPRISA_EN_TIERRA = 15;
  * pedal entero eso eran 0,7 g de lado a 127 nudos por la pista, y un piloto a
  * toques que no volvía al eje. A esa velocidad un pie de verdad corrige el eje
  * con poco pedal, así que en la carrera la tecla pide el pedal que en ese
- * avión da lo que este timón da entero: el mismo toque de pie en toda la
- * flota. Ver `pieDeTecla`.
+ * avión da lo que este timón da entero. Ver `pieDeTecla`.
  */
 export const TIMON_DEL_PIE_DE_TECLA = 0.04;
 
 /**
- * **Cuánto pedal pide un pie de tecla corto en la carrera**, de 0 a 1, en un
- * avión con este timón (`cnRudder`). Entero en todos los que no pasan de
- * `TIMON_DEL_PIE_DE_TECLA`, que son toda la flota menos el JAZ 90.
+ * **Y lo que hace girar como mucho, a la velocidad de tomar tierra**, rad/s²:
+ * la aceleración de guiñada que da el pie de tecla del JAZ 90 a su Vref, la
+ * del avión con el que se afinó el tope de arriba.
+ *
+ * El coeficiente solo no dice lo que gira un avión. Lo que gira es el par del
+ * timón sobre la inercia, `q·S·b·Cnδr / Izz`, y el ala corta y la inercia
+ * pequeña de un avión ligero hacen que el mismo coeficiente gire mucho más: a
+ * la velocidad de su Vref, el pedal entero del JAZ 120 da 0,1 rad/s², el del
+ * JAZ 90 0,6, el del 1900D 0,65 y el del Seneca 1,7. Medido con el piloto a
+ * toques de `carrera-fina.test.ts` en el peldaño de arriba, un toque giraba la
+ * proa medio grado en el JAZ 120 y **2,5° en el Seneca y en el biplano**, y
+ * mantenida un segundo, diez grados, con tres cuartos de g de lado en el
+ * Seneca: el piloto iba de un lado al otro y en veinte segundos no se quedaba
+ * en el eje. Y en el 1900D, con el timón de su Vmc (ADR 0027, enmienda H333),
+ * un toque eran 1,3° donde el piloto quería tres décimas: iba y venía entre
+ * dos décimas y algo más de un metro del eje sin acabar de entrar.
+ *
+ * Con este tope el toque es el mismo en toda la flota también en lo que gira,
+ * un grado como mucho a la velocidad de tomar tierra, y la corrección pequeña
+ * vuelve a ser pequeña. Mantenida, la tecla sigue apretando hasta el pedal
+ * entero (`EL_PIE_APRIETA`), así que el timón entero sigue ahí para un motor
+ * parado o un viento cruzado.
  */
-export function pieDeTecla(cnRudder: number): number {
+export const GUINADA_DEL_PIE_DE_TECLA = 0.35;
+
+/** Lo que `pieDeTecla` necesita saber del avión. */
+export interface TimonDelAvion {
+  readonly aero: { readonly cnRudder: number };
+  readonly wingArea: number;
+  readonly wingSpan: number;
+  /** La Vref, m/s indicados: a ella se mide lo que gira el pedal. */
+  readonly approachSpeed: number;
+  readonly inertia: { readonly zz: number };
+}
+
+/**
+ * **La parte del pedal que da lo que da entero un timón corriente**, de 0 a
+ * 1, con este coeficiente de timón (`cnRudder`): entera en todos los que no
+ * pasan de `TIMON_DEL_PIE_DE_TECLA`. Es lo que da el volante en la carrera
+ * cuando la rueda de morro ya no dirige (`timonEnTierra` en `fdm.ts`).
+ *
+ * El volante no es un toque: se gira y se sostiene, y en los peldaños que lo
+ * convierten en timón lo que hace falta es poder con la veleta. Con el tope de
+ * lo que gira (`GUINADA_DEL_PIE_DE_TECLA`), el Seneca con doce nudos cruzados
+ * se torcía cuatro grados en la carrera donde un crío con el volante se
+ * quedaba en menos de tres (`timon-en-el-suelo.test.ts`), así que ese tope es
+ * solo de la tecla.
+ */
+export function timonCorriente(cnRudder: number): number {
   return cnRudder > TIMON_DEL_PIE_DE_TECLA ? TIMON_DEL_PIE_DE_TECLA / cnRudder : 1;
+}
+
+/**
+ * **Cuánto pedal pide un pie de tecla corto en la carrera**, de 0 a 1, en
+ * este avión: el de un timón corriente (`timonCorriente`) y como mucho el que
+ * da `GUINADA_DEL_PIE_DE_TECLA` de aceleración de guiñada a su Vref. Los tres
+ * reactores lo tienen por su coeficiente, y los ligeros y el 1900D por lo que
+ * giran.
+ */
+export function pieDeTecla(a: TimonDelAvion): number {
+  const cn = a.aero.cnRudder;
+  const q = 0.5 * SEA_LEVEL_DENSITY * a.approachSpeed * a.approachSpeed;
+  const gira = (q * a.wingArea * a.wingSpan * cn) / a.inertia.zz;
+  const porLoQueGira = gira > GUINADA_DEL_PIE_DE_TECLA ? GUINADA_DEL_PIE_DE_TECLA / gira : 1;
+  return Math.min(timonCorriente(cn), porLoQueGira);
 }
 
 /**

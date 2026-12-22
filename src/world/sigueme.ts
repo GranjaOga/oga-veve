@@ -651,6 +651,22 @@ export class Sigueme {
   ): void {
     this.sinSitio = false;
     if (!activo || this.ruta.length < 2 || this.largo < ADELANTO) {
+      /*
+       * **Y una raya más corta que lo menos que va por delante también es una
+       * raya sin sitio**, y se dice igual que la de más abajo. Esta salida
+       * estaba antes que la regla de H329 y no lo decía: el coche no salía,
+       * con razón, pero para el banco era un coche que falta. Medido el
+       * 22-12-2026 con el plan de cada campo y toda la flota, al volver a
+       * arrancar desde cada puesto: en Pilar desde su puesto y en Villarrica
+       * desde los dos hay 28 m hasta la doble raya, y con las avionetas eran
+       * las únicas salidas en las que el coche «faltaba» (H334).
+       */
+      this.sinSitio =
+        activo &&
+        this.ruta.length >= 2 &&
+        !this.enBici &&
+        avion.deSalida === true &&
+        !this.grupo.visible;
       this.grupo.visible = false;
       // Sin estar, no se mide lo deprisa que se acerca nadie.
       this.antes = null;

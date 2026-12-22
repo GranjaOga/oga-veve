@@ -87,7 +87,8 @@ import {
   type GlaciarInventado,
   type Piezas as PiezasDelGlaciar,
 } from "./glaciar-inventado";
-import { esAguaDeCasa } from "./agua-de-casa";
+import { esAguaDeCasa, opacidadDelAguaDeCasa } from "./agua-de-casa";
+import { orillaAlisada } from "./orilla-alisada";
 import { mallarConDetalle } from "./malla-lejana";
 import {
   mallarElParche,
@@ -2067,6 +2068,9 @@ export class Terrain {
       ?.material;
     if (!(material instanceof ShaderMaterial)) return;
     const u = material.uniforms;
+    // Lo que deja ver la lámina cerca: el fondo del mar, y nada de un río.
+    // Ver `opacidadDelAguaDeCasa`.
+    if (u.opacidad) u.opacidad.value = opacidadDelAguaDeCasa(this.scenario.waterLevel);
     /*
      * Y hasta dónde tapa el agua, que la cúpula no calcula el mar que queda
      * detrás de ella. Lo que llega el disco, y no más allá del plano lejano:
@@ -2441,8 +2445,19 @@ export class Terrain {
 
   /** Si un nudo del mapa fino queda bajo la lámina de agua. */
   private nudoBajoElAgua(i: number): boolean {
-    return (this.heights[i] ?? 0) <= this.scenario.waterLevel;
+    // Con la cota que se dibuja: lo que no se malla es lo que no se ve, y un
+    // nudo que la orilla alisada sube sobre la lámina sí se ve. Ver
+    // `cotasDibujadas`.
+    return ((this.cotasDibujadas ?? this.heights)[i] ?? 0) <= this.scenario.waterLevel;
   }
+
+  /**
+   * **Las cotas con las que se dibuja la malla fina**, o `null` si son las
+   * del mapa. Solo cambian en la franja de la orilla, para que el borde de la
+   * lámina no salga en escalones: ver `world/orilla-alisada.ts`. El mapa de
+   * alturas —lo que se pisa, `esAgua`, el avión que flota— no se toca.
+   */
+  private cotasDibujadas: Float32Array | null = null;
 
   /**
    * Si un cuadro del mapa fino es mar abierto: sus **cuatro** esquinas bajo el
@@ -2481,6 +2496,8 @@ export class Terrain {
   private buildTerrainMesh(): Mesh {
     const { resolution, step, half, heights } = this;
     const vertexCount = resolution * resolution;
+    this.cotasDibujadas = orillaAlisada(heights, resolution, this.scenario.waterLevel);
+    const dibujadas = this.cotasDibujadas;
     const positions = new Float32Array(vertexCount * 3);
     const colours = new Float32Array(vertexCount * 3);
     const indices = new Uint32Array(
@@ -2542,7 +2559,7 @@ export class Terrain {
         const index = row * resolution + col;
         const height = heights[index] ?? 0;
         positions[index * 3] = -half + col * step;
-        positions[index * 3 + 1] = height;
+        positions[index * 3 + 1] = dibujadas ? dibujadas[index]! : height;
         positions[index * 3 + 2] = -half + row * step;
 
         const variation = patches.fbm(

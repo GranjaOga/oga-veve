@@ -7754,6 +7754,18 @@ export class Game {
    */
   sigueme: Sigueme;
   /**
+   * **Si en este peldaño sale alguien a guiarte en tierra**, coche o bici.
+   *
+   * Lo pregunta el banco, que lo decidía por el nombre del peldaño en unas
+   * comprobaciones y en otras no lo miraba: en Taguató el coche no sale
+   * nunca, y «el coche del sígame vuelve a guiar» se daba por rojo al volver
+   * a arrancar en La Gomera, donde con 90 m de raya cabe de sobra (H334). Lo
+   * que sale y lo que no lo dice `Tier.sigueme`, y nadie más.
+   */
+  get siguemeEnEstePeldano(): boolean {
+    return this.tier.sigueme;
+  }
+  /**
    * La vaca que se cruza en la pista, en los campos de hierba.
    *
    * Es la razón número uno por la que se frustra una aproximación en un
@@ -9722,9 +9734,7 @@ export class Game {
     });
     // Ver `buildFlightModel`: el primer modelo se construyó antes que esto.
     this.input.compensadorVivo = this.tier.model !== "simple" && !this.aircraft.helicoptero;
-    this.input.ponerTimon(
-      this.tier.model === "simple" || this.aircraft.helicoptero ? null : this.aircraft.aero.cnRudder,
-    );
+    this.input.ponerTimon(this.tier.model === "simple" || this.aircraft.helicoptero ? null : this.aircraft);
     this.input.ponerRitmoDelGas(this.aircraft.helicoptero ? RITMO_DEL_COLECTIVO : RITMO_DEL_GAS_DE_AVION);
     this.input.ponerMuelleDelColectivo(
       !!this.aircraft.helicoptero && estabilizacionDelPeldano(this.tier.id) === "estacionario",
@@ -48522,7 +48532,7 @@ export class Game {
      * en todos. Ver `pieDeTecla` en `palanca-de-teclado.ts`.
      */
     // Al construir el primero todavía no hay mandos: ver el constructor.
-    this.input?.ponerTimon(tier.model === "simple" || ficha ? null : this.aircraft.aero.cnRudder);
+    this.input?.ponerTimon(tier.model === "simple" || ficha ? null : this.aircraft);
     // Y el colectivo del helicóptero, despacio, y con muelle en la de estacionario: ver `ponerRitmoDelGas`.
     this.input?.ponerRitmoDelGas(ficha ? RITMO_DEL_COLECTIVO : RITMO_DEL_GAS_DE_AVION);
     this.input?.ponerMuelleDelColectivo(!!ficha && estabilizacionDelPeldano(tier.id) === "estacionario");
