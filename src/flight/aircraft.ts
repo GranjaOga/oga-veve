@@ -4916,7 +4916,7 @@ export const YVAGA: AircraftConfig = {
    * con flaps a diez (NTSB, AAR-72-17, Pan Am 845, p. 3), el mismo documento
    * y los mismos flaps que la Vr de 164 de la que sale la de arriba; a la
    * masa de la ficha, 152,6, y es la que enseña: está por encima de 1,1 veces
-   * la Vmc (CS 25.107 b), que con la del modelo, 116,6, son 128,3. Hasta la
+   * la Vmc (CS 25.107 b), que con la del modelo, 116,6, son 128,2. Hasta la
    * enmienda H333 no lo era, por poco: la Vmc del modelo era de 139,5 y pedía
    * 153,4.
    *
