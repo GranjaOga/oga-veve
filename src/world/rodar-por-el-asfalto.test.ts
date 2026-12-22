@@ -159,7 +159,7 @@ const SIN_PARALELA: Readonly<Record<string, Listado>> = {
   },
   "bahia-negra": {
     porque:
-      "Pista de tierra sin calles en OpenStreetMap: la de la plataforma, puesta a mano, llega a ocho " +
+      "Pista de tierra sin calles en OpenStreetMap: la de la plataforma, puesta a mano, llega a 28 " +
       "metros de la punta norte, al saliente del perímetro adonde llegan las calles del pueblo. Por la 02 " +
       "se remonta la pista entera.",
     cabeceras: [12],
@@ -225,7 +225,7 @@ const VUELTA_POR_LA_PISTA: Readonly<Record<string, Listado>> = {
     porque: "La única calle, a media pista de 969 m, queda detrás de donde para el avión por las dos cabeceras.",
     cabeceras: [153, 333],
   },
-  "bahia-negra": { porque: "Aterrizando por la 20, la única calle está en el umbral.", cabeceras: [192] },
+  "bahia-negra": { porque: "Aterrizando por la 20, la única calle está a 28 m del umbral.", cabeceras: [192] },
   estigarribia: { porque: "Aterrizando por la 19, la única calle queda a 550 m del umbral.", cabeceras: [178] },
   "pedro-juan": { porque: "La única calle, a media pista, queda detrás de donde para el avión.", cabeceras: [14, 194] },
   "el-hierro": {

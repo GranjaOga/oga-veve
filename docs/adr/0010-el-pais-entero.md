@@ -381,11 +381,13 @@ Lo que se decidió, y queda en el extractor para la próxima vez:
   saliente al este de la punta norte, y ahí llegan dos calles del pueblo, la
   Silvio Pettirossi (way 166123371) y la Capitán de Fragata Remigio Cabral
   (way 166123362). Ahí van una explanada de tierra de 60 × 19 m, de 33 a 52 m
-  del eje, dos puestos en ella, la calle hasta el eje a ocho metros de la
-  punta y la espera a 30 m de él (Anexo 14, tabla 3-2, pista visual de clave
-  1 o 2). Es el sitio donde se aparca en un campo así; el dibujo, no. Por la
-  02 se remonta la pista entera para despegar, y aterrizando por la 20 se da
-  la vuelta en la pista: los dos casos, listados en `rodar-por-el-asfalto.test.ts`.
+  del eje; la calle, de su punta sur al eje, a 28 m de la punta de la pista;
+  los dos puestos en su mitad norte; y la espera a 30 m del eje (Anexo 14,
+  tabla 3-2, pista visual de clave 1 o 2). Es el sitio donde se aparca en un
+  campo así; el dibujo, no. Por la 02 se remonta la pista entera para
+  despegar, y aterrizando por la 20 se da la vuelta en la pista: los dos
+  casos, listados en `rodar-por-el-asfalto.test.ts`. Los puestos van lejos
+  de la calle por el coche del sígame: ver lo comprobado.
 - **Dónde acaba la pista de verdad**, si en los 960 de OpenStreetMap o en los
   mil del AIP. Ver arriba.
 
@@ -461,27 +463,26 @@ issue. Las dos en el plan de teselas de Paraguay, y las teselas bajadas.
   relieve de cincuenta metros por muestra.
 - Y el vuelo entero del banco de Concepción a Bahía Negra con la avioneta
   (`verificar-vuelo-entero.mjs concepcion guyrami 3 jaz-20 bahia-negra`, con
-  la GPU), dos veces: 77 de 79 las dos, con cuatro sin medir. El banco salta
-  el crucero a la final de allí; las dos veces la primera final quedó larga
-  para 960 m y se fue al aire, y a la segunda tocó por la 02 a 225 y 222 m del
-  umbral, en la zona de toma (de 96 a 295 m), a 0,0 m del eje y a 1,12 m/s;
-  rodó hasta la punta norte, salió por la calle y aparcó en su puesto. La
-  final, estabilizada a mil pies, a 70 y 69 kt (Vref 64). El campo queda en
-  el cuaderno y el panel del final ofrece seguir a Mariscal Estigarribia.
+  la GPU), tres veces. El banco salta el crucero a la final de allí; las tres
+  veces la primera final quedó larga para 960 m y se fue al aire, y a la
+  segunda tocó por la 02 a 225, 222 y 224 m del umbral, en la zona de toma
+  (de 96 a 295 m), a 0,0 m del eje y a 1,12, 1,12 y 1,17 m/s, con la final
+  estabilizada a mil pies; rodó hasta la punta norte, salió por la calle y
+  aparcó en su puesto. El campo queda en el cuaderno y el panel del final
+  ofrece seguir a Mariscal Estigarribia.
 
-### Lo que queda abierto: el coche del sígame no tiene sitio
-
-Las dos comprobaciones que fallan, las dos veces igual, son del coche del
-sígame: el avión le pasa a tres metros, a 4 m/s, justo al dejar la pista (a
-los 512 y 513 s), y en el tramo siguiente el coche sigue apartado y no vuelve
-a guiar. El juego no dio el percance —las dos veces el vuelo acabó apagado
-en el puesto—, pero el banco lo cuenta, y con razón: un coche que se queda en
-la raya no guía a nadie. Lo que se ve en las muestras apunta a la geometría
-del campo, sin haberlo aislado: la calle sale a ocho metros de la punta norte
-y el puesto está a 43 m del eje, así que entre la pista y el puesto no hay
-sitio para que el coche, que espera junto a la boca de la calle, se ponga
-delante; el avión deja la pista con él a seis metros y a un metro de la raya.
-No se arregla en esta enmienda.
+  Las dos primeras, 77 de 79, y las dos que fallaban, del coche del sígame:
+  el avión le pasaba a tres metros al dejar la pista y en el tramo siguiente
+  seguía apartado. Era la plataforma de la primera versión, con la calle a
+  ocho metros de la punta y los puestos a siete y a veintitrés metros de la
+  calle: el coche va treinta metros por delante del avión y se para treinta
+  antes del puesto (`ADELANTO` y `NO_LLEGA` en `sigueme.ts`), y con 27 a 43 m
+  de ruta entre la pista y el puesto se quedaba esperando en la boca de la
+  calle, en la raya. Con la calle en la punta sur de la explanada y los
+  puestos en la norte hay de 58 a 72 m de ruta, y la tercera, 79 de 79: el
+  coche guía, no se le pasa a menos de dieciséis metros y vuelve a guiar en
+  el tramo siguiente. La rejilla del pavimento, horneada otra vez y
+  comprobada.
 
 ## Consecuencias
 
