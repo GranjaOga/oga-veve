@@ -3334,3 +3334,244 @@ antes, 0 m. No hay frases nuevas.
   la 12 de Los Rodeos suben un 0,65 % aunque la media baje, y ahí el avión toca antes de lo que dice la cuenta.
 - **La parada de la clase B**: su norma de despegue es la distancia hasta los cincuenta pies, y el juego no le cuenta
   parada; si se contara, con el factor del despegue (CAP 698, nota de SEP1 2.1.1 d).
+
+## Enmienda H328 (22-12-2026): el plan de un vuelo visual no se mete en la nube
+
+Lo abrió el biplano de «El Chaco a estima» (ADR 0037, H327): su plan salía a
+7.500 ft, 2.286 m, y la capa de nubes del día de Mariscal Estigarribia va de
+1.969 a 2.419 m —la base del tiempo del sitio, 1.800 m sobre la pista, y los
+450 m de grosor de una capa sin lluvia (`grosorDeLaCapa`)—. El plan lo metía
+dentro de la nube y la pantalla salía blanca justo cuando había que ver el
+río. La avioneta, a 9.500 ft, iba por encima. `cruceroDelPlan` elegía el nivel
+entre los legales por el rumbo (`nivelesDelSentido`, `nivelQueAhorra`) sin
+mirar el cielo.
+
+### La regla, en su fuente
+
+- **Trescientos metros de la nube, por arriba y por abajo.** Por debajo de
+  3.050 m (10.000 ft), las condiciones de vuelo visual piden 5 km de
+  visibilidad y 1.500 m de distancia horizontal y **300 m (1.000 ft) de
+  distancia vertical a las nubes**: OACI, Anexo 2, tabla 3-1; SERA.5001 y su
+  tabla S5-1; y la misma, con sus 1.000 ft, en el reglamento argentino (RAAC
+  parte 91, 3.ª edición, 91.155 b)), que solo la baja a 500 ft dentro de una
+  zona de control o de tránsito de aeródromo. Un
+  plan no puede contar con los huecos de la capa para guardar la horizontal,
+  así que lo que decide es la vertical: el nivel queda trescientos metros por
+  debajo de la base o trescientos por encima del techo, y si no, fuera.
+- **Por encima, solo si la capa deja ver el suelo.** RAAC parte 91, 91.155 a) 1):
+  la referencia visual con la superficie que pide todo vuelo visual «incluye
+  la posibilidad de un vuelo VFR sobre las nubes y, otras formaciones, siempre
+  que los elementos citados no cubran más de cuatro octavos de la superficie
+  terrestre desde la posición de la aeronave en vuelo y permita a ésta
+  efectuar la navegación con referencia visual constante a la superficie
+  terrestre y descender en cualquier momento en condiciones meteorológicas
+  visuales». El texto de la DINAC no está en la red; el argentino es el de la
+  misma familia LAR, y la búsqueda da la misma regla de los cuatro octavos en
+  el uruguayo, que no he podido abrir. SERA no lo escribe así, y el Real
+  Decreto 1180/2018, leído entero, tampoco. Se aplica igual en Canarias, por
+  la última parte de la cita: un vuelo visual no atraviesa una capa para
+  bajar al campo de llegada, y un plan no puede contar con encontrar el hueco
+  de una capa rota. Con `SCT`, hasta cuatro octavos, se va por encima viendo
+  el suelo entre nube y nube; con `BKN` u `OVC`, por debajo. Y en una misión a
+  estima es lo que se necesita: el suelo, que es con lo que se navega.
+- **Si no queda ningún nivel, el plan no tiene nivel**: `cruceroDelPlan`
+  devuelve cero, que es lo que ya devolvía una ruta sin puntos, y no se
+  inventa uno. La carta lo escribe como se escribe en un plan de vuelo: **«CRZ
+  VFR»**, las letras que lleva la casilla del nivel de un vuelo visual no
+  controlado (OACI, Doc 4444, 16.ª edición, apéndice 2, casilla 15 b): «for
+  uncontrolled VFR flights, the letters VFR»).
+- **Los vuelos por instrumentos no cambian**: atraviesan la capa, que para eso
+  van con un plan y con el control.
+
+### Cómo
+
+- `flight/nivel-con-la-capa.ts`: `frenteALaCapa` dice dónde queda un nivel
+  —libre por debajo, en la nube, encima viendo el suelo o encima sin verlo—,
+  con `A_LA_NUBE` (300 m) y `CUATRO_OCTAVOS` (0,5); `guardaLaNube`, si vale.
+- `cruceroDelPlan` recibe la capa (`capa`) y, en un vuelo visual, la quita de
+  los niveles legales antes de elegir por kilos; si elige por la regla de la
+  distancia y ese nivel cae en la nube, toma el más cercano de su sentido que
+  la guarde, con la misma mínima, el mismo techo del avión y el mismo suelo
+  de los visuales. Si no hay ninguno, cero.
+- **La capa es la que dibuja el juego**, no otra cuenta: `Game.cruceroDe` le
+  pasa `capaDeNubes`, la que pone `colocarLaCapa` con `capaDelParte`. Para las
+  pruebas, `capaDelDia` en `world/capa-de-nubes.ts` hace lo mismo con el tiempo
+  del sitio, y `tapaduraDe` se ha mudado ahí desde `game.ts` para que las dos
+  la cuenten con la misma función.
+- **Y el plan se rehace en tierra si cambia la capa** —otro cielo en el panel
+  del tiempo, el parte de verdad—, en los aviones visuales: quien despacha
+  mira el parte antes de salir. En el aire no: el plan ya se está volando.
+
+### Qué vuelos cambian
+
+Medido sin navegador con la sonda de `world/niveles-con-la-capa.test.ts`
+(`H328_SONDA=<fichero>`): las 60 rutas que se ofrecen desde 22 campos con
+pista, con los dos aviones visuales —el JAZ 20 y el JAZ 25 caben en todas—,
+la capa del tiempo del sitio de salida (`capaDelDia`) y el plan de
+`cruceroDelTramo` con el relieve, la ficha y la tabla, como `Game.cruceroDe`.
+En todas las de hoy la capa es la de los partes del sitio: base entre 900 y
+2.400 m sobre la pista, 450 m de grosor y tapadura 0,45, por debajo de los
+cuatro octavos.
+
+| | Rutas | JAZ 25 cambia | JAZ 20 cambia |
+| --- | --- | --- | --- |
+| Paraguay (y Yvytu Rape) | 40 | **39** | 3 |
+| Canarias | 20 | 7 | 4 |
+| Todas | 60 | **46** | **7** |
+
+**El biplano es el que cambia**, y por una razón de su ficha: su techo es de
+2.500 m, y su nivel visual más alto, 7.500 ft (2.286 m). En Paraguay la base
+de los cúmulos de tarde está a unos 1.550–1.970 m y el techo 450 m más arriba,
+así que para pasar por encima le harían falta de 2.310 a 2.720 m: no llega
+nunca, y baja por debajo, a 2.500, 3.500 o 4.500 ft según el rumbo. La
+avioneta, con 3.000 m de techo, va casi siempre por encima, a 8.500 o 9.500.
+
+De nivel a nivel, en pies: el JAZ 25, de 7.500 a 3.500 en 19 rutas, de 6.500 a
+2.500 en 18, de 6.500 a 4.500 en 4, de 7.500 a 5.500, de 5.500 a 3.500 y de
+4.500 a 2.500 en una cada una, y **sin nivel en 2**; el JAZ 20, de 8.500 a 4.500
+y de 6.500 a 2.500 en dos cada una, y de 8.500 a 6.500, de 5.500 a 3.500 y de
+4.500 a 2.500 en una.
+
+**Sin nivel**, el biplano de Guaraní a Pedro Juan Caballero y de Los Rodeos a
+La Palma: por debajo de la capa no queda nivel de su sentido que libre la
+mínima del relieve, y por encima se pasa de su techo. Su carta dice «CRZ VFR».
+
+**El combustible sigue cuadrando.** La carga no cambia, porque se planea por
+la distancia a la crucero de la ficha (`combustibleDelPlan`). Lo que se quema
+sí: abajo el aire frena más y el biplano gasta más por milla. Contado con
+`costeDelTramo` —de mil quinientos pies sobre la salida a mil quinientos sobre
+la llegada, con la subida dentro—, el viaje al nivel nuevo cuesta entre un 1 %
+y un 12 % más, y en todas las rutas que cambian cabe en lo que la carga pone
+para el viaje —la distancia y la media hora de maniobra—, sin tocar el
+alternativo ni la reserva. El que más se acerca, de Asunción a Mariscal
+Estigarribia con el biplano a 2.500 ft: 164,6 kg en vez de 146,7, de los 172,9
+del viaje. La prueba lo comprueba en las 51 que tienen nivel.
+
+**Qué aviones van a cada misión no cambia.** Los que se ofrecen salen de la
+pista y de la carga (`cabeEn`, `aeronaves`), y ninguna de las dos depende del
+nivel. «El Chaco a estima» la siguen volando los dos, con el biplano a 3.500
+ft (ADR 0037, H328). «La yerba al mercado» trae su propio día, `SCT035`, y en
+el juego un `SCT` no hace techo: sin capa, su avioneta sigue a 4.500 ft. «Cruzar
+la cumbre» es de instrumentos. Las misiones sin lista de aviones cambian el
+nivel del biplano si se elige, como cualquier vuelo libre.
+
+Todas las rutas que cambian:
+
+| Ruta | Avión | Capa del día, m | Nivel, ft | Viaje a ese nivel, kg | Lo que carga el plan para el viaje, kg |
+| --- | --- | --- | --- | --- | --- |
+| Yvytu Rape → Asunción | JAZ 25 | 1.758–2.208 | 6.500 → **4.500** | 55,2 → 57,8 | 83,4 |
+| Yvytu Rape → Guaraní | JAZ 25 | 1.758–2.208 | 7.500 → **3.500** | 49,3 → 52,0 | 77,5 |
+| Asunción → Yvytu Rape | JAZ 25 | 1.589–2.039 | 7.500 → **3.500** | 49,9 → 52,6 | 77,7 |
+| Asunción → Encarnación | JAZ 25 | 1.589–2.039 | 7.500 → **3.500** | 99,1 → 105,6 | 126,5 |
+| Asunción → Guaraní | JAZ 25 | 1.589–2.039 | 7.500 → **3.500** | 87,0 → 92,4 | 114,4 |
+| Asunción → Concepción | JAZ 25 | 1.589–2.039 | 7.500 → **3.500** | 60,6 → 64,2 | 88,5 |
+| Asunción → Pedro Juan Caballero | JAZ 25 | 1.589–2.039 | 7.500 → **3.500** | 102,4 → 109,1 | 129,2 |
+| Asunción → Mariscal Estigarribia | JAZ 25 | 1.589–2.039 | 6.500 → **2.500** | 146,7 → 164,6 | 172,9 |
+| Asunción → Pilar | JAZ 25 | 1.589–2.039 | 6.500 → **2.500** | 78,2 → 87,3 | 105,8 |
+| Asunción → Ayolas | JAZ 25 | 1.589–2.039 | 6.500 → **2.500** | 92,0 → 102,8 | 119,2 |
+| Asunción → Coronel Oviedo | JAZ 25 | 1.589–2.039 | 7.500 → **3.500** | 44,3 → 46,7 | 72,3 |
+| Asunción → Villarrica | JAZ 25 | 1.589–2.039 | 7.500 → **3.500** | 51,9 → 54,9 | 79,9 |
+| Guaraní → Yvytu Rape | JAZ 25 | 1.658–2.108 | 6.500 → **2.500** | 59,7 → 66,7 | 87,6 |
+| Guaraní → Encarnación | JAZ 25 | 1.658–2.108 | 6.500 → **2.500** | 84,8 → 94,9 | 112,4 |
+| Guaraní → Asunción | JAZ 25 | 1.658–2.108 | 6.500 → **2.500** | 95,0 → 106,4 | 122,6 |
+| Guaraní → Pedro Juan Caballero | JAZ 25 | 1.658–2.108 | 6.500 → **sin nivel (CRZ VFR)** | 102,4 → — | 129,2 |
+| Encarnación → Asunción | JAZ 25 | 1.699–2.149 | 6.500 → **4.500** | 87,1 → 91,6 | 114,6 |
+| Encarnación → Guaraní | JAZ 25 | 1.699–2.149 | 7.500 → **3.500** | 66,6 → 70,6 | 94,5 |
+| Concepción → Asunción | JAZ 25 | 1.577–2.027 | 6.500 → **2.500** | 77,6 → 86,6 | 105,1 |
+| Concepción → Bahía Negra | JAZ 25 | 1.577–2.027 | 7.500 → **3.500** | 111,0 → 118,3 | 138,4 |
+| Concepción → Vallemí | JAZ 25 | 1.577–2.027 | 6.500 → **2.500** | 46,5 → 51,4 | 74,5 |
+| Ayolas → Asunción | JAZ 25 | 1.577–2.027 | 6.500 → **2.500** | 75,3 → 84,0 | 102,8 |
+| Pilar → Asunción | JAZ 25 | 1.559–2.009 | 7.500 → **3.500** | 60,4 → 64,0 | 88,3 |
+| Coronel Oviedo → Villarrica | JAZ 20 | 1.652–2.102 | 4.500 → **2.500** | 7,2 → 7,3 | 17,5 |
+| Coronel Oviedo → Villarrica | JAZ 25 | 1.652–2.102 | 4.500 → **2.500** | 20,5 → 21,6 | 48,5 |
+| Coronel Oviedo → Asunción | JAZ 25 | 1.652–2.102 | 6.500 → **2.500** | 42,3 → 46,8 | 70,5 |
+| Villarrica → Asunción | JAZ 25 | 1.640–2.090 | 6.500 → **2.500** | 42,0 → 46,4 | 70,1 |
+| Bahía Negra → Concepción | JAZ 25 | 1.582–2.032 | 6.500 → **2.500** | 123,1 → 137,9 | 149,9 |
+| Bahía Negra → Mariscal Estigarribia | JAZ 25 | 1.582–2.032 | 6.500 → **2.500** | 110,3 → 123,5 | 137,2 |
+| Bahía Negra → Fuerte Olimpo | JAZ 25 | 1.582–2.032 | 7.500 → **3.500** | 40,1 → 42,2 | 68,2 |
+| Vallemí → Concepción | JAZ 25 | 1.581–2.031 | 7.500 → **3.500** | 58,2 → 61,6 | 86,1 |
+| Vallemí → Fuerte Olimpo | JAZ 25 | 1.581–2.031 | 7.500 → **3.500** | 38,9 → 40,8 | 67,0 |
+| Fuerte Olimpo → Vallemí | JAZ 25 | 1.581–2.031 | 6.500 → **2.500** | 50,2 → 55,6 | 78,1 |
+| Fuerte Olimpo → Bahía Negra | JAZ 25 | 1.581–2.031 | 6.500 → **2.500** | 30,6 → 33,5 | 58,8 |
+| Mariscal Estigarribia → Asunción | JAZ 25 | 1.969–2.419 | 7.500 → **3.500** | 155,0 → 165,7 | 182,3 |
+| Mariscal Estigarribia → Concepción | JAZ 25 | 1.969–2.419 | 7.500 → **3.500** | 117,4 → 125,3 | 145,0 |
+| Mariscal Estigarribia → Bahía Negra | JAZ 25 | 1.969–2.419 | 7.500 → **3.500** | 99,5 → 106,0 | 127,3 |
+| Mariscal Estigarribia → Fuerte Olimpo | JAZ 25 | 1.969–2.419 | 7.500 → **3.500** | 93,4 → 99,5 | 121,2 |
+| Pedro Juan Caballero → Asunción | JAZ 20 | 1.971–2.421 | 8.500 → **4.500** | 40,9 → 43,4 | 50,5 |
+| Pedro Juan Caballero → Asunción | JAZ 25 | 1.971–2.421 | 6.500 → **4.500** | 116,8 → 123,3 | 144,8 |
+| Pedro Juan Caballero → Guaraní | JAZ 20 | 1.971–2.421 | 8.500 → **4.500** | 38,5 → 40,8 | 48,0 |
+| Pedro Juan Caballero → Guaraní | JAZ 25 | 1.971–2.421 | 6.500 → **4.500** | 109,7 → 115,8 | 137,5 |
+| Los Rodeos → La Palma | JAZ 25 | 1.533–1.983 | 6.500 → **sin nivel (CRZ VFR)** | 58,7 → — | 87,8 |
+| Tenerife Sur → Los Rodeos | JAZ 20 | 2.464–2.914 | 8.500 → **6.500** | 23,0 → 23,3 | 32,5 |
+| Lanzarote → Fuerteventura | JAZ 25 | 1.914–2.364 | 7.500 → **3.500** | 54,5 → 57,6 | 82,4 |
+| Fuerteventura → Gran Canaria | JAZ 25 | 2.026–2.476 | 7.500 → **5.500** | 68,4 → 71,7 | 96,3 |
+| El Hierro → La Gomera | JAZ 20 | 1.231–1.681 | 6.500 → **2.500** | 8,0 → 8,4 | 18,3 |
+| El Hierro → La Gomera | JAZ 25 | 1.231–1.681 | 6.500 → **2.500** | 22,8 → 24,7 | 50,8 |
+| El Hierro → La Palma | JAZ 20 | 1.231–1.681 | 6.500 → **2.500** | 9,9 → 10,4 | 20,2 |
+| El Hierro → La Palma | JAZ 25 | 1.231–1.681 | 6.500 → **2.500** | 28,2 → 30,7 | 56,4 |
+| La Gomera → Tenerife Sur | JAZ 20 | 1.518–1.968 | 5.500 → **3.500** | 7,6 → 7,8 | 18,2 |
+| La Gomera → Tenerife Sur | JAZ 25 | 1.518–1.968 | 5.500 → **3.500** | 22,2 → 22,5 | 50,4 |
+| La Gomera → Los Rodeos | JAZ 25 | 1.518–1.968 | 6.500 → **2.500** | 54,7 → 60,3 | 82,0 |
+
+### Lo que se prueba sin navegador
+
+- `flight/nivel-con-la-capa.test.ts`, diez: la regla copiada de su fuente
+  —dentro, a menos de trescientos metros por debajo o por encima, en la nube;
+  a trescientos, libre; por encima, solo con cuatro octavos o menos— y el
+  crucero del plan con ella: el biplano de 7.500 a 3.500 con la capa del
+  Chaco, la avioneta a 9.500 sin cambiar, la avioneta por debajo con la misma
+  capa en `BKN`, la regla de la distancia sin ficha también fuera de la nube,
+  sin nivel con niebla, y los de instrumentos sin cambiar.
+- `world/niveles-con-la-capa.test.ts`, seis: en las 60 rutas con sus dos
+  aviones visuales, el nivel guarda la nube o no hay nivel; donde el de antes
+  ya la guardaba no cambia nada; el caso del Chaco; que lo quemado al nivel
+  nuevo cabe en el viaje de la carga en las 51 rutas que cambian con nivel; y
+  que el biplano sigue llevando el plan a Bahía Negra, 202 kg. Y la sonda de la
+  mesa de arriba.
+- Y lo que ya había, con candado y dos hilos: las 45 del plan, con las dos
+  nuevas, el combustible, la carga, las misiones, la carta y el tablero (763
+  bien y 2 saltadas); las
+  110 de `world/` y `content/` que recorren todos los escenarios, en dos
+  tandas (1.741 y 1.634 bien, 1 saltada en cada una); y las dos de misiones
+  de `content/` que no los recorren (31 bien). `tsc`, limpio.
+
+### Volado
+
+En el puerto 5695 y con `OGA_GPU=1`; todas las capturas escriben `ANGLE
+(Intel, Mesa Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL 4.6)`.
+
+- **«El Chaco a estima»**, `scripts/ver-el-chaco-a-estima.mjs` con el biplano
+  y con la avioneta: **21 de 21** las dos. El biplano cruza a 1.067 m, con el
+  suelo y el río a la vista; la avioneta, a 2.896 m, por encima de la capa.
+  Las cifras y las capturas, en el ADR 0037, H328.
+- **Un vuelo entero por una ruta que cambia de nivel**: de La Gomera a Tenerife
+  Sur con la avioneta, que pasa de 5.500 a 3.500 ft, con
+  `verificar-vuelo-entero.mjs la-gomera guyrami 12 jaz-20 tenerife-sur` y
+  `OGA_RUTA=1`: **82 de 82**, cinco sin medir, del puesto al puesto. El mismo
+  vuelo sobre una copia fija de antes del cambio, también **82 de 82**. **Pero
+  ese banco no mide el nivel**: en los dos el piloto del banco engancha el
+  automático a los ciento cincuenta metros, se queda ahí diez minutos y luego
+  a unos trescientos diez, y no llega nunca al crucero del plan, ni al de
+  antes ni al de ahora. Lo que dice es que el cambio no rompe nada del vuelo
+  entero; que el avión vuela a su nivel nuevo lo dicen los dos del Chaco, que
+  lo sostienen.
+
+### Lo que no hace
+
+- **No lo cuenta nadie de viva voz.** Cuando el plan no tiene nivel, la
+  carta escribe «CRZ VFR» y nada más: una frase nueva habría que grabarla, y
+  en los aviones visuales nadie anuncia el nivel.
+- **Volar por debajo de la capa sin nivel.** Por debajo de 900 m (3.000 ft)
+  sobre el suelo un vuelo visual no tiene que ir a un nivel de la tabla (OACI,
+  Anexo 2, 4.7; SERA.5005 g)): el piloto de verdad que no encuentra nivel se
+  va por debajo de las nubes a la altitud que le dejan el relieve y la capa.
+  El plan del juego no lo hace: si no hay nivel, no inventa una altitud. En
+  las dos rutas sin nivel se vuela igual, a mano o con el automático.
+- **Los cúmulos sueltos del parte.** La regla mira la capa que hace techo
+  —`capaDeNubes`, la del parte o la del sitio—, no los `FEW` y `SCT` del
+  METAR que el juego pinta como cúmulos (`cumulosDelParte`).
+- **Volver a mirar la capa en el aire.** El plan se rehace en tierra si cambia
+  la capa; volando, el plan es el que se puso, también si en el vuelo largo
+  se cruza a un mundo con otro tiempo.
+- **El texto de la DINAC.** La regla de los cuatro octavos se ha tomado del
+  reglamento argentino; el paraguayo no está publicado en la red.
