@@ -708,6 +708,149 @@ el de Fuerte Olimpo a Bahía Negra, **78 de 78**: en Bahía Negra el coche
 sale al dejar la pista como antes —a 25 m como mucho, nunca a menos de 23—
 y en el tramo siguiente guía, desde el puesto de 63 m.
 
+## Enmienda H330 (22-12-2026): la espera deducida, a la distancia de su pista
+
+Cuando OpenStreetMap no trae los puntos de espera de un campo, el extractor
+los deduce donde cada calle llega a la pista, y los ponía **a noventa metros
+del eje, siempre**: la distancia de las dos primeras pistas del juego,
+grandes y con ILS. En un campo pequeño está mal, y por eso Ayolas, Pilar,
+Villarrica, Coronel Oviedo y Bahía Negra acabaron con la suya puesta a mano.
+Vallemí y Fuerte Olimpo se quedaron con la deducida, y en Fuerte Olimpo la
+doble raya caía a catorce metros de la plataforma: de los puestos a la raya
+había 54 m y el coche del sígame no tenía sitio para ir delante (H329). El
+arreglo del coche vale para cualquier campo; la raya corta era un síntoma.
+
+### La regla
+
+La de la OACI, **Anexo 14, volumen I, tabla 3-2**, «distancia mínima del eje
+de la pista a un apartadero de espera, punto de espera de la pista o punto
+de espera en la vía de vehículos», leída en la novena edición (julio de 2022)
+con la enmienda 18 (27 de noviembre de 2025):
+
+| tipo de pista | clave 1 | clave 2 | clave 3 | clave 4 |
+|---|---|---|---|---|
+| visual | 30 m | 40 m | 55 m | 75 m |
+| de aproximación que no es de precisión | 40 m | 40 m | 75 m | 75 m |
+| de precisión, categoría I | 60 m | 60 m | 90 m | 90 m |
+| de precisión, categorías II y III | — | — | 90 m | 90 m |
+
+Ojo con lo que se venía diciendo: **treinta metros es la clave 1, no «la 1 o
+la 2»**. La 2 pide cuarenta, y la 3 visual cincuenta y cinco, no setenta y
+cinco.
+
+- **La clave, por el largo de la pista** (tabla 1-1: menos de 800 m, de 800 a
+  1.200, de 1.200 a 1.800, y más). Es una aproximación, y así lo dice el
+  comentario: la tabla clasifica aviones por su longitud de campo de
+  referencia, y la clave de un campo es la del avión más exigente que lo
+  usa, que no está en ninguna de las dos fuentes; el largo de la pista sí.
+- **El tipo, por lo publicado de cada cabecera**, que ya está transcrito del
+  AIP en `sendas-publicadas.ts`: con ILS o luces de aproximación de
+  precisión, de precisión; con una senda publicada sin ILS —una RNP con guía
+  vertical barométrica, como las de Pedro Juan Caballero—, de no precisión;
+  sin nada, visual. Y lo mismo si el umbral del propio `.aero.json` trae
+  luces de precisión. Una pista es de precisión aunque lo sea por una sola
+  cabecera: la doble raya protege la pista, no una dirección.
+- La distancia es **la mínima** de la tabla. Las notas que dejan acercarla
+  (espera más baja que el umbral) o piden alejarla (las zonas críticas del
+  ILS) no se aplican: la primera es opcional, y la segunda depende de dónde
+  estén las antenas, que solo dice el plano de cada campo.
+- Lo de antes se queda: si la calle no llega a esa distancia, la raya va
+  donde acaba, y las deducidas siguen marcadas `derivado`.
+
+La regla va en `scripts/esperas-deducidas.mjs`, que usa el extractor, y
+`scripts/rehacer-esperas.mjs` la aplica a un `.aero.json` ya extraído con
+**el mismo código**. Con noventa metros fijos, ese código reproduce las
+esperas guardadas de los nueve campos deducidos, letra a letra; Vallemí sale
+a 1,7 m, porque la suya se dedujo sobre la pista de OpenStreetMap y el campo
+dibuja la de OurAirports (H326). `esperas-deducidas.test.mjs` prueba la tabla
+en sus filas y sus claves, la deducción sobre una pista de laboratorio, y que
+deducir otra vez cada campo da lo que hay en su fichero.
+
+### Los campos
+
+| campo | pista | tipo | antes | ahora |
+|---|---|---|---|---|
+| Fuerte Olimpo | 05/23, 972 m, clave 2 | visual | 90 m | **40 m** |
+| Vallemí | 17/35, 1.193 m, clave 2 | visual | 92 m | **40 m** |
+| Pedro Juan Caballero | 03/21, 1.799 m, clave 3 | no precisión (RNP Z) | 90 m | **75 m** |
+| Concepción | 03/21, 1.843 m, clave 4 | visual | 90 m | **75 m** |
+| Concepción | la de tierra sin número, 1.271 m, clave 3 | visual | 90 m | **55 m** |
+| Asunción | 02/20, ILS a la 20 | precisión | 90 m y donde acaba la calle | igual |
+| Guaraní | 05/23, ILS a la 23 | precisión | donde acaba la calle | igual |
+| Encarnación | 02/20, ILS a la 20 | precisión | donde acaba la calle | igual |
+| Mariscal Estigarribia | 01/19, ILS a la 01 | precisión | donde acaba la calle | igual |
+| Cuatro Vientos | 09/27, 1.612 m, clave 3 | ¿visual? | 90 m | **se deja** |
+
+Pedro Juan Caballero da 75 por los dos lados: su eje mide 1.799 m, clave 3,
+y es de no precisión; con los 1.800 de su AIP sería clave 4, y también 75.
+
+**Cuatro Vientos se deja a noventa.** Con la regla saldría a 55 m en la
+asfaltada y a 40 en la de tierra paralela, como pista visual. Pero tiene NDB
+propio (CVT, en su AD 2.19), y sin su lista de cartas no se sabe si es
+visual (55) o de no precisión (75): las dos dicen que noventa no es, y
+ninguna se puede escoger sin el dato. Y la deducción no está hecha para dos
+pistas paralelas con calles cortas entre las dos: con la raya a 55 m, la de
+la L-1 cae a menos de cuarenta metros de la de la calle de al lado y se
+juntan en una. Una extracción nueva de Cuatro Vientos la pondría a 55 y 40;
+eso queda dicho en su prueba.
+
+**Los puestos a mano no se tocan.** Ayolas (1.855 m) está a 75, lo de su
+tabla; Coronel Oviedo (1.601 m) a 75, más de los 55 mínimos. Villarrica (969
+m) y Bahía Negra (960 m) están a 30, que con la clave por el largo es la 2 y
+pide 40, y con la del avión que va de verdad —la avioneta y el biplano, de
+clave 1— vale 30. Pilar (1.507 m) está a 29.
+
+**Y la extracción de verdad da lo mismo.** Vallemí y Fuerte Olimpo se
+volvieron a extraer con Overpass en una copia aparte, sin tocar el fichero
+del repositorio. Fuerte Olimpo dio la misma doble raya que la regla aplicada
+al fichero. Vallemí la dio a 1,7 m, a 40 m de la pista de OpenStreetMap y
+no de la dibujada: el extractor deducía dentro de `construir`, antes de
+juntar la pista puesta a mano. Ahora deduce después, sobre las pistas y las
+calles que escribe, y extraída otra vez Vallemí da la misma raya que el
+fichero. Lo demás que cambia al extraer es el orden de dos claves y cómo se
+escribe un número («-130» por «-130.0»), nada que el juego lea distinto.
+
+### Lo comprobado
+
+- Sin navegador: `esperas-deducidas.test.mjs`, y las pruebas que recorren
+  todos los escenarios —tráfico, sígame, rodaje, puestos, plan de tierra,
+  pintura y pavimento—, en tres tandas: 19 ficheros y 330 pruebas, 18 y
+  448, y 23 y 455. La única que cayó fue
+  `puesto-de-salida-de-cada-campo.test.ts`, que guarda al centímetro el
+  puesto de salida y la doble raya de cada campo con cada avión y por cada
+  cabecera: es la que tiene que caer si cambia la salida a propósito. Se
+  rehízo con `OGA_REHACER_SALIDAS=1` y el cambio es el que se quería: de
+  sus 528 casos cambian los 88 de los cuatro campos tocados, y en todos la
+  doble raya; el puesto, solo en cuatro de Concepción. En Vallemí, Fuerte
+  Olimpo y Pedro Juan Caballero, la raya de siempre en su sitio nuevo. En
+  Concepción, por la 03, la de la 03/21 a 75 m; y por la 21, todos los
+  aviones salen ahora de la de la pista de tierra, a 55 m de ella, antes de
+  cruzarla —la calle de la plataforma la cruza antes de llegar a la
+  asfaltada—, que es la que ya elegía el plan por la 21 para el JAZ 50, el
+  JAZ 60 y el JAZ 90 desde otro puesto: está más cerca del puesto y deja
+  casi la misma pista por delante. El plan de salida lleva una sola doble
+  raya, la que elige.
+- La rejilla del pavimento de los cuatro campos, horneada otra vez y
+  comprobada byte a byte en el navegador: sale igual que la que había. La
+  rejilla es el asfalto dibujado sobre el relieve aplanado, y la doble raya
+  es pintura encima; no tenía por qué cambiar, y no cambia.
+- Con la tarjeta de verdad (ANGLE sobre la Iris Xe), la lección de rodaje de
+  cada campo con fotos, hasta la doble raya: en Vallemí, 130 m de raya del
+  puesto a la espera, y en Fuerte Olimpo, 104 m, donde H329 midió 54. En
+  las fotos, la avioneta parada en la doble raya con la pista delante.
+- Y los dos vuelos enteros del banco en avioneta, con la GPU.
+  `verificar-vuelo-entero.mjs vallemi guyrami 3 jaz-20 fuerte-olimpo`,
+  **79 de 79** con cuatro sin medir: el coche del sígame guía al salir de
+  Vallemí; la primera final quedó larga y se fue al aire, y a la segunda tocó
+  por la 05 de Fuerte Olimpo a 249 m del umbral, en la zona de toma (de 97 a
+  295 m), a 0,0 m del eje y a 1,13 m/s; y **al volver a arrancar allí, el
+  coche del sígame guía**, «en marcha, delante», donde en H329 se quedaba sin
+  salir con 53 m de raya. Y `verificar-vuelo-entero.mjs fuerte-olimpo guyrami
+  3 jaz-20 bahia-negra`, **78 de 78** con cinco sin medir: sale de Fuerte
+  Olimpo con el coche delante —a 30 m como mucho, nunca a menos de 22—, toca
+  a la primera en Bahía Negra a 224 m del umbral, a 0,0 m del eje y a 1,16
+  m/s, aparca, y en el tramo siguiente el coche vuelve a guiar.
+
 ## Consecuencias
 
 - Desde cualquier campo paraguayo con aeródromo extraído se puede ir a otro,
