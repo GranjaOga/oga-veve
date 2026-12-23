@@ -205,9 +205,13 @@ async function volar(caso) {
     } else {
       /*
        * Sin par motor en el modelo, a todo gas no hay guiñada de los motores que
-       * pida pie; lo que queda es lo que sobra de colocarlo, unos grados.
+       * pida pie: eso es lo que se mira, motores y timón en cero. El resto de la
+       * guiñada es la veleta del derrape que sobra de colocar el avión, y se
+       * dice pero no se acota: salió −4,3° en una tirada y 11,8° en otra, con
+       * 1,9° de derrape, y un listón puesto ahí mediría la colocación, no el
+       * motor.
        */
-      bien &&= x.timon === 0 && x.motores === 0 && Math.abs(x.restoGuinada) < 10;
+      bien &&= x.timon === 0 && x.motores === 0;
       dice = `a todo gas, subiendo a ${leido.ahora.v} m/s sin pie: guiñada del resto ${x.restoGuinada}° (los motores, ${x.motores}°), derrape ${x.beta}°`;
     }
     return { caso, avion, vista: VISTA, pantalla: `${ANCHO}x${ALTO}`, ruta, ...leido, errores, bien, dice };

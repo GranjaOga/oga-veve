@@ -705,7 +705,7 @@ segundo, en grados de arco):
 | resbale, alas a nivel, pie a 0,4 | JAZ 20 | derrape −8,9°: el timón 72 contra el resto −72,5 (la veleta, −74,9); los alerones −33,6 contra el resto 33,6 (el diedro, 33,6) |
 | un motor parado, sin derrape | JAZ 40 | los motores −72 hacia el parado, el resto −72,1 y el timón 72,1 contra ellos |
 | un motor parado, sin derrape | JAZ 90 | los motores −48,1, el resto −48,7 y el timón 48,7 |
-| a todo gas, recién despegada, sin pie | JAZ 20 | los motores 0; el resto de la guiñada, −4,3, lo que sobra de colocarla |
+| a todo gas, recién despegada, sin pie | JAZ 20 | los motores 0; el resto de la guiñada, −4,3, lo que sobra de colocarla (11,8 en otra tirada, con 1,9° de derrape: el banco mira los motores y el timón en cero, y el resto lo dice sin acotarlo) |
 
 En la captura del resbale se lee sin una palabra: arriba, la flecha blanca del
 timón lleva el morro a la derecha y la celeste lo devuelve a la izquierda;
