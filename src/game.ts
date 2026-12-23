@@ -3596,6 +3596,11 @@ export class Game {
             {
               esAgua: (x, z) => esAguaDeCasa(this.terrain.sampleHeight(x, z), nivel),
               suelo: (x, z) => this.terrain.sampleHeight(x, z),
+              // Una lectura del mapa por sitio, no dos. Ver `SueloDeTermicas.enTierra`.
+              enTierra: (x, z) => {
+                const h = this.terrain.sampleHeight(x, z);
+                return esAguaDeCasa(h, nivel) ? null : h;
+              },
             },
             semilla,
           )

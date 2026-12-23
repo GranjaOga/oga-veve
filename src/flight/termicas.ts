@@ -158,6 +158,18 @@ export interface SueloDeTermicas {
   esAgua(x: number, z: number): boolean;
   /** La altura del terreno, m sobre el mar. */
   suelo(x: number, z: number): number;
+  /**
+   * **Las dos cosas de una vez**: la altura del terreno, o `null` si ahí hay
+   * agua. Tiene que contestar lo mismo que `esAgua` y `suelo` juntos.
+   *
+   * Armar una casilla es preguntarle al suelo por cada sitio si es agua y a
+   * qué cota está, y en el juego las dos preguntas son la misma lectura del
+   * mapa —fuera del de casa, la del mapa fino del vecino o la del horizonte—.
+   * Al saltar encima de una isla vecina se arman de golpe las casillas de
+   * catorce kilómetros alrededor, y era leer cada sitio dos veces (#198, ADR
+   * 0028, enmienda H341). Sin ella, las dos preguntas de siempre.
+   */
+  enTierra?(x: number, z: number): number | null;
 }
 
 /** Una térmica puesta en el mundo. */
@@ -599,12 +611,13 @@ export class Termicas {
           const queda = k === 0 ? 1 - this.orden + enFila : enFila;
           if (!(azar(this.semilla, i, j, 6 + 10 * k) < queda)) continue;
         }
-        if (this.tierra.esAgua(x, z)) continue;
+        const suelo = this.cotaEnTierra(x, z);
+        if (suelo === null) continue;
         const a = azar(this.semilla, i, j, 3 + 10 * k);
         (estas ??= []).push({
           x,
           z,
-          suelo: this.tierra.suelo(x, z),
+          suelo,
           fuerza: FUERZA_MIN + FUERZA_MAS * a,
           anchura: ANCHURA_MIN + ANCHURA_MAS * azar(this.semilla, i, j, 4 + 10 * k),
           // La que más empuja sube más: de 0,85 a 1,1 veces la capa.
@@ -616,6 +629,13 @@ export class Termicas {
     const lista = estas ?? NINGUNA;
     this.casillas.set(clave, lista);
     return lista;
+  }
+
+  /** La cota del suelo en un sitio, o `null` si es agua. Ver `SueloDeTermicas.enTierra`. */
+  private cotaEnTierra(x: number, z: number): number | null {
+    const t = this.tierra;
+    if (t.enTierra) return t.enTierra(x, z);
+    return t.esAgua(x, z) ? null : t.suelo(x, z);
   }
 
   /** La térmica más cercana a un punto, con su distancia, o `null`. */
