@@ -35,6 +35,7 @@ import { ACCION_DE } from "../flight/teclas-que-tocan";
 import { t } from "../i18n";
 import { dibujoDelGesto, lasFlechas, MANO_QUE_SENALA, tecla, type ConQueTeclas } from "./inicio";
 import { motorMas, motorMenos } from "./pictogramas";
+import { SE_HA_COLOCADO } from "./reparto";
 import { DIBUJOS } from "./senal";
 
 /**
@@ -248,17 +249,35 @@ export class PistaDeTeclas {
    * tras saltar a crucero con la CPU ×4 (H23c, enmienda del ADR 0028): de 37 a
    * 43 ms, de ellos 29 a 36 en esa primera lectura.
    *
-   * Así que se escribe lo de antes de medir —la tarjeta en su sitio de
-   * siempre, arriba y sin encoger— y se mide cuando el navegador ya ha
-   * maquetado el cuadro: en la llamada de un `ResizeObserver`, que llega
-   * después de maquetar y antes de pintar. Lo que se escribe ahí se pinta en
-   * ese mismo cuadro, así que la tarjeta no pasa ni un cuadro fuera de su
-   * sitio, y la regla de dónde va es la misma, con la página ya entera.
-   * Se observa solo cuando hay algo que medir: empezar a observarla hace que
-   * el observador la cuente en la siguiente maquetación aunque no cambie de
-   * tamaño, y se deja de observar en cuanto se ha colocado. Lo que cambie de
-   * tamaño sin pedirlo lo recoge la vuelta de cada treinta cuadros, como
-   * antes.
+   * Así que se mide cuando el navegador ya ha maquetado el cuadro: en la
+   * llamada de un `ResizeObserver`, que llega después de maquetar y antes de
+   * pintar. Lo que se escribe ahí se pinta en ese mismo cuadro, así que la
+   * tarjeta no pasa ni un cuadro fuera de su sitio, y la regla de dónde va es
+   * la misma, con la página ya entera. Se observa solo cuando hay algo que
+   * medir: empezar a observar hace que el observador avise en la siguiente
+   * maquetación aunque nada cambie de tamaño, y se deja de observar en cuanto
+   * se ha colocado. Lo que cambie de tamaño sin pedirlo lo recoge la vuelta
+   * de cada treinta cuadros, como antes.
+   *
+   * **Y lo de antes de medir —la tarjeta en su sitio de siempre, arriba y sin
+   * encoger— se escribe ahí mismo, no al pedirlo** (ADR 0039, enmienda H339).
+   * Escrito al pedirlo, la tarjeta pasaba el resto del cuadro arriba del todo
+   * y sin encoger, y el reparto que corriera en ese rato la contaba ahí: con
+   * el cartel de la pérdida puesto, lo llevaba a la izquierda del avión, en
+   * su fila, donde la tarjeta caía de verdad un momento después. Medido en la
+   * tablet de 1280 × 800 con la avioneta: una tirada de cuatro, y 62 imágenes
+   * con la tarjeta encima del cartel. Escrito y leído dentro del observador,
+   * lo que se vuelve a maquetar es la tarjeta sola, que lo demás ya está
+   * maquetado; y nadie la ve a medio colocar.
+   *
+   * **Se observa la raíz, que ocupa la pantalla entera, y no la tarjeta.** Lo
+   * que cambia de tamaño al colocarla —ella y, si cambia de caja, lo que
+   * mueve el reparto del HUD (`SE_HA_COLOCADO`)— los observadores lo avisan
+   * en el mismo cuadro solo si está más hondo en la página que lo observado
+   * aquí; lo de su misma altura lo dejan para el cuadro siguiente, y el
+   * navegador protesta con un error. La tarjeta está a la altura del rincón
+   * del HUD, que se observa y que el reparto puede cambiar; la raíz, un
+   * escalón por encima.
    *
    * Sin `ResizeObserver` —las pruebas, un navegador viejo— se mide en el
    * momento, como siempre.
@@ -351,17 +370,16 @@ export class PistaDeTeclas {
       return;
     }
     this.dedoPendiente ||= dedo;
-    this.sinColocar(tarjeta);
-    this.observador.unobserve(tarjeta);
-    this.observador.observe(tarjeta);
+    this.observador.unobserve(this.raiz);
+    this.observador.observe(this.raiz);
   }
 
   /** Lo que el observador llama, ya maquetado: lo que se pidió, de una vez. */
   private medirYColocar(): void {
-    this.observador?.unobserve(this.tarjeta);
+    this.observador?.unobserve(this.raiz);
     if (this.dedoPendiente) this.colocarElDedo();
     this.dedoPendiente = false;
-    this.colocarLaTarjeta(false);
+    this.colocarLaTarjeta();
   }
 
   /** La tarjeta en su sitio de siempre y sin encoger, que es como se mide. */
@@ -378,11 +396,13 @@ export class PistaDeTeclas {
    * hacer es tapar un instrumento o un mando. Es la regla del cuadro, que se
    * encoge antes que empujar nada (ver `ui/familia.ts`).
    */
-  private colocarLaTarjeta(ponerAntes = true): void {
+  private colocarLaTarjeta(): void {
     const tarjeta = this.tarjeta;
-    if (tarjeta.hidden) return;
-    // Desde el observador ya viene así puesta: escribirlo otra vez obligaría a maquetar al leer.
-    if (ponerAntes) this.sinColocar(tarjeta);
+    if (tarjeta.hidden) {
+      this.yaEstaColocada(tarjeta);
+      return;
+    }
+    this.sinColocar(tarjeta);
     const caja = tarjeta.getBoundingClientRect();
     const visibles = (sel: string, desde: number): DOMRect[] =>
       [...document.querySelectorAll<HTMLElement>(sel)]
@@ -433,6 +453,20 @@ export class PistaDeTeclas {
     tarjeta.style.top = `${Math.round(mejor.top)}px`;
     tarjeta.style.transform = mejor.escala < 1 ? `scale(${mejor.escala.toFixed(3)})` : "none";
     tarjeta.style.transformOrigin = "top left";
+    this.yaEstaColocada(tarjeta);
+  }
+
+  /**
+   * **Y se lo dice al reparto del HUD** (ADR 0039, enmienda H339), colocada o
+   * escondida. Vive fuera del HUD, y lo que el reparto vigila —lo que se lee
+   * y lo que cambia de clase— no la incluye: si aparecía, cambiaba de dibujo
+   * o se movía después de repartir, el cartel de la pérdida se quedaba donde
+   * se había puesto contando con la tarjeta de antes, y ella se le ponía
+   * encima hasta el reparto siguiente. El reparto mira si la caja es la que
+   * contó (`Repartidor`, `SE_HA_COLOCADO`); casi siempre lo es y no hace nada.
+   */
+  private yaEstaColocada(tarjeta: HTMLElement): void {
+    tarjeta.dispatchEvent(new Event(SE_HA_COLOCADO, { bubbles: true }));
   }
 
   /**

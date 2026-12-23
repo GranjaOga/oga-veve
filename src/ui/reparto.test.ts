@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import HUD from "./hud.ts?raw";
+import REPARTO from "./reparto.ts?raw";
 import TECLAS from "./teclas-que-tocan.ts?raw";
 import {
   type Caja,
+  cambioLoQueNoSeTapa,
   colocar,
   correrEnSuFila,
   hastaDondeEnSuSitio,
@@ -382,5 +384,68 @@ describe("el cartel de la pérdida y las semialas (H337)", () => {
     expect(sitio).not.toBeNull();
     expect(pisa(sitio!, semialas)).toBe(false);
     expect(sitio!.aba).toBeLessThanOrEqual(semialas.arr - RESPIRO);
+  });
+});
+
+/*
+ * **El cartel de la pérdida y la tarjeta de las teclas, contada donde está**
+ * (ADR 0039, enmienda H339). Medido en la tablet de 1280 × 800 con el dedo y
+ * la avioneta: el reparto contó la tarjeta a medio colocar, arriba del todo
+ * (16–250 × 0–136), y llevó el cartel a la izquierda del avión, en su fila
+ * (81–355 × 315–379); la tarjeta caía de verdad en 16–250 × 371–507, y se le
+ * puso encima. A la derecha, la tarjeta del gas no le dejaba sitio.
+ */
+describe("el cartel de la pérdida y la tarjeta de las teclas (H339)", () => {
+  const TABLET = caja(0, 0, 1280, 800);
+  const natural = caja(503, 315, 777, 379);
+  const semialas = caja(361, 150, 860, 330);
+  const gas = caja(1036, 274, 1168, 396);
+  const aMedioColocar = caja(16, 0, 250, 136);
+  const colocada = caja(16, 371, 250, 507);
+  const cartel = LO_QUE_SE_LEE.find((p) => p.que === "aviso")!;
+  const colocarElCartel = (tarjeta: Caja): Caja | null =>
+    colocar(
+      { natural, hueco: [16, 1264], ancla: "abajo", sitios: [], mueve: cartel.mueve },
+      [semialas, gas, tarjeta],
+      TABLET,
+      frase((777 - 503) * (379 - 315), "abajo"),
+    );
+
+  it("contada a medio colocar, el cartel va a la izquierda del avión y la tarjeta de verdad lo pisa", () => {
+    const sitio = colocarElCartel(aMedioColocar);
+    expect(sitio).not.toBeNull();
+    expect(sitio!.der).toBe(semialas.izq - RESPIRO);
+    expect(pisa(sitio!, colocada)).toBe(true);
+  });
+
+  it("contada donde está, el cartel no la pisa ni pisa el avión", () => {
+    const sitio = colocarElCartel(colocada);
+    expect(sitio).not.toBeNull();
+    expect(pisa(sitio!, colocada)).toBe(false);
+    expect(pisa(sitio!, semialas)).toBe(false);
+  });
+
+  it("y el reparto vuelve a repartir si no está donde la contó: aparece, se va, se mueve o encoge", () => {
+    expect(cambioLoQueNoSeTapa(aMedioColocar, colocada)).toBe(true);
+    expect(cambioLoQueNoSeTapa(null, colocada)).toBe(true);
+    expect(cambioLoQueNoSeTapa(colocada, null)).toBe(true);
+    expect(cambioLoQueNoSeTapa(colocada, caja(16, 322, 144, 397))).toBe(true);
+  });
+
+  it("y donde la contó, o a un píxel de redondeo, no hace nada", () => {
+    expect(cambioLoQueNoSeTapa(colocada, colocada)).toBe(false);
+    expect(cambioLoQueNoSeTapa(colocada, caja(16.4, 371.6, 249.5, 507.9))).toBe(false);
+    expect(cambioLoQueNoSeTapa(null, null)).toBe(false);
+  });
+
+  it("la tarjeta avisa al colocarse, colocada o escondida, y el reparto la escucha", () => {
+    expect(TECLAS).toMatch(/dispatchEvent\(new Event\(SE_HA_COLOCADO/);
+    expect(REPARTO).toMatch(/document\.addEventListener\(SE_HA_COLOCADO, this\.alColocarse\)/);
+  });
+
+  it("y no se queda a medio colocar fuera del observador: lo de antes de medir se escribe al medir", () => {
+    const pedir = /private pedirQueSeColoque\([^)]*\): void \{[\s\S]*?\n {2}\}/.exec(TECLAS)?.[0] ?? "";
+    expect(pedir).toContain("observe(");
+    expect(pedir).not.toContain("sinColocar");
   });
 });
