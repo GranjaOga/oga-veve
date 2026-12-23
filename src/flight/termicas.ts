@@ -158,6 +158,18 @@ export interface SueloDeTermicas {
   esAgua(x: number, z: number): boolean;
   /** La altura del terreno, m sobre el mar. */
   suelo(x: number, z: number): number;
+  /**
+   * **Las dos cosas de una vez**: la altura del terreno, o `null` si ahí hay
+   * agua. Tiene que contestar lo mismo que `esAgua` y `suelo` juntos.
+   *
+   * Armar una casilla es preguntarle al suelo por cada sitio si es agua y a
+   * qué cota está, y en el juego las dos preguntas son la misma lectura del
+   * mapa —fuera del de casa, la del mapa fino del vecino o la del horizonte—.
+   * Al saltar encima de una isla vecina se arman de golpe las casillas de
+   * catorce kilómetros alrededor, y era leer cada sitio dos veces (#198, ADR
+   * 0028, enmienda H341). Sin ella, las dos preguntas de siempre.
+   */
+  enTierra?(x: number, z: number): number | null;
 }
 
 /** Una térmica puesta en el mundo. */
@@ -322,6 +334,11 @@ export function ordenEnCalles(viento: number, menosZiSobreL: number): number {
       ? 1
       : Math.log(CALLES_NINGUNA_DESDE / menosZiSobreL) / Math.log(CALLES_NINGUNA_DESDE / CALLES_ENTERAS_HASTA);
   return porViento * porCalor;
+}
+
+/** La llave de la casilla `(i, j)` en las guardadas. */
+function claveDeLaCasilla(i: number, j: number): number {
+  return (i + 32768) * 65536 + (j + 32768);
 }
 
 /** Un número de 0 a 1 que sale siempre igual de la casilla y la semilla. */
@@ -502,10 +519,23 @@ export class Termicas {
     x: number,
     z: number,
     radio: number,
-    [desde, hasta]: readonly [number, number],
+    tiempos: readonly [number, number],
     salida: Termica[],
   ): void {
     salida.length = 0;
+    this.casillasDeLaFranja(x, z, radio, tiempos, (i, j) => {
+      for (const t of this.casilla(i, j)) salida.push(t);
+    });
+  }
+
+  /** Las casillas `(i, j)` de la franja de `enLaFranja`, una a una y por su orden, a `visita`. */
+  private casillasDeLaFranja(
+    x: number,
+    z: number,
+    radio: number,
+    [desde, hasta]: readonly [number, number],
+    visita: (i: number, j: number) => void,
+  ): void {
     const x0 = x - this.vientoX * desde;
     const z0 = z - this.vientoZ * desde;
     const dx = -this.vientoX * (hasta - desde);
@@ -530,7 +560,8 @@ export class Termicas {
       const j0 = Math.floor((Math.min(ba, bb) - radio) / CELDA);
       const j1 = Math.floor((Math.max(ba, bb) + radio) / CELDA);
       for (let j = j0; j <= j1; j++) {
-        for (const t of porX ? this.casilla(i, j) : this.casilla(j, i)) salida.push(t);
+        if (porX) visita(i, j);
+        else visita(j, i);
       }
     }
   }
@@ -568,7 +599,7 @@ export class Termicas {
    * hay calor; sin calles, una; con calles, de ninguna a dos.
    */
   casilla(i: number, j: number): readonly Termica[] {
-    const clave = (i + 32768) * 65536 + (j + 32768);
+    const clave = claveDeLaCasilla(i, j);
     const ya = this.casillas.get(clave);
     if (ya !== undefined) return ya;
     let estas: Termica[] | null = null;
@@ -599,12 +630,13 @@ export class Termicas {
           const queda = k === 0 ? 1 - this.orden + enFila : enFila;
           if (!(azar(this.semilla, i, j, 6 + 10 * k) < queda)) continue;
         }
-        if (this.tierra.esAgua(x, z)) continue;
+        const suelo = this.cotaEnTierra(x, z);
+        if (suelo === null) continue;
         const a = azar(this.semilla, i, j, 3 + 10 * k);
         (estas ??= []).push({
           x,
           z,
-          suelo: this.tierra.suelo(x, z),
+          suelo,
           fuerza: FUERZA_MIN + FUERZA_MAS * a,
           anchura: ANCHURA_MIN + ANCHURA_MAS * azar(this.semilla, i, j, 4 + 10 * k),
           // La que más empuja sube más: de 0,85 a 1,1 veces la capa.
@@ -616,6 +648,52 @@ export class Termicas {
     const lista = estas ?? NINGUNA;
     this.casillas.set(clave, lista);
     return lista;
+  }
+
+  /**
+   * **Las casillas que mira `alrededor`** con estos mismos datos, sin
+   * armarlas: `[i, j, i, j, …]`. Para armarlas antes de que hagan falta y poco
+   * a poco, con `armar`. Ver `Cumulos.prepararEn`.
+   */
+  casillasAlrededor(x: number, z: number, radio: number, alto?: number | ((t: Termica) => number)): number[] {
+    const salida: number[] = [];
+    if (!this.hay) return salida;
+    const poner = (i: number, j: number): void => {
+      salida.push(i, j);
+    };
+    if (alto !== undefined && this.tumbadas) {
+      this.casillasDeLaFranja(x, z, radio, this.tiemposDeLaFranja(typeof alto === "number" ? alto : null), poner);
+      return salida;
+    }
+    const i0 = Math.floor((x - radio) / CELDA);
+    const i1 = Math.floor((x + radio) / CELDA);
+    const j0 = Math.floor((z - radio) / CELDA);
+    const j1 = Math.floor((z + radio) / CELDA);
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) poner(i, j);
+    return salida;
+  }
+
+  /**
+   * **Arma la casilla `(i, j)` si no lo estaba**, y dice si ha tenido que
+   * hacerlo. Armada antes o al mirarla sale igual: su sitio, su fuerza y su
+   * suelo salen de la casilla, la semilla y el suelo. Ver `casillasAlrededor`.
+   */
+  armar(i: number, j: number): boolean {
+    if (this.casillas.has(claveDeLaCasilla(i, j))) return false;
+    this.casilla(i, j);
+    return true;
+  }
+
+  /** Cuántas casillas hay armadas. Para el banco y las pruebas. */
+  get armadas(): number {
+    return this.casillas.size;
+  }
+
+  /** La cota del suelo en un sitio, o `null` si es agua. Ver `SueloDeTermicas.enTierra`. */
+  private cotaEnTierra(x: number, z: number): number | null {
+    const t = this.tierra;
+    if (t.enTierra) return t.enTierra(x, z);
+    return t.esAgua(x, z) ? null : t.suelo(x, z);
   }
 
   /** La térmica más cercana a un punto, con su distancia, o `null`. */

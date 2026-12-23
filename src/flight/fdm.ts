@@ -935,6 +935,15 @@ export class CoefficientFlightModel implements FlightModel {
     motores: 0,
     cabeceo: 0,
     cabeceoDelTimon: 0,
+    alabeo: 0,
+    alabeoDeLosAlerones: 0,
+    alabeoDelDiedro: 0,
+    alabeoAFondo: 0,
+    guinada: 0,
+    guinadaDelTimon: 0,
+    guinadaDeLaVeleta: 0,
+    guinadaDeLosMotores: 0,
+    guinadaAFondo: 0,
     aireQueBaja: 0,
     semialas: semialasEnReposo(),
   };
@@ -1860,6 +1869,18 @@ export class CoefficientFlightModel implements FlightModel {
       a.cnR * rHat +
       a.cnRudder * assisted.rudder +
       a.cnAileron * assisted.aileron;
+    /*
+     * Lo que ponen los mandos de alabeo y de guiñada, lo que pondrían a fondo
+     * y lo que ponen el diedro y la veleta, para las gafas de física: términos
+     * de las dos sumas de arriba, con la misma presión. Ver `Fuerzas.alabeo`.
+     */
+    const porGiro = qS * ac.wingSpan;
+    f.alabeoDeLosAlerones = porGiro * a.clAileron * assisted.aileron;
+    f.alabeoDelDiedro = porGiro * a.clBeta * s.beta;
+    f.alabeoAFondo = porGiro * Math.abs(a.clAileron);
+    f.guinadaDelTimon = porGiro * a.cnRudder * assisted.rudder;
+    f.guinadaDeLaVeleta = porGiro * a.cnBeta * s.beta;
+    f.guinadaAFondo = porGiro * Math.abs(a.cnRudder);
 
     let rollMoment = qS * ac.wingSpan * clMoment;
     let pitchMoment = qSSimetria * ac.chord * cmMoment;
@@ -1892,13 +1913,18 @@ export class CoefficientFlightModel implements FlightModel {
      * Y el par de los motores, que con todos en marcha es cero y con uno
      * parado es lo que tiene que sujetar el timón. Ver `parDeLosMotores`.
      */
-    let yawMoment =
-      qS * ac.wingSpan * cnMoment +
-      (controls.engineOn && n > 1
+    const deLosMotores =
+      controls.engineOn && n > 1
         ? parDeLosMotores(ac, this.motores, cadaUno, qDyn)
-        : 0);
+        : 0;
+    let yawMoment = qS * ac.wingSpan * cnMoment + deLosMotores;
+    f.guinadaDeLosMotores = deLosMotores;
     // Y lo que le falta al motor del ave, que tira del morro hacia su lado.
-    if (this.tocado !== null) yawMoment += leFalta * (ac.motoresA[this.tocado.motor] ?? 0);
+    if (this.tocado !== null) {
+      const delAve = leFalta * (ac.motoresA[this.tocado.motor] ?? 0);
+      yawMoment += delAve;
+      f.guinadaDeLosMotores += delAve;
+    }
     if (semialas.activa) yawMoment += guinadaDeLasSemialas;
 
     // Con las ruedas en el suelo, lo que manda en el cabeceo es el tren. Ver
@@ -2336,8 +2362,10 @@ export class CoefficientFlightModel implements FlightModel {
     s.velocity.addScaledVector(this.force, dt / masaDe(ac));
     s.position.addScaledVector(s.velocity, dt);
 
-    // El par entero que va a mover el morro, para las gafas de física.
+    // El par entero que va a mover el morro, para las gafas de física, y los de alabeo y guiñada.
     f.cabeceo = pitchMoment;
+    f.alabeo = rollMoment;
+    f.guinada = yawMoment;
 
     // ── Rotación ───────────────────────────────────────────────────────
     // Ecuaciones de Euler: los términos cruzados son los que hacen que un

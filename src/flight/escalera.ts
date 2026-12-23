@@ -186,13 +186,15 @@ export function fuerzasALaVista(peldano: Peldano): 2 | 4 {
 }
 
 /**
- * **Si las gafas enseñan los pares de cabeceo** (#40): solo en el de cabina.
+ * **Si las gafas enseñan los pares** (#40): solo en el de cabina.
  *
  * El issue los pone con las cuatro fuerzas «en el de adulto», y es donde tocan:
  * un par no se ve como una fuerza —no empuja hacia ningún sitio, hace girar— y
- * leerlo pide saber ya qué es cada una de las cuatro flechas. Son dos arcos,
- * lo que pone el timón de profundidad y lo que pone el resto del avión, y que
- * se anulen es por qué el morro se queda donde está.
+ * leerlo pide saber ya qué es cada una de las cuatro flechas. En cada eje, dos
+ * arcos: lo que pone su mando —el timón de profundidad, los alerones, el de
+ * dirección— y lo que pone el resto del avión, y que se anulen es por qué el
+ * avión no gira. Los de alabeo y guiñada, en el aire (H340): ver
+ * `arcosDelGiro`.
  *
  * Y **la curva de potencia no necesita función propia**: sube por la escalera
  * por los canales de siempre, como la cuña. El dibujo —las dos curvas, el fondo
