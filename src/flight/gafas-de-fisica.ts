@@ -233,6 +233,86 @@ export function arcosDelCabeceo(f: Readonly<Fuerzas>, radio: number, cuerda: num
 }
 
 /*
+ * ── Los pares de alabeo y de guiñada (#40; ADR 0039, enmienda H340) ──
+ *
+ * Los mismos dos arcos que el cabeceo, en los otros dos ejes: lo que pone el
+ * mando de ese eje —los alerones, el timón de dirección— y lo que pone el resto
+ * del avión, que es el par entero que integra el modelo menos ese término. En
+ * el resto del alabeo van el diedro, el amortiguamiento, la pérdida por
+ * semiala; en el de la guiñada, la veleta, el amortiguamiento, la guiñada
+ * adversa y los motores que no tiran igual. Nada se cuenta aquí.
+ */
+
+/**
+ * **Lo que mide el mando a fondo**, en grados de arco: media vuelta.
+ *
+ * La escala de estos dos ejes no sale del peso, como la del cabeceo, sino del
+ * mando: un arco de alabeo es el par en veces lo que darían los alerones a
+ * fondo con el aire de ahora, y uno de guiñada, en veces el timón a fondo. Así
+ * el arco del mando dice cuánto mando queda, y el del resto, si el mando
+ * puede con él: con un motor parado, al frenar, el par de los motores crece
+ * contra un timón que no da más, y en la Vmc el arco del resto llega a la
+ * media vuelta del timón entero. Por encima de `ARCO_HASTA`, cinco tercios
+ * del mando a fondo, no cabe: ningún mando puede ya con él.
+ */
+export const MANDO_A_FONDO = 180;
+
+/** El radio del arco del mando en estos dos ejes, en veces la envergadura; el del resto, `ARCO_DE_DENTRO` de él. */
+export const GIRO_EN_ENVERGADURAS = 0.22;
+
+/** Los dos arcos de un eje, en grados con signo. */
+export interface ArcosDeUnGiro {
+  /** Lo que pone el mando de ese eje. */
+  mando: number;
+  /** Lo que pone el resto del avión: el par entero menos el del mando. */
+  resto: number;
+}
+
+/**
+ * Los pares de alabeo (positivo, el ala derecha abajo) y de guiñada (positivo,
+ * el morro a la derecha), y el radio del arco de fuera, m.
+ */
+export interface ArcosDelGiro {
+  readonly alabeo: ArcosDeUnGiro;
+  readonly guinada: ArcosDeUnGiro;
+  radio: number;
+}
+
+export function arcosDelGiroEnReposo(): ArcosDelGiro {
+  return { alabeo: { mando: 0, resto: 0 }, guinada: { mando: 0, resto: 0 }, radio: 0 };
+}
+
+function enMandos(par: number, aFondo: number): number {
+  return aFondo > 0 ? Math.max(-ARCO_HASTA, Math.min(ARCO_HASTA, (MANDO_A_FONDO * par) / aFondo)) : 0;
+}
+
+/**
+ * **Los pares de alabeo y de guiñada del paso, a escala del mando**, para el
+ * peldaño de cabina (#40), escritos en `out`, que va en cada imagen; o `null`
+ * con las ruedas en el suelo.
+ *
+ * En tierra el modelo gira el avión también con las ruedas —la de morro, el
+ * freno de cada pata, el tren que no deja alabear—, y eso no lo suma como par
+ * sino aparte, después; dibujar solo lo del aire sería dibujar media cuenta.
+ * En el aire, en cambio, es la suma entera: la que integran las ecuaciones de
+ * Euler.
+ */
+export function arcosDelGiro(
+  out: ArcosDelGiro,
+  f: Readonly<Fuerzas>,
+  radio: number,
+  enTierra: boolean,
+): ArcosDelGiro | null {
+  if (enTierra) return null;
+  out.alabeo.mando = enMandos(f.alabeoDeLosAlerones, f.alabeoAFondo);
+  out.alabeo.resto = enMandos(f.alabeo - f.alabeoDeLosAlerones, f.alabeoAFondo);
+  out.guinada.mando = enMandos(f.guinadaDelTimon, f.guinadaAFondo);
+  out.guinada.resto = enMandos(f.guinada - f.guinadaDelTimon, f.guinadaAFondo);
+  out.radio = radio;
+  return out;
+}
+
+/*
  * ── Las dos semialas (#40; ADR 0039, enmienda H306) ──
  *
  * Lo que se lee es lo que el modelo acaba de usar en `semialasDelPaso`: el
