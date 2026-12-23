@@ -271,8 +271,17 @@ export class PistaDeTeclas {
     private readonly raiz: HTMLElement,
     aprender: (que: TeclaQueToca) => void,
   ) {
+    /*
+     * **Y lo que se lee del HUD no se le pone encima** (`data-no-se-tapa`,
+     * ADR 0039, enmienda H337). Vive fuera del HUD y por delante de él, y el
+     * aviso no llegaba hasta aquí. Desde que el cartel de la pérdida se aparta
+     * del ala que cae, en 900 × 600 con el JAZ 90 se iba a la izquierda del
+     * avión, a la altura de la tarjeta, y la tarjeta le tapaba la flecha y
+     * «Stall!». Ella ya se aparta del aviso al colocarse; con la marca, el
+     * reparto la cuenta como un cartel y el aviso se aparta de ella.
+     */
     raiz.innerHTML = `
-      <div class="ttq" data-hud="teclas-que-tocan" role="group" aria-label="${t("teclas.queTocan")}" hidden>
+      <div class="ttq" data-hud="teclas-que-tocan" data-no-se-tapa role="group" aria-label="${t("teclas.queTocan")}" hidden>
         <div class="ttq__hueco"></div>
         <button class="ttq__aprendida" type="button" data-hud="ya-me-lo-aprendi"
                 aria-label="${t("teclas.yaMeLoAprendi")}" title="${t("teclas.yaMeLoAprendi")}">

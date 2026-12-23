@@ -83,6 +83,10 @@ export const LO_QUE_SE_TOCA =
  * encima de su mitad de abajo: el cartel que se enciende con el *ding* y que
  * ya se escondió dos veces detrás de las tarjetas (DESIGN.md §7).
  *
+ * Y la tarjeta de las teclas que tocan (H337), que vive fuera del HUD, por
+ * delante de él: el cartel de la pérdida, apartándose del ala, se le metía
+ * debajo. Se mira en la página entera, no solo en el HUD.
+ *
  * No va en `LO_QUE_SE_LEE` porque no tiene nada que decidir: no se estrecha,
  * no cambia de fila y no espera, que un cartel que espera es un timbre sin
  * cartel. Así que cuenta como lo que se toca —lo demás se aparta de él— y

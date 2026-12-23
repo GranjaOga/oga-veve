@@ -33,7 +33,8 @@
  * No con la caja que el juego le da al reparto, que es la cuenta que se
  * comprueba: un instrumento que mide con la misma regla que lo medido no ve
  * su fallo. Las dos semialas, pintadas o no: es el ala, y lo que se mira es
- * cuál de las dos cae.
+ * cuál de las dos cae. La imagen en que se enciende el cartel va aparte: el
+ * reparto lo coloca en la siguiente, y en ésa está a opacidad cero.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
@@ -81,7 +82,7 @@ if (resumenes.length > 1) {
   console.log("\nEn resumen:");
   for (const r of resumenes)
     console.log(
-      `  ${r.bien ? "✓" : "✗"} ${r.avion} ${r.pantalla}: cae la ${r.primera ?? "—"}; el cartel, ${r.cartel.muestras} imágenes con las semialas, pisa ${r.cartel.pisaSemiala} una semiala y ${r.cartel.pisaFlecha} la flecha`,
+      `  ${r.bien ? "✓" : "✗"} ${r.avion} ${r.pantalla}: cae la ${r.primera ?? "—"}; el cartel, ${r.cartel.muestras} imágenes con las semialas, pisa ${r.cartel.pisaSemiala} una semiala y ${r.cartel.pisaFlecha} la flecha, tapado ${r.cartel.tapadoPorLaTarjeta} (al encenderse, ${r.cartel.pisaAlEncenderse} de ${r.cartel.alEncenderse})`,
     );
 }
 if (SALIDA) writeFileSync(SALIDA, JSON.stringify(resumenes, null, 1));
@@ -141,7 +142,22 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
       volando: false,
       tVolando: null,
       fase: "colocado",
-      cartel: { muestras: 0, pisaSemiala: 0, pisaFlecha: 0, pisaCifra: 0, seguidas: 0, masSeguidas: 0, primera: null, peor: null, enLaPrimera: null },
+      cartel: {
+        muestras: 0,
+        pisaSemiala: 0,
+        pisaFlecha: 0,
+        pisaCifra: 0,
+        tapadoPorLaTarjeta: 0,
+        seguidas: 0,
+        masSeguidas: 0,
+        encendido: false,
+        alEncenderse: 0,
+        pisaAlEncenderse: 0,
+        opacidadAlEncenderse: null,
+        primera: null,
+        peor: null,
+        enLaPrimera: null,
+      },
     };
     globalThis.__semialasDelBanco = m;
 
@@ -242,20 +258,51 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
       const cartel = cartelDeLaPerdida();
       if (!cartel) {
         k.seguidas = 0;
+        k.encendido = false;
         return;
       }
+      /*
+       * **La imagen en que se enciende, aparte.** El reparto corre en la imagen
+       * siguiente a la que cambia lo que se lee (`Repartidor.pedir`), como
+       * para todo lo que se enciende, así que en esa el cartel aún está en su
+       * sitio; y está a opacidad cero, que sube en 160 ms. Se cuenta aparte,
+       * con la opacidad que tiene al mirarla, y no hace fallar: lo que no se
+       * ve no tapa. Desde la segunda, cuenta todo: si el reparto no lo
+       * apartara, el cartel seguiría encima en las demás.
+       */
+      const alEncenderse = !k.encendido;
+      k.encendido = true;
       const gafas = loDeLasGafas();
       if (!gafas) return;
-      k.muestras++;
       const semiala = pisa(cartel, gafas.izquierda) || pisa(cartel, gafas.derecha);
       const flecha = pisa(cartel, gafas.flecha);
       const cifra = pisa(cartel, gafas.cifraIzquierda) || pisa(cartel, gafas.cifraDerecha);
+      if (alEncenderse) {
+        k.alEncenderse++;
+        if (semiala || flecha) {
+          k.pisaAlEncenderse++;
+          const op = Number.parseFloat(getComputedStyle(document.querySelector('[data-hud="warning"]')).opacity);
+          k.opacidadAlEncenderse = Math.max(k.opacidadAlEncenderse ?? 0, +op.toFixed(3));
+        }
+        return;
+      }
+      k.muestras++;
+      /*
+       * Y que lo que va por delante del HUD no se le ponga encima: la tarjeta
+       * de las teclas que tocan, en el lado izquierdo, que le tapaba la flecha
+       * y «Stall!» cuando el cartel se iba a ese lado del avión.
+       */
+      const tarjeta = document.querySelector('[data-hud="teclas-que-tocan"]');
+      if (tarjeta && !tarjeta.closest("[hidden]")) {
+        const r = tarjeta.getBoundingClientRect();
+        if (pisa(cartel, { izq: r.left, arr: r.top, der: r.right, aba: r.bottom })) k.tapadoPorLaTarjeta++;
+      }
       if (semiala) k.pisaSemiala++;
       if (flecha) k.pisaFlecha++;
       if (cifra) k.pisaCifra++;
       k.seguidas = semiala || flecha ? k.seguidas + 1 : 0;
       k.masSeguidas = Math.max(k.masSeguidas, k.seguidas);
-      const foto = { t: +dt.toFixed(3), cartel, ...gafas, semiala, flecha, cifra };
+      const foto = { t: +dt.toFixed(3), cartel, ...gafas, pisaSemiala: semiala, pisaFlecha: flecha, pisaCifra: cifra };
       if (!k.primera) k.primera = foto;
       if (m.tPrimera !== null && !k.enLaPrimera) k.enLaPrimera = foto;
       if ((semiala || flecha) && !k.peor) k.peor = foto;
@@ -394,7 +441,7 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
   const primera = ms.find((x) => m.tPrimera !== null && x.t >= m.tPrimera);
   const tras = ms.filter((x) => m.tPrimera !== null && x.t >= m.tPrimera && x.t <= m.tPrimera + 1.5);
   const cola = ms.filter((x) => m.tVolando !== null && x.t >= m.tVolando + 12);
-  const { seguidas: _s, ...cartel } = m.cartel;
+  const { seguidas: _s, encendido: _e, ...cartel } = m.cartel;
   const resumen = {
     escenario: ESCENARIO,
     avion: AVION,
@@ -442,12 +489,17 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
    * se haya mirado alguna: un cartel que no sale no tapa nada, pero tampoco
    * prueba nada.
    */
-  const noTapa = cartel.muestras > 0 && cartel.pisaSemiala === 0 && cartel.pisaFlecha === 0;
+  const noTapa =
+    cartel.muestras > 0 && cartel.pisaSemiala === 0 && cartel.pisaFlecha === 0 && cartel.tapadoPorLaTarjeta === 0;
   console.log(
     noTapa
-      ? `✓ el cartel no pisa las semialas ni la flecha en ${cartel.muestras} imágenes`
-      : `✗ el cartel pisa una semiala en ${cartel.pisaSemiala} y la flecha en ${cartel.pisaFlecha} de ${cartel.muestras} imágenes (${cartel.masSeguidas} seguidas como mucho)`,
+      ? `✓ el cartel no pisa las semialas ni la flecha en ${cartel.muestras} imágenes, y nada se le pone encima`
+      : `✗ el cartel pisa una semiala en ${cartel.pisaSemiala} y la flecha en ${cartel.pisaFlecha} de ${cartel.muestras} imágenes (${cartel.masSeguidas} seguidas como mucho), y la tarjeta de las teclas se le pone encima en ${cartel.tapadoPorLaTarjeta}`,
   );
+  if (cartel.pisaAlEncenderse)
+    console.log(
+      `  (al encenderse, antes del reparto, pisaba ${cartel.pisaAlEncenderse} de ${cartel.alEncenderse} veces, con opacidad ${cartel.opacidadAlEncenderse} como mucho)`,
+    );
   return { ...resumen, bien: cae && noTapa };
   } finally {
     await contexto.close();

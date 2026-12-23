@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import HUD from "./hud.ts?raw";
+import TECLAS from "./teclas-que-tocan.ts?raw";
 import {
   type Caja,
   colocar,
@@ -275,6 +276,11 @@ describe("lo que no se tapa", () => {
       const etiqueta = new RegExp(`<div [^>]*data-hud="${que}"[^>]*>`).exec(HUD)?.[0] ?? "";
       expect(etiqueta, que).toContain(marca);
     }
+  });
+
+  it("y la tarjeta de las teclas que tocan, que vive fuera del HUD y por delante (H337)", () => {
+    const etiqueta = /<div [^>]*data-hud="teclas-que-tocan"[^>]*>/.exec(TECLAS)?.[0] ?? "";
+    expect(etiqueta).toContain(LO_QUE_NO_SE_TAPA.slice(1, -1));
   });
 });
 
