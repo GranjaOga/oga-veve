@@ -628,6 +628,8 @@ export class Hud {
   private repartidor: Repartidor | null = null;
   /** Dónde cae la brújula del parabrisas en la pantalla, desde el asiento. Ver `ponerLaBrujula`. */
   private brujula: Caja | null = null;
+  /** Dónde caen las semialas de las gafas en la pantalla, desde fuera. Ver `ponerLasSemialas`. */
+  private semialas: Caja | null = null;
   /** Lo que mide el cuadro en la pantalla, para sus rótulos. Ver `medirLaUnidad`. */
   private cuadroObservado: ResizeObserver | null = null;
   /**
@@ -2909,7 +2911,7 @@ export class Hud {
     this.cronometro.bind(this.root);
     this.repartidor?.soltar();
     this.repartidor = new Repartidor(this.root);
-    this.repartidor.ponerLoDelAvion(this.brujula ? [this.brujula] : []);
+    this.repartidor.ponerLoDelAvion(this.loDelAvion());
     this.repartidor.vigilar();
     this.tutor.bind(this.root);
     this.reserveForPanel();
@@ -4976,7 +4978,36 @@ export class Hud {
      * (H301). Ver `.hud--con-brujula` en la hoja.
      */
     this.root.classList.toggle("hud--con-brujula", !!caja);
-    this.repartidor?.ponerLoDelAvion(caja ? [caja] : []);
+    this.repartidor?.ponerLoDelAvion(this.loDelAvion());
+  }
+
+  /**
+   * **Dónde caen en la pantalla las semialas de las gafas de física**, desde
+   * fuera, en píxeles de pantalla; `null` si no se pintan (#40, ADR 0039,
+   * enmienda H337).
+   *
+   * Es lo que hay que ver en una pérdida —cuál de las dos alas se raya y hacia
+   * dónde baja la flecha curva— y el cartel de la pérdida, en el centro y
+   * apoyado en el cuadro, caía justo encima del avión que se ve desde detrás.
+   * Se arregla en el reparto, como la brújula (H31a): cuenta como lo que se
+   * toca, y lo que se lee se aparta de ella. El cartel, que no espera nunca, se
+   * estrecha en el tramo libre de su fila al lado del avión o sube por encima
+   * de él, entero y con su flecha. Lo pone el juego cuando cambia
+   * (`Game.dondeCaenLasSemialas`).
+   */
+  ponerLasSemialas(caja: Caja | null): void {
+    this.semialas = caja;
+    this.repartidor?.ponerLoDelAvion(this.loDelAvion());
+  }
+
+  /** Lo que el avión enseña y no se tapa: la brújula desde el asiento y las semialas desde fuera. */
+  private loDelAvion(): Caja[] {
+    return [this.brujula, this.semialas].filter((c): c is Caja => c !== null);
+  }
+
+  /** Lo de `ponerLasSemialas`, para los bancos. */
+  get cajaDeLasSemialas(): Caja | null {
+    return this.semialas;
   }
 
   /** Lo de `ponerLaBrujula`, para los bancos. */

@@ -40,6 +40,7 @@ import {
   Raycaster,
   Scene,
   SRGBColorSpace,
+  Vector2,
   Vector3,
   WebGLRenderer,
 } from "three";
@@ -1448,7 +1449,13 @@ import {
 } from "./flight/gafas-de-fisica";
 import { AireDeLasGafas } from "./world/aire-de-las-gafas";
 import { FlechasDeFisica } from "./world/flechas-de-fisica";
-import { plantaDeLaFicha, plantaDelModelo, SemialasDeLasGafas } from "./world/semialas-de-las-gafas";
+import {
+  cajaQueSePublica,
+  type CajaEnPantalla,
+  plantaDeLaFicha,
+  plantaDelModelo,
+  SemialasDeLasGafas,
+} from "./world/semialas-de-las-gafas";
 import {
   alturaDelTramo,
   curvaDePotencia,
@@ -7387,6 +7394,9 @@ export class Game {
    */
   private readonly semialasDeLasGafas = new SemialasDeLasGafas();
   private readonly lecturaDeLasSemialas = lecturaEnReposo();
+  /** La caja de las semialas que tiene el HUD, con su holgura, y el tamaño de la pantalla. Ver `dondeCaenLasSemialas`. */
+  private semialasEnPantalla: CajaEnPantalla | null = null;
+  private readonly tamanoDeLaPantalla = new Vector2();
   /**
    * La tarjeta se cayó y hay que volver a ponerla, **sin volver a decir nada**.
    *
@@ -26708,6 +26718,7 @@ export class Game {
       this.flechasDeFisica.esconder();
       this.aireDeLasGafas.esconder();
       this.semialasDeLasGafas.esconder();
+      this.dondeCaenLasSemialas();
       this.hud.ponerCuna(null);
       return;
     }
@@ -26715,6 +26726,7 @@ export class Game {
     const umbrales = umbralesDeLaCuna(this.aircraft, fuerzas.flaps);
     this.hud.ponerCuna(s.alpha, colorDeLaCuna(s.alpha, umbrales));
     this.ponerLasSemialas(fuerzas, umbrales);
+    this.dondeCaenLasSemialas();
     this.ponerLaCurvaDePotencia(fuerzas);
     const cuantas = fuerzasALaVista(this.tier.avisos);
     const envergadura = this.aircraft.wingSpan;
@@ -26774,6 +26786,42 @@ export class Game {
       canalesDe(this.tier.avisos).cifra,
       this.clock.elapsedTime,
     );
+  }
+
+  /**
+   * **Dónde caen en la pantalla las semialas de las gafas**, para que el
+   * cartel de la pérdida no se les ponga encima (#40, ADR 0039, enmienda H337).
+   *
+   * El cartel sale en el centro, apoyado en el cuadro, y desde detrás el avión
+   * se ve justo ahí: «Stall! Lower the nose» se comía media ala en el teléfono
+   * y, en el JAZ 90, también en el portátil, justo cuando hay que ver cuál de
+   * las dos se raya. Así que las semialas, con el sitio de la flecha curva y
+   * las cifras, cuentan para el reparto del HUD como lo que el avión enseña y
+   * no se tapa, igual que la brújula del parabrisas desde el asiento (ADR
+   * 0030, H31a): el cartel se aparta en su fila hasta el lado del avión, o
+   * sube por encima de él, y no espera nunca. Ni se achica ni pierde la frase.
+   *
+   * En cada imagen, porque al caer el ala el avión se tumba y la cámara lo
+   * sigue con retraso; son treinta puntos. Al HUD solo se le dice cuando se
+   * sale de la caja que ya tiene, que lleva holgura (`cajaQueSePublica`): cada
+   * caja nueva es un reparto. Del tamaño de la pantalla, el del pintor, que no
+   * obliga a maquetar (`innerWidth` sí, con la página por maquetar).
+   */
+  private dondeCaenLasSemialas(): void {
+    let ahora: CajaEnPantalla | null = null;
+    if (!this.enLaVuelta) {
+      this.renderer.getSize(this.tamanoDeLaPantalla);
+      this.camera.updateMatrixWorld();
+      ahora = this.semialasDeLasGafas.cajaEnPantalla(
+        this.camera,
+        this.tamanoDeLaPantalla.x,
+        this.tamanoDeLaPantalla.y,
+      );
+    }
+    const publicada = cajaQueSePublica(this.semialasEnPantalla, ahora);
+    if (publicada === this.semialasEnPantalla) return;
+    this.semialasEnPantalla = publicada;
+    this.hud.ponerLasSemialas(publicada);
   }
 
   /** Los ejes de la curva de este avión, que no cambian con el vuelo. Ver `ejesDeLaCurva`. */
