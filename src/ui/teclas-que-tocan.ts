@@ -275,8 +275,9 @@ export class PistaDeTeclas {
    * mueve el reparto del HUD (`SE_HA_COLOCADO`)— los observadores lo avisan
    * en el mismo cuadro solo si está más hondo en la página que lo observado
    * aquí; lo de su misma altura lo dejan para el cuadro siguiente, y el
-   * navegador protesta con un error. La tarjeta está a la altura del rincón del HUD, que se
-   * observa y que el reparto puede cambiar; la raíz, un escalón por encima.
+   * navegador protesta con un error. La tarjeta está a la altura del rincón
+   * del HUD, que se observa y que el reparto puede cambiar; la raíz, un
+   * escalón por encima.
    *
    * Sin `ResizeObserver` —las pruebas, un navegador viejo— se mide en el
    * momento, como siempre.

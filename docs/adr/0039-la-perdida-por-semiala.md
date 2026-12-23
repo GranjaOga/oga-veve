@@ -547,6 +547,28 @@ la holgura con el cartel puesto (`Hud.ponerLasSemialas`). Eso obliga a maquetar
 en mitad de la imagen, y pasa una vez por pérdida o pocas; sin gafas no cambia
 nada. El banco cuenta todas las imágenes, también esa.
 
+**Y la tarjeta que se colocaba después del reparto** (H339). En la ronda de la
+t157, la tablet de 1280 × 800 con el dedo y la avioneta dio 40 imágenes de 157
+con la tarjeta de las teclas encima del cartel, y repetida, unas veces sí y
+otras no. Medido con el banco instrumentado, en una tirada de cuatro: al pedir
+colocarse, la tarjeta se ponía arriba del todo y sin encoger hasta que su
+observador la colocaba, después de maquetar; el reparto que corrió en ese rato
+—la imagen siguiente al cambio de tecla, en la que cayó la vuelta de cada
+treinta en que la tarjeta se vuelve a mirar— la contó en 16–250 × 0–136 y llevó
+el cartel a la izquierda del avión, en su fila (81–355 × 315–379). Ella, que cae
+en 16–250 × 371–507, se apartó de él hasta su tamaño más pequeño (16–144 ×
+322–397) y se le quedó encima 62 imágenes: vive fuera del HUD, y moverse no
+pedía otro reparto. Ahora se escribe y se mide dentro del observador, y al
+colocarse avisa (`SE_HA_COLOCADO`): si no está donde la contó el último reparto,
+se reparte antes de pintar. El banco fuerza ese orden con `OGA_ORDEN_FORZADO`
+—la tecla cambia y el HUD reparte en la misma imagen, antes de que la tarjeta se
+coloque—: con el código de antes, 101 imágenes de 160 con la tarjeta encima;
+con este, ninguna en dos tiradas forzadas, ni en cinco seguidas sin forzar, ni
+en las doce de pantalla y avión, con el cartel donde dice la tabla de arriba; y
+carteles, 1823 de 1823. Cuesta, con la CPU a ×4, de 0,3 a 0,7 ms más en cada
+vez que la tarjeta se coloca, y unos 4 ms las dos veces en que cambia de caja,
+que son el reparto que faltaba.
+
 ### Lo que no
 
 - **Las flechas de las fuerzas** —la sustentación, que sube derecha desde el
