@@ -27,7 +27,9 @@
  *   (H31a): la brújula del parabrisas cuelga en lo más alto, que es donde va
  *   lo que se lee, y en el teléfono la tarjeta de la orden le llegaba encima.
  *   El juego dice dónde cae en la pantalla (`Hud.ponerLaBrujula`) y aquí se
- *   esquiva como un botón más.
+ *   esquiva como un botón más. **Y desde fuera, las semialas de las gafas**
+ *   (ADR 0039, enmienda H337): en una pérdida, el cartel de la pérdida caía
+ *   encima del ala que había que ver caer (`Hud.ponerLasSemialas`).
  * - **Y el plano abierto tampoco se tapa** (H31c): un instrumento que se
  *   consulta volando —el plano, el tiempo, la misión— es lo que quien juega
  *   ha abierto para mirarlo, y su concha recoge los toques, así que entra en
@@ -81,6 +83,12 @@ export const LO_QUE_SE_TOCA =
  * encima de su mitad de abajo: el cartel que se enciende con el *ding* y que
  * ya se escondió dos veces detrás de las tarjetas (DESIGN.md §7).
  *
+ * Y la tarjeta de las teclas que tocan (H337), que vive fuera del HUD, por
+ * delante de él: el cartel de la pérdida, apartándose del ala, se le metía
+ * debajo. Se mira en la página entera, no solo en el HUD; y como lo que se
+ * vigila para volver a repartir es lo del HUD, la tarjeta avisa ella al
+ * colocarse (`SE_HA_COLOCADO`, H339).
+ *
  * No va en `LO_QUE_SE_LEE` porque no tiene nada que decidir: no se estrecha,
  * no cambia de fila y no espera, que un cartel que espera es un timbre sin
  * cartel. Así que cuenta como lo que se toca —lo demás se aparta de él— y
@@ -88,6 +96,31 @@ export const LO_QUE_SE_TOCA =
  * solo en la cuenta, como con `data-tocable`.
  */
 export const LO_QUE_NO_SE_TAPA = "[data-no-se-tapa]";
+
+/**
+ * **Lo que no se tapa y vive fuera del HUD avisa al colocarse** (ADR 0039,
+ * enmienda H339): el suceso que lanza, colocado o escondido, para que el
+ * reparto mire si sigue donde lo contó. La tarjeta de las teclas que tocan se
+ * coloca sola, después de maquetar (`PistaDeTeclas`), y el reparto no se
+ * enteraba: el cartel de la pérdida se quedaba donde se había puesto contando
+ * con la tarjeta de antes, y ella se le ponía encima.
+ */
+export const SE_HA_COLOCADO = "oga:se-ha-colocado";
+
+/**
+ * Si lo que no se tapa ya no está donde lo contó el último reparto: ha
+ * aparecido, se ha ido o se ha movido o encogido más de un píxel, que es lo
+ * que bailan los redondeos.
+ */
+export function cambioLoQueNoSeTapa(contada: Caja | null, ahora: Caja | null): boolean {
+  if (!contada || !ahora) return contada !== ahora;
+  return (
+    Math.abs(contada.izq - ahora.izq) > 1 ||
+    Math.abs(contada.arr - ahora.arr) > 1 ||
+    Math.abs(contada.der - ahora.der) > 1 ||
+    Math.abs(contada.aba - ahora.aba) > 1
+  );
+}
 
 /** Cómo se comporta cada cosa que se lee cuando choca. */
 export interface PiezaQueSeLee {
@@ -572,6 +605,19 @@ export function cajaQueSeVe(el: Element, svgs?: Map<Element, DOMRect>): Caja | n
   return c.der - c.izq > 2 && c.aba - c.arr > 2 ? c : null;
 }
 
+/**
+ * La caja con la que el reparto cuenta lo que se toca o no se tapa, o nada si
+ * no se ve: lo transparente o escondido por quien lo contiene no es un mando
+ * que se tape. Lo escondido con `hidden` lo quita antes quien pregunta, que
+ * es lo más barato.
+ */
+function cajaQueCuenta(el: HTMLElement, svgs?: Map<Element, DOMRect>): Caja | null {
+  // Firefox 98 no lo tiene: ahí, la cuenta a mano.
+  const visible = el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true });
+  if (visible === false || (visible === undefined && !seVe(el))) return null;
+  return cajaQueSeVe(el, svgs);
+}
+
 /** Si se ve, sin contar la opacidad: el aviso que sale aún está en cero. */
 function seVe(el: Element): boolean {
   if (!estaPuesta(el)) return false;
@@ -639,11 +685,16 @@ function cederAlto(
  *
  * Devuelve lo que ha decidido, para quien quiera mirarlo. `delAvion` es lo que
  * el avión enseña y no se tapa, en píxeles de pantalla: la brújula del
- * parabrisas desde el asiento (H31a). Se esquiva como lo que se toca.
+ * parabrisas desde el asiento (H31a) y las semialas de las gafas desde fuera
+ * (H337). Se esquiva como lo que se toca.
+ *
+ * En `contadas`, si se da, deja la caja con la que ha contado cada cosa que no
+ * se tapa, para saber después si se ha movido (`Repartidor`, H339).
  */
 export function repartirLoQueSeLee(
   raiz: HTMLElement,
   delAvion: readonly Caja[] = [],
+  contadas?: Map<Element, Caja>,
 ): Record<string, string> {
   // Con `zoom` o, en Firefox 98, con `transform` (H311): ver `escalaDe`.
   const escala = escalaDe(raiz);
@@ -682,11 +733,10 @@ export function repartirLoQueSeLee(
   for (const el of document.querySelectorAll<HTMLElement>(`${LO_QUE_SE_TOCA}, ${LO_QUE_NO_SE_TAPA}`)) {
     if (el.closest("[hidden]")) continue;
     if (leidas.some((l) => l.contains(el) || el.contains(l))) continue;
-    // Firefox 98 no lo tiene: ahí, la cuenta a mano.
-    const visible = el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true });
-    if (visible === false || (visible === undefined && !seVe(el))) continue;
-    const c = cajaQueSeVe(el, svgs);
-    if (c) tocables.push(c);
+    const c = cajaQueCuenta(el, svgs);
+    if (!c) continue;
+    tocables.push(c);
+    if (contadas && el.matches(LO_QUE_NO_SE_TAPA)) contadas.set(el, c);
   }
   const naturales = new Map(vivas.map(({ el }) => [el, cajaDe(el.getBoundingClientRect())]));
   // Lo que se traslada vive en el hilo de su caja, sin bordes propios: crece
@@ -911,7 +961,31 @@ export class Repartidor {
   private firma = "";
   /** Lo que el avión enseña y no se tapa: ver `ponerLoDelAvion`. */
   private delAvion: readonly Caja[] = [];
+  /** Dónde contó el último reparto cada cosa que no se tapa: ver `alColocarse`. */
+  private contadas = new Map<Element, Caja>();
   private readonly alCambiarDeTamano = (): void => this.pedir(true);
+  /*
+   * **Y cuando lo que no se tapa se coloca fuera del HUD** (ADR 0039, enmienda
+   * H339). La tarjeta de las teclas que tocan se coloca sola, después de
+   * maquetar y antes de pintar (`PistaDeTeclas`), y nada de lo que se vigila
+   * aquí la incluye. Medido en la tablet de 1280 × 800 con la avioneta, en
+   * una tirada de cuatro: el reparto la contó a medio colocar, arriba del
+   * todo, puso el cartel de la pérdida a la izquierda del avión, y ella se le
+   * puso encima en 62 imágenes, hasta que las semialas pidieron otro reparto.
+   *
+   * Así que avisa al colocarse, y si no está donde la contó el último
+   * reparto, se reparte **en ese momento**, antes de pintar: con el reparto
+   * del fotograma siguiente quedaba una imagen con ella encima del cartel.
+   * Si se ha ido, no corre prisa: lo que deja de estar no tapa nada.
+   */
+  private readonly alColocarse = (e: Event): void => {
+    const el = e.target;
+    if (!(el instanceof HTMLElement) || !el.matches(LO_QUE_NO_SE_TAPA)) return;
+    const ahora = el.closest("[hidden]") ? null : cajaQueCuenta(el);
+    if (!cambioLoQueNoSeTapa(this.contadas.get(el) ?? null, ahora)) return;
+    if (ahora) this.ahora();
+    else this.pedir(true);
+  };
   /*
    * **Y cuando acaba de entrar algo que se toca** (H31c). La concha del plano
    * entra con un fundido de 160 ms desde la opacidad cero, y el reparto que
@@ -969,6 +1043,7 @@ export class Repartidor {
       this.observador.observe(el, { attributes: true, attributeFilter: ["hidden"] });
     addEventListener("resize", this.alCambiarDeTamano);
     document.addEventListener("animationend", this.alEntrar);
+    document.addEventListener(SE_HA_COLOCADO, this.alColocarse);
     this.pedir(true);
   }
 
@@ -976,7 +1051,10 @@ export class Repartidor {
     this.observador?.disconnect();
     this.observador = null;
     removeEventListener("resize", this.alCambiarDeTamano);
-    if (typeof document !== "undefined") document.removeEventListener("animationend", this.alEntrar);
+    if (typeof document !== "undefined") {
+      document.removeEventListener("animationend", this.alEntrar);
+      document.removeEventListener(SE_HA_COLOCADO, this.alColocarse);
+    }
     if (this.pedido) cancelAnimationFrame(this.pedido);
     this.pedido = 0;
   }
@@ -985,20 +1063,25 @@ export class Repartidor {
   ahora(): Record<string, string> {
     this.firma = this.firmaDeAhora();
     this.forzar = false;
-    return repartirLoQueSeLee(this.raiz, this.delAvion);
+    this.contadas = new Map();
+    return repartirLoQueSeLee(this.raiz, this.delAvion, this.contadas);
   }
 
   /**
-   * **Lo que el avión enseña desde el asiento y no se tapa**, en píxeles de
-   * pantalla —la brújula del parabrisas—, o nada. Se reparte otra vez solo si
-   * cambia: lo pone el juego dos veces por segundo (H31a).
+   * **Lo que el avión enseña y no se tapa**, en píxeles de pantalla —la
+   * brújula del parabrisas desde el asiento (H31a), las semialas de las gafas
+   * desde fuera (H337)—, o nada. Se reparte otra vez solo si cambia: la
+   * brújula la pone el juego dos veces por segundo, y las semialas cuando se
+   * salen de su holgura.
    */
-  ponerLoDelAvion(cajas: readonly Caja[]): void {
+  ponerLoDelAvion(cajas: readonly Caja[], ya = false): void {
     const clave = (cs: readonly Caja[]): string =>
       cs.map((c) => `${Math.round(c.izq)},${Math.round(c.arr)},${Math.round(c.der)},${Math.round(c.aba)}`).join("|");
     if (clave(cajas) === clave(this.delAvion)) return;
     this.delAvion = cajas;
-    this.pedir(true);
+    // `ya`, en esta misma imagen: lo pide el HUD con el aviso encendido (H337).
+    if (ya) this.ahora();
+    else this.pedir(true);
   }
 
   /**
@@ -1030,7 +1113,8 @@ export class Repartidor {
           g.msMaqueta += performance.now() - tm;
         }
         const t1 = performance.now();
-        repartirLoQueSeLee(this.raiz, this.delAvion);
+        this.contadas = new Map();
+        repartirLoQueSeLee(this.raiz, this.delAvion, this.contadas);
         const ms = performance.now() - t1;
         g.repartos++;
         g.msReparto += ms;

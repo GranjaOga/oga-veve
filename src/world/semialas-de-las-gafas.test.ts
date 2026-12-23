@@ -11,10 +11,23 @@
  * - **recuperada, se apaga**: lejos de la pérdida no queda nada pintado.
  *
  * Y el dibujo: lo que se enseña en cada estado, y que no rehace ninguna malla
- * de una imagen a otra.
+ * de una imagen a otra. Y dónde cae en la pantalla, que es lo que el cartel de
+ * la pérdida no puede tapar (H337).
  */
 
-import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, Quaternion, Raycaster, Vector3 } from "three";
+import {
+  BufferAttribute,
+  BufferGeometry,
+  DoubleSide,
+  Euler,
+  Group,
+  Mesh,
+  MeshBasicMaterial,
+  PerspectiveCamera,
+  Quaternion,
+  Raycaster,
+  Vector3,
+} from "three";
 import { describe, expect, it } from "vitest";
 import { AIRCRAFT, type AircraftConfig } from "../flight/aircraft";
 import type { AssistLayers } from "../flight/assists";
@@ -31,7 +44,14 @@ import { neutralControls, type ControlInputs } from "../flight/model";
 import { TAGUATO, TUKA } from "../flight/tiers";
 import { perdidaCon } from "../flight/velocidades-de-despegue";
 import { bankAngleOf } from "../ui/actitud";
-import { COLOR_DE_LA_SEMIALA, plantaDeLaFicha, plantaDelModelo, SemialasDeLasGafas } from "./semialas-de-las-gafas";
+import {
+  cajaQueSePublica,
+  type CajaEnPantalla,
+  COLOR_DE_LA_SEMIALA,
+  plantaDeLaFicha,
+  plantaDelModelo,
+  SemialasDeLasGafas,
+} from "./semialas-de-las-gafas";
 
 const GRADO = Math.PI / 180;
 const DT = 1 / 120;
@@ -316,5 +336,139 @@ describe("la planta de cada semiala", () => {
     const p = plantaDeLaFicha({ wingSpan: 11, chord: 1.5, alturaDelAla: 1.2 });
     expect(p.punta).toBe(5.5);
     expect(p.salidaRaiz - p.ataqueRaiz).toBe(1.5);
+  });
+});
+
+/**
+ * **Dónde caen en la pantalla** (H337): la caja que el juego le da al reparto
+ * del HUD para que el cartel de la pérdida no tape el ala que cae. Lo que se
+ * comprueba es lo que importa: que **todo lo que se pinta cae dentro de ella**
+ * —cada punto de la marca de las dos semialas y del tubo y la punta de la
+ * flecha curva que se dibujan—, proyectado con la cámara de detrás, con el
+ * avión nivelado o tumbado, con la flecha corta o larga y hacia los dos
+ * lados, en el de ala recta y en el de flecha.
+ */
+describe("dónde caen en la pantalla las semialas (H337)", () => {
+  const ANCHO = 915;
+  const ALTO = 412;
+
+  /** Una cámara de detrás, como la de cola: a dos envergaduras y algo por encima, mirando al avión. */
+  function camaraDeDetras(desde: Vector3, orientacion: Quaternion, envergadura: number): PerspectiveCamera {
+    const c = new PerspectiveCamera(60, ANCHO / ALTO, 0.5, 20000);
+    const atras = new Vector3(0, 0.35 * envergadura, 1.8 * envergadura).applyQuaternion(orientacion);
+    c.position.copy(desde).add(atras);
+    c.up.set(0, 1, 0);
+    c.lookAt(desde);
+    c.updateMatrixWorld();
+    return c;
+  }
+
+  /** La caja de lo que se pinta de verdad: los puntos de cada malla visible, en píxeles. */
+  function loQueSePinta(grupo: Group, camara: PerspectiveCamera): { x: number; y: number; quien: string }[] {
+    grupo.updateMatrixWorld(true);
+    const puntos: { x: number; y: number; quien: string }[] = [];
+    const v = new Vector3();
+    grupo.traverseVisible((o) => {
+      if (!(o instanceof Mesh)) return;
+      const geo = o.geometry as BufferGeometry;
+      const pos = geo.getAttribute("position");
+      const indices: number[] = [];
+      if (geo.index) {
+        const hasta = Math.min(geo.index.count, geo.drawRange.start + geo.drawRange.count);
+        for (let k = geo.drawRange.start; k < hasta; k++) indices.push(geo.index.getX(k));
+      } else for (let i = 0; i < pos.count; i++) indices.push(i);
+      for (const i of indices) {
+        v.fromBufferAttribute(pos, i);
+        o.localToWorld(v);
+        v.project(camara);
+        puntos.push({ x: ((v.x + 1) / 2) * ANCHO, y: ((1 - v.y) / 2) * ALTO, quien: o.parent?.name ?? o.name });
+      }
+    });
+    return puntos;
+  }
+
+  const dentro = (c: CajaEnPantalla, p: { x: number; y: number }): boolean =>
+    p.x >= c.izq - 0.5 && p.x <= c.der + 0.5 && p.y >= c.arr - 0.5 && p.y <= c.aba + 0.5;
+
+  for (const id of ["jaz-20", "jaz-90"]) {
+    const ac = AVIONES.find((a) => a.id === id)!;
+    it(`${id}: todo lo que se pinta cae dentro de la caja, tumbado o nivelado y con la flecha de cualquier largo`, () => {
+      const s = new SemialasDeLasGafas();
+      // La planta de la ficha con flecha, como la que se mide en el modelo de un ala en flecha.
+      const base = plantaDeLaFicha(ac);
+      const planta = id === "jaz-90" ? { ...base, ataquePunta: base.ataquePunta + 4, salidaPunta: base.salidaPunta + 3 } : base;
+      s.medir({}, planta, ac.wingSpan);
+      const desde = new Vector3(800, 1500, -200);
+      let comprobados = 0;
+      for (const alabeo of [0, -25, -55, 30])
+        for (const cabeceo of [0, 12])
+          for (const par of [-300, -140, -12, 3, 90, 200]) {
+            const orientacion = new Quaternion().setFromEuler(new Euler(cabeceo * GRADO, 0.4, alabeo * GRADO, "YXZ"));
+            s.poner(desde, orientacion, con({ izquierda: "perdida", derecha: "limite", alabeo: par }), false, 0);
+            const camara = camaraDeDetras(desde, new Quaternion().setFromEuler(new Euler(0, 0.4, 0)), ac.wingSpan);
+            const caja = s.cajaEnPantalla(camara, ANCHO, ALTO);
+            expect(caja, `${alabeo}° ${par}`).not.toBeNull();
+            const pintado = loQueSePinta(s.grupo, camara);
+            // Las dos marcas y, con par, la flecha: que se haya mirado algo de cada una.
+            expect(pintado.some((p) => p.quien === "gafas-semiala-izquierda")).toBe(true);
+            expect(pintado.some((p) => p.quien === "gafas-semiala-derecha")).toBe(true);
+            if (Math.abs(par) >= 2) expect(pintado.some((p) => p.quien === "gafas-semialas-arco")).toBe(true);
+            for (const p of pintado) expect(dentro(caja!, p), `${p.quien} a ${alabeo}° con ${par}°`).toBe(true);
+            comprobados += pintado.length;
+          }
+      expect(comprobados).toBeGreaterThan(1000);
+      s.dispose();
+    });
+  }
+
+  it("y las dos semialas aunque solo una lleve marca: lo que se mira es cuál de las dos cae", () => {
+    const s = new SemialasDeLasGafas();
+    s.medir({}, PLANTA, 11);
+    const desde = new Vector3(0, 1500, 0);
+    const o = new Quaternion();
+    const camara = camaraDeDetras(desde, o, 11);
+    s.poner(desde, o, con({ izquierda: "perdida", derecha: "limite" }), false, 0);
+    const las2 = s.cajaEnPantalla(camara, ANCHO, ALTO)!;
+    s.poner(desde, o, con({ izquierda: "precaucion", derecha: "normal" }), false, 0);
+    expect(s.cajaEnPantalla(camara, ANCHO, ALTO)).toEqual(las2);
+    // Simétrica alrededor del avión, que está en el centro de la imagen.
+    expect((las2.izq + las2.der) / 2).toBeCloseTo(ANCHO / 2, 0);
+    s.dispose();
+  });
+
+  it("sin nada pintado, sin caja; y con la cámara delante del ala, tampoco", () => {
+    const s = new SemialasDeLasGafas();
+    s.medir({}, PLANTA, 11);
+    const desde = new Vector3(0, 1500, 0);
+    const o = new Quaternion();
+    const camara = camaraDeDetras(desde, o, 11);
+    s.poner(desde, o, con({}), false, 0);
+    expect(s.cajaEnPantalla(camara, ANCHO, ALTO)).toBeNull();
+    s.poner(desde, o, con({ izquierda: "perdida", derecha: "limite" }), false, 0);
+    expect(s.cajaEnPantalla(camara, ANCHO, ALTO)).not.toBeNull();
+    // Desde dentro del fuselaje, entre las dos alas: una caja de lo que queda detrás no sería la de lo que se ve.
+    const dentroDelAvion = new PerspectiveCamera(60, ANCHO / ALTO, 0.1, 20000);
+    dentroDelAvion.position.set(0, 1501, 0);
+    dentroDelAvion.lookAt(0, 1501, -10);
+    dentroDelAvion.updateMatrixWorld();
+    expect(s.cajaEnPantalla(dentroDelAvion, ANCHO, ALTO)).toBeNull();
+    s.dispose();
+  });
+
+  it("al HUD, con holgura y solo cuando se sale de la que tiene: lo que se mueve dentro no reparte", () => {
+    const ahora = { izq: 300, arr: 150, der: 600, aba: 250 };
+    const publicada = cajaQueSePublica(null, ahora)!;
+    // Dieciséis píxeles y una décima de lo que mide, a cada lado.
+    expect(publicada).toEqual({ izq: 300 - 46, arr: 150 - 26, der: 600 + 46, aba: 250 + 26 });
+    // Se mueve dentro: la misma, sin reparto.
+    expect(cajaQueSePublica(publicada, { izq: 280, arr: 130, der: 630, aba: 270 })).toBe(publicada);
+    expect(cajaQueSePublica(publicada, { izq: 350, arr: 170, der: 560, aba: 230 })).toBe(publicada);
+    // Se sale por un lado: otra, que la encierra.
+    const otra = cajaQueSePublica(publicada, { izq: 320, arr: 140, der: 660, aba: 260 })!;
+    expect(otra).not.toBe(publicada);
+    expect(otra.der).toBeGreaterThan(660);
+    expect(otra.izq).toBeLessThan(320);
+    // Y sin semialas, nada.
+    expect(cajaQueSePublica(publicada, null)).toBeNull();
   });
 });

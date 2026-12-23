@@ -385,7 +385,7 @@ como la cuña. Es lo que hace el avión en ese peldaño, no algo del dibujo.
 en el portátil: «Stall! Lower the nose» va en el centro de la pantalla, encima
 del avión que se ve desde detrás, y se come media ala. La flecha curva y las
 cifras quedan por encima y siguen diciendo cuál cae. El cartel es del HUD y esta
-enmienda no lo mueve.
+enmienda no lo mueve: lo aparta la siguiente (H337).
 
 ### Lo que no
 
@@ -397,3 +397,184 @@ enmienda no lo mueve.
   crece desde la raíz o desde la punta, porque sería dibujar algo que el modelo
   no cuenta.
 
+## Enmienda (23-12-2026, H337): el cartel de la pérdida no tapa el ala que cae (#40)
+
+La enmienda H306 lo dejó dicho: con las gafas puestas y desde detrás, «Stall!
+Lower the nose» salía en el centro de la pantalla y se comía media ala en el
+teléfono y, en el JAZ 90, también en el portátil. Justo cuando hay que ver cuál
+de las dos semialas se raya y hacia dónde baja la flecha curva, que es lo más
+importante que enseña una pérdida.
+
+### Lo medido
+
+Con el banco de la pérdida por semiala (`scripts/verificar-perdida-por-semiala.mjs`):
+el resbale de este ADR en Tenerife Norte, en Taguató, con las gafas puestas y la
+cámara de detrás, a reloj normal y con la Intel (`ANGLE (Intel, Mesa Intel(R)
+Iris(R) Xe Graphics (RPL-P), OpenGL 4.6)` en todas las tiradas). En cada imagen,
+desde que sale el cartel hasta que el ala vuelve a volar, la caja del cartel y
+la de lo que de verdad se dibuja: los cuatro puntos de la marca de cada semiala
+y los del tubo y la punta de la flecha curva que se pintan, proyectados con la
+cámara de esa imagen. Con el código de antes (6f146d6f, en una copia fija), al
+pasar la primera semiala, en píxeles de pantalla (izquierda–derecha ×
+arriba–abajo):
+
+| pantalla | avión | el cartel | semiala izquierda | semiala derecha | imágenes con el cartel encima |
+|---|---|---|---|---|---|
+| portátil, 1280 × 800 | JAZ 20 | 503–777 × 360–424 | 467–602 × 265–285 | 630–761 × 247–275 | ninguna de 160 |
+| portátil, 1280 × 800 | JAZ 90 | 503–777 × 297–361 | 555–670 × 296–308 | 695–814 × 293–306 | 138 de 138 (65 también la flecha) |
+| portátil, 900 × 600 | JAZ 20 | 332–568 × 290–345 | 321–422 × 243–257 | 442–541 × 229–250 | ninguna de 160 |
+| portátil, 900 × 600 | JAZ 90 | 332–568 × 238–294 | 387–472 × 248–257 | 491–580 × 246–256 | 139 de 139 (74 también la flecha) |
+| tablet, 1280 × 800, con el dedo | JAZ 20 | 503–777 × 315–379 | 468–602 × 274–294 | 630–761 × 256–284 | ninguna de 162 |
+| tablet, 1280 × 800, con el dedo | JAZ 90 | 503–777 × 247–311 | 556–670 × 264–276 | 694–813 × 262–274 | 137 de 137 (76 también la flecha) |
+| tablet, 1024 × 600, con el dedo | JAZ 20 | 394–630 × 265–320 | 383–484 × 231–245 | 504–603 × 217–238 | ninguna de 162 |
+| tablet, 1024 × 600, con el dedo | JAZ 90 | 394–630 × 214–269 | 449–534 × 227–236 | 553–642 × 225–234 | 138 de 138 (77 también la flecha) |
+| teléfono tumbado, 915 × 412, con el dedo | JAZ 20 | 355–560 × 192–237 | 358–436 × 198–209 | 452–527 × 188–204 | 118 de 161, una semiala |
+| teléfono tumbado, 915 × 412, con el dedo | JAZ 90 | 355–560 × 192–237 | 407–475 × 273–281 | 490–561 × 272–279 | 117 de 139, la flecha |
+| teléfono tumbado, 800 × 360, con el dedo | JAZ 20 | 301–499 × 154–192 | 313–381 × 170–179 | 395–461 × 161–175 | 161 de 161, una semiala |
+| teléfono tumbado, 800 × 360, con el dedo | JAZ 90 | 301–499 × 154–192 | 356–415 × 229–235 | 428–490 × 228–234 | 6 de 138, la flecha |
+
+El cartel no cambiaba de sitio en toda la pérdida: va apoyado en el cuadro, y el
+del reactor es más alto, así que en el JAZ 90 sube hasta la fila del avión en
+todas las pantallas. En la avioneta el cuadro es más bajo y el cartel queda por
+debajo de las alas en el portátil y en la tablet, pero no en el teléfono, donde
+el avión se ve justo encima del asa del cuadro. Ocho de las doce, tapadas.
+
+### Lo que cambia
+
+**Las semialas cuentan para el reparto del HUD como lo que el avión enseña y no
+se tapa**, igual que la brújula del parabrisas desde el asiento (ADR 0030,
+enmienda H31a). El juego dice dónde caen en la pantalla
+(`Game.dondeCaenLasSemialas`, `SemialasDeLasGafas.cajaEnPantalla`), el HUD se lo
+pasa al reparto (`Hud.ponerLasSemialas`), y el reparto hace con el cartel lo que
+ya hacía cuando pisaba un mando: como se mueve y no espera nunca, primero se
+estrecha en el tramo libre de su fila —al lado del avión, entero—, y si ahí no
+cabe, sube por encima de lo que pisa. Lo que se lee y va detrás (la lámpara de
+la torre, el subtítulo) también se aparta de las alas, por la misma regla. Por
+qué así:
+
+- **No se achica.** El texto es el tercer canal: el primero es la flecha que
+  dice adónde llevar la palanca y el segundo la viñeta roja. Recogido a su
+  flecha, quien lee perdía la frase; apartado, no pierde nada —ni la frase, ni
+  la flecha, ni el parpadeo, ni su prioridad—, y quien no lee tiene la flecha y
+  la viñeta en el mismo instante que antes.
+- **No se sube siempre arriba.** El cartel vive apoyado en el cuadro a propósito
+  (DESIGN.md, «El aviso»), y sin gafas debajo de él no hay nada pintado que no
+  se vea ya. Se aparta solo cuando hay semialas pintadas.
+- **Las dos semialas, aunque una no lleve marca**: lo que se mira es cuál de las
+  dos cae, y la que no se pinta es la mitad de la comparación.
+- **El círculo entero de la flecha curva**, y no lo que se dibuja de ella: crece
+  en décimas de segundo —en los de flecha hasta 140–165° de arco, que ya baja
+  por debajo del ala— y una caja que creciera con ella movería el cartel en
+  cada imagen.
+- **Con holgura**: 16 píxeles y una décima de lo que mide a cada lado, y al HUD
+  solo se le dice cuando lo de ahora se sale de lo que ya tiene
+  (`cajaQueSePublica`). Al caer el ala el avión se tumba y la cámara lo sigue
+  con retraso: sin holgura, cada imagen era una caja nueva, un reparto y el
+  cartel bailando de un lado al otro.
+- **Lo que cuesta**: lejos de la pérdida, que es casi siempre, las semialas no se
+  pintan y no se mira nada. Pintadas, treinta y dos puntos proyectados por
+  imagen, y un reparto cada vez que el avión se sale de la holgura.
+
+**Y lo que salió al apartarlo**: en 900 × 600 con el JAZ 90 el cartel se iba a
+la izquierda del avión, a la altura de la tarjeta de las teclas que tocan, que
+vive fuera del HUD y por delante de él: le tapaba la flecha y «Stall!», y se
+leía «Lower the nose». La tarjeta ya se apartaba del aviso al colocarse, pero
+del aviso en su sitio, que hasta ahora nunca dejaba. Lleva la marca de lo que
+no se tapa (`data-no-se-tapa`) y el reparto la cuenta como el cartel del
+cinturón (H311).
+
+### Lo medido después
+
+| pantalla | avión | el cartel | semiala izquierda | semiala derecha | flecha curva | imágenes con el cartel encima |
+|---|---|---|---|---|---|---|
+| portátil, 1280 × 800 | JAZ 20 | 827–1101 × 360–424 | 468–602 × 266–285 | 630–761 × 248–276 | 600–613 × 180–198 | ninguna de 160 |
+| portátil, 1280 × 800 | JAZ 90 | 931–1206 × 146–210 | 555–670 × 296–308 | 695–815 × 293–306 | 673–682 × 224–239 | ninguna de 137 |
+| portátil, 900 × 600 | JAZ 20 | 597–833 × 201–256 | 321–422 × 243–257 | 442–541 × 229–250 | 421–429 × 179–191 | ninguna de 159 |
+| portátil, 900 × 600 | JAZ 90 | 509–744 × 102–157 | 386–472 × 248–257 | 491–580 × 247–256 | 473–481 × 194–206 | ninguna de 139 |
+| tablet, 1280 × 800, con el dedo | JAZ 20 | 906–1180 × 204–268 | 465–601 × 274–294 | 629–762 × 256–284 | 596–612 × 185–206 | ninguna de 128 |
+| tablet, 1280 × 800, con el dedo | JAZ 90 | 931–1205 × 204–268 | 555–670 × 264–276 | 695–814 × 262–274 | 672–682 × 193–208 | ninguna de 115 |
+| tablet, 1024 × 600, con el dedo | JAZ 20 | 723–959 × 60–115 | 382–483 × 231–245 | 504–603 × 217–238 | 478–491 × 164–181 | ninguna de 151 |
+| tablet, 1024 × 600, con el dedo | JAZ 90 | 736–972 × 60–115 | 448–534 × 227–236 | 553–642 × 225–234 | 535–543 × 173–185 | ninguna de 135 |
+| teléfono tumbado, 915 × 412, con el dedo | JAZ 20 | 383–588 × 81–126 | 358–436 × 198–209 | 452–527 × 188–204 | 435–442 × 149–159 | ninguna de 161 |
+| teléfono tumbado, 915 × 412, con el dedo | JAZ 90 | 383–588 × 148–193 | 407–475 × 273–281 | 490–561 × 272–279 | 477–482 × 231–239 | ninguna de 138 |
+| teléfono tumbado, 800 × 360, con el dedo | JAZ 20 | 79–277 × 146–184 | 313–381 × 170–179 | 395–461 × 161–175 | 381–386 × 127–135 | ninguna de 161 |
+| teléfono tumbado, 800 × 360, con el dedo | JAZ 90 | 90–288 × 146–184 | 356–415 × 229–235 | 428–489 × 228–234 | 415–421 × 192–200 | ninguna de 139 |
+
+Ninguna imagen con el cartel encima de una semiala o de la flecha, ni con la
+tarjeta de las teclas encima del cartel, en las doce, con la Intel en todas.
+Dónde va ahora: en su fila y al lado del avión en el portátil grande con la
+avioneta (a la derecha) y en el teléfono pequeño (a la izquierda, ocho píxeles
+más arriba); en las demás sube, a la derecha y por encima de las alas, en la
+tablet de 1024 × 600 hasta debajo de la barra, y en el teléfono de 915 × 412
+encima del avión, centrado. La avioneta cae igual que antes: la izquierda
+primero, a 8,0 s, y −7,4°, −10,9° y −14,5° de alabeo a medio segundo, a uno y a
+uno y medio en el portátil (sin gafas, en «Lo que cambia y lo que no, medido»:
+−7,5°, −11,0° y −14,7°); el JAZ 90 a 5,8 s y −3,8°, −7,3° y −14,8° (allí −3,8°,
+−7,7° y −14,9°). Y la imagen, a 16,7–17,1 ms de mediana
+en el segundo y medio de después de la primera semiala, como nivelado: no se
+sale de los sesenta (con la sincronía vertical puesta, el banco no dice más).
+
+**Y en Taguató Ruvichá**, el peldaño del cuadro entero, en el portátil de
+1280 × 800 y en el teléfono de 915 × 412 con el dedo, los dos aviones: tampoco
+ninguna imagen con el cartel encima (140, 105, 141 y 126 imágenes).
+
+**Carteles** (`npm run carteles` entero, sin tocar un umbral): 1823 de 1823. Se
+pasó con el código de antes de colocar el cartel al encenderse, que sin gafas es
+el mismo: esa línea solo corre con semialas pintadas, y carteles no se pone las
+gafas.
+
+### Que el banco lo vigile
+
+El banco de la pérdida por semiala vuela varias pantallas y aviones de una vez
+(`OGA_PANTALLA` y los aviones separados por comas), siempre con las gafas y
+desde detrás, y falla si, desde que sale el cartel hasta que el ala vuelve a
+volar, la caja del cartel pisa en alguna imagen la de una semiala o la de la
+flecha, o la tarjeta de las teclas se le pone encima. Lo mide con lo que se
+dibuja, no con la caja que el juego le da al reparto: un instrumento que mide
+con la misma regla que lo medido no ve su fallo. Y falla también si no ha
+mirado ninguna imagen, que un cartel que no sale no tapa nada pero tampoco
+prueba nada.
+
+**Y la imagen en que se enciende, también.** La primera tirada del después
+daba, en las ocho que antes se tapaban, una sola imagen con el cartel encima:
+siempre la primera. El reparto corre en la imagen siguiente a la que cambia lo
+que se lee (`Repartidor.pedir`), y en esa el cartel aún está en su sitio. No
+es una imagen que no se vea: el aviso que parpadea sale a opacidad entera, sin
+el fundido de 160 ms —el banco lo midió: 1—, así que en cada pérdida el cartel
+salía un instante encima del ala. Con las semialas pintadas, el HUD reparte en
+la imagen en que se enciende (`Hud.setWarning`) y en la que el avión se sale de
+la holgura con el cartel puesto (`Hud.ponerLasSemialas`). Eso obliga a maquetar
+en mitad de la imagen, y pasa una vez por pérdida o pocas; sin gafas no cambia
+nada. El banco cuenta todas las imágenes, también esa.
+
+**Y la tarjeta que se colocaba después del reparto** (H339). En la ronda de la
+t157, la tablet de 1280 × 800 con el dedo y la avioneta dio 40 imágenes de 157
+con la tarjeta de las teclas encima del cartel, y repetida, unas veces sí y
+otras no. Medido con el banco instrumentado, en una tirada de cuatro: al pedir
+colocarse, la tarjeta se ponía arriba del todo y sin encoger hasta que su
+observador la colocaba, después de maquetar; el reparto que corrió en ese rato
+—la imagen siguiente al cambio de tecla, en la que cayó la vuelta de cada
+treinta en que la tarjeta se vuelve a mirar— la contó en 16–250 × 0–136 y llevó
+el cartel a la izquierda del avión, en su fila (81–355 × 315–379). Ella, que cae
+en 16–250 × 371–507, se apartó de él hasta su tamaño más pequeño (16–144 ×
+322–397) y se le quedó encima 62 imágenes: vive fuera del HUD, y moverse no
+pedía otro reparto. Ahora se escribe y se mide dentro del observador, y al
+colocarse avisa (`SE_HA_COLOCADO`): si no está donde la contó el último reparto,
+se reparte antes de pintar. El banco fuerza ese orden con `OGA_ORDEN_FORZADO`
+—la tecla cambia y el HUD reparte en la misma imagen, antes de que la tarjeta se
+coloque—: con el código de antes, 101 imágenes de 160 con la tarjeta encima;
+con este, ninguna en dos tiradas forzadas, ni en cinco seguidas sin forzar, ni
+en las doce de pantalla y avión, con el cartel donde dice la tabla de arriba; y
+carteles, 1823 de 1823. Cuesta, con la CPU a ×4, de 0,3 a 0,7 ms más en cada
+vez que la tarjeta se coloca, y unos 4 ms las dos veces en que cambia de caja,
+que son el reparto que faltaba.
+
+### Lo que no
+
+- **Las flechas de las fuerzas** —la sustentación, que sube derecha desde el
+  ala, y el peso— no entran en la caja: en el teléfono la de la sustentación
+  sube casi hasta la barra de arriba, y apartarse también de ella dejaría al
+  cartel sin sitio. Ahí el cartel sube por encima del avión y le tapa la
+  punta; el ala, la flecha curva y las cifras quedan a la vista.
+- **Sin gafas**, el cartel sigue donde estaba: no hay nada pintado en el ala, y
+  el avión que se tumba se ve igual que antes.

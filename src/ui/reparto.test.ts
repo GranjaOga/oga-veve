@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import HUD from "./hud.ts?raw";
+import REPARTO from "./reparto.ts?raw";
+import TECLAS from "./teclas-que-tocan.ts?raw";
 import {
   type Caja,
+  cambioLoQueNoSeTapa,
   colocar,
   correrEnSuFila,
   hastaDondeEnSuSitio,
   huecoAlOtroLado,
   LO_QUE_NO_SE_TAPA,
+  LO_QUE_SE_LEE,
   pisa,
   RESPIRO,
   tramosLibres,
@@ -275,6 +279,11 @@ describe("lo que no se tapa", () => {
       expect(etiqueta, que).toContain(marca);
     }
   });
+
+  it("y la tarjeta de las teclas que tocan, que vive fuera del HUD y por delante (H337)", () => {
+    const etiqueta = /<div [^>]*data-hud="teclas-que-tocan"[^>]*>/.exec(TECLAS)?.[0] ?? "";
+    expect(etiqueta).toContain(LO_QUE_NO_SE_TAPA.slice(1, -1));
+  });
 });
 
 /*
@@ -331,5 +340,112 @@ describe("el subtítulo de pie, al otro lado", () => {
   it("al otro lado llega al borde con el margen de la izquierda, y nunca menos que su hueco", () => {
     expect(huecoAlOtroLado(hueco, pie)).toEqual([15, 585]);
     expect(huecoAlOtroLado([300, 590], pie)).toEqual([300, 590]);
+  });
+});
+
+/*
+ * **El cartel de la pérdida no tapa el ala que cae** (ADR 0039, enmienda
+ * H337). Con las gafas puestas y desde detrás, en 900 × 600 con el JAZ 90, el
+ * cartel salía en su sitio, apoyado en el cuadro (332–568 × 238–294), y las
+ * dos semialas, con el sitio de la flecha curva y su holgura, caían alrededor
+ * de él. El juego le da esa caja al reparto como lo que el avión enseña y no
+ * se tapa, y el cartel, que se mueve y no espera, se aparta: al lado del avión
+ * en su fila si cabe entero, y si no, encima del avión. Nunca se queda encima.
+ */
+describe("el cartel de la pérdida y las semialas (H337)", () => {
+  const PORTATIL = caja(0, 0, 900, 600);
+  const natural = caja(332, 238, 568, 294);
+  const cartel = LO_QUE_SE_LEE.find((p) => p.que === "aviso")!;
+  const colocarElCartel = (semialas: Caja): Caja | null =>
+    colocar(
+      { natural, hueco: [16, 884], ancla: "abajo", sitios: [], mueve: cartel.mueve },
+      [semialas],
+      PORTATIL,
+      frase((568 - 332) * (294 - 238), "abajo"),
+    );
+
+  it("el cartel se mueve y no espera nunca", () => {
+    expect(cartel.mueve).toBe(true);
+    expect(cartel.espera).toBe(false);
+  });
+
+  it("con sitio al lado del avión, va ahí, en su fila y sin pisarlo", () => {
+    const semialas = caja(340, 150, 630, 350);
+    const sitio = colocarElCartel(semialas);
+    expect(sitio).not.toBeNull();
+    expect(pisa(sitio!, semialas)).toBe(false);
+    expect(sitio!.aba).toBe(natural.aba);
+    expect(sitio!.der).toBeLessThanOrEqual(semialas.izq - RESPIRO);
+  });
+
+  it("sin sitio al lado, sube por encima del avión", () => {
+    const semialas = caja(100, 200, 800, 350);
+    const sitio = colocarElCartel(semialas);
+    expect(sitio).not.toBeNull();
+    expect(pisa(sitio!, semialas)).toBe(false);
+    expect(sitio!.aba).toBeLessThanOrEqual(semialas.arr - RESPIRO);
+  });
+});
+
+/*
+ * **El cartel de la pérdida y la tarjeta de las teclas, contada donde está**
+ * (ADR 0039, enmienda H339). Medido en la tablet de 1280 × 800 con el dedo y
+ * la avioneta: el reparto contó la tarjeta a medio colocar, arriba del todo
+ * (16–250 × 0–136), y llevó el cartel a la izquierda del avión, en su fila
+ * (81–355 × 315–379); la tarjeta caía de verdad en 16–250 × 371–507, y se le
+ * puso encima. A la derecha, la tarjeta del gas no le dejaba sitio.
+ */
+describe("el cartel de la pérdida y la tarjeta de las teclas (H339)", () => {
+  const TABLET = caja(0, 0, 1280, 800);
+  const natural = caja(503, 315, 777, 379);
+  const semialas = caja(361, 150, 860, 330);
+  const gas = caja(1036, 274, 1168, 396);
+  const aMedioColocar = caja(16, 0, 250, 136);
+  const colocada = caja(16, 371, 250, 507);
+  const cartel = LO_QUE_SE_LEE.find((p) => p.que === "aviso")!;
+  const colocarElCartel = (tarjeta: Caja): Caja | null =>
+    colocar(
+      { natural, hueco: [16, 1264], ancla: "abajo", sitios: [], mueve: cartel.mueve },
+      [semialas, gas, tarjeta],
+      TABLET,
+      frase((777 - 503) * (379 - 315), "abajo"),
+    );
+
+  it("contada a medio colocar, el cartel va a la izquierda del avión y la tarjeta de verdad lo pisa", () => {
+    const sitio = colocarElCartel(aMedioColocar);
+    expect(sitio).not.toBeNull();
+    expect(sitio!.der).toBe(semialas.izq - RESPIRO);
+    expect(pisa(sitio!, colocada)).toBe(true);
+  });
+
+  it("contada donde está, el cartel no la pisa ni pisa el avión", () => {
+    const sitio = colocarElCartel(colocada);
+    expect(sitio).not.toBeNull();
+    expect(pisa(sitio!, colocada)).toBe(false);
+    expect(pisa(sitio!, semialas)).toBe(false);
+  });
+
+  it("y el reparto vuelve a repartir si no está donde la contó: aparece, se va, se mueve o encoge", () => {
+    expect(cambioLoQueNoSeTapa(aMedioColocar, colocada)).toBe(true);
+    expect(cambioLoQueNoSeTapa(null, colocada)).toBe(true);
+    expect(cambioLoQueNoSeTapa(colocada, null)).toBe(true);
+    expect(cambioLoQueNoSeTapa(colocada, caja(16, 322, 144, 397))).toBe(true);
+  });
+
+  it("y donde la contó, o a un píxel de redondeo, no hace nada", () => {
+    expect(cambioLoQueNoSeTapa(colocada, colocada)).toBe(false);
+    expect(cambioLoQueNoSeTapa(colocada, caja(16.4, 371.6, 249.5, 507.9))).toBe(false);
+    expect(cambioLoQueNoSeTapa(null, null)).toBe(false);
+  });
+
+  it("la tarjeta avisa al colocarse, colocada o escondida, y el reparto la escucha", () => {
+    expect(TECLAS).toMatch(/dispatchEvent\(new Event\(SE_HA_COLOCADO/);
+    expect(REPARTO).toMatch(/document\.addEventListener\(SE_HA_COLOCADO, this\.alColocarse\)/);
+  });
+
+  it("y no se queda a medio colocar fuera del observador: lo de antes de medir se escribe al medir", () => {
+    const pedir = /private pedirQueSeColoque\([^)]*\): void \{[\s\S]*?\n {2}\}/.exec(TECLAS)?.[0] ?? "";
+    expect(pedir).toContain("observe(");
+    expect(pedir).not.toContain("sinColocar");
   });
 });

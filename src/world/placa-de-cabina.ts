@@ -83,8 +83,17 @@ export function pintarPlaca(g: CanvasRenderingContext2D, matricula: string): voi
   g.fillText(matricula, ANCHO / 2, ALTO / 2 + 4);
 }
 
-/** Los instrumentos del panel: donde acaban dice dónde va la placa. */
+/**
+ * Los instrumentos del panel: donde acaban dice dónde va la placa.
+ *
+ * **Los de quien vuela, no los del otro puesto.** El UH-1H lleva los cinco
+ * del copiloto en la otra mitad del panel (enmienda H338 del ADR 0026), con
+ * los mismos materiales; contados, la caja llegaba hasta el asiento de la
+ * izquierda y la placa se iba debajo de ellos, fuera de la vista del
+ * comandante. El modelo los llama `copiloto-…`.
+ */
 function esInstrumento(m: Mesh): boolean {
+  if (m.name.startsWith("copiloto-")) return false;
   const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as
     | Material
     | undefined;

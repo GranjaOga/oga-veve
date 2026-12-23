@@ -14,13 +14,33 @@
  * estado del modelo, a reloj normal (sin acelerar: lo que pasa en un segundo
  * hay que verlo en más de una muestra).
  *
- * Uso: `OGA_PUERTO=5694 node scripts/verificar-perdida-por-semiala.mjs [escenario] [avión] [tramo]`
+ * Uso: `OGA_PUERTO=5694 node scripts/verificar-perdida-por-semiala.mjs [escenario] [aviones] [tramo]`,
+ * con los aviones separados por comas (`jaz-20,jaz-90`).
  *
- * **Y mirándolo con las gafas de física** (H306): con `OGA_CAPTURAS=<carpeta>`
- * se pone las gafas, mira desde detrás y saca tres capturas —cerca de la
- * pérdida, en cuanto pasa la primera semiala y medio segundo después—, en la
- * pantalla de `OGA_PANTALLA` (`1280x800`, o `915x412-dedo` para el teléfono
- * apaisado con el dedo; sin decir nada, la de siempre).
+ * **Y mirándolo con las gafas de física** (H306): se pone las gafas y mira
+ * desde detrás, en las pantallas de `OGA_PANTALLA`, separadas por comas
+ * (`1280x800`, o `915x412-dedo` para el teléfono apaisado con el dedo; sin
+ * decir nada, la de siempre). Con `OGA_CAPTURAS=<carpeta>` saca además tres
+ * capturas: cerca de la pérdida, en cuanto pasa la primera semiala y medio
+ * segundo después.
+ *
+ * **Y que el cartel no tape el ala que cae** (H337). Desde que el aviso sale
+ * hasta que el ala vuelve a volar, en cada imagen con las semialas pintadas,
+ * la caja del cartel de la pérdida no pisa ni la de cada semiala ni la de la
+ * flecha curva del par, medidas en píxeles de pantalla con lo que de verdad
+ * se dibuja: los cuatro puntos de la marca de cada semiala y los del tubo y la
+ * punta de la flecha que se pintan, proyectados con la cámara de esa imagen.
+ * No con la caja que el juego le da al reparto, que es la cuenta que se
+ * comprueba: un instrumento que mide con la misma regla que lo medido no ve
+ * su fallo. Las dos semialas, pintadas o no: es el ala, y lo que se mira es
+ * cuál de las dos cae. Todas las imágenes, también la primera.
+ *
+ * **Y el orden que ponía la tarjeta de las teclas encima del cartel** (H339).
+ * Con `OGA_ORDEN_FORZADO=<n>`, mientras el cartel está puesto, cada n imágenes
+ * cambia la tecla de la tarjeta y reparte el HUD en esa misma imagen, después
+ * del paso del juego y antes de que la tarjeta se coloque: el reparto que la
+ * contaba a medio colocar, que sin forzar pasaba en una tirada de cuatro. Falla
+ * si no ha llegado a forzarlo ninguna vez.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
@@ -28,14 +48,17 @@ import { createServer } from "vite";
 import { baseDe } from "./servidor.mjs";
 
 const ESCENARIO = process.argv[2] ?? "tenerife-norte";
-const AVION = process.argv[3] ?? "jaz-20";
+const AVIONES = (process.argv[3] ?? "jaz-20").split(",").filter(Boolean);
 const TRAMO = process.argv[4] ?? "taguato";
 const PUERTO = Number(process.env.OGA_PUERTO ?? 5694);
 const SALIDA = process.env.OGA_SALIDA ?? null;
 const CAPTURAS = process.env.OGA_CAPTURAS ?? null;
-const PANTALLA = /^(\d+)x(\d+)(-dedo)?$/.exec(process.env.OGA_PANTALLA ?? "1024x600");
-if (!PANTALLA) throw new Error(`OGA_PANTALLA no se entiende: ${process.env.OGA_PANTALLA}`);
-const [ANCHO, ALTO, DEDO] = [Number(PANTALLA[1]), Number(PANTALLA[2]), !!PANTALLA[3]];
+const ORDEN_FORZADO = Number(process.env.OGA_ORDEN_FORZADO ?? 0);
+const PANTALLAS = (process.env.OGA_PANTALLA ?? "1024x600").split(",").filter(Boolean).map((p) => {
+  const m = /^(\d+)x(\d+)(-dedo)?$/.exec(p);
+  if (!m) throw new Error(`OGA_PANTALLA no se entiende: ${p}`);
+  return [Number(m[1]), Number(m[2]), !!m[3]];
+});
 
 const server = await createServer({
   root: process.cwd(),
@@ -50,12 +73,37 @@ const navegador = await chromium.launch({
 });
 
 let salida = 0;
+const resumenes = [];
 try {
-  const page = await navegador.newPage({
+  for (const [ANCHO, ALTO, DEDO] of PANTALLAS)
+    for (const AVION of AVIONES) {
+      const r = await volar(AVION, ANCHO, ALTO, DEDO);
+      resumenes.push(r);
+      if (!r.bien) salida = 1;
+    }
+} finally {
+  await navegador.close();
+  await server.close();
+}
+if (resumenes.length > 1) {
+  console.log("\nEn resumen:");
+  for (const r of resumenes)
+    console.log(
+      `  ${r.bien ? "✓" : "✗"} ${r.avion} ${r.pantalla}: cae la ${r.primera ?? "—"}; el cartel, ${r.cartel.muestras} imágenes con las semialas, pisa ${r.cartel.pisaSemiala} una semiala y ${r.cartel.pisaFlecha} la flecha, tapado ${r.cartel.tapadoPorLaTarjeta}${r.ordenForzado ? `, forzado ${r.ordenForzado.veces} veces` : ""}${r.errores.length ? `, ${r.errores.length} errores` : ""}`,
+    );
+}
+if (SALIDA) writeFileSync(SALIDA, JSON.stringify(resumenes, null, 1));
+process.exit(salida);
+
+async function volar(AVION, ANCHO, ALTO, DEDO) {
+  const pantalla = `${ANCHO}x${ALTO}${DEDO ? "-dedo" : ""}`;
+  const contexto = await navegador.newContext({
     viewport: { width: ANCHO, height: ALTO },
     hasTouch: DEDO,
     isMobile: DEDO,
   });
+  try {
+  const page = await contexto.newPage();
   const errores = [];
   page.on("pageerror", (e) => errores.push(e.message.slice(0, 160)));
   await page.addInitScript(() => localStorage.setItem("oga-veve:teclas-vistas", "1"));
@@ -68,11 +116,22 @@ try {
   await page.waitForTimeout(4000);
 
   /*
+   * Las gafas puestas y desde detrás, que es la vista desde la que se ve de
+   * frente el plano de las alas y la flecha curva del alabeo, y la de las
+   * capturas del #40.
+   */
+  const hay = await page.evaluate(() => {
+    globalThis.__oga.ponerVista("chase");
+    return globalThis.__oga.gafasDeFisica(true);
+  });
+  if (!hay) throw new Error("no hay gafas de física con este avión");
+
+  /*
    * El piloto corre en la página, en cada fotograma, después del teclado: ver
    * `pilotar` en `dev/sondas.ts`. Apunta una muestra por fotograma con el reloj
    * del juego.
    */
-  await page.evaluate(() => {
+  await page.evaluate((forzado) => {
     const o = globalThis.__oga;
     const GRADO = Math.PI / 180;
     const acota = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -90,9 +149,178 @@ try {
       volando: false,
       tVolando: null,
       fase: "colocado",
+      cartel: {
+        muestras: 0,
+        pisaSemiala: 0,
+        pisaFlecha: 0,
+        pisaCifra: 0,
+        tapadoPorLaTarjeta: 0,
+        // La primera imagen con la tarjeta encima, con las dos cajas: dónde y cuándo.
+        tapado: null,
+        seguidas: 0,
+        masSeguidas: 0,
+        primera: null,
+        peor: null,
+        enLaPrimera: null,
+      },
+      // El orden forzado (H339): cada cuántas imágenes y cuántas veces se ha forzado.
+      forzado: { cada: forzado, cuadros: 0, veces: 0, soltado: false },
     };
     globalThis.__semialasDelBanco = m;
+
+    /*
+     * **Dónde cae en la pantalla lo que pintan las gafas** (H337), con lo que
+     * de verdad se dibuja y la cámara de la imagen que se acaba de pintar: las
+     * matrices de las mallas y de la cámara son las de esa imagen, que el
+     * piloto corre antes del paso siguiente. Cajas en píxeles de pantalla.
+     */
+    const camara = o.camaraViva();
+    const v = camara.position.clone();
+    const caja = () => ({ izq: Infinity, arr: Infinity, der: -Infinity, aba: -Infinity });
+    const meter = (c, malla, i) => {
+      const p = malla.geometry.attributes.position;
+      v.set(p.getX(i), p.getY(i), p.getZ(i));
+      malla.localToWorld(v);
+      v.project(camara);
+      const px = ((v.x + 1) / 2) * innerWidth;
+      const py = ((1 - v.y) / 2) * innerHeight;
+      c.izq = Math.min(c.izq, px);
+      c.der = Math.max(c.der, px);
+      c.arr = Math.min(c.arr, py);
+      c.aba = Math.max(c.aba, py);
+    };
+    const mallaDe = (g) => g?.children.find((h) => h.isMesh) ?? null;
+    const visibleEnLaEscena = (obj) => {
+      for (let x = obj; x; x = x.parent) if (!x.visible) return false;
+      return true;
+    };
+    const redondea = (c) =>
+      c && Number.isFinite(c.izq)
+        ? { izq: Math.round(c.izq), arr: Math.round(c.arr), der: Math.round(c.der), aba: Math.round(c.aba) }
+        : null;
+    const pisa = (a, b) =>
+      !!a && !!b && Math.min(a.der, b.der) - Math.max(a.izq, b.izq) > 1 && Math.min(a.aba, b.aba) - Math.max(a.arr, b.arr) > 1;
+    const loDeLasGafas = () => {
+      const g = o.escena().getObjectByName("gafas-semialas");
+      if (!g || !visibleEnLaEscena(g)) return null;
+      const semiala = (lado) => {
+        const malla = mallaDe(g.getObjectByName(`gafas-semiala-${lado}`));
+        if (!malla) return null;
+        const c = caja();
+        for (let i = 0; i < malla.geometry.attributes.position.count; i++) meter(c, malla, i);
+        return redondea(c);
+      };
+      const cifra = (lado) => {
+        const s = g.getObjectByName(`gafas-semiala-${lado}`)?.children.find((h) => h.isSprite);
+        if (!s || !s.visible) return null;
+        // El sprite mira a la cámara: su centro y su medida, vistos de frente.
+        const c = caja();
+        s.getWorldPosition(v);
+        const centro = v.clone().project(camara);
+        const derecha = v.clone().addScaledVector(camara.up.clone().cross(camara.getWorldDirection(v.clone())).negate().normalize(), s.scale.x / 2).project(camara);
+        const arriba = s.getWorldPosition(v.clone()).addScaledVector(camara.up, s.scale.y / 2).project(camara);
+        const cx = ((centro.x + 1) / 2) * innerWidth;
+        const cy = ((1 - centro.y) / 2) * innerHeight;
+        const mx = Math.abs(((derecha.x + 1) / 2) * innerWidth - cx);
+        const my = Math.abs(((1 - arriba.y) / 2) * innerHeight - cy);
+        c.izq = cx - mx;
+        c.der = cx + mx;
+        c.arr = cy - my;
+        c.aba = cy + my;
+        return redondea(c);
+      };
+      // La flecha: lo que se pinta del tubo (`drawRange`) y la punta.
+      let flecha = null;
+      const arco = g.getObjectByName("gafas-semialas-arco");
+      if (arco && visibleEnLaEscena(arco)) {
+        const c = caja();
+        for (const malla of arco.children.filter((h) => h.isMesh && h.visible)) {
+          const geo = malla.geometry;
+          if (geo.index) {
+            const desde = geo.drawRange.start;
+            const hasta = Math.min(geo.index.count, desde + geo.drawRange.count);
+            for (let k = desde; k < hasta; k++) meter(c, malla, geo.index.getX(k));
+          } else for (let i = 0; i < geo.attributes.position.count; i++) meter(c, malla, i);
+        }
+        flecha = redondea(c);
+      }
+      return {
+        izquierda: semiala("izquierda"),
+        derecha: semiala("derecha"),
+        flecha,
+        cifraIzquierda: cifra("izquierda"),
+        cifraDerecha: cifra("derecha"),
+      };
+    };
+    const cartelDeLaPerdida = () => {
+      const el = document.querySelector('[data-hud="warning"]');
+      if (!el || !el.classList.contains("aviso-hud--visible")) return null;
+      const r = el.getBoundingClientRect();
+      return { izq: Math.round(r.left), arr: Math.round(r.top), der: Math.round(r.right), aba: Math.round(r.bottom), reparto: el.dataset.reparto ?? null };
+    };
+    const vigilar = (dt) => {
+      const k = m.cartel;
+      // Desde que suena hasta que el ala vuelve a volar: el cartel de la pérdida.
+      if (m.volando) return;
+      const cartel = cartelDeLaPerdida();
+      if (!cartel) {
+        k.seguidas = 0;
+        return;
+      }
+      /*
+       * Todas las imágenes, también la primera: el cartel que parpadea sale a
+       * opacidad entera, sin fundido, y el HUD lo coloca en la imagen en que
+       * se enciende (`Hud.setWarning`). Con el reparto de la imagen siguiente,
+       * que es como se colocaba, era una imagen encima del ala en cada pérdida.
+       */
+      const gafas = loDeLasGafas();
+      if (!gafas) return;
+      const semiala = pisa(cartel, gafas.izquierda) || pisa(cartel, gafas.derecha);
+      const flecha = pisa(cartel, gafas.flecha);
+      const cifra = pisa(cartel, gafas.cifraIzquierda) || pisa(cartel, gafas.cifraDerecha);
+      k.muestras++;
+      /*
+       * Y que lo que va por delante del HUD no se le ponga encima: la tarjeta
+       * de las teclas que tocan, en el lado izquierdo, que le tapaba la flecha
+       * y «Stall!» cuando el cartel se iba a ese lado del avión.
+       */
+      const tarjeta = document.querySelector('[data-hud="teclas-que-tocan"]');
+      if (tarjeta && !tarjeta.closest("[hidden]")) {
+        const r = tarjeta.getBoundingClientRect();
+        const caja = { izq: Math.round(r.left), arr: Math.round(r.top), der: Math.round(r.right), aba: Math.round(r.bottom) };
+        if (pisa(cartel, caja)) {
+          k.tapadoPorLaTarjeta++;
+          k.tapado ??= { t: +dt.toFixed(3), cartel, tarjeta: caja };
+        }
+      }
+      if (semiala) k.pisaSemiala++;
+      if (flecha) k.pisaFlecha++;
+      if (cifra) k.pisaCifra++;
+      k.seguidas = semiala || flecha ? k.seguidas + 1 : 0;
+      k.masSeguidas = Math.max(k.masSeguidas, k.seguidas);
+      const foto = { t: +dt.toFixed(3), cartel, ...gafas, pisaSemiala: semiala, pisaFlecha: flecha, pisaCifra: cifra };
+      if (!k.primera) k.primera = foto;
+      if (m.tPrimera !== null && !k.enLaPrimera) k.enLaPrimera = foto;
+      if ((semiala || flecha) && !k.peor) k.peor = foto;
+    };
+
     o.pilotar((c) => {
+      /*
+       * El orden forzado (H339): la tecla cambia en el paso de esta imagen, y
+       * el reparto corre en cuanto acaba el paso —la microtarea—, antes de que
+       * la tarjeta se coloque, que es después de maquetar.
+       */
+      const f = m.forzado;
+      const aviso = document.querySelector('[data-hud="warning"]')?.classList.contains("aviso-hud--visible");
+      if (forzado && !m.volando && aviso && ++f.cuadros % forzado === 0) {
+        f.veces++;
+        o.forzarTecla(f.veces % 2 ? "masGas" : "subir");
+        queueMicrotask(() => o.juegoParaTrazas()?.hud?.repartirAhora?.());
+      }
+      if (f.veces && m.volando && !f.soltado) {
+        f.soltado = true;
+        o.forzarTecla(null);
+      }
       const s = o.estado();
       const t = o.reloj();
       if (m.t0 === null) m.t0 = t;
@@ -100,6 +328,7 @@ try {
       const b = alabeoDe(s.orientation);
       const sa = o.semialas();
       c.engineOn = true;
+      vigilar(dt);
       if (dt < 3) {
         // Tres segundos para asentarse, nivelado.
         m.fase = "asentando";
@@ -163,23 +392,16 @@ try {
       });
     });
     o.colocar(x, o.suelo(x, z) + 1500, z, lenta * 1.3);
-  });
+  }, ORDEN_FORZADO);
 
   /*
-   * Las capturas, con las gafas puestas y desde detrás, que es la vista desde
-   * la que se ve de frente el plano de las alas y la flecha curva del alabeo.
-   * Se piden desde aquí cuando la página dice que ha llegado el momento: el
-   * juego sigue volando mientras se saca, unas décimas.
+   * Las capturas. Se piden desde aquí cuando la página dice que ha llegado el
+   * momento: el juego sigue volando mientras se saca, unas décimas.
    */
   const capturas = [];
   if (CAPTURAS) {
     mkdirSync(CAPTURAS, { recursive: true });
-    const hay = await page.evaluate(() => {
-      globalThis.__oga.ponerVista("chase");
-      return globalThis.__oga.gafasDeFisica(true);
-    });
-    if (!hay) throw new Error("no hay gafas de física con este avión");
-    const nombre = `${AVION}-${TRAMO}-${ANCHO}x${ALTO}${DEDO ? "-dedo" : ""}`;
+    const nombre = `${AVION}-${TRAMO}-${pantalla}`;
     for (const [momento, cuando] of [
       ["cerca", "m.tCerca !== null"],
       ["primera", "m.tPrimera !== null"],
@@ -231,10 +453,12 @@ try {
   const primera = ms.find((x) => m.tPrimera !== null && x.t >= m.tPrimera);
   const tras = ms.filter((x) => m.tPrimera !== null && x.t >= m.tPrimera && x.t <= m.tPrimera + 1.5);
   const cola = ms.filter((x) => m.tVolando !== null && x.t >= m.tVolando + 12);
+  const { seguidas: _s, ...cartel } = m.cartel;
   const resumen = {
     escenario: ESCENARIO,
     avion: AVION,
     tramo: TRAMO,
+    pantalla,
     tarjeta,
     muestras: ms.length,
     primera: m.primera,
@@ -247,6 +471,9 @@ try {
     banderaDePerdida: ms.some((x) => x.perdida),
     tVolando: m.tVolando,
     alturaPerdida: m.tPrimera !== null ? +((primera?.y ?? 0) - Math.min(...ms.filter((x) => x.t >= m.tPrimera).map((x) => x.y))).toFixed(0) : null,
+    // El cartel de la pérdida y lo que pintan las gafas (H337).
+    cartel,
+    ordenForzado: ORDEN_FORZADO ? { cada: ORDEN_FORZADO, veces: m.forzado.veces } : null,
     capturas,
     imagen: {
       // La mediana de lo que tarda una imagen, ms: nivelado y lejos de la pérdida, y con una semiala pasada.
@@ -263,17 +490,30 @@ try {
     errores,
   };
   console.log(JSON.stringify(resumen, null, 2));
-  if (SALIDA) writeFileSync(SALIDA, JSON.stringify({ resumen, muestras: ms }, null, 1));
-  const bien =
+  const cae =
     resumen.primera === "izquierda" &&
     (resumen.parMedioEnElSegundoYMedio ?? 0) < 0 &&
     resumen.alFinal !== null &&
     resumen.alFinal.cuenta === 0 &&
     resumen.alFinal.alabeoMax < 10;
-  console.log(bien ? "✓ cae la semiala de dentro y la recuperación la saca" : "✗ no sale lo que dice el modelo");
-  salida = bien ? 0 : 1;
-} finally {
-  await navegador.close();
-  await server.close();
+  console.log(cae ? "✓ cae la semiala de dentro y la recuperación la saca" : "✗ no sale lo que dice el modelo");
+  /*
+   * Ninguna imagen con el cartel encima de una semiala o de la flecha, y que
+   * se haya mirado alguna: un cartel que no sale no tapa nada, pero tampoco
+   * prueba nada.
+   */
+  const noTapa =
+    cartel.muestras > 0 && cartel.pisaSemiala === 0 && cartel.pisaFlecha === 0 && cartel.tapadoPorLaTarjeta === 0;
+  // Forzado y sin forzar nada, no se ha probado el orden que se pedía.
+  const forzo = !ORDEN_FORZADO || m.forzado.veces > 0;
+  if (!forzo) console.log("✗ se pidió forzar el orden y no se forzó ninguna vez: el cartel no salió con el avión volando");
+  console.log(
+    noTapa
+      ? `✓ el cartel no pisa las semialas ni la flecha en ${cartel.muestras} imágenes, y nada se le pone encima`
+      : `✗ el cartel pisa una semiala en ${cartel.pisaSemiala} y la flecha en ${cartel.pisaFlecha} de ${cartel.muestras} imágenes (${cartel.masSeguidas} seguidas como mucho), y la tarjeta de las teclas se le pone encima en ${cartel.tapadoPorLaTarjeta}`,
+  );
+  return { ...resumen, bien: cae && noTapa && forzo };
+  } finally {
+    await contexto.close();
+  }
 }
-process.exit(salida);
