@@ -933,19 +933,18 @@ def patines():
 # el mando que se mueve— con los nombres que el juego busca.
 #
 # **La disposición** es la de un UH-1H: el comandante a la derecha, el
-# copiloto a la izquierda; un solo panel de lado a lado, bajo, con los seis de
-# vuelo del comandante delante de él y la columna de motor en el centro —el
-# doble tacómetro arriba, y debajo el par, la EGT, el N1 y el depósito—; la
-# consola central, larga, entre los dos asientos y con las radios; y los
-# mandos de cada puesto, el colectivo a la izquierda del asiento, el cíclico
-# entre las rodillas y los pedales. Delante de los pedales, **las ventanas del
+# copiloto a la izquierda; un solo panel, bajo, con los seis de vuelo del
+# comandante delante de él y la columna de motor a su izquierda —el doble
+# tacómetro arriba, y debajo el par, el N1 y la EGT—, el depósito más hacia
+# el centro y los cinco de vuelo del copiloto delante del suyo; la consola
+# central, larga, entre los dos asientos y con las radios; y los mandos de
+# cada puesto, el colectivo a la izquierda del asiento, el cíclico entre las
+# rodillas y los pedales. Delante de los pedales, **las ventanas del
 # suelo**, por donde se ve el helipuerto al posarse. Que el comandante va a la
 # derecha lo dice el manual de vuelo del UH-1H de DCS (Belsimtek, apartado 2),
-# el mismo que dio las marcas de los relojes en la H290. **El sitio exacto de
-# cada reloj está por verificar** con el TM 55-1520-210-10, que no se ha
-# encontrado entero en abierto: los seis de vuelo van en el orden del cuadro
-# plano, y la columna de motor, entre los dos asientos y en el orden de su
-# columna plana.
+# el mismo que dio las marcas de los relojes en la H290. **El sitio de cada
+# reloj es el de la figura 2-5 del manual del operador**, el TM
+# 55-1520-210-10 (enmiendas H335 y H338 del ADR 0026): ver `cabina_por_dentro`.
 #
 # **Las medidas, del plano de Bell** (CR-3144, figura V-1, p. 215), que no
 # dibuja asientos: el comandante se sienta junto a la puerta de los pilotos,
@@ -1150,8 +1149,9 @@ def cabina_por_dentro():
     es el nombre de `instrumentosDe` en `ui/cuadro.ts` —los seis de vuelo,
     `rotor` para el doble tacómetro, `par`, `egt`, `n1` y `fuel`—, que
     `world/relojes-cabina.ts` pinta con las escalas y las lecturas del cuadro
-    plano de la H290. Un reloj por cada uno del cuadro plano, ni más ni menos:
-    lo comprueba `cuadro-dos-vistas.test.ts`.
+    plano de la H290. En el panel del comandante, un reloj por cada uno del
+    cuadro plano, ni más ni menos: lo comprueba `cabina-del-uh-1h.test.ts`.
+    Y en el del copiloto, sus cinco de vuelo, que marcan lo mismo (H338).
     """
     piezas = []
     puntos = []
@@ -1196,6 +1196,45 @@ def cabina_por_dentro():
     m = r_s * 1.2 + 0.014
     piezas.append(caja("subpanel", cx - paso_s - m, cx + paso_s + m,
                        arriba_s - 2 * paso_s - m,
+                       min(arriba_s + m, alto_panel - 0.01),
+                       panel_z - 0.004, panel_z + 0.004, "subpanel"))
+
+    # ── Los cinco del copiloto, delante del asiento de la izquierda ──
+    #
+    # **El Huey lleva dos puestos de vuelo**, y el de la izquierda tiene su
+    # fila de relojes: en la figura 2-5 del TM, a la izquierda del panel, el
+    # anemómetro, el horizonte y el altímetro arriba (10, 11 y 12), y debajo
+    # del horizonte el indicador de rumbo (20, «radio compass indicator»,
+    # el mismo nombre que el 25 del comandante) y debajo del altímetro el
+    # variómetro (21). **Cinco, no seis: el copiloto no lleva bastón y
+    # bola**, ni VOR ni reloj; debajo de sus dos de abajo solo hay la placa
+    # de límites (27). Con su horizonte delante de su asiento, como el del
+    # comandante delante del suyo: medido en la figura, el panel es
+    # simétrico y los dos horizontes caen a la misma distancia del eje.
+    # Hasta la H338 este lado era chapa: desde el asiento del comandante,
+    # girando la cabeza, el copiloto no tenía delante con qué volar
+    # (enmienda H338 del ADR 0026, #199).
+    #
+    # Mismas filas y mismo tamaño que los del comandante. En la figura van
+    # algo más altos y su horizonte es del tamaño de los otros —el del
+    # comandante es más grande—; con la esfera del juego, de 2,8 pulgadas
+    # para todos, esa diferencia no se dibuja.
+    #
+    # **No se llaman `reloj-…`, sino `copiloto-reloj-…`**, y es a propósito:
+    # el juego los enciende por su material (`reloj_<qué>`), así que marcan
+    # lo mismo que los del comandante, pero el encuadre de la cabina mide
+    # todo lo que empieza por `reloj-` para que quepa en la pantalla
+    # (`conSuEncuadre` en `world/aeronave-modelo.ts`), y con estos dentro
+    # abriría el ángulo hasta meter el puesto de al lado. Se ven girando la
+    # cabeza, que es como se ven desde el asiento de la derecha.
+    cx_c = -cx
+    for que, columna, fila in (("asi", -1, 0), ("ai", 0, 0), ("alt", 1, 0),
+                               ("dg", 0, 1), ("vsi", 1, 1)):
+        piezas += reloj(f"copiloto-reloj-{que}", que, r_s,
+                        (cx_c + columna * paso_s, arriba_s - fila * paso_s,
+                         panel_z + 0.008), puntos)
+    piezas.append(caja("subpanel-del-copiloto", cx_c - paso_s - m,
+                       cx_c + paso_s + m, arriba_s - paso_s - m,
                        min(arriba_s + m, alto_panel - 0.01),
                        panel_z - 0.004, panel_z + 0.004, "subpanel"))
 
@@ -1447,9 +1486,14 @@ def construir():
     librea(piezas)
     cristales(piezas)
     # ── La cabina por dentro: ver «La cabina por dentro», arriba ─────────
+    # Las esferas del copiloto, sueltas como las del comandante: cada una es
+    # un lienzo, y juntas en una malla el juego las estiraría como una sola.
+    # Sus cajas sí se juntan, que no las busca nadie.
     dentro = juntar_por_material(
         cabina_por_dentro() + forros(), "interior",
-        deja=lambda n: se_busca_por_nombre(n) or n.startswith("reloj-"))
+        deja=lambda n: (se_busca_por_nombre(n) or n.startswith("reloj-")
+                        or (n.startswith("copiloto-reloj-")
+                            and not n.endswith("-caja"))))
     dentro_de(FUSELAJE, dentro)
     piezas += dentro
     # Las antenas: la de cuchilla del techo y la del botalón.
