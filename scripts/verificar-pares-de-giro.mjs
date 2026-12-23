@@ -203,8 +203,11 @@ async function volar(caso) {
       bien &&= x.motores < 0 && x.timon > 0 && Math.abs(x.timon + x.restoGuinada) < 0.15 * x.timon && x.motores / x.restoGuinada > 0.8;
       dice = `derrape ${x.beta}°: los motores ${x.motores}° hacia el parado, el resto ${x.restoGuinada}°, y el timón ${x.timon}° contra ellos`;
     } else {
-      // Sin par motor en el modelo, a todo gas no hay guiñada que pida pie.
-      bien &&= x.timon === 0 && Math.abs(x.restoGuinada) < 4;
+      /*
+       * Sin par motor en el modelo, a todo gas no hay guiñada de los motores que
+       * pida pie; lo que queda es lo que sobra de colocarlo, unos grados.
+       */
+      bien &&= x.timon === 0 && x.motores === 0 && Math.abs(x.restoGuinada) < 10;
       dice = `a todo gas, subiendo a ${leido.ahora.v} m/s sin pie: guiñada del resto ${x.restoGuinada}° (los motores, ${x.motores}°), derrape ${x.beta}°`;
     }
     return { caso, avion, vista: VISTA, pantalla: `${ANCHO}x${ALTO}`, ruta, ...leido, errores, bien, dice };

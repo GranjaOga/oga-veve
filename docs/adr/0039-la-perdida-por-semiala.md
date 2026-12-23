@@ -622,17 +622,23 @@ la del peso a un cuarto de cuerda, y los arcos de un eje no se comparan con los
 de otro, que están en planos distintos.
 
 **Dónde van** (`world/flechas-de-fisica.ts`): blanco el del mando y celeste el
-del resto, como los de cabeceo; el de fuera a 0,22 envergaduras y el de dentro
+del resto, como los de cabeceo; el de fuera a 0,26 envergaduras y el de dentro
 al 72 % de él.
 
-- **El de alabeo**, alrededor del eje del fuselaje y en el plano de las alas
-  visto desde detrás: sale de arriba y baja hacia el ala que empuja hacia abajo,
-  como la flecha curva de las semialas. Por dentro de ella, que va a 0,30.
-- **El de guiñada**, alrededor del eje vertical y en el plano de las alas: sale
-  del morro y va hacia el lado al que lo lleva. A 0,12 envergaduras por encima
-  del centro de gravedad, a la altura de la deriva, que es la que los pone: en
-  el plano de las alas pasaría por encima de ellas, y desde detrás sería una
-  raya sobre el ala.
+- **El de alabeo**, alrededor del eje del fuselaje, en el plano que se ve de
+  frente desde detrás: **sale del ala que empuja hacia abajo y baja con ella**.
+  Cada par es un ala empujada hacia abajo, y dos que se anulan son las dos alas
+  empujadas a la vez, una cada uno. La primera versión los sacaba de arriba,
+  como la flecha curva de las semialas, y en la captura del resbale los cuatro
+  arcos arrancaban del mismo palmo que la flecha de la sustentación: cuatro
+  puntas enredadas, sin que se leyera cuál era cuál. Van por dentro del círculo
+  de la flecha curva de las semialas, que mide 0,30.
+- **El de guiñada**, alrededor del eje vertical: sale del morro y va hacia el
+  lado al que lo lleva, a 0,20 envergaduras por encima del centro de gravedad,
+  por encima de la deriva y contra el cielo. En el plano de las alas pasaría por
+  encima de ellas, y desde detrás sería una raya sobre el ala. Desde la cámara
+  de detrás se ve aplastado, algo desde arriba: lo que se lee es hacia dónde
+  apunta.
 
 **Sin tapar las semialas**: se pintan antes que sus marcas (`ORDEN_DE_LOS_GIROS`,
 14 y 15, contra 16 y 17 de las marcas), así que en una pérdida lo que se pisan lo
@@ -682,6 +688,31 @@ motor en lo de los motores):
   JAZ 90 y de 110 a −16° en el JAZ 110, que se da la vuelta; el par entero va
   hacia la izquierda en los ocho (de −2° en el JAZ 25 a −124° en el JAZ 110), y
   el avión cae hacia ese lado.
+
+### Lo que cuesta
+
+Con `OGA_GPU=1 OGA_FISICA=1 OGA_TRAMO=taguato-ruvicha node
+scripts/verificar-rendimiento.mjs tenerife-norte` (la Intel, `ANGLE (Intel,
+Mesa Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL 4.6)` en las cuatro tiradas),
+la mediana por imagen a ×4, la tablet de gama media, con el p95 entre
+paréntesis; «antes» es 37f48b3f en una copia fija, dos vueltas de cada,
+alternadas:
+
+| ×4 | antes | antes, otra vez | después | después, otra vez |
+|---|---|---|---|---|
+| en el puesto | 17,4 ms (34,8) | 14,1 ms (31,5) | 14,0 ms (30,8) | 14,0 ms (31,6) |
+| en el aire | 16,6 ms (34,2) | 14,2 ms (30,8) | 13,6 ms (30,3) | 13,7 ms (30,5) |
+| en crucero | 13,1 ms (28,2) | 12,2 ms (24,6) | 12,6 ms (19,6) | 12,5 ms (16,8) |
+| en la nube | 12,2 ms (16,4) | 12,6 ms (16,8) | 12,9 ms (17,1) | 11,8 ms (16,4) |
+| con la bandada | 15,1 ms (31,9) | 15,8 ms (32,6) | 15,2 ms (32,0) | 15,1 ms (32,5) |
+
+Todo dentro, sin `✗` y sin ningún material que se recompile; lo que cambia es
+menos que lo que cambian dos vueltas del mismo código, y los dibujos se mueven
+dentro de lo que varían entre vueltas (en el aire, 147 y 153 antes, 154 y 153
+después). Lejos de lo que se mira no se ve nada: por debajo de dos grados de
+arco un arco no se dibuja. Pintado, cada arco son cuatro mallas planas que se
+cortan con `drawRange` sin rehacerse; lo que queda en cada imagen —la lectura
+y colocar los cuatro—, medido en node con los cuatro a la vista, 1,2 µs más.
 
 ### Lo que no
 
