@@ -1829,14 +1829,13 @@ repartidor en el cuadro del salto: su reparto, unos 3 ms, y lo que el navegador 
 15 a 26 ms que se le contaban en #198 eran la maqueta del cuadro, adelantada.
 
 **Reparte dos veces, y las dos por algo que reparte**, igual en las doce cargas con él, antes y después. En el cuadro
-del salto, porque cambia la tarjeta de la orden (se queda
-sin la tecla que había que pulsar y deja de ser `senal--pulsable`); en el siguiente, porque lo pide el observador de la
-barra —ha cambiado el tamaño de lo que se toca— y porque sale el tutor de las teclas («You're flying!»). El segundo, de
-7,6 a 10,1 ms antes, son también de 4,7 a 5,6 de maqueta pendiente y de 2,1 a 5,1 de reparto. Ninguno es un reparto
-sin motivo.
+del salto, porque cambia la tarjeta de la orden (se queda sin la tecla que había que pulsar y deja de ser
+`senal--pulsable`); en el siguiente, porque lo pide el observador de la barra —ha cambiado el tamaño de lo que se
+toca— y porque sale el tutor de las teclas («You're flying!»). El segundo, de 7,6 a 10,1 ms antes, son también de 4,7
+a 5,6 de maqueta pendiente y de 2,1 a 5,1 de reparto. Ninguno es un reparto sin motivo.
 
-**Lo que se maqueta en el cuadro del salto**, en la traza (una carga de cada salto, de antes, a las 00:03): el estilo de 162 a 167 elementos y la maqueta de 62 a 82
-objetos sucios de 876, desde la raíz del documento. Son las cosas que cambian de verdad al saltar: la tarjeta de la
+**Lo que se maqueta en el cuadro del salto**, en la traza (una carga de cada salto, de antes, a las 00:03): el estilo
+de 162 a 167 elementos y la maqueta de 62 a 82 objetos sucios de 876, desde la raíz del documento. Son las cosas que cambian de verdad al saltar: la tarjeta de la
 orden cambia de dibujo (un `svg` sale y otro entra), el panel de antes de arrancar se va, el botón del freno se
 esconde, el del piloto automático se queda puesto, la tarjeta del destino cambia de clase, sale el tutor de las
 teclas y la manga cambia de bandas; y cada una de esas cosas que una regla pregunta con `:has()` desde la raíz del HUD
@@ -1856,19 +1855,20 @@ Una variable sin herencia solo vale en la caja donde se escribe, así que la pru
 (`medidas-del-hud.test.ts`) comprueba que lo que la hoja registra sin herencia es una medida del HUD y que el selector
 de cada uno de sus lectores es su propia caja, sin condición de dónde está: así el HUD la escribe en todas las cajas en
 que la hoja la lee, y las pruebas de H297 ya comprueban que la hoja no la lee en ninguna otra ni dentro de ellas.
-Las demás medidas no se registran: las del subtítulo y el aviso se escriben con un selector que dice dónde están
-(`.hud__abajo > …`), y la prueba no puede saber si todas las cajas que lee la hoja están ahí; y las que solo leen
-cajas sueltas se escriben en cajas pequeñas, de 1 a 79 elementos, y no se han medido.
+Las demás medidas no se registran. Las que leen el subtítulo o el aviso se escriben con un selector que dice dónde
+están (`.hud__abajo > …`), y la prueba no puede saber si todas las cajas que lee la hoja están ahí. Y las otras cuatro
+que solo van a cajas sin condición —`--barra-izquierda` y `--barra-ancho`, a la radio de la barra, de 2 elementos;
+`--rincon-alto-mandos` y `--columna-tope`, a la columna de mandos, de 79— no se han medido.
 
 **El repartidor no se toca**, más que su comentario, que ahora dice esto. Lo que se ha pensado y por qué no:
 
 - **Repartir antes del paso del juego**, con la página ya maquetada: no forzaría nada, pero repartiría con lo del
   cuadro anterior, y lo que el paso enciende —la tarjeta nueva, el tutor— se pintaría un cuadro sin colocar, encima de
   lo que tape. Es justo lo que el reparto existe para que no pase.
-- **Repartir después de la maqueta del navegador**, desde un observador: no baja nada, porque la maqueta es la misma y
-  solo deja de ser forzada; y lo que el reparto mueve cambia el tamaño de cajas que vigila el observador de la barra,
-  lo que dentro de un aviso deja avisos sin entregar, como ya pasó con la carta (`colocarLaCarta`, en
-  `ui/mapa-del-pais.ts`).
+- **Repartir después de la maqueta del navegador**, desde un `ResizeObserver`: no baja nada, porque la maqueta es la
+  misma y solo deja de ser forzada; y lo que el reparto mueve cambia el tamaño de cajas que vigila el observador de la
+  barra, y escribir eso desde la llamada de un observador deja cambios de tamaño sin entregar, como ya pasó con la
+  carta (`colocarLaCarta`, en `ui/mapa-del-pais.ts`).
 - **No repartir si no cambió nada de lo que reparte**: ya es así —sin cambio en la firma no se mide nada—, y los dos
   repartos del salto tienen cambio.
 
@@ -1908,3 +1908,66 @@ mismo en las dos: de 10,9 a 14,2 ms antes y de 11,3 a 13,1 después—. Lo que n
 ms después contra 35,6 a 50,2 antes, con la primera vuelta de antes a crucero por encima de todas; el repartidor, su
 maqueta y su reparto, lo mismo en las dos. Lo que reparte el cuadro siguiente sale de 1,7 a 6,2 ms en las dos
 compilaciones según lo que tenga que colocar, y es lo que separa el 11,5 y el 12,5 de después encima de La Gomera.
+
+**Y con el dedo**, que es donde el cuadro sí la lee: después de cada una de las capturas de abajo, la misma medida de
+la tabla —escribir `--columna-ancho` donde la escribe el juego y leer el HUD, a ×4, la mediana de nueve—, una carga de
+cada.
+De fuera, donde se ve el cuadro: en Taguató, con el cuadro del JAZ 90 de 1.165 a 1.176 elementos, de 2,1 a 0 ms en el
+teléfono, de 13,3 a 8,5 en la tablet y de 14,4 a 5,3 en el portátil con el dedo (y de 7,0 a 0 sin él); en Guyrami,
+con el de 745, de 2,1 a 0,2, de 7,7 a 1,6 y de 6,1 a 1,4 (y de 4,2 a 0,1). En cabina, de 0,4 a 1,1 ms a 0,1 o menos.
+Lo que queda con el dedo es maquetar el cuadro, que cambia de ancho de verdad cuando cambia la columna: eso es lo que
+se ve.
+
+### Que no cambia lo que se ve
+
+**`npm run carteles` entero**, desde la copia fija de esta rama y en el puerto 5695, de 00:20 a 00:42: **1.823 de
+1.823**, sin tocar un umbral. Es el que pone las pantallas del teléfono y la tablet con el dedo, que es donde el cuadro
+lee `--columna-ancho` para dejarle sitio a la columna de mandos, y las bajas, donde la lee el rincón.
+
+**`verificar-destinos-a-la-vista.mjs`**, con la Intel, desde la misma copia y en el mismo puerto, de 00:42 a 00:49: las
+cuatro comprobaciones en verde —ninguna ficha de destino tapada, enteras y sin desplazar en la pantalla apaisada de
+ordenador, sin papel en blanco con la ficha cerrada y sin errores en la página—, en sus 19 pantallas, con el dedo y sin
+él, 114 casos en cada una.
+
+**Las capturas**, con las dos compilaciones de la sonda y la Intel, como en H297: Tenerife Norte con el JAZ 90 en
+Taguató y Pettirossi con el JAZ 20 en Guyrami, en el puesto y sin arrancar —todo quieto—, en el teléfono apaisado
+(915 × 412), la tablet (900 × 600) y el portátil (1.280 × 800) con el dedo, y el portátil sin él, de fuera y en
+cabina: 16 maneras, de 00:49 a 00:53. En cada una, la caja de cada elemento del HUD (de 1.220 a 1.614, a la centésima
+de píxel) y las clases de la raíz: **ninguna se mueve**, en las 16, y sin un error en la página. En la foto del HUD sin
+el mundo detrás, lo que cambia son los bordes que laten —el botón de la baliza, la tarjeta de la orden, la matrícula—
+cogidos en otro momento de su latido (de 0 a 93 de 255 en el canal que más cambia); nada de sitio.
+
+### El banco de rendimiento
+
+Con la Intel (`OGA_GPU=1 verificar-rendimiento.mjs tenerife-norte`, en el puerto 5695), desde dos copias fijas
+—`95251f8e` y esta rama—, una detrás de otra, de 00:16 a 00:18 y de 00:18 a 00:20, con la máquina igual: las dos todo
+dentro, sin un `✗` y sin un material recompilado. A ×4, antes y después: el puesto en 10,1 y 10,2 ms de mediana, en el
+aire 11,6 y 12,3, en crucero 10,3 y 10,9, en la nube 10,8 y 10,7, y mirando a la bandada 12,0 y 11,8; el arranque, en
+7,0 y 6,5 s. En marcha no se esperaba nada: `--columna-ancho` solo se escribe cuando cambia el ancho de la columna de
+mandos, que el banco no mide, y el repartidor no se ha tocado. Dice que no se ha roto nada.
+
+### Lo que no se ha comprobado
+
+- **Safari y Firefox**: con `@property` (Safari desde el 16.4, Firefox desde el 128) deberían rehacer lo mismo que
+  Chrome; los de antes la heredan como antes. Solo se ha mirado en Chrome.
+- **El vitest entero**, en el encargo: solo las pruebas que pasan por lo cambiado y por el HUD y el cuadro
+  (`medidas-del-hud`, `medir-antes-de-escribir`, `style`, `escala`, `navegador-viejo`, `telefono`, `reparto`,
+  `cuadro`, `cuadro-dos-vistas`, `cruce-de-la-ventanilla`, `lista-interrumpida` y `palanca-de-mando`), 166 de 166.
+  Lo juntado pasa por el vitest entero de la ronda de su tanda.
+- **El cuadro del salto con la máquina tranquila**: la carga estaba entre 3 y 3,7; lo que se lee carga a carga son el
+  repartidor por dentro y lo que no es el paso del juego.
+- **Abaratar el reparto**: buscar todo lo que se toca en la página entera es más de la mitad encima de La Gomera, y no
+  se ha probado otra forma de buscarlo que dé lo mismo.
+- **La ganancia con el dedo, carga a carga**: la de la tabla de arriba es de una carga por pantalla, sin alternar.
+
+### Lo que queda de #198
+
+- **La maqueta del propio cuadro del salto**, de 14 a 19 ms a ×4 forzada en el repartidor, o de 20 a 27 en el navegador
+  sin él: lo que el paso del juego cambia al saltar —la tarjeta de la orden, el panel de antes de arrancar, el freno,
+  el piloto automático, la tarjeta del destino, el tutor de las teclas, la manga— y las reglas que lo preguntan con
+  `:has()` desde la raíz del HUD, que vuelve a mirar su estilo de 6 a 13 veces en ese cuadro.
+- **El reparto**, unos 3 ms a ×4 cada uno, dos por salto; encima de La Gomera, más de la mitad es buscar en la página
+  todo lo que se toca.
+- Lo de antes, como lo dejó H293: las térmicas de las casillas nuevas en el segundo cuadro, quién le tapa la salida a
+  quién (`retenidos`), lo que se remonta en cada espera, el primer trozo de las ondas, la subida de las teselas y el
+  montaje de Barajas.
