@@ -261,6 +261,11 @@ interface Esfera {
    * `radioEnElDireccional`.
    */
   readonly brujula: boolean;
+  /**
+   * **Si se ha dibujado desde la última vez que se pintó.** Lo que no se ve
+   * no se repinta: ver `actualizar`.
+   */
+  vista: boolean;
 }
 
 export interface Relojes {
@@ -326,7 +331,7 @@ function nuevaEsfera(que: QueMide, motor: number, brujula = false): Esfera | nul
     toneMapped: false,
     side: DoubleSide,
   });
-  return { g, textura, material, que, motor, brujula };
+  return { g, textura, material, que, motor, brujula, vista: true };
 }
 
 /** Estira las coordenadas de textura al lienzo entero. Ver `pantallas-cabina`. */
@@ -394,6 +399,7 @@ export function encenderRelojes(raiz: Object3D): Relojes | null {
     if (!e) return;
     estirarUV(malla);
     malla.material = e.material;
+    malla.onBeforeRender = () => (e.vista = true);
     esferas.push(e);
     hay.push({ uuid: malla.uuid, que });
   });
@@ -402,6 +408,7 @@ export function encenderRelojes(raiz: Object3D): Relojes | null {
     if (!e) continue;
     estirarUV(malla);
     malla.material = e.material;
+    malla.onBeforeRender = () => (e.vista = true);
     esferas.push(e);
     hay.push({ uuid: malla.uuid, que });
   }
@@ -433,6 +440,18 @@ export function encenderRelojes(raiz: Object3D): Relojes | null {
       if (desde < 1 / (desdeFuera ? POR_SEGUNDO_DESDE_FUERA : POR_SEGUNDO)) return;
       desde = 0;
       for (const e of esferas) {
+        /*
+         * **Lo que no se ha dibujado no se repinta** (H338). `onBeforeRender`
+         * solo corre en lo que cae en la pantalla, y cada esfera es un lienzo
+         * que se pinta doce veces por segundo: con los cinco del copiloto del
+         * UH-1H, que desde el asiento de la derecha solo se ven girando la
+         * cabeza, el banco de rendimiento subía la mediana unas cuatro décimas
+         * de milisegundo a cuatro veces. La primera vez se pintan todas; la que
+         * vuelve a la pantalla se pinta en la siguiente vuelta, a lo sumo un
+         * doceavo de segundo después.
+         */
+        if (!e.vista) continue;
+        e.vista = false;
         /*
          * **Y aquí no hay espejo que deshacer.**
          *

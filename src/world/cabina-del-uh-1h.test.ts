@@ -398,7 +398,17 @@ describe("los relojes del copiloto del UH-1H", () => {
         const lienzo = (m.material as unknown as { map: { image: { trazos: string[] } } }).map.image;
         return [...lienzo.trazos];
       };
-      const pintar = (d: DatosDeRelojes) => {
+      // Lo que no se dibuja no se repinta: aquí no hay pintor, así que se
+      // dice a mano que se han dibujado todas, como hace three con lo que cae
+      // en la pantalla.
+      const dibujadas = (nombres?: string[]) =>
+        raiz.traverse((o) => {
+          if (!(o as Mesh).isMesh || !/^(copiloto-)?reloj-[a-z0-9]+$/.test(o.name)) return;
+          if (nombres && !nombres.includes(o.name)) return;
+          (o.onBeforeRender as () => void)();
+        });
+      const pintar = (d: DatosDeRelojes, nombres?: string[]) => {
+        dibujadas(nombres);
         for (const l of lienzos) l.trazos.length = 0;
         relojes.actualizar(d, 1);
       };
@@ -411,11 +421,17 @@ describe("los relojes del copiloto del UH-1H", () => {
         expect(antes[q], q).toEqual(trazosDe(`reloj-${q}`));
       }
       // Y se mueven: con otra lectura, otro dibujo.
-      pintar({ ...lectura, velocidad: 95, pies: 900, fpm: 500, rumbo: 10, cabeceo: -3, alabeo: 20 });
+      const otra = { ...lectura, velocidad: 95, pies: 900, fpm: 500, rumbo: 10, cabeceo: -3, alabeo: 20 };
+      pintar(otra);
       for (const q of ["asi", "ai", "alt", "dg", "vsi"]) {
         expect(trazosDe(`copiloto-reloj-${q}`), q).not.toEqual(antes[q]);
         expect(trazosDe(`copiloto-reloj-${q}`), q).toEqual(trazosDe(`reloj-${q}`));
       }
+      // **Y mirando al frente no se repintan**: sin dibujarse, su lienzo no
+      // se toca, y el del comandante sí.
+      pintar(lectura, ["reloj-ai"]);
+      expect(trazosDe("reloj-ai").length).toBeGreaterThan(10);
+      expect(trazosDe("copiloto-reloj-ai")).toEqual([]);
     } finally {
       vi.unstubAllGlobals();
     }
