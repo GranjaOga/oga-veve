@@ -335,11 +335,14 @@ describe("el dibujo", () => {
     expect(v.alabeo.mando.giro.equals(GIROS.alabeo.positivo)).toBe(true);
     expect(v.guinada.mando.giro.equals(GIROS.guinada.negativo)).toBe(true);
     expect(v.guinada.resto.giro.equals(GIROS.guinada.positivo)).toBe(true);
-    // El arco de alabeo sale de arriba hacia el ala derecha; el de guiñada, del morro hacia ella.
-    const arriba = new Vector3(0, 0, -1).applyQuaternion(GIROS.alabeo.positivo);
+    // El arco de alabeo sale del ala que empuja hacia abajo y baja; el de guiñada, del morro hacia su lado.
+    const ala = new Vector3(0, 0, -1).applyQuaternion(GIROS.alabeo.positivo);
     const crece = new Vector3(0, 1, 0).applyQuaternion(GIROS.alabeo.positivo);
-    expect(arriba.distanceTo(new Vector3(0, 1, 0))).toBeLessThan(1e-9);
-    expect(crece.distanceTo(new Vector3(1, 0, 0))).toBeLessThan(1e-9);
+    expect(ala.distanceTo(new Vector3(1, 0, 0))).toBeLessThan(1e-9);
+    expect(crece.distanceTo(new Vector3(0, -1, 0))).toBeLessThan(1e-9);
+    const izquierda = new Vector3(0, 0, -1).applyQuaternion(GIROS.alabeo.negativo);
+    expect(izquierda.distanceTo(new Vector3(-1, 0, 0))).toBeLessThan(1e-9);
+    expect(new Vector3(0, 1, 0).applyQuaternion(GIROS.alabeo.negativo).distanceTo(new Vector3(0, -1, 0))).toBeLessThan(1e-9);
     const morro = new Vector3(0, 0, -1).applyQuaternion(GIROS.guinada.positivo);
     const hacia = new Vector3(0, 1, 0).applyQuaternion(GIROS.guinada.positivo);
     expect(morro.distanceTo(new Vector3(0, 0, -1))).toBeLessThan(1e-9);

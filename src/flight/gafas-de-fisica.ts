@@ -258,7 +258,7 @@ export function arcosDelCabeceo(f: Readonly<Fuerzas>, radio: number, cuerda: num
 export const MANDO_A_FONDO = 180;
 
 /** El radio del arco del mando en estos dos ejes, en veces la envergadura; el del resto, `ARCO_DE_DENTRO` de él. */
-export const GIRO_EN_ENVERGADURAS = 0.22;
+export const GIRO_EN_ENVERGADURAS = 0.26;
 
 /** Los dos arcos de un eje, en grados con signo. */
 export interface ArcosDeUnGiro {

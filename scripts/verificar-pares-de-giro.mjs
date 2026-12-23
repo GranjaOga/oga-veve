@@ -9,7 +9,8 @@
  * - `resbale`: las alas a nivel con el pie a la derecha, un resbale;
  * - `motor`: un bimotor con el motor de la izquierda parado, el pie sin
  *   derrape y las alas a nivel;
- * - `despegue`: la carrera y la subida de una avioneta a todo gas.
+ * - `despegue`: la subida de una avioneta a todo gas recién despegada, que es
+ *   donde un avión de hélice pide pie por el par motor (y el modelo no lo tiene).
  *
  * Lo que se lee sale del último paso del modelo (`fuerzas()`) y de lo que las
  * gafas tienen a la vista (`vistaDeLosGiros`). La pérdida por semiala tiene su
@@ -35,7 +36,7 @@ const DE = {
   viraje: { avion: "jaz-20", captura: 14 },
   resbale: { avion: "jaz-20", captura: 12 },
   motor: { avion: process.env.OGA_BIMOTOR ?? "jaz-40", captura: 16 },
-  despegue: { avion: "jaz-20", captura: 0 },
+  despegue: { avion: "jaz-20", captura: 8 },
 };
 
 const server = await createServer({
@@ -93,15 +94,13 @@ async function volar(caso) {
       const GRADO = Math.PI / 180;
       const acota = (v, a, b) => Math.max(a, Math.min(b, v));
       const alabeoDe = (q) => Math.asin(acota(-2 * (q.x * q.y + q.w * q.z), -1, 1));
-      const m = { t0: null, t: 0, integral: 0, parado: false, despego: null, muestras: [] };
+      const m = { t0: null, t: 0, integral: 0, parado: false, muestras: [] };
       globalThis.__paresDelBanco = m;
       const a = o.avion();
-      if (caso !== "despegue") {
-        const { x, z } = o.estado().position;
-        // Bien por encima de la pérdida: lo de un circuito, o 1,3 la Vmc del bimotor.
-        const v = caso === "motor" ? (a.circuito ?? 60) : (a.crucero ?? 55) * 0.8;
-        o.colocar(x, o.suelo(x, z) + 1500, z, v);
-      }
+      const { x, z } = o.estado().position;
+      // Bien por encima de la pérdida: lo de un circuito, o 1,3 la Vmc del bimotor; recién despegada, 1,2 la de rotación.
+      const v = caso === "motor" ? (a.circuito ?? 60) : caso === "despegue" ? a.rotacion * 1.2 : (a.crucero ?? 55) * 0.8;
+      o.colocar(x, o.suelo(x, z) + (caso === "despegue" ? 60 : 1500), z, v);
       o.pilotar((c) => {
         const s = o.estado();
         const t = o.reloj();
@@ -133,12 +132,11 @@ async function volar(caso) {
           c.aileron = acota(-3 * b - 1.5 * s.rollRate, -1, 1);
           c.elevator = sostenerAltura();
         } else {
-          // A todo gas por la raya, el pie para el eje, y arriba a la de rotación.
+          // A todo gas, subiendo a 1,2 la de rotación, las alas a nivel y sin tocar el pie.
           c.throttle = 1;
           c.aileron = acota(-3 * b - 1.5 * s.rollRate, -1, 1);
-          c.rudder = acota(-1.5 * s.yawRate, -1, 1);
-          c.elevator = s.airspeed > a.rotacion ? acota(0.6 - 0.02 * Math.max(0, s.verticalSpeed - 3), -1, 1) : 0;
-          if (m.despego === null && !s.onGround && s.heightAboveGround > 15) m.despego = dt;
+          c.rudder = 0;
+          c.elevator = acota(0.05 * (s.airspeed - a.rotacion * 1.2) - 0.5 * s.pitchRate, -1, 1);
         }
         const f = juego.flight.fuerzas();
         const mf = 180;
@@ -160,10 +158,7 @@ async function volar(caso) {
       });
     }, caso);
 
-    const cuando =
-      caso === "despegue"
-        ? "(() => { const m = globalThis.__paresDelBanco; return m.despego !== null && m.t >= m.despego + 2; })()"
-        : `globalThis.__paresDelBanco.t >= ${captura}`;
+    const cuando = `globalThis.__paresDelBanco.t >= ${captura}`;
     await page.waitForFunction(cuando, null, { timeout: 120000, polling: "raf" });
     let ruta = null;
     if (CAPTURAS) {
@@ -192,7 +187,6 @@ async function volar(caso) {
           guinada: { mando: v.guinada.mando.visible, resto: v.guinada.resto.visible },
         },
         tarjeta: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "sin nombre",
-        despego: m.despego,
       };
     });
     const { media: x, aLaVista } = leido;
@@ -209,7 +203,9 @@ async function volar(caso) {
       bien &&= x.motores < 0 && x.timon > 0 && Math.abs(x.timon + x.restoGuinada) < 0.15 * x.timon && x.motores / x.restoGuinada > 0.8;
       dice = `derrape ${x.beta}°: los motores ${x.motores}° hacia el parado, el resto ${x.restoGuinada}°, y el timón ${x.timon}° contra ellos`;
     } else {
-      dice = `en el aire desde ${leido.despego} s: guiñada del timón ${x.timon}° y del resto ${x.restoGuinada}° (los motores, ${x.motores}°)`;
+      // Sin par motor en el modelo, a todo gas no hay guiñada que pida pie.
+      bien &&= x.timon === 0 && Math.abs(x.restoGuinada) < 4;
+      dice = `a todo gas, subiendo a ${leido.ahora.v} m/s sin pie: guiñada del resto ${x.restoGuinada}° (los motores, ${x.motores}°), derrape ${x.beta}°`;
     }
     return { caso, avion, vista: VISTA, pantalla: `${ANCHO}x${ALTO}`, ruta, ...leido, errores, bien, dice };
   } finally {

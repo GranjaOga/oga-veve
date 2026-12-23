@@ -282,11 +282,16 @@ const COLOR_DEL_RESTO = COLORES.sustentacion;
  * ── Los arcos de alabeo y de guiñada (#40; ADR 0039, enmienda H340) ──
  *
  * Los mismos arcos, girados a su plano. El de alabeo, alrededor del eje del
- * fuselaje y en el plano de las alas visto desde detrás: sale de arriba y baja
- * hacia el ala que empuja hacia abajo, como la flecha curva de las semialas.
- * El de guiñada, alrededor del eje vertical y en el plano de las alas: sale del
- * morro y va hacia el lado al que lo lleva. Desde la cámara de detrás el de
- * alabeo se ve de frente; el de guiñada, de canto y algo desde arriba.
+ * fuselaje, en el plano que se ve de frente desde detrás: sale del ala que
+ * empuja hacia abajo y baja con ella. Así cada par es un ala empujada hacia
+ * abajo, y dos que se anulan son las dos alas empujadas a la vez, una cada
+ * uno. Salía de arriba, como la flecha curva de las semialas, y ahí se
+ * enredaba con la flecha de la sustentación y con el arranque de los de
+ * guiñada: en la captura del resbale eran cuatro puntas en un palmo.
+ *
+ * El de guiñada, alrededor del eje vertical y por encima del avión: sale del
+ * morro y va hacia el lado al que lo lleva. Desde la cámara de detrás se ve
+ * algo desde arriba, aplastado: lo que se lee es hacia dónde apunta.
  */
 
 /**
@@ -298,10 +303,10 @@ export const ORDEN_DE_LOS_GIROS = 14;
 
 /**
  * **A qué altura van los de guiñada**, en veces la envergadura, sobre el centro
- * de gravedad: a la de la deriva, que es la que los pone. En el plano de las
+ * de gravedad: por encima de la deriva, contra el cielo. En el plano de las
  * alas pasarían por encima de ellas, y desde detrás serían una raya sobre el ala.
  */
-export const GUINADA_SOBRE_EL_ALA = 0.12;
+export const GUINADA_SOBRE_EL_ALA = 0.2;
 
 /**
  * El giro que lleva el arco de `UnArco` —en el plano de simetría, del morro
@@ -312,13 +317,16 @@ function giroDelArco(desde: Vector3, hacia: Vector3): Quaternion {
   const x = hacia.clone().cross(z);
   return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(x, hacia, z));
 }
-const DE_ARRIBA = new Vector3(0, 1, 0);
+const ABAJO = new Vector3(0, -1, 0);
 const DEL_MORRO = new Vector3(0, 0, -1);
 const A_LA_DERECHA = new Vector3(1, 0, 0);
 const A_LA_IZQUIERDA = new Vector3(-1, 0, 0);
-/** El alabeo positivo baja el ala derecha; la guiñada positiva lleva el morro a la derecha. */
+/**
+ * El alabeo positivo baja el ala derecha: sale de ella y baja; el negativo, de
+ * la izquierda. La guiñada positiva lleva el morro a la derecha.
+ */
 export const GIROS = {
-  alabeo: { positivo: giroDelArco(DE_ARRIBA, A_LA_DERECHA), negativo: giroDelArco(DE_ARRIBA, A_LA_IZQUIERDA) },
+  alabeo: { positivo: giroDelArco(A_LA_DERECHA, ABAJO), negativo: giroDelArco(A_LA_IZQUIERDA, ABAJO) },
   guinada: { positivo: giroDelArco(DEL_MORRO, A_LA_DERECHA), negativo: giroDelArco(DEL_MORRO, A_LA_IZQUIERDA) },
 } as const;
 
