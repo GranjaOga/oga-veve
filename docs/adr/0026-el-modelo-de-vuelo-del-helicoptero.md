@@ -1,6 +1,6 @@
 # ADR 0026 — El modelo de vuelo del helicóptero, sobre el Super Puma
 
-**Fecha**: 2026-11-11 · **Estado**: aceptada; hechos los cuatro pasos, y desde el 12-11 en el hangar de Tenerife Norte como el JAZ 70 Kirikiri'i · enmendada el 19-12 con la ficha y el vuelo del UH-1H (H286), con su modelo en 3D (H288), con su sonido (H289), con su cuadro de relojes (H290), con lo que le falta para ir al hangar (H292), con su cabina por dentro (H294), con lo que dice y dibuja de sí mismo (H295) con sus velocidades y las ayudas, de su ficha (H296), con su paso al hangar como JAZ 45 Chahã (H299) y con la librea de la casa (H300), y el 23-12 con lo que se ve por encima del morro y el sitio de sus relojes, con su manual y su plano (H335) · **Amplía**: [ADR 0002](0002-modelo-de-vuelo-propio.md)
+**Fecha**: 2026-11-11 · **Estado**: aceptada; hechos los cuatro pasos, y desde el 12-11 en el hangar de Tenerife Norte como el JAZ 70 Kirikiri'i · enmendada el 19-12 con la ficha y el vuelo del UH-1H (H286), con su modelo en 3D (H288), con su sonido (H289), con su cuadro de relojes (H290), con lo que le falta para ir al hangar (H292), con su cabina por dentro (H294), con lo que dice y dibuja de sí mismo (H295) con sus velocidades y las ayudas, de su ficha (H296), con su paso al hangar como JAZ 45 Chahã (H299) y con la librea de la casa (H300), y el 23-12 con lo que se ve por encima del morro y el sitio de sus relojes, con su manual y su plano (H335), y con el panel del copiloto (H338) · **Amplía**: [ADR 0002](0002-modelo-de-vuelo-propio.md)
 
 ## Contexto
 
@@ -2191,3 +2191,134 @@ el N1, la EGT y el depósito; y el orden de `instrumentosDe`. Las demás de la c
   del modelo sería más lleno que el de verdad y al frente se vería hasta unos 20° y no 17°; el helipuerto del #199
   seguiría sin verse. La piel no se ha tocado.
 - **El panel del copiloto**, que el Huey lleva con sus seis, y los relojes del centro: siguen sin ir, como en la H294.
+  *(El del copiloto, hecho en la H338: son cinco, sin bastón y bola.)*
+
+## Enmienda H338 (23-12-2026): el UH-1H, duodécima parte: el panel del copiloto (#199)
+
+La H335 dejó el panel del comandante con su figura y el del copiloto sin hacer: la mitad izquierda del panel era chapa.
+Desde el asiento del comandante se ve girando la cabeza, y en un Huey de verdad el copiloto tiene delante su propia
+fila de relojes de vuelo, con los que vuela él cuando le toca.
+
+### La fuente
+
+El mismo manual del operador de la H335, TM 55-1520-210-10 (mayo de 1969):
+
+- **La figura 2-5, «Instrument panel - typical»** (p. 2-11), el esquema numerado y la foto de encima. A la izquierda
+  del panel, el puesto del copiloto: arriba el anemómetro (10), el horizonte (11) y el altímetro (12), con los mismos
+  números que los del comandante; debajo del horizonte el 20, «radio compass indicator», el mismo nombre que el 25 del
+  comandante; y debajo del altímetro el variómetro (21). Debajo de esos dos, la placa de límites (27), y a la derecha
+  del altímetro, el portafichas de la desviación de la brújula (13).
+- **El texto, que lo confirma reloj a reloj**: «Two airspeed indicators (10, figure 2-5) have been provided; one is
+  mounted on the pilot's section of the instrument panel and the other is mounted on the copilot's section» (apartado
+  2-182, p. 2-31); «Two vertical velocity (rate of climb) indicators (21, figure 2-5) (one for pilot and one for
+  copilot)» (2-186, p. 2-31); «Two altimeters are provided, one for the pilot and one for the copilot» (2-188, p.
+  2-32); y el horizonte del copiloto, «(11, figure 2-5) [...] located on the copilot's section of the instrument
+  panel» (2-194, p. 2-32), un J-8 de giróscopo propio, distinto del del comandante.
+- **Sin bastón y bola.** Hay uno solo, el 39, en el puesto del comandante (2-184, p. 2-31: «The turn and slip
+  indicator [...] (39, figure 2-5)»); en la foto, debajo del anemómetro del copiloto no hay nada. La H335 lo dejó
+  escrito como «el panel del copiloto, que el Huey lleva con sus seis»: **son cinco**.
+
+Medido en el esquema, de 1.512 puntos de ancho: el contorno de dentro del panel va del punto 75 al 1.395, con el medio
+en el 735; el horizonte del copiloto cae en el 290 y el del comandante en el 1.178, a 445 y 443 del medio. **El panel
+es simétrico y cada horizonte va delante de su asiento.** Los tres de arriba del copiloto van a 128 y 136 puntos
+uno de otro; los del comandante, a 138 y 144. Dos cosas que el esquema dibuja y aquí no van: la fila del copiloto va
+unos 25 puntos más alta que la del comandante, un quinto de esfera, y su horizonte es del tamaño de sus otros relojes
+(115 puntos), mientras que el del comandante es más grande (143).
+
+### Lo que cambia
+
+En la receta, `modelos/jaz-uh-1h.py`:
+
+- **Los cinco del copiloto**, con su horizonte en la BL −18, en espejo del comandante, el mismo tamaño de esfera (2,8
+  pulgadas) y en las dos primeras filas del comandante: el anemómetro, el horizonte y el altímetro arriba; el rumbo
+  debajo del horizonte y el variómetro debajo del altímetro. Con su subpanel, como los del comandante. Del grupo del
+  centro (el depósito, en la BL 7) los separan unas dieciocho pulgadas de panel, donde el Huey lleva los relojes de
+  aceite, presión y electricidad que el juego no calcula. Ni la placa de límites ni el portafichas: no son relojes.
+- **Se llaman `copiloto-reloj-…`, con el material `reloj_<qué>` de siempre.** El juego enciende las esferas por su
+  material (`encenderRelojes` en `world/relojes-cabina.ts`), así que estas marcan sin tocar nada del juego. Pero el
+  encuadre de la cabina mide todo lo que se llama `reloj-…` para que quepa entero en la pantalla (`conSuEncuadre` en
+  `world/aeronave-modelo.ts`), y con el puesto de al lado dentro abriría el ángulo de la cámara hasta su tope: el panel
+  del comandante, encogido, para meter uno que solo se mira girando la cabeza.
+- Sus esferas van sueltas, como las del comandante —cada una es un lienzo, y juntas en una malla el juego las estiraría
+  como una sola—; sus cajas se juntan con las demás.
+- **La visera y el ojo, como estaban.** La visera ya iba de un canto del panel al otro, la BL ±29 de la H335, y cubre
+  los dos puestos; el ojo es el del comandante.
+
+Y en el juego, una línea: la placa de la matrícula se atornilla donde acaban los instrumentos (`placa-de-cabina.ts`),
+que encontraba por su material. Con los del copiloto la caja llegaba hasta el asiento de la izquierda y la placa se iba
+debajo de ellos, fuera de la vista del comandante. Ahora no cuenta lo que se llama `copiloto-…`, y va donde iba.
+
+### Lo que marcan
+
+**Lo mismo que los del comandante**: el juego les da su lienzo y los repinta con los mismos datos, el mismo dibujo y la
+misma lectura. Es lo que hace el avión: los dos anemómetros miden con el mismo pitot del morro y las mismas tomas
+estáticas de los costados (2-182), y los altímetros y variómetros van a la misma red estática (2-186, 2-188).
+
+Una simplificación, dicha: **la presión del altímetro es una para los dos.** En el Huey cada altímetro tiene su
+ruedecilla; en el juego hay una sola presión puesta, y la ruedecilla del altímetro del copiloto mueve la misma que la
+del comandante (`ruedaDelAltimetro` mira todos los altímetros). Lo mismo con la perilla del rumbo. Lo que se aprende es
+lo de verdad —los dos se ponen a la presión que da la torre—; lo que no se ve es que se puedan poner distintos.
+
+### Lo que pesa
+
+94 nodos, 38.306 triángulos y 1.205 KB, frente a 89, 36.444 y 1.144 de la H335: 1.862 triángulos más, de ellos 1.440
+en los biseles de las cinco cajas y 400 en sus veinte tornillos. Cinco llamadas de dibujo más (de 78 primitivas a 83),
+que solo se pagan cuando el puesto del copiloto cae en la pantalla. El retrato del hangar se ha rehecho (`npm run
+retratos -- --solo uh-1h`) y sale la misma imagen, byte a byte —desde fuera el panel no se ve—; cambia la huella de su
+`.glb` en `retratos-huellas.json`.
+
+### En el juego
+
+Con el banco de la H335, `scripts/ver-cabina-del-uh-1h.mjs`, que ahora saca además **una foto posado y con la cabeza
+girada 50° a la izquierda** (el paisaje arrastrado a la derecha, como se gira en la cabina, `cameras/mirada.ts`): `?avion=uh-1h`
+en el servidor de desarrollo, a 1280×800, con la vista de cabina y la Intel del portátil (`ANGLE (Intel, Mesa
+Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL 4.6)`), sobre una copia fija de antes de esta parte y sobre la de ahora.
+Sin errores en la página, en las dos.
+
+- **Con la cabeza girada**: antes, la mitad izquierda del panel, lisa, debajo de la visera; **ahora, los cinco del
+  copiloto encendidos**, con el horizonte en su azul y su tierra, el anemómetro con su raya roja y el rumbo con la marca
+  y la aguja de la radio, justo por debajo de la visera. Desde el asiento del comandante caen a unos 50° a su izquierda
+  y de 20° a 24° por debajo de los ojos, a algo más de un metro: la fila de arriba, apenas por debajo del labio de la
+  visera. La
+  placa de la matrícula, en las dos, encima del depósito.
+- **Con la cabeza al frente**, el encuadre no cambia: en los cinco momentos en el aire, el mismo ángulo de cámara
+  (58,1°) y la visera en el mismo sitio de la pantalla (filas 489 a 530 al frente); el helipuerto cae en el mismo
+  píxel, con uno a cuatro de diferencia por cómo se queda el piloto del banco.
+- **Y posado, por el canto izquierdo, asoman**: al arrancar el ángulo es algo más abierto (60,8°), y en los 40 píxeles
+  de la izquierda se ven la esquina del subpanel del copiloto y el bisel de su altímetro y de su variómetro, cortados.
+  En estacionario, a 58,1°, no.
+
+**El rendimiento desde el asiento**, con `verificar-rendimiento.mjs`, está por medir.
+
+### Lo que se prueba
+
+`world/cabina-del-uh-1h.test.ts`, con el `.glb` nuevo:
+
+- «Trae un reloj por cada uno del cuadro plano» cuenta ahora los del comandante, y además que el copiloto trae sus
+  cinco y nada más: sin bastón y bola ni nada de motor.
+- «El copiloto lleva sus cinco de la figura 2-5, delante de su asiento, y el encuadre no los mete»: su horizonte en
+  espejo del del comandante y delante de su asiento; los tres de arriba en la fila del comandante; el rumbo debajo del
+  horizonte y el variómetro debajo del altímetro; sin bastón y bola; todos a la izquierda del depósito; y que el
+  encuadre de la cabina no llega hasta ellos.
+- «Marcan lo mismo que los del comandante, encendidos por el juego»: con `encenderRelojes` sobre el modelo y un lienzo
+  de mentira por esfera que apunta cada trazo, los cinco del copiloto pintan trazo a trazo lo mismo que su pareja del
+  comandante, y con otra lectura, otro dibujo.
+
+Sobre el `.glb` de antes fallan las tres. Las demás de la cabina y del modelo siguen igual.
+
+### Lo que no se ha comprobado
+
+- **Lo que el esquema dibuja y aquí no va**: la fila del copiloto un quinto de esfera más alta que la del comandante, y
+  el horizonte del comandante más grande que el del copiloto. Con la esfera del juego, igual para todos, no se dibuja.
+- **El horizonte del copiloto es otro aparato**, un J-8 con su pomo para enjaular el giróscopo (2-194), y del rumbo del
+  copiloto, el 20, el manual solo da el nombre, el mismo que el del 25 del comandante. Aquí los dos llevan la cara de
+  los del comandante.
+- **En pantallas más anchas que el portátil, asoman más.** Calculado con el encuadre de la cabina del juego
+  (`encuadreDeCabina`) sobre el modelo nuevo, con la cabeza al frente y sin lo que tapa el HUD (que abre el ángulo, como
+  posado en el portátil): a 1280×800, nada; a 1280×720, 35 píxeles por el canto izquierdo; en una tablet de 1024×600,
+  8; en el teléfono apaisado, a 915×412 y a 800×360, unos 100: el altímetro y el variómetro del copiloto, cortados por
+  el canto. Es lo que se ve de reojo desde el asiento de la derecha de un Huey —el panel es uno y el copiloto va al
+  lado—, pero es también un reloj cortado en el borde, que es lo que en los aviones de línea se quitó (ver «Un solo
+  juego de pantallas, y delante del comandante» en `modelos/comun.py`). No se ha mirado en el navegador a esos tamaños.
+- **Lo de en medio**: entre el puesto del copiloto y el depósito sigue el panel liso, donde el Huey lleva los relojes de
+  aceite, presión y electricidad que el juego no calcula, como en la H335.
