@@ -642,10 +642,12 @@ al 72 % de él.
 
 **Sin tapar las semialas**: se pintan antes que sus marcas (`ORDEN_DE_LOS_GIROS`,
 14 y 15, contra 16 y 17 de las marcas), así que en una pérdida lo que se pisan lo
-pisa la semiala. **Ni el cartel de la pérdida**: el cartel se aparta de la caja
-de las semialas (H337), que encierra las dos alas y el círculo entero de la
-flecha curva, y los arcos nuevos caen dentro de ella —el de alabeo, por dentro de
-ese círculo; el de guiñada, entre las puntas y por debajo de su borde de arriba—.
+pisa la semiala. **Ni debajo del cartel de la pérdida**: el cartel se aparta de
+la caja de las semialas (H337), que encierra las dos alas y el círculo entero de
+la flecha curva, y los arcos nuevos van por dentro de ella —el de alabeo, por
+dentro de ese círculo; el de guiñada, entre las puntas—. No se dio por hecho: el
+banco de la pérdida cuenta ahora también las imágenes en que la caja del cartel
+pisa lo que se pinta de estos arcos, y falla si alguna (abajo).
 
 **En tierra no salen** (`arcosDelGiro` da `null`): ahí el modelo gira el avión
 también con las ruedas —la de morro, el freno de cada pata, el tren que no deja
@@ -688,6 +690,45 @@ motor en lo de los motores):
   JAZ 90 y de 110 a −16° en el JAZ 110, que se da la vuelta; el par entero va
   hacia la izquierda en los ocho (de −2° en el JAZ 25 a −124° en el JAZ 110), y
   el avión cae hacia ese lado.
+
+### Volado en el navegador
+
+Con la Intel en todas las tiradas (`ANGLE (Intel, Mesa Intel(R) Iris(R) Xe
+Graphics (RPL-P), OpenGL 4.6)`), en Tenerife Norte, en Taguató Ruvichá, con las
+gafas y desde detrás, a 1280 × 800 (`scripts/verificar-pares-de-giro.mjs`, que
+lee el último paso y lo que las gafas tienen a la vista; de media en el último
+segundo, en grados de arco):
+
+| caso | avión | lo que dicen |
+|---|---|---|
+| viraje a 30° sin pie | JAZ 20 | derrape 0,7°: guiñada, el timón 0 y el resto 0, nada dibujado; alabeo, los alerones 2,8 y el resto −2,8 |
+| resbale, alas a nivel, pie a 0,4 | JAZ 20 | derrape −8,9°: el timón 72 contra el resto −72,5 (la veleta, −74,9); los alerones −33,6 contra el resto 33,6 (el diedro, 33,6) |
+| un motor parado, sin derrape | JAZ 40 | los motores −72 hacia el parado, el resto −72,1 y el timón 72,1 contra ellos |
+| un motor parado, sin derrape | JAZ 90 | los motores −48,1, el resto −48,7 y el timón 48,7 |
+| a todo gas, recién despegada, sin pie | JAZ 20 | los motores 0; el resto de la guiñada, −4,3, lo que sobra de colocarla |
+
+En la captura del resbale se lee sin una palabra: arriba, la flecha blanca del
+timón lleva el morro a la derecha y la celeste lo devuelve a la izquierda;
+abajo, la blanca de los alerones empuja el ala izquierda hacia abajo y la
+celeste, la derecha. Con un motor parado, lo mismo arriba, y nada abajo.
+
+**Y en la pérdida**, el banco de la pérdida por semiala en Taguató Ruvichá, el
+JAZ 20 y el JAZ 90, en el portátil de 1280 × 800 y en el teléfono de 915 × 412
+con el dedo: cae la izquierda en los cuatro (a 8,1 s la avioneta y a 5,6 s el
+reactor; −5,0°, −13,0° y −25,3° de alabeo a medio segundo, a uno y a uno y
+medio en la avioneta del portátil) y la recuperación la saca. El cartel no pisa
+ni las semialas, ni la flecha curva, ni lo que se pinta de los arcos de alabeo y
+guiñada en ninguna de las 141, 126, 141 y 125 imágenes en que salen; y la
+imagen, a 16,7 ms de mediana nivelado y con una semiala pasada. Medio segundo
+después de la primera semiala, en la avioneta, se ven a la vez la izquierda
+rayada, la flecha curva de la pérdida bajando hacia ella, los alerones empujando
+esa ala hacia abajo y el resto, que todavía empuja la otra pero ya menos.
+
+Con la primera versión, la de los arcos de alabeo saliendo de arriba, el mismo
+banco dio lo mismo: cero imágenes con el cartel encima de nada.
+
+**Carteles** (`npm run carteles` entero, sin tocar un umbral): 1823 de 1823.
+Carteles no se pone las gafas, y esto no toca el HUD.
 
 ### Lo que cuesta
 
