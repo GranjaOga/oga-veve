@@ -1790,3 +1790,121 @@ de arriba, con todo quieto en el puesto, no ven.
 - Lo de antes, como lo dejó H293: las térmicas de las casillas nuevas en el segundo cuadro, quién le tapa la salida a
   quién (`retenidos`), lo que se remonta en cada espera, el primer trozo de las ondas, la subida de las teselas y el
   montaje de Barajas.
+
+## Enmienda H336 (23-12-2026): el repartidor, medido por dentro, y `--columna-ancho`, sin herencia (#198)
+
+H297 dejó dos cosas en el cuadro largo del salto: el repartidor, de 15 a 26 ms a ×4 y casi todo forzado, y
+`--columna-ancho`, de 3,7 a 4,1 ms cada vez que cambia, porque el cuadro de instrumentos son 745 elementos. Lo segundo
+se ha bajado y **se junta**. Lo primero se ha medido por dentro y **no es del repartidor**: es la maquetación del propio
+cuadro, la de lo que el paso del juego acaba de cambiar, que el repartidor solo adelanta. Lo suyo son unos 3 ms por
+reparto, y reparte dos veces por salto porque cambian dos veces cosas que reparte.
+
+### Lo medido antes, y repartido
+
+Con la sonda de H297, a la que se le han añadido tres cosas: el `requestAnimationFrame` del repartidor, con nombre y
+cronometrado, con la maqueta que el juego deja pendiente contada aparte (`gastoDelReparto().separar`, que ya estaba
+para los bancos); por qué reparte —si se lo piden a la fuerza y qué parte de la firma ha cambiado—; y una tercera
+compilación, **sin repartidor**: la misma de antes, con `pedir` que no hace nada desde un segundo antes del salto, para
+ver adónde va su maqueta cuando no la fuerza nadie. Y, aparte, una traza de cada salto con las del navegador
+(`devtools.timeline`, con quién invalida el estilo y la maqueta). La sonda así queda junto a las de H293 y H297, en la
+carpeta `persistente/` de las notas del proyecto (`h336-medir-saltos.mjs`, con `h336-resumen-saltos.mjs` y
+`h336-leer-traza.mjs`). Chrome sin cabeza con la Intel (`ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics (RPL-P),
+OpenGL 4.6)`), la CPU ×4; las compilaciones de desarrollo de `95251f8e` (antes, y sin repartidor) y de esta rama,
+alternadas en cada vuelta y en orden cambiado, tres vueltas de cada salto, de 00:09 a 00:16, con la carga de la
+máquina entre 3 y 3,7 y los cuadros de alrededor de 11,2 a 12,2 ms en todas las cargas. Las cifras de antes, aquí; la
+tabla entera, en «Lo medido después».
+
+**El repartidor en el cuadro del salto son de 18 a 24 ms, y de ellos de 14 a 19 son la maqueta del cuadro.** En las
+seis cargas de antes, su `requestAnimationFrame` se lleva de 17,7 a 23,6 ms, de 13,9 a 18,9 forzados. Contado por
+dentro, de 14,1 a 19,0 ms son la maqueta que el paso del juego ha dejado pendiente y de 2,6 a 3,4 el reparto. Encima de
+La Gomera, más de la mitad del reparto es buscar en la página todo lo que se toca (`querySelectorAll` de
+`LO_QUE_SE_TOCA`, 1,7 ms en el perfil); a crucero no llega a un milisegundo. Mirar la firma, menos de uno.
+
+**Y esa maqueta, sin repartidor, la hace el navegador antes de pintar.** Sin repartidor, el estilo y la maqueta del
+propio navegador en el cuadro del salto —lo que va detrás de los `requestAnimationFrame`, sin los observadores— pasan
+de 5,3 a 11,1 ms a 19,6 a 26,8: lo que el repartidor forzaba. Lo que el cuadro se lleva además del paso del juego,
+que es lo que se puede comparar carga a carga (el paso baila de 75 a 147 ms), es de 35,6 a 50,2 ms con repartidor y de
+31,0 a 40,3 sin él: de media, 7,0 ms más a crucero y 5,7 encima de La Gomera. Eso es lo que cuesta de verdad el
+repartidor en el cuadro del salto: su reparto, unos 3 ms, y lo que el navegador vuelve a maquetar de lo que mueve. Los
+15 a 26 ms que se le contaban en #198 eran la maqueta del cuadro, adelantada.
+
+**Reparte dos veces, y las dos por algo que reparte**, igual en las doce cargas con él, antes y después. En el cuadro
+del salto, porque cambia la tarjeta de la orden (se queda
+sin la tecla que había que pulsar y deja de ser `senal--pulsable`); en el siguiente, porque lo pide el observador de la
+barra —ha cambiado el tamaño de lo que se toca— y porque sale el tutor de las teclas («You're flying!»). El segundo, de
+7,6 a 10,1 ms antes, son también de 4,7 a 5,6 de maqueta pendiente y de 2,1 a 5,1 de reparto. Ninguno es un reparto
+sin motivo.
+
+**Lo que se maqueta en el cuadro del salto**, en la traza (una carga de cada salto, de antes, a las 00:03): el estilo de 162 a 167 elementos y la maqueta de 62 a 82
+objetos sucios de 876, desde la raíz del documento. Son las cosas que cambian de verdad al saltar: la tarjeta de la
+orden cambia de dibujo (un `svg` sale y otro entra), el panel de antes de arrancar se va, el botón del freno se
+esconde, el del piloto automático se queda puesto, la tarjeta del destino cambia de clase, sale el tutor de las
+teclas y la manga cambia de bandas; y cada una de esas cosas que una regla pregunta con `:has()` desde la raíz del HUD
+le hace volver a mirar su estilo, de 6 a 13 veces en el cuadro.
+
+### Lo hecho
+
+**`--columna-ancho`, registrada sin herencia** (`@property --columna-ancho { syntax: "*"; inherits: false; }`, en la
+hoja). H297 la dejó escrita solo en las dos cajas que la leen, el rincón y el cuadro de instrumentos, y las dos la
+usan en sí mismas —el `right` del rincón en las pantallas bajas, el `width` del cuadro con el dedo—, nunca en lo que
+llevan dentro. Pero una variable sin registrar se hereda, y al cambiar en el cuadro el navegador rehacía el estilo de
+sus 745 elementos por si alguno la leía. Registrada sin herencia, rehace el de las dos cajas, y la maqueta solo si
+alguna la usa en la pantalla en que está. Un navegador sin `@property` (Firefox antes del 128, Safari antes del 16.4)
+se salta la regla y la hereda como antes: se ve igual.
+
+Una variable sin herencia solo vale en la caja donde se escribe, así que la prueba de las medidas
+(`medidas-del-hud.test.ts`) comprueba que lo que la hoja registra sin herencia es una medida del HUD y que el selector
+de cada uno de sus lectores es su propia caja, sin condición de dónde está: así el HUD la escribe en todas las cajas en
+que la hoja la lee, y las pruebas de H297 ya comprueban que la hoja no la lee en ninguna otra ni dentro de ellas.
+Las demás medidas no se registran: las del subtítulo y el aviso se escriben con un selector que dice dónde están
+(`.hud__abajo > …`), y la prueba no puede saber si todas las cajas que lee la hoja están ahí; y las que solo leen
+cajas sueltas se escriben en cajas pequeñas, de 1 a 79 elementos, y no se han medido.
+
+**El repartidor no se toca**, más que su comentario, que ahora dice esto. Lo que se ha pensado y por qué no:
+
+- **Repartir antes del paso del juego**, con la página ya maquetada: no forzaría nada, pero repartiría con lo del
+  cuadro anterior, y lo que el paso enciende —la tarjeta nueva, el tutor— se pintaría un cuadro sin colocar, encima de
+  lo que tape. Es justo lo que el reparto existe para que no pase.
+- **Repartir después de la maqueta del navegador**, desde un observador: no baja nada, porque la maqueta es la misma y
+  solo deja de ser forzada; y lo que el reparto mueve cambia el tamaño de cajas que vigila el observador de la barra,
+  lo que dentro de un aviso deja avisos sin entregar, como ya pasó con la carta (`colocarLaCarta`, en
+  `ui/mapa-del-pais.ts`).
+- **No repartir si no cambió nada de lo que reparte**: ya es así —sin cambio en la firma no se mide nada—, y los dos
+  repartos del salto tienen cambio.
+
+### Lo medido después
+
+La tirada alternada de arriba, entera. «Escribir `--columna-ancho`» es la medida de H297: la variable, un píxel arriba y
+abajo, donde la escribe el juego —el rincón y el cuadro—, y leer la caja del HUD, nueve veces, la mediana, en El Hierro
+antes de cada salto. «Lo que no es el paso» es el cuadro del salto en el `long-animation-frame` menos el paso del
+juego; «el estilo y la maqueta del navegador», lo que va detrás de los `requestAnimationFrame` menos los observadores.
+
+| ×4, alternadas (v1 · v2 · v3) | `95251f8e` | Con `--columna-ancho` sin herencia | `95251f8e` sin repartidor |
+|---|---:|---:|---:|
+| Escribir `--columna-ancho` y leer el HUD, antes de saltar a crucero | 4,3 · 4,0 · 3,9 ms | **0 · 0 · 0 ms** | 4,1 · 3,9 · 4,2 ms |
+| · y antes de saltar encima de La Gomera | 4,2 · 4,1 · 4,1 ms | **0 · 0 · 0 ms** | 4,0 · 4,2 · 4,0 ms |
+| A crucero: el cuadro largo | 152,4 · 136,3 · 134,8 ms | 136,0 · 119,0 · 118,9 ms | 118,5 · 117,2 · 117,9 ms |
+| · lo que no es el paso | 50,2 · 39,5 · 35,6 ms | 35,9 · 37,6 · 35,0 ms | 40,3 · 33,2 · 31,0 ms |
+| · el repartidor (de ello, forzado) | 23,6 (18,9) · 19,5 (15,2) · 17,7 (13,9) ms | 17,4 (12,7) · 18,5 (15,3) · 17,9 (13,6) ms | — |
+| · · contado por dentro: maqueta pendiente + reparto | 19,0 + 3,4 · 16,0 + 2,6 · 14,1 + 2,6 ms | 13,3 + 3,0 · 15,3 + 2,5 · 13,7 + 2,8 ms | — |
+| · el estilo y la maqueta del navegador | 11,1 · 6,7 · 5,3 ms | 5,4 · 6,6 · 5,6 ms | 26,8 · 19,6 · 20,0 ms |
+| · el reparto del cuadro siguiente | 7,8 · 10,1 · 7,6 ms | 7,9 · 8,2 · 8,0 ms | — |
+| Encima de La Gomera: el cuadro largo | 171,0 · 165,3 · 168,9 ms | 164,5 · 166,4 · 165,4 ms | 167,0 · 184,1 · 149,5 ms |
+| · lo que no es el paso | 38,8 · 42,0 · 41,4 ms | 36,6 · 39,1 · 36,9 ms | 34,5 · 35,3 · 35,1 ms |
+| · el repartidor (de ello, forzado) | 19,9 (14,7) · 21,2 (15,8) · 21,2 (15,7) ms | 18,3 (14,1) · 21,0 (15,0) · 18,1 (14,2) ms | — |
+| · · contado por dentro: maqueta pendiente + reparto | 14,8 + 2,9 · 16,1 + 3,2 · 15,9 + 3,0 ms | 14,8 + 2,3 · 16,1 + 2,5 · 14,5 + 2,9 ms | — |
+| · el estilo y la maqueta del navegador | 6,7 · 7,0 · 7,1 ms | 6,2 · 5,7 · 6,1 ms | 20,2 · 22,2 · 21,5 ms |
+| · el reparto del cuadro siguiente | 8,2 · 7,7 · 8,2 ms | 11,5 · 12,5 · 8,1 ms | — |
+| Cuadros de alrededor | 11,2 a 12,2 ms | 11,4 a 12,0 ms | 11,4 a 12,2 ms |
+
+**`--columna-ancho` cambia sin coste**: de 3,9 a 4,3 ms a menos de lo que mide el reloj de la página, en las seis
+cargas. En el portátil sin dedo ni el rincón ni el cuadro la usan —el rincón, solo en las pantallas bajas; el cuadro,
+solo con el dedo—, así que no hay nada que maquetar, y el estilo que se rehace es el de dos cajas. Con el dedo el cuadro
+sí la usa y su ancho cambia de verdad: ver más abajo.
+
+**El cuadro del salto baila igual.** No se esperaba otra cosa: lo de `--columna-ancho` cuesta cuando cambia el ancho de
+la columna de mandos, y nada dice que cambie al saltar —los observadores, que son quienes la escriben, se llevan lo
+mismo en las dos: de 10,9 a 14,2 ms antes y de 11,3 a 13,1 después—. Lo que no es el paso del juego sale de 35,0 a 39,1
+ms después contra 35,6 a 50,2 antes, con la primera vuelta de antes a crucero por encima de todas; el repartidor, su
+maqueta y su reparto, lo mismo en las dos. Lo que reparte el cuadro siguiente sale de 1,7 a 6,2 ms en las dos
+compilaciones según lo que tenga que colocar, y es lo que separa el 11,5 y el 12,5 de después encima de La Gomera.
