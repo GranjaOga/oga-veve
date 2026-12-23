@@ -80,9 +80,9 @@ const CUADRO = 250;
 /**
  * **Las casillas de térmicas que se arman antes de tiempo en cada paso**, como
  * mucho: las que no lo estaban. Ver `Cumulos.prepararEn`. Una casilla de
- * tierra son dos térmicas y una lectura del mapa por sitio; una de mar, una
- * lectura. Con sesenta y cuatro, un vecino de catorce kilómetros con el viento
- * del parte son unos cien pasos, sin que se note en ninguno.
+ * tierra son hasta dos térmicas y una lectura del mapa por sitio; una de mar,
+ * una lectura. Con sesenta y cuatro, los vecinos de El Hierro llegan armados en
+ * unas decenas de pasos, sin que se note en ninguno.
  */
 const ARMAR_POR_PASO = 64;
 
@@ -454,8 +454,15 @@ export class Cumulos {
    * que el juego las pide para cada campo vecino en cuanto pone las térmicas
    * del día, y llegan armadas.
    *
-   * Se arman en el paso y no en un rato libre del navegador: así se probó
-   * antes (enmienda H293), y al saltar no estaban.
+   * Se arman en el paso, unas pocas cada vez, y no en un rato libre del
+   * navegador, como se probó en la enmienda H293: con el juego ocupado el
+   * navegador solo lo llama al vencer el plazo, y entonces se armaba un vecino
+   * entero de golpe, que es el tirón que se quería quitar.
+   *
+   * Y lo que no se arma antes: la cámara de fuera persigue al avión con su
+   * suavizado, y al saltar lejos el ojo cruza lo que hay entre medias en unos
+   * cuantos cuadros, recolocando las nubes por el camino. Ver el ADR 0028,
+   * enmienda H341.
    */
   prepararEn(x: number, z: number): void {
     const t = this.termicas;
