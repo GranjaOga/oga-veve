@@ -125,17 +125,23 @@ describe("el cuadro del UH-1H", () => {
     }
     // El doble tacómetro, el más grande: es el que se mira primero.
     for (const p of pequenos) expect(p.radio).toBeLessThan(tacometro.radio);
-    // Como en el panel del Huey (figura 2-5 del TM, enmienda H335): el par, el
-    // N1 y la EGT en columna debajo del tacómetro, y el depósito a su
-    // izquierda, a su altura.
-    const [par, n1, egt, deposito] = pequenos;
-    for (const d of [par!, n1!, egt!]) expect(d.x).toBeCloseTo(tacometro.x, 6);
-    expect(tacometro.y).toBeLessThan(par!.y);
-    expect(par!.y).toBeLessThan(n1!.y);
-    expect(n1!.y).toBeLessThan(egt!.y);
-    expect(deposito!.x + deposito!.radio).toBeLessThan(tacometro.x - tacometro.radio);
-    expect(deposito!.y).toBeCloseTo(tacometro.y, 6);
+    // Que se lean: el tacómetro de 72 y los pequeños de 53, los de la H290.
+    expect(tacometro.radio).toBeGreaterThanOrEqual(72);
+    for (const p of pequenos) expect(p.radio).toBeGreaterThanOrEqual(52.5);
+    // Y en el orden de lectura, el del panel del Huey (figura 2-5 del TM,
+    // enmienda H335): el tacómetro, el par, el N1 y la EGT; el depósito, al final.
+    const [arribaIzq, arribaDer, abajoIzq, abajoDer] = pequenos;
+    expect(tacometro.y).toBeLessThan(arribaIzq!.y);
+    expect(arribaIzq!.y).toBeCloseTo(arribaDer!.y, 6);
+    expect(arribaIzq!.x).toBeLessThan(arribaDer!.x);
+    expect(abajoIzq!.y).toBeGreaterThan(arribaIzq!.y);
+    expect(abajoIzq!.x).toBeLessThan(abajoDer!.x);
     const svg = columnaDelRotor(caja.ancho, BANDA.alto, c);
+    const donde = (que: string) => svg.indexOf(`data-dial="${que}"`);
+    expect(donde("tacometro")).toBeLessThan(donde("par"));
+    expect(donde("par")).toBeLessThan(donde("n1"));
+    expect(donde("n1")).toBeLessThan(donde("egt"));
+    expect(donde("egt")).toBeLessThan(donde("fuel"));
     for (const que of ["motor", "rotor", "par", "egt", "n1"])
       expect(svg).toContain(`data-rotor-aguja="${que}"`);
     for (const que of ["par", "egt", "n1"]) expect(svg).toContain(`data-rotor-cifra="${que}"`);

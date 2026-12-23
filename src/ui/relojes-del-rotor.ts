@@ -1,12 +1,14 @@
 /**
- * **La columna de motor de un helicóptero de agujas**, la del UH-1H, como en
- * su panel (figura 2-5 del TM 55-1520-210-10, enmienda H335): el doble
- * tacómetro arriba y, debajo y en columna, el torquímetro, el generador de gas
- * y la temperatura de escape; y el depósito aparte, a la izquierda del
- * tacómetro y a su altura, que en el Huey va arriba del grupo del centro y no
- * en la columna de motor. Igual que en la cabina por dentro
- * (`modelos/jaz-uh-1h.py`), para que los dos digan lo mismo. Va en la caja
- * `motor` de la familia de
+ * **La columna de motor de un helicóptero de agujas**, la del UH-1H: el doble
+ * tacómetro arriba y, debajo, en dos filas de dos, el torquímetro y el
+ * generador de gas, y la temperatura de escape y el depósito. **Leídos como se
+ * lee, van en el orden de su panel** (figura 2-5 del TM 55-1520-210-10,
+ * enmienda H335): el tacómetro, el par, el N1 y la EGT, que en el Huey van en
+ * columna, como en la cabina por dentro (`modelos/jaz-uh-1h.py`). Aquí no:
+ * el cuadro plano es una presentación y manda que se lea, y en columna los
+ * tres de motor se quedaban en 38 píxeles en el portátil. El depósito, que en
+ * el Huey no es de esta columna, va al final, en el hueco que queda. Va en la
+ * caja `motor` de la familia de
  * esferas, donde la avioneta lleva su tacómetro, y el resto del cuadro —los
  * seis de vuelo y la placa— es el de cualquier avión de esferas.
  *
@@ -78,16 +80,11 @@ function glosa(x: number, y: number, clave: TranslationKey): string {
 }
 
 /**
- * **Dónde va cada reloj** en la columna, en sus unidades: el tacómetro arriba a
- * la derecha con los tres de motor debajo, en columna —el par, el N1 y la EGT,
- * en ese orden—, y el depósito a la izquierda del tacómetro, a su altura; cada
- * uno con su glosa debajo. `pequenos` va en ese orden: los tres de la columna
- * y el depósito. Aparte del dibujo para que la prueba mire que caben.
- *
- * Hasta la H335 eran cuatro pequeños en dos filas de dos, con el tacómetro más
- * grande: el par y la EGT arriba, el N1 y el depósito abajo. Con tres en
- * columna caben más pequeños, en la misma proporción con el tacómetro que en
- * la cabina (seis décimas).
+ * **Dónde va cada reloj** en la columna, en sus unidades: el tacómetro grande
+ * arriba y cuatro pequeños en dos filas de dos, con la glosa debajo de cada
+ * uno. `pequenos` va en el orden de lectura: arriba a la izquierda, arriba a la
+ * derecha, abajo a la izquierda y abajo a la derecha. Aparte del dibujo para
+ * que la prueba mire que caben.
  */
 export function repartoDeLaColumna(
   ancho: number,
@@ -99,19 +96,20 @@ export function repartoDeLaColumna(
   readonly glosa: number;
 } {
   const glosa = 11;
-  const margen = 14;
-  const rt = Math.min(ancho / 2 - 80, 60);
-  const tacometro = { x: ancho - margen - rt, y: 8 + rt, radio: rt };
-  const arriba = tacometro.y + rt + glosa + 8;
-  // Tres a lo alto que quepan con su glosa, y el depósito a lo ancho junto al tacómetro.
-  const r = Math.min((alto - arriba - 3 * (glosa + 6)) / 6, (ancho - 2 * margen - 2 * rt) / 2 - 8);
-  const columna = [0, 1, 2].map((k) => ({
-    x: tacometro.x,
-    y: arriba + r + k * (2 * r + glosa + 6),
-    radio: r,
-  }));
-  const deposito = { x: margen + r, y: tacometro.y, radio: r };
-  return { tacometro, pequenos: [...columna, deposito], glosa };
+  const radio = Math.min(ancho / 2 - 68, 72);
+  const tacometro = { x: ancho / 2, y: 8 + radio, radio };
+  const arriba = tacometro.y + radio + glosa + 8;
+  // Dos filas de dos que quepan a lo alto, con su glosa, y a lo ancho.
+  const r2 = Math.min((alto - arriba - 2 * (glosa + 6)) / 4, (ancho - 3 * 18) / 4);
+  const hueco = (ancho - 4 * r2) / 3;
+  const pequenos = [0, 1].flatMap((fila) =>
+    [0, 1].map((col) => ({
+      x: hueco + r2 + col * (2 * r2 + hueco),
+      y: arriba + r2 + fila * (2 * r2 + glosa + 6),
+      radio: r2,
+    })),
+  );
+  return { tacometro, pequenos, glosa };
 }
 
 /**

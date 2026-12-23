@@ -2110,14 +2110,16 @@ Todo en la receta, `modelos/jaz-uh-1h.py`; el juego no se toca.
     de ventana del suelo justo al frente se gana a la derecha del panel, que ya no llega a la pared.
 - **La visera** sigue el ancho del panel, como antes; su labio, a 24,3° bajo los ojos, no se mueve.
 
-**Y el cuadro plano del HUD (H290), igual**, para que el cuadro y la cabina digan lo mismo (`repartoDeLaColumna` y
-`columnaDelRotor` en `ui/relojes-del-rotor.ts`): el doble tacómetro arriba a la derecha de su caja con el par, el N1 y
-la EGT debajo y en columna, y el depósito aparte, a la izquierda del tacómetro y a su altura. Eran dos filas de dos —el
-par y la EGT arriba, el N1 y el depósito abajo—. Con tres en columna los pequeños bajan de 53 a 36 unidades de radio y
-el tacómetro de 72 a 60: la proporción de la cabina, seis décimas. `instrumentosDe` los cuenta en el mismo orden.
-Los seis de vuelo del cuadro plano siguen en el reparto de la familia de esferas, en dos filas: el bastón y bola debajo
-del anemómetro, el rumbo debajo del horizonte y el variómetro debajo del altímetro, como en la cabina, sin la fila
-vacía de en medio.
+**Y el cuadro plano del HUD (H290), en el mismo orden**, para que el cuadro y la cabina digan lo mismo
+(`columnaDelRotor` en `ui/relojes-del-rotor.ts`): leídos como se lee, el doble tacómetro arriba y debajo, en dos filas
+de dos, el par y el N1, y la EGT y el depósito. Antes la EGT iba antes que el N1. **Del manual vale el orden, no la
+columna**: el cuadro plano es una presentación simplificada y ahí manda que se lea. Se probó en columna, como en la
+cabina, y los tres de motor se quedaban en 36 unidades de radio, 38 píxeles en el portátil, con los rótulos casi
+ilegibles y media caja vacía; así que siguen con los tamaños de la H290, 72 el tacómetro y 53 los pequeños. El
+depósito, que en el Huey no es de la columna de motor, va al final, en el hueco que queda. `instrumentosDe` los cuenta
+en el mismo orden. Los seis de vuelo del cuadro plano siguen en el reparto de la familia de esferas, en dos filas: el
+bastón y bola debajo del anemómetro, el rumbo debajo del horizonte y el variómetro debajo del altímetro, como en la
+cabina, sin la fila vacía de en medio.
 
 ### Lo que se ve, medido en el modelo
 
@@ -2175,8 +2177,8 @@ para mirar por la ventana del suelo. Sin errores en la página, en las dos copia
   del #199, chapa; a 50°, la ventana del suelo; y 30° a la derecha y 27° por debajo, el cristal.
 
 Sobre el `.glb` de antes fallan las dos. Y `ui/relojes-del-rotor.test.ts`, la del cuadro plano: además de que la columna
-cabe en su caja, que el par, el N1 y la EGT van en columna debajo del tacómetro y el depósito a su izquierda, y el orden
-de `instrumentosDe`. Las demás de la cabina, del modelo y del cuadro siguen igual.
+cabe en su caja, que los relojes no bajan de los tamaños de la H290 y que, leídos como se lee, van el tacómetro, el par,
+el N1, la EGT y el depósito; y el orden de `instrumentosDe`. Las demás de la cabina, del modelo y del cuadro siguen igual.
 
 ### Lo que no se ha comprobado
 
