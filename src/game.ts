@@ -26809,7 +26809,8 @@ export class Game {
    */
   private dondeCaenLasSemialas(): void {
     let ahora: CajaEnPantalla | null = null;
-    if (!this.enLaVuelta) {
+    // Lejos de la pérdida no se pintan, y no se mira nada: es casi siempre.
+    if (!this.enLaVuelta && this.semialasDeLasGafas.grupo.visible) {
       this.renderer.getSize(this.tamanoDeLaPantalla);
       this.camera.updateMatrixWorld();
       ahora = this.semialasDeLasGafas.cajaEnPantalla(
