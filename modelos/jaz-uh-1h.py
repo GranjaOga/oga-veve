@@ -846,7 +846,7 @@ def cristales(piezas):
         [(fs(a), 2.5), (fs(b), 2.5), (fs(b), canto_del_parabrisas(b)),
          (fs(a), max(2.5, canto_del_parabrisas(a)))]
         for a, b in zip(e, e[1:])
-    ]), fuera=0.010, div=4))
+    ]), fuera=0.010, div=3))
     # Las ventanas de los pies, en la barbilla: ver `ventana_del_suelo`.
     e = [f for f in ESTACIONES_DEL_SUELO if ventana_del_suelo(f)]
     v = {f: ventana_del_suelo(f) for f in e}
@@ -854,7 +854,7 @@ def cristales(piezas):
         [(fs(a), v[a][0]), (fs(b), v[b][0]), (fs(b), v[b][1]),
          (fs(a), v[a][1])]
         for a, b in zip(e, e[1:])
-    ]), fuera=0.010, div=4))
+    ]), fuera=0.010, div=3))
     piezas.append(paneles_zy("ventanillas", FUSELAJE, [
         # La de la puerta de los pilotos, grande, y la de su parte baja.
         zy([(42.0, 40.0), (65.0, 40.0), (65.0, 71.0), (42.0, 71.0)]),
@@ -1009,7 +1009,9 @@ def forros():
     les añaden los de los cantos de las ventanas en cada estación, para que
     los huecos salgan con su borde y no a dientes de sierra.
     """
-    cortes = [*ESTACIONES_DEL_PARABRISAS, *ESTACIONES_DEL_SUELO, 42.0, 65.0]
+    # Las filas, cada dos pulgadas y en los extremos de cada ventana; los
+    # cantos que cambian a lo largo los da el ángulo de cada fila.
+    cortes = [*PARABRISAS_FS, *VENTANA_DEL_SUELO_FS, 42.0, 65.0]
     # Desde la punta del morro: con el forro empezando un poco más atrás, por
     # encima de la visera se veía el cielo por un agujero en la nariz.
     f0 = MORRO_FS + 0.05
