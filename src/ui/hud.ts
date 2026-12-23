@@ -6667,8 +6667,7 @@ export class Hud {
      * lo que se lee, y el aviso que parpadea sale a opacidad entera, sin el
      * fundido: durante una imagen el cartel de la pérdida salía en su sitio,
      * encima del ala que había que ver caer. Solo entonces, que es una vez por
-     * pérdida, se reparte ya; la maqueta que eso pide el navegador la hacía
-     * igual antes de pintar.
+     * pérdida, se reparte ya, aunque obligue a maquetar en mitad de la imagen.
      */
     if (seEnciende && this.semialas) this.repartidor?.ahora();
   }

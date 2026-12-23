@@ -472,7 +472,9 @@ mismo. Lo miran `npm run acceso` y `npm run carteles` (`OGA_SOLO=ejes`) con mand
   una variable de la hoja dice dónde prefiere ir una pieza, nunca de qué se aparta. Y lo que se añada que se toque y no
   sea un botón lleva `data-tocable`, y entra solo en la cuenta. **Un cartel tampoco se tapa** (H311): el del cinturón no
   se toca, pero se lee y no se mueve ni espera, así que lleva `data-no-se-tapa` y cuenta como lo que se toca
-  (`LO_QUE_NO_SE_TAPA`); sin eso, de pie en 600 × 900 el subtítulo se le ponía encima de media. **Desde el asiento, lo que el avión enseña cuenta como
+  (`LO_QUE_NO_SE_TAPA`); sin eso, de pie en 600 × 900 el subtítulo se le ponía encima de media. Lo mismo la tarjeta
+  de las teclas que tocan (H337), que vive fuera del HUD y por delante: el aviso de pérdida, apartándose del ala, se
+  le metía debajo. **Desde el asiento, lo que el avión enseña cuenta como
   lo que se toca** (H31a): la brújula del parabrisas cuelga en lo más alto, que es donde va lo que se lee del HUD, y el
   juego dice dos veces por segundo dónde cae su caja en la pantalla, vista con la cámara de ahora y con la cabeza
   girada si lo está (`Game.dondeCaeLaBrujula`, `Hud.ponerLaBrujula`). **Y desde fuera, las semialas de las gafas**
