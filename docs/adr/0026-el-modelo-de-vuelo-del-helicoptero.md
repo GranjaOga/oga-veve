@@ -2279,8 +2279,7 @@ Sin errores en la página, en las dos.
   copiloto encendidos**, con el horizonte en su azul y su tierra, el anemómetro con su raya roja y el rumbo con la marca
   y la aguja de la radio, justo por debajo de la visera. Desde el asiento del comandante caen a unos 50° a su izquierda
   y de 20° a 24° por debajo de los ojos, a algo más de un metro: la fila de arriba, apenas por debajo del labio de la
-  visera. La
-  placa de la matrícula, en las dos, encima del depósito.
+  visera. La placa de la matrícula, en las dos, encima del depósito.
 - **Con la cabeza al frente**, el encuadre no cambia: en los cinco momentos en el aire, el mismo ángulo de cámara
   (58,1°) y la visera en el mismo sitio de la pantalla (filas 489 a 530 al frente); el helipuerto cae en el mismo
   píxel, con uno a cuatro de diferencia por cómo se queda el piloto del banco.
@@ -2288,7 +2287,19 @@ Sin errores en la página, en las dos.
   de la izquierda se ven la esquina del subpanel del copiloto y el bisel de su altímetro y de su variómetro, cortados.
   En estacionario, a 58,1°, no.
 
-**El rendimiento desde el asiento**, con `verificar-rendimiento.mjs`, está por medir.
+**El rendimiento desde el asiento**, con `OGA_GPU=1 OGA_AVION=uh-1h OGA_VISTA=cockpit OGA_TRAMO=taguato-ruvicha
+verificar-rendimiento.mjs tenerife-norte`, a 1280×720 y con la Intel, sobre las mismas dos copias. **No baja de forma
+que se distinga del ruido**: con diez tiradas a cuatro veces —la tablet de gama media—, cinco de cada copia y
+alternando cuál va primero, la mediana de los cinco sitios pasa de 8,0 a 8,2 ms de media (de unos 125 a unos 122
+fotogramas por segundo, con el tope en 33,3 ms), cuando entre dos tiradas de la misma copia el mismo sitio cambia hasta
+1,8 ms; con la copia nueva primero, sale igual o mejor. A una vez, de 1,6–2,0 ms a 1,7–2,1. La tarjeta, igual o algo
+por debajo. Dos llamadas de dibujo más con la cabeza al frente: a 1280×720, el altímetro y el
+variómetro del copiloto caen dentro del cono de la cámara. En las dos copias el banco da su ✗ de «el motor, en marcha
+mientras se mide en vuelo», que es de los aviones de régimen y no mira el rotor.
+
+Se probó también **no repintar las esferas que no se han dibujado** (`onBeforeRender`), por si lo que subía era el
+lienzo de los cinco, que se pinta doce veces por segundo aunque no se vean: con él, dos tiradas más dieron lo mismo. Se
+ha deshecho: sin ganancia que se mida no compensa cambiar cuándo se pinta cada reloj de la flota.
 
 ### Lo que se prueba
 
@@ -2314,8 +2325,8 @@ Sobre el `.glb` de antes fallan las tres. Las demás de la cabina y del modelo s
   copiloto, el 20, el manual solo da el nombre, el mismo que el del 25 del comandante. Aquí los dos llevan la cara de
   los del comandante.
 - **En pantallas más anchas que el portátil, asoman más.** Calculado con el encuadre de la cabina del juego
-  (`encuadreDeCabina`) sobre el modelo nuevo, con la cabeza al frente y sin lo que tapa el HUD (que abre el ángulo, como
-  posado en el portátil): a 1280×800, nada; a 1280×720, 35 píxeles por el canto izquierdo; en una tablet de 1024×600,
+  (`encuadreDeCabina`) sobre el modelo nuevo, con la cabeza al frente y el ángulo que sale sin contar lo que tapa el
+  HUD, 58°; posado, el juego lo abría a 60,8°, y con más ángulo asoman más. A 1280×800, nada; a 1280×720, 35 píxeles por el canto izquierdo; en una tablet de 1024×600,
   8; en el teléfono apaisado, a 915×412 y a 800×360, unos 100: el altímetro y el variómetro del copiloto, cortados por
   el canto. Es lo que se ve de reojo desde el asiento de la derecha de un Huey —el panel es uno y el copiloto va al
   lado—, pero es también un reloj cortado en el borde, que es lo que en los aviones de línea se quitó (ver «Un solo
