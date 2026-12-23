@@ -4997,7 +4997,13 @@ export class Hud {
    */
   ponerLasSemialas(caja: Caja | null): void {
     this.semialas = caja;
-    this.repartidor?.ponerLoDelAvion(this.loDelAvion());
+    /*
+     * Con el aviso encendido, en esta misma imagen, antes de pintarla: el
+     * avión que se tumba se sale de la holgura, y una imagen con el cartel
+     * encima del ala es la que había que evitar. Pasa pocas veces por
+     * pérdida. Ver `setWarning`.
+     */
+    this.repartidor?.ponerLoDelAvion(this.loDelAvion(), this.warning.classList.contains("aviso-hud--visible"));
   }
 
   /** Lo que el avión enseña y no se tapa: la brújula desde el asiento y las semialas desde fuera. */
@@ -6651,9 +6657,20 @@ export class Hud {
     if (this.warningArrow.textContent !== arrow) {
       this.warningArrow.textContent = arrow;
     }
+    const seEnciende = hay && !this.warning.classList.contains("aviso-hud--visible");
     this.warning.classList.toggle("aviso-hud--visible", hay);
     this.warning.classList.toggle("aviso-hud--parpadeo", blink);
     this.vignette.classList.toggle("vineta--activa", hay);
+    /*
+     * **Y con las semialas pintadas, colocado en la imagen en que se enciende**
+     * (ADR 0039, H337). El reparto corre en la imagen siguiente a la que cambia
+     * lo que se lee, y el aviso que parpadea sale a opacidad entera, sin el
+     * fundido: durante una imagen el cartel de la pérdida salía en su sitio,
+     * encima del ala que había que ver caer. Solo entonces, que es una vez por
+     * pérdida, se reparte ya; la maqueta que eso pide el navegador la hacía
+     * igual antes de pintar.
+     */
+    if (seEnciende && this.semialas) this.repartidor?.ahora();
   }
 }
 

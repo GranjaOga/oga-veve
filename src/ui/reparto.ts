@@ -1002,12 +1002,14 @@ export class Repartidor {
    * brújula la pone el juego dos veces por segundo, y las semialas cuando se
    * salen de su holgura.
    */
-  ponerLoDelAvion(cajas: readonly Caja[]): void {
+  ponerLoDelAvion(cajas: readonly Caja[], ya = false): void {
     const clave = (cs: readonly Caja[]): string =>
       cs.map((c) => `${Math.round(c.izq)},${Math.round(c.arr)},${Math.round(c.der)},${Math.round(c.aba)}`).join("|");
     if (clave(cajas) === clave(this.delAvion)) return;
     this.delAvion = cajas;
-    this.pedir(true);
+    // `ya`, en esta misma imagen: lo pide el HUD con el aviso encendido (H337).
+    if (ya) this.ahora();
+    else this.pedir(true);
   }
 
   /**
