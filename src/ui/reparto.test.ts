@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import HUD from "./hud.ts?raw";
+import TECLAS from "./teclas-que-tocan.ts?raw";
 import {
   type Caja,
   colocar,
@@ -7,6 +8,7 @@ import {
   hastaDondeEnSuSitio,
   huecoAlOtroLado,
   LO_QUE_NO_SE_TAPA,
+  LO_QUE_SE_LEE,
   pisa,
   RESPIRO,
   tramosLibres,
@@ -275,6 +277,11 @@ describe("lo que no se tapa", () => {
       expect(etiqueta, que).toContain(marca);
     }
   });
+
+  it("y la tarjeta de las teclas que tocan, que vive fuera del HUD y por delante (H337)", () => {
+    const etiqueta = /<div [^>]*data-hud="teclas-que-tocan"[^>]*>/.exec(TECLAS)?.[0] ?? "";
+    expect(etiqueta).toContain(LO_QUE_NO_SE_TAPA.slice(1, -1));
+  });
 });
 
 /*
@@ -331,5 +338,49 @@ describe("el subtítulo de pie, al otro lado", () => {
   it("al otro lado llega al borde con el margen de la izquierda, y nunca menos que su hueco", () => {
     expect(huecoAlOtroLado(hueco, pie)).toEqual([15, 585]);
     expect(huecoAlOtroLado([300, 590], pie)).toEqual([300, 590]);
+  });
+});
+
+/*
+ * **El cartel de la pérdida no tapa el ala que cae** (ADR 0039, enmienda
+ * H337). Con las gafas puestas y desde detrás, en 900 × 600 con el JAZ 90, el
+ * cartel salía en su sitio, apoyado en el cuadro (332–568 × 238–294), y las
+ * dos semialas, con el sitio de la flecha curva y su holgura, caían alrededor
+ * de él. El juego le da esa caja al reparto como lo que el avión enseña y no
+ * se tapa, y el cartel, que se mueve y no espera, se aparta: al lado del avión
+ * en su fila si cabe entero, y si no, encima del avión. Nunca se queda encima.
+ */
+describe("el cartel de la pérdida y las semialas (H337)", () => {
+  const PORTATIL = caja(0, 0, 900, 600);
+  const natural = caja(332, 238, 568, 294);
+  const cartel = LO_QUE_SE_LEE.find((p) => p.que === "aviso")!;
+  const colocarElCartel = (semialas: Caja): Caja | null =>
+    colocar(
+      { natural, hueco: [16, 884], ancla: "abajo", sitios: [], mueve: cartel.mueve },
+      [semialas],
+      PORTATIL,
+      frase((568 - 332) * (294 - 238), "abajo"),
+    );
+
+  it("el cartel se mueve y no espera nunca", () => {
+    expect(cartel.mueve).toBe(true);
+    expect(cartel.espera).toBe(false);
+  });
+
+  it("con sitio al lado del avión, va ahí, en su fila y sin pisarlo", () => {
+    const semialas = caja(340, 150, 630, 350);
+    const sitio = colocarElCartel(semialas);
+    expect(sitio).not.toBeNull();
+    expect(pisa(sitio!, semialas)).toBe(false);
+    expect(sitio!.aba).toBe(natural.aba);
+    expect(sitio!.der).toBeLessThanOrEqual(semialas.izq - RESPIRO);
+  });
+
+  it("sin sitio al lado, sube por encima del avión", () => {
+    const semialas = caja(100, 200, 800, 350);
+    const sitio = colocarElCartel(semialas);
+    expect(sitio).not.toBeNull();
+    expect(pisa(sitio!, semialas)).toBe(false);
+    expect(sitio!.aba).toBeLessThanOrEqual(semialas.arr - RESPIRO);
   });
 });

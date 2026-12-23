@@ -31,6 +31,7 @@
 import {
   BufferAttribute,
   BufferGeometry,
+  type Camera,
   CanvasTexture,
   ConeGeometry,
   DoubleSide,
@@ -399,6 +400,122 @@ class CifraDeLaSemiala {
   }
 }
 
+/** Una caja en píxeles de pantalla, la del reparto del HUD (`ui/reparto.ts`). */
+export interface CajaEnPantalla {
+  readonly izq: number;
+  readonly arr: number;
+  readonly der: number;
+  readonly aba: number;
+}
+
+/**
+ * **Los puntos que encierran lo que pintan las gafas en el ala** (H337), en
+ * los ejes del avión: las cuatro esquinas de cada semiala, el círculo entero
+ * de la flecha curva del alabeo —de un lado y del otro, que la flecha crece y
+ * cambia de lado— y la cifra de cada una. El círculo entero y no lo que se
+ * pinta de él: la flecha crece en décimas de segundo, y una caja que creciera
+ * con ella movería el cartel en cada imagen.
+ */
+export function puntosDeLaCaja(p: PlantaDeLaSemiala, envergadura: number): Vector3[] {
+  const puntos: Vector3[] = [];
+  for (const lado of [1, -1] as const)
+    for (const s of [0, 1])
+      for (const c of [0, 1]) puntos.push(new Vector3(...enLaPlanta(p, s, c, SOBRE_EL_ALA * envergadura, lado)));
+  // La flecha: el arco de radio `ARCO_EN_ENVERGADURAS`, con lo que su punta sale del círculo.
+  const radio = ARCO_EN_ENVERGADURAS * envergadura * (1 + FUERA_DEL_CIRCULO);
+  const centro = new Vector3(0, (p.yRaiz + p.yPunta) / 2, p.salidaRaiz);
+  for (let i = 0; i < 16; i++) {
+    const a = (2 * Math.PI * i) / 16;
+    // El polígono de dieciséis lados por fuera del círculo: su radio entre el coseno de medio lado.
+    const r = radio / Math.cos(Math.PI / 16);
+    puntos.push(centro.clone().add(new Vector3(Math.sin(a) * r, Math.cos(a) * r, 0)));
+  }
+  // Las cifras, encima de cada semiala (ver `UnaSemiala.medir`), con su medida.
+  for (const lado of [1, -1] as const) {
+    const [x, y, z] = enLaPlanta(p, 0.8, 0.5, 0.09 * envergadura, lado);
+    for (const dx of [-0.12, 0.12]) for (const dy of [-0.06, 0.06]) puntos.push(new Vector3(x + dx * envergadura, y + dy * envergadura, z));
+  }
+  return puntos;
+}
+
+/**
+ * Lo que la flecha curva sale de su círculo, en radios: la base de la punta
+ * con su borde (`PUNTA_ANCHO`, 0,12, y lo que le suma el borde en
+ * `UnArco.poner`), que sale más que el tubo (`TUBO_BORDE`, 0,07).
+ */
+const FUERA_DEL_CIRCULO = 0.17;
+
+/**
+ * **Dónde caen en la pantalla las semialas y su flecha** (H337): la caja de
+ * `puntos` sobre el avión en `posicion` con `orientacion`, vista con `camara`
+ * en una pantalla de `ancho` × `alto` píxeles, y recortada a ella. `null` si
+ * algún punto queda detrás de la cámara —la caja no sería la de lo que se ve—
+ * o si cae entera fuera de la pantalla.
+ */
+export function cajaEnPantallaDe(
+  puntos: readonly Vector3[],
+  posicion: Vector3,
+  orientacion: Quaternion,
+  camara: Camera,
+  ancho: number,
+  alto: number,
+  v = new Vector3(),
+): CajaEnPantalla | null {
+  if (puntos.length === 0) return null;
+  let izq = Infinity;
+  let der = -Infinity;
+  let arr = Infinity;
+  let aba = -Infinity;
+  for (const p of puntos) {
+    v.copy(p).applyQuaternion(orientacion).add(posicion).project(camara);
+    if (!(v.z <= 1) || v.z < -1) return null;
+    const px = ((v.x + 1) / 2) * ancho;
+    const py = ((1 - v.y) / 2) * alto;
+    izq = Math.min(izq, px);
+    der = Math.max(der, px);
+    arr = Math.min(arr, py);
+    aba = Math.max(aba, py);
+  }
+  if (der <= 0 || izq >= ancho || aba <= 0 || arr >= alto) return null;
+  return { izq: Math.max(0, izq), arr: Math.max(0, arr), der: Math.min(ancho, der), aba: Math.min(alto, aba) };
+}
+
+/**
+ * **La caja que se le da al HUD**, con holgura, y solo cuando lo de ahora se
+ * sale de la que ya tiene (H337). El avión se mueve en la pantalla en cada
+ * imagen —se tumba al caer el ala, la cámara lo sigue con retraso— y cada
+ * caja nueva es un reparto del HUD: con la holgura, lo que se mueve dentro de
+ * ella no reparte, y el cartel no baila de un lado al otro del avión. La
+ * holgura es la separación de uso más grande (16 px) y una décima de lo que
+ * mide, que lo que va lejos se mueve menos en la pantalla. Devuelve la misma
+ * `publicada` si no hay que cambiarla.
+ */
+export function cajaQueSePublica(
+  publicada: CajaEnPantalla | null,
+  ahora: CajaEnPantalla | null,
+): CajaEnPantalla | null {
+  if (ahora === null) return null;
+  if (
+    publicada !== null &&
+    ahora.izq >= publicada.izq &&
+    ahora.der <= publicada.der &&
+    ahora.arr >= publicada.arr &&
+    ahora.aba <= publicada.aba
+  )
+    return publicada;
+  const hx = HOLGURA_PX + HOLGURA_PARTE * (ahora.der - ahora.izq);
+  const hy = HOLGURA_PX + HOLGURA_PARTE * (ahora.aba - ahora.arr);
+  return {
+    izq: Math.round(ahora.izq - hx),
+    arr: Math.round(ahora.arr - hy),
+    der: Math.round(ahora.der + hx),
+    aba: Math.round(ahora.aba + hy),
+  };
+}
+
+const HOLGURA_PX = 16;
+const HOLGURA_PARTE = 0.1;
+
 /** El blanco de la cifra de una semiala verde: el verde no se pinta en el ala, y la cifra va sin color. */
 const CIFRA_SIN_COLOR = 0xf2f5f7;
 
@@ -448,6 +565,9 @@ export class SemialasDeLasGafas {
   /** De qué se midió la planta: el grupo del modelo, o la ficha mientras no hay modelo. */
   private medidoDe: object | null = null;
   private radio = 0;
+  /** Lo que encierra el dibujo, en los ejes del avión: ver `puntosDeLaCaja`. */
+  private puntos: readonly Vector3[] = [];
+  private readonly proyectado = new Vector3();
 
   constructor() {
     this.izquierda = new UnaSemiala(-1, this.materialDeLasFranjas);
@@ -471,6 +591,7 @@ export class SemialasDeLasGafas {
     this.izquierda.medir(planta, envergadura);
     this.derecha.medir(planta, envergadura);
     this.radio = ARCO_EN_ENVERGADURAS * envergadura;
+    this.puntos = puntosDeLaCaja(planta, envergadura);
     // El arco, en el borde de salida del ala: detrás del fuselaje y delante de la cola.
     this.alabeo.position.set(0, (planta.yRaiz + planta.yPunta) / 2, planta.salidaRaiz);
   }
@@ -515,6 +636,19 @@ export class SemialasDeLasGafas {
 
   esconder(): void {
     this.grupo.visible = false;
+  }
+
+  /**
+   * **Dónde caen en la pantalla**, con lo que acaba de poner `poner`: las dos
+   * semialas, el sitio de la flecha curva y las cifras, en píxeles de una
+   * pantalla de `ancho` × `alto` vista con `camara`; `null` si no se pintan
+   * (H337). Es lo que el cartel de la pérdida no puede tapar: ver
+   * `Game.dondeCaenLasSemialas`. Las dos semialas aunque una no lleve marca,
+   * que lo que se mira es cuál de las dos cae.
+   */
+  cajaEnPantalla(camara: Camera, ancho: number, alto: number): CajaEnPantalla | null {
+    if (!this.grupo.visible) return null;
+    return cajaEnPantallaDe(this.puntos, this.grupo.position, this.grupo.quaternion, camara, ancho, alto, this.proyectado);
   }
 
   /** Para las pruebas: lo que se ve. */

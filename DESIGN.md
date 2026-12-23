@@ -333,8 +333,9 @@ ms. Va **encima del cuadro, nunca detrás**, apoyado en él: un panel bonito no 
 una fila en todas las pantallas (`--fila-del-aviso`), y así lo que va debajo se aparta en el mismo fotograma en que
 sale. El texto sigue la escalera (`data-escalera`: sin texto, corto o largo) y solo se reescribe cuando cambia, para no
 interrumpir sesenta veces por segundo a quien usa lector de pantalla. Centrado sobre el avión con el ancho de lo que
-dice —en cabina, en el hueco que acaba en la columna de mandos—, **por delante de todo lo que se enciende solo**,
-también de la lámpara de la torre, y **nunca por delante de un mando**.
+dice —en cabina, en el hueco que acaba en la columna de mandos; con las gafas puestas en una pérdida, al lado del
+avión y no encima, que lo que se mira entonces es cuál de las dos alas cae (H337)—, **por delante de todo lo que se
+enciende solo**, también de la lámpara de la torre, y **nunca por delante de un mando**.
 
 **Con un aviso, el aviso manda.** Lo que se lee se ordena como en un avión cuando no hay sitio para todo: **el aviso,
 la lámpara de la torre y el subtítulo**, en ese orden. Mientras dura el aviso, el tutor se calla y la tarjeta de la
@@ -471,10 +472,16 @@ mismo. Lo miran `npm run acceso` y `npm run carteles` (`OGA_SOLO=ejes`) con mand
   una variable de la hoja dice dónde prefiere ir una pieza, nunca de qué se aparta. Y lo que se añada que se toque y no
   sea un botón lleva `data-tocable`, y entra solo en la cuenta. **Un cartel tampoco se tapa** (H311): el del cinturón no
   se toca, pero se lee y no se mueve ni espera, así que lleva `data-no-se-tapa` y cuenta como lo que se toca
-  (`LO_QUE_NO_SE_TAPA`); sin eso, de pie en 600 × 900 el subtítulo se le ponía encima de media. **Desde el asiento, lo que el avión enseña cuenta como
+  (`LO_QUE_NO_SE_TAPA`); sin eso, de pie en 600 × 900 el subtítulo se le ponía encima de media. Lo mismo la tarjeta
+  de las teclas que tocan (H337), que vive fuera del HUD y por delante: el aviso de pérdida, apartándose del ala, se
+  le metía debajo. **Desde el asiento, lo que el avión enseña cuenta como
   lo que se toca** (H31a): la brújula del parabrisas cuelga en lo más alto, que es donde va lo que se lee del HUD, y el
   juego dice dos veces por segundo dónde cae su caja en la pantalla, vista con la cámara de ahora y con la cabeza
-  girada si lo está (`Game.dondeCaeLaBrujula`, `Hud.ponerLaBrujula`). Y **la tarjeta de la orden, antes de recogerse a
+  girada si lo está (`Game.dondeCaeLaBrujula`, `Hud.ponerLaBrujula`). **Y desde fuera, las semialas de las gafas**
+  (ADR 0039, H337): en una pérdida el aviso caía encima del avión que se ve desde detrás, justo del ala que hay que ver
+  caer; el juego dice dónde caen las dos semialas, con el sitio de la flecha curva y las cifras, y el aviso se estrecha
+  en su fila al lado del avión o sube por encima de él, entero y con su flecha (`Game.dondeCaenLasSemialas`,
+  `Hud.ponerLasSemialas`). Y **la tarjeta de la orden, antes de recogerse a
   su dibujo, se estrecha en su sitio** —el mismo borde, la misma fila y la frase en una línea más—, si lo que pisa le
   queda a la derecha y le deja al menos la mitad (`estrechaEnSuSitio`): es lo que no se mueve de su rincón, y recogida
   perdía la frase entera por unos píxeles. **Y el plano abierto tampoco se tapa** (H31c): un instrumento que se

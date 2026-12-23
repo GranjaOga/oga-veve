@@ -27,7 +27,9 @@
  *   (H31a): la brújula del parabrisas cuelga en lo más alto, que es donde va
  *   lo que se lee, y en el teléfono la tarjeta de la orden le llegaba encima.
  *   El juego dice dónde cae en la pantalla (`Hud.ponerLaBrujula`) y aquí se
- *   esquiva como un botón más.
+ *   esquiva como un botón más. **Y desde fuera, las semialas de las gafas**
+ *   (ADR 0039, enmienda H337): en una pérdida, el cartel de la pérdida caía
+ *   encima del ala que había que ver caer (`Hud.ponerLasSemialas`).
  * - **Y el plano abierto tampoco se tapa** (H31c): un instrumento que se
  *   consulta volando —el plano, el tiempo, la misión— es lo que quien juega
  *   ha abierto para mirarlo, y su concha recoge los toques, así que entra en
@@ -80,6 +82,10 @@ export const LO_QUE_SE_TOCA =
  * reactor, el subtítulo buscaba fila al otro lado del rincón y se ponía
  * encima de su mitad de abajo: el cartel que se enciende con el *ding* y que
  * ya se escondió dos veces detrás de las tarjetas (DESIGN.md §7).
+ *
+ * Y la tarjeta de las teclas que tocan (H337), que vive fuera del HUD, por
+ * delante de él: el cartel de la pérdida, apartándose del ala, se le metía
+ * debajo. Se mira en la página entera, no solo en el HUD.
  *
  * No va en `LO_QUE_SE_LEE` porque no tiene nada que decidir: no se estrecha,
  * no cambia de fila y no espera, que un cartel que espera es un timbre sin
@@ -639,7 +645,8 @@ function cederAlto(
  *
  * Devuelve lo que ha decidido, para quien quiera mirarlo. `delAvion` es lo que
  * el avión enseña y no se tapa, en píxeles de pantalla: la brújula del
- * parabrisas desde el asiento (H31a). Se esquiva como lo que se toca.
+ * parabrisas desde el asiento (H31a) y las semialas de las gafas desde fuera
+ * (H337). Se esquiva como lo que se toca.
  */
 export function repartirLoQueSeLee(
   raiz: HTMLElement,
@@ -989,16 +996,20 @@ export class Repartidor {
   }
 
   /**
-   * **Lo que el avión enseña desde el asiento y no se tapa**, en píxeles de
-   * pantalla —la brújula del parabrisas—, o nada. Se reparte otra vez solo si
-   * cambia: lo pone el juego dos veces por segundo (H31a).
+   * **Lo que el avión enseña y no se tapa**, en píxeles de pantalla —la
+   * brújula del parabrisas desde el asiento (H31a), las semialas de las gafas
+   * desde fuera (H337)—, o nada. Se reparte otra vez solo si cambia: la
+   * brújula la pone el juego dos veces por segundo, y las semialas cuando se
+   * salen de su holgura.
    */
-  ponerLoDelAvion(cajas: readonly Caja[]): void {
+  ponerLoDelAvion(cajas: readonly Caja[], ya = false): void {
     const clave = (cs: readonly Caja[]): string =>
       cs.map((c) => `${Math.round(c.izq)},${Math.round(c.arr)},${Math.round(c.der)},${Math.round(c.aba)}`).join("|");
     if (clave(cajas) === clave(this.delAvion)) return;
     this.delAvion = cajas;
-    this.pedir(true);
+    // `ya`, en esta misma imagen: lo pide el HUD con el aviso encendido (H337).
+    if (ya) this.ahora();
+    else this.pedir(true);
   }
 
   /**
