@@ -1,6 +1,6 @@
 # ADR 0026 — El modelo de vuelo del helicóptero, sobre el Super Puma
 
-**Fecha**: 2026-11-11 · **Estado**: aceptada; hechos los cuatro pasos, y desde el 12-11 en el hangar de Tenerife Norte como el JAZ 70 Kirikiri'i · enmendada el 19-12 con la ficha y el vuelo del UH-1H (H286), con su modelo en 3D (H288), con su sonido (H289), con su cuadro de relojes (H290), con lo que le falta para ir al hangar (H292), con su cabina por dentro (H294), con lo que dice y dibuja de sí mismo (H295) con sus velocidades y las ayudas, de su ficha (H296), con su paso al hangar como JAZ 45 Chahã (H299) y con la librea de la casa (H300) · **Amplía**: [ADR 0002](0002-modelo-de-vuelo-propio.md)
+**Fecha**: 2026-11-11 · **Estado**: aceptada; hechos los cuatro pasos, y desde el 12-11 en el hangar de Tenerife Norte como el JAZ 70 Kirikiri'i · enmendada el 19-12 con la ficha y el vuelo del UH-1H (H286), con su modelo en 3D (H288), con su sonido (H289), con su cuadro de relojes (H290), con lo que le falta para ir al hangar (H292), con su cabina por dentro (H294), con lo que dice y dibuja de sí mismo (H295) con sus velocidades y las ayudas, de su ficha (H296), con su paso al hangar como JAZ 45 Chahã (H299) y con la librea de la casa (H300), y el 23-12 con lo que se ve por encima del morro y el sitio de sus relojes, con su manual y su plano (H335) · **Amplía**: [ADR 0002](0002-modelo-de-vuelo-propio.md)
 
 ## Contexto
 
@@ -1442,7 +1442,7 @@ plano no se ve ni una esfera; sin errores en la consola.
   por ella —comparado píxel a píxel con la foto de posado, en el mismo sitio de la pantalla, lo que cambia es lo de
   dentro del marco—. En el teléfono la barra del timón tapa casi toda; se ve el trozo de su derecha.
 - **El helipuerto, a 31 m por delante y 15 m por debajo, no se ve**: cae a 26° por debajo de los ojos, detrás de la
-  visera. Por encima del panel se ve el suelo desde unos 16° y por la ventana del suelo desde unos 40°, medidos en el
+  visera. *(Mirado con fuente en la H335: en un Huey de verdad tampoco se ve.)* Por encima del panel se ve el suelo desde unos 16° y por la ventana del suelo desde unos 40°, medidos en el
   modelo desde el ojo; lo que queda en medio es la capucha y el panel. Más cerca y más abajo, por la ventana del
   suelo.
 
@@ -2036,3 +2036,147 @@ Sin tocar un umbral:
   Chahã entra en `PINTURA` (`world/de-noche-sin-color.ts`) como la de los demás, porque ya va en sus ranuras.
 - **La cabina por dentro, a ojo**: se ha comprobado que es la misma nodo a nodo y con sus pruebas, no volando desde el
   asiento.
+
+## Enmienda H335 (23-12-2026): el UH-1H, undécima parte: lo que se ve por encima del morro, con fuente (#199)
+
+Lo último que quedaba del #199. La H294 lo dejó escrito: en estacionario, quieto a 15 m, **el helipuerto a 31 m por
+delante y 15 m por debajo, 26° bajo los ojos, no se ve**: cae detrás de la visera. Y dos cosas sin fuente: el ángulo
+de visión hacia abajo y el sitio de cada reloj, que esperaban al manual del operador. Ahora hay manual.
+
+### Las fuentes
+
+- **El manual del operador**: TM 55-1520-210-10, *Operator's Manual, Army Model UH-1D/H Helicopter*, Departamento del
+  Ejército de los Estados Unidos, 7 de mayo de 1969 (la edición de origen, sin los cambios posteriores), de dominio
+  público, en el archivo del Vietnam Center de la Texas Tech University (objeto digital 71267, 363 páginas). De él:
+  la **figura 2-5, «Instrument panel - typical»** (p. 2-11), el panel con cada reloj numerado; la **figura 2-4,
+  «Pilot's station - typical»** (p. 2-10), el puesto con el asiento regulable a lo alto y a lo largo; y el
+  **apartado 2-5** (p. 2-1): «Maximum visibility is afforded the pilot and crew by use of transparent plastic panels at
+  the top, front, bottom, and sides of the cabin».
+- **El plano de Bell**, CR-3144, figura V-1 (p. 215), el de las H288 y H294, medido otra vez: **la vista de frente**,
+  que hasta ahora no se había usado para los cristales. Con la escala de sus estaciones acotadas —de la FS −7,6 del
+  morro a la FS 479,4 del rotor de cola hay 2.418 puntos a 600 ppp, 4,97 por pulgada, la misma a lo alto y a lo
+  largo—, el suelo en la WL −15 y el eje entre los dos patines, con una rejilla de cinco en cinco pulgadas encima.
+- **La cifra que no apareció**: el informe del laboratorio de medicina aeronáutica del Ejército, USAARL 95-34,
+  *Utilization of Visual Ports in U.S. Army Rotary-Wing Aircraft* (Ivey, Rash, Levine, Wentworth y McGowin, 1995),
+  trae el diagrama de visión del UH-1H (figura A-9, p. 78), pero el servidor de DTIC no lo sirve desde aquí. El
+  ángulo sale de medir el plano.
+
+### Lo que dice el plano
+
+**De frente**, el canto de abajo del parabrisas va en la WL 50 junto al poste del medio, en la 47,5 delante del
+comandante (BL 18), en la 44 en la BL 25 y en la 39 en la esquina de fuera (BL 33): el cristal se mete por los lados
+hasta la altura del panel. **De costado**, ese canto baja en diagonal de la FS 15 y la WL 52 a la FS 24 y la WL 41, y
+sigue por la 41 hasta el poste de la puerta. **Las ventanas del suelo**, de frente, van de la BL 11 a la 37 y de la
+WL 10 a la 29; de costado, de la punta del morro a la FS 24 —el contorno que ya tenía el modelo—.
+
+Desde el ojo del modelo (FS 55, WL 61, BL 18), con ese canto sobre el morro del modelo —el de las vistas de costado
+y planta del mismo plano—, **al frente, por encima del morro, se ve el suelo hasta unos 17° bajo los ojos**; por la
+ventana del suelo, desde unos 29° (su canto de arriba, en la punta del morro) hasta unos 57° (el de abajo, en la
+FS 24), si el panel no la tapa. Entre los dos, la tapa del morro: chapa. **Un punto a 26° por debajo, al frente, no se
+ve en un Huey**: cae en la tapa del morro, con panel o sin él. Con el ojo dos pulgadas más alto o cinco más adelante
+—el asiento se regula a lo alto y a lo largo (figura 2-4)—, el canto llega a unos 19° y la ventana empieza en unos
+31°: sigue cayendo en medio. En estacionario es peor, porque el Huey se queda con el morro arriba: el buje va tres
+pulgadas y media por delante del centro de gravedad (FS 133,5 frente a 137), así que cuelga de él con unos 2,5° de
+morro arriba al peso nominal, y en el juego se queda con 5°.
+
+**El helipuerto del #199 no se tiene que ver**, y no se ve. Lo que estaba mal era lo de alrededor.
+
+### Lo que cambia
+
+Todo en la receta, `modelos/jaz-uh-1h.py`; el juego no se toca.
+
+- **El parabrisas, por su canto de frente** (`CANTO_DEL_PARABRISAS`, `canto_del_parabrisas`). Iba recto por la WL 46
+  de la FS 6 a la 37,5. Ahora cada estación corta la piel donde la vista de frente pone el canto, por la línea de
+  costado, de la FS 8,5 al poste de la puerta. Por la línea de costado y no por la estación porque las cotas a lo
+  largo del canto, en la planta, no se leen bien con la pala del rotor encima; las alturas, en la vista de frente, sí.
+- **La ventana del suelo, también por su vista de frente** (`ventana_del_suelo`): de la BL 11 a la 37 y de la WL 10 a
+  la 29, de la FS −5 a la 24. Puesta por su contorno de costado caía sobre la piel del modelo de la BL 25 a la 31, por
+  fuera; delante del comandante, justo por debajo del panel, quedaba chapa.
+- **El panel, de la figura 2-5**:
+  - **No va de lado a lado.** En la figura acaba poco más allá del altímetro del comandante, con la brújula de reserva
+    (26) ya fuera. Del horizonte del comandante a su canto de fuera hay 0,6 veces lo que hay del horizonte al eje; con
+    el comandante en la BL 18, el panel llega a la BL 29 por cada lado. Iba de pared a pared, hasta la 35.
+  - **Los seis de vuelo**: arriba el anemómetro (10), el horizonte (11) y el altímetro (12), como antes; debajo del
+    horizonte el indicador de rumbo (25, «radio compass indicator», con la rosa de la brújula giromagnética) y debajo
+    del altímetro el variómetro (21), como antes; y **el bastón y bola (39) en la tercera fila, debajo del
+    anemómetro**, con el hueco de la segunda vacío. Antes estaba en ese hueco. A su lado, en la tercera fila, el Huey
+    lleva el indicador del VOR (40) y el reloj (42); no van, porque el juego no calcula lo que marcan.
+  - **La columna de motor, en columna y en su orden**: el doble tacómetro (19), el par (24), el N1 (31, «gas producer
+    tachometer») y la EGT (38), de arriba abajo, pegada a la izquierda del anemómetro. Iban en fila y en otro orden: el
+    par, la EGT, el N1 y el depósito.
+  - **El depósito (15) no es de esa columna**: va arriba del grupo del centro, a su izquierda. Los de aceite, presión y
+    electricidad de ese grupo no van, por lo mismo que el VOR.
+  - Con las tres filas el panel baja hasta la WL 34 —antes, 37,5—, que es lo que baja el de verdad. Lo que se pierde
+    de ventana del suelo justo al frente se gana a la derecha del panel, que ya no llega a la pared.
+- **La visera** sigue el ancho del panel, como antes; su labio, a 24,3° bajo los ojos, no se mueve.
+
+El cuadro plano del HUD (H290) no se toca: es un esquema de dos por dos y no la figura del panel.
+
+### Lo que se ve, medido en el modelo
+
+Con rayos desde los ojos, en el `.glb` (`cabina-del-uh-1h.test.ts`), lo primero que se ve en cada dirección; grados
+por debajo de los ojos:
+
+| Hacia | Antes | Ahora |
+| --- | --- | --- |
+| Al frente | el suelo hasta 18,5°; la tapa hasta la visera, a 25°; el panel hasta 39°; la ventana del suelo, medio grado a 41° | el suelo hasta 17°; la tapa hasta 25°; el panel hasta 43°; **la ventana del suelo de 44° a 56,5°** |
+| 10° a la derecha | hasta 19,5°; ventana del suelo de 39,5° a 49,5°, partida | hasta 22,5°; ventana de 43,5° a 50,5° |
+| 20° a la derecha | hasta 21°; ventana de 38° a 53,5° | hasta 23,5°; ventana de 42° a 52° |
+| 30° a la derecha | hasta 22°; el panel hasta 35,5° | **hasta 28,5°**: el panel ya no llega |
+| 40° a la derecha | hasta 25° | **hasta 31,5°** |
+
+Al frente, un grado y medio menos de suelo que antes, porque el canto delante del comandante va en la WL 47,5 y no en
+la 46; a la derecha, hasta nueve grados más; y la ventana del suelo, al frente, donde antes era chapa. A la izquierda,
+cruzando el morro, lo mismo que antes: el poste del medio y la tapa desde 8,5°.
+
+### Lo que pesa
+
+89 nodos, 36.444 triángulos y 1.144 KB, frente a 34.620 y 1.143 KB: el cristal va por tramos y con ocho divisiones
+alrededor en cada uno. Con tres, la cuerda de cada división se metía por debajo de la piel y en el retrato del hangar
+el parabrisas salía a rayas, crema y negro. El retrato se ha rehecho con el modelo nuevo (`npm run retratos -- --solo
+uh-1h`).
+
+### En el juego
+
+Con un banco nuevo, `scripts/ver-cabina-del-uh-1h.mjs`: `?avion=uh-1h` en el servidor de desarrollo, a 1280×800, con
+la vista de cabina y la Intel del portátil (`ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL 4.6)`),
+sobre una copia de antes de esta parte y sobre la de ahora, con el mismo vuelo. Posado y quieto a 15 m sobre el suelo,
+con un piloto que se queda sobre el sitio —el cíclico lleva la velocidad hasta él, el alabeo la de costado y los pedales
+el rumbo— y que deja el morro 5,2° arriba. Cada foto, con dónde cae el centro del helipuerto en la pantalla; y en dos,
+**mirando abajo**, con la cabeza girada hasta su tope de 40° (`cameras/mirada.ts`), que es lo que se hace en un Huey
+para mirar por la ventana del suelo. Sin errores en la página, en las dos copias.
+
+- **El helipuerto a 27,8 m por delante de los ojos y 28,7° por debajo** (el piloto lo deja un poco más cerca que el
+  caso del #199): en las dos copias el centro cae en el panel, sobre el anemómetro. Mirando abajo, a 31,6 m y 25,8°
+  —el caso del #199 al pie de la letra—, detrás del panel, en las dos.
+- **A 11,8 m y 52°**: fuera de la pantalla por abajo, en las dos. **Mirando abajo**, a 15,4 m y 44,7°: antes, por
+  debajo del panel, la chapa del morro, y de la ventana del suelo solo un trozo a la derecha con un canto del
+  helipuerto; **ahora, la hache del helipuerto por la ventana del suelo**, al frente y entre los pedales.
+- **A 86,5 m y 10,2°**: por encima del morro, en las dos.
+- **Lo que cambia en la foto al frente**: el panel acaba antes de la pared, y a su derecha se ve el suelo por la
+  esquina del parabrisas; los relojes, en su sitio de la figura 2-5. La placa de la matrícula, que el juego atornilla
+  donde queda panel libre (`placa-de-cabina.ts`), pasa de debajo de la fila de motor a encima del depósito. Posado, lo
+  demás igual.
+
+### Lo que se prueba
+
+`world/cabina-del-uh-1h.test.ts`, con el `.glb` nuevo:
+
+- «Cada reloj, en el sitio de la figura 2-5 del manual del operador» sustituye a la de los seis y la columna en fila:
+  los seis en sus tres filas, la columna de motor en columna y en su orden, y el depósito a su izquierda.
+- «Desde el asiento se ve lo que se ve en el de verdad»: al frente, el suelo a 15° y no a 20°; a 26°, el helipuerto
+  del #199, chapa; a 50°, la ventana del suelo; y 30° a la derecha y 27° por debajo, el cristal.
+
+Sobre el `.glb` de antes fallan las dos. Las demás de la cabina, del modelo y del cuadro siguen igual.
+
+### Lo que no se ha comprobado
+
+- **La cifra del Ejército**: el diagrama de visión del USAARL 95-34 no se ha podido leer. Lo de arriba sale de medir
+  el plano, con una pulgada o dos de error en cada cota; el ángulo al frente, de 17° a 20° según dónde vaya el ojo.
+- **Dónde va el ojo de verdad**: ni el plano ni el TM dibujan el asiento con cotas; el TM dice que se regula a lo alto
+  y a lo largo. Sigue el de la H294.
+- **Dónde cae el canto a lo largo**: en la planta del plano la pala tapa el morro, y lo que asoma pone el canto
+  delante del comandante unas diez pulgadas más atrás de donde cae sobre la piel del modelo. Si fuera así, el morro
+  del modelo sería más lleno que el de verdad y al frente se vería hasta unos 20° y no 17°; el helipuerto del #199
+  seguiría sin verse. La piel no se ha tocado.
+- **El panel del copiloto**, que el Huey lleva con sus seis, y los relojes del centro: siguen sin ir, como en la H294.
