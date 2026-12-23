@@ -404,7 +404,7 @@ export function instrumentosDe(a: AircraftConfig): readonly Instrumento[] {
     "dg",
     "vsi",
     ...(c.relojesDelRotor
-      ? (["rotor", "par", "egt", "n1"] as const)
+      ? (["rotor", "par", "n1", "egt"] as const)
       : Array.from({ length: c.motores }, () => c.queMarca)),
     "fuel",
     ...(c.escalaDeFlaps ? (["flaps"] as const) : []),

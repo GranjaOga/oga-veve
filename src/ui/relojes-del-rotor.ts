@@ -1,7 +1,14 @@
 /**
  * **La columna de motor de un helicóptero de agujas**, la del UH-1H: el doble
- * tacómetro arriba, y debajo el torquímetro, la temperatura de escape, el
- * generador de gas y el depósito. Va en la caja `motor` de la familia de
+ * tacómetro arriba y, debajo, en dos filas de dos, el torquímetro y el
+ * generador de gas, y la temperatura de escape y el depósito. **Leídos como se
+ * lee, van en el orden de su panel** (figura 2-5 del TM 55-1520-210-10,
+ * enmienda H335): el tacómetro, el par, el N1 y la EGT, que en el Huey van en
+ * columna, como en la cabina por dentro (`modelos/jaz-uh-1h.py`). Aquí no:
+ * el cuadro plano es una presentación y manda que se lea, y en columna los
+ * tres de motor se quedaban en 38 píxeles en el portátil. El depósito, que en
+ * el Huey no es de esta columna, va al final, en el hueco que queda. Va en la
+ * caja `motor` de la familia de
  * esferas, donde la avioneta lleva su tacómetro, y el resto del cuadro —los
  * seis de vuelo y la placa— es el de cualquier avión de esferas.
  *
@@ -74,8 +81,10 @@ function glosa(x: number, y: number, clave: TranslationKey): string {
 
 /**
  * **Dónde va cada reloj** en la columna, en sus unidades: el tacómetro grande
- * arriba y cuatro pequeños en dos filas, con la glosa debajo de cada uno.
- * Aparte del dibujo para que la prueba mire que caben.
+ * arriba y cuatro pequeños en dos filas de dos, con la glosa debajo de cada
+ * uno. `pequenos` va en el orden de lectura: arriba a la izquierda, arriba a la
+ * derecha, abajo a la izquierda y abajo a la derecha. Aparte del dibujo para
+ * que la prueba mire que caben.
  */
 export function repartoDeLaColumna(
   ancho: number,
@@ -129,8 +138,8 @@ export function columnaDelRotor(ancho: number, alto: number, c: Cuadro): string 
   const { tacometro, pequenos, glosa: baja } = repartoDeLaColumna(ancho, alto);
   const cuales: readonly [AgujaDelRotor | "fuel", Escala, TranslationKey][] = [
     ["par", r.par, "cuadro.glosa.par"],
-    ["egt", r.egt, "cuadro.glosa.egt"],
     ["n1", r.n1, "cuadro.glosa.n1"],
+    ["egt", r.egt, "cuadro.glosa.egt"],
     ["fuel", c.combustible, "cuadro.glosa.fuel"],
   ];
   const relojes = cuales
