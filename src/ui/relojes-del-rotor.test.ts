@@ -36,7 +36,7 @@ describe("el cuadro del UH-1H", () => {
   });
 
   it("lleva los seis de vuelo, el doble tacómetro, el par, la EGT, el N1 y el depósito", () => {
-    expect(instrumentosDe(UH)).toEqual(["asi", "ai", "alt", "tc", "dg", "vsi", "rotor", "par", "egt", "n1", "fuel"]);
+    expect(instrumentosDe(UH)).toEqual(["asi", "ai", "alt", "tc", "dg", "vsi", "rotor", "par", "n1", "egt", "fuel"]);
     expect(r.motor.rotulo).toBe("ENGINE");
     expect(r.rotor.rotulo).toBe("ROTOR");
     expect(r.par.rotulo).toBe("TORQUE");
@@ -125,6 +125,16 @@ describe("el cuadro del UH-1H", () => {
     }
     // El doble tacómetro, el más grande: es el que se mira primero.
     for (const p of pequenos) expect(p.radio).toBeLessThan(tacometro.radio);
+    // Como en el panel del Huey (figura 2-5 del TM, enmienda H335): el par, el
+    // N1 y la EGT en columna debajo del tacómetro, y el depósito a su
+    // izquierda, a su altura.
+    const [par, n1, egt, deposito] = pequenos;
+    for (const d of [par!, n1!, egt!]) expect(d.x).toBeCloseTo(tacometro.x, 6);
+    expect(tacometro.y).toBeLessThan(par!.y);
+    expect(par!.y).toBeLessThan(n1!.y);
+    expect(n1!.y).toBeLessThan(egt!.y);
+    expect(deposito!.x + deposito!.radio).toBeLessThan(tacometro.x - tacometro.radio);
+    expect(deposito!.y).toBeCloseTo(tacometro.y, 6);
     const svg = columnaDelRotor(caja.ancho, BANDA.alto, c);
     for (const que of ["motor", "rotor", "par", "egt", "n1"])
       expect(svg).toContain(`data-rotor-aguja="${que}"`);
