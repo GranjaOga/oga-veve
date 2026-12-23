@@ -11,7 +11,7 @@
  * ventana del suelo, y no a través de la chapa; y que cada reloj de la columna
  * pinte la escala y la lectura de su cuadro plano.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Box3, Raycaster, Vector3, type Mesh, type Object3D } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { UH_1H_EN_EL_JUEGO } from "../flight/uh-1h-en-el-juego";
@@ -19,7 +19,7 @@ import { UH_1H } from "../flight/uh-1h";
 import { cuadroDe, instrumentosDe } from "../ui/cuadro";
 import { colocarModelo, ojoDelModelo } from "./aeronave-modelo";
 import { prepararMandosDeCabina } from "./mandos-de-cabina";
-import { pintarReloj, type DatosDeRelojes } from "./relojes-cabina";
+import { encenderRelojes, pintarReloj, type DatosDeRelojes } from "./relojes-cabina";
 
 const fs = (
   globalThis as unknown as {
@@ -53,8 +53,12 @@ function centroDe(grupo: Object3D, nombre: string): Vector3 {
   return grupo.worldToLocal(c);
 }
 
-/** Qué esferas trae el modelo, contadas por lo que miden: la de `cuadro-dos-vistas.test.ts`. */
-function esferasDelModelo(): Record<string, number> {
+/**
+ * Qué esferas trae el modelo, contadas por lo que miden: la de
+ * `cuadro-dos-vistas.test.ts`. Las del panel del comandante, o con
+ * `copiloto`, las del otro puesto (enmienda H338).
+ */
+function esferasDelModelo(copiloto = false): Record<string, number> {
   const glb = fs.readFileSync(RUTA);
   const largo = new DataView(glb.buffer, glb.byteOffset).getUint32(12, true);
   const json = JSON.parse(new TextDecoder().decode(glb.subarray(20, 20 + largo))) as {
@@ -65,6 +69,7 @@ function esferasDelModelo(): Record<string, number> {
   const cuenta: Record<string, number> = {};
   for (const n of json.nodes ?? []) {
     if (n.mesh === undefined) continue;
+    if ((n.name ?? "").startsWith("copiloto-") !== copiloto) continue;
     for (const p of json.meshes[n.mesh]!.primitives) {
       const nombre = json.materials?.[p.material ?? -1]?.name ?? "";
       if (!nombre.startsWith("reloj_")) continue;
@@ -126,6 +131,9 @@ describe("la cabina del UH-1H", () => {
     const cuenta: Record<string, number> = {};
     for (const x of instrumentosDe(UH_1H_EN_EL_JUEGO)) cuenta[x] = (cuenta[x] ?? 0) + 1;
     expect(esferasDelModelo()).toEqual(cuenta);
+    // Y en el otro puesto, los cinco de vuelo del copiloto: sin bastón y bola
+    // ni nada de motor, que en el Huey solo lleva el comandante.
+    expect(esferasDelModelo(true)).toEqual({ asi: 1, ai: 1, alt: 1, dg: 1, vsi: 1 });
   });
 
   it("cada reloj, en el sitio de la figura 2-5 del manual del operador", async () => {
@@ -164,6 +172,35 @@ describe("la cabina del UH-1H", () => {
     // Todo, por debajo de los ojos y delante de ellos.
     expect(centroDe(grupo, "visera").y).toBeLessThan(ojo.y);
     expect(centroDe(grupo, "reloj-rotor").z).toBeLessThan(ojo.z - 0.5);
+  });
+
+  it("el copiloto lleva sus cinco de la figura 2-5, delante de su asiento, y el encuadre no los mete", async () => {
+    // TM 55-1520-210-10, figura 2-5, p. 2-11, a la izquierda del panel: ver
+    // la enmienda H338 del ADR 0026.
+    const { raiz, grupo } = await huey();
+    const ojo = ojoDelModelo(raiz, grupo)!;
+    const c = (n: string) => centroDe(grupo, `copiloto-reloj-${n}`);
+    // Su horizonte, delante de su asiento: el del comandante, en espejo.
+    expect(Math.abs(c("ai").x + centroDe(grupo, "reloj-ai").x)).toBeLessThan(0.02);
+    expect(Math.abs(c("ai").x - centroDe(grupo, "asiento-1").x)).toBeLessThan(0.03);
+    // Arriba el anemómetro, el horizonte y el altímetro, en la fila del comandante.
+    expect(c("asi").x).toBeLessThan(c("ai").x);
+    expect(c("ai").x).toBeLessThan(c("alt").x);
+    for (const n of ["asi", "ai", "alt"]) expect(Math.abs(c(n).y - centroDe(grupo, "reloj-ai").y), n).toBeLessThan(0.01);
+    // Debajo del horizonte el rumbo, y debajo del altímetro el variómetro.
+    expect(Math.abs(c("dg").x - c("ai").x)).toBeLessThan(0.01);
+    expect(c("dg").y).toBeLessThan(c("ai").y - 0.05);
+    expect(Math.abs(c("vsi").x - c("alt").x)).toBeLessThan(0.01);
+    expect(Math.abs(c("vsi").y - c("dg").y)).toBeLessThan(0.01);
+    // Sin bastón y bola, y todo a la izquierda del depósito, que va hacia el centro.
+    expect(grupo.getObjectByName("copiloto-reloj-tc")).toBeUndefined();
+    for (const n of ["asi", "ai", "alt", "dg", "vsi"])
+      expect(c(n).x, n).toBeLessThan(centroDe(grupo, "reloj-combustible").x - 0.15);
+    // **Y el encuadre no los cuenta**: mide lo que empieza por `reloj-` para
+    // que quepa en la pantalla, y con estos dentro abriría el ángulo hasta el
+    // asiento de al lado. Se ven girando la cabeza.
+    const alt = c("alt");
+    expect(ojo.encuadre!.lados).toBeLessThan((ojo.x - alt.x - 0.05) / (ojo.z - alt.z));
   });
 
   it("trae los mandos de los dos puestos, y se mueven hacia donde se mueven los de verdad", async () => {
@@ -320,5 +357,67 @@ describe("los relojes de la columna del UH-1H, en la cabina", () => {
     const deLaEscala = new Set(r.par.marcas.flatMap((m) => (m.cifra ? [m.cifra] : [])));
     expect(escrito).toContain("TORQUE");
     expect(escrito.filter((t) => !deLaEscala.has(t) && t !== r.par.rotulo && t !== r.par.unidad)).toEqual([]);
+  });
+});
+
+describe("los relojes del copiloto del UH-1H", () => {
+  it("marcan lo mismo que los del comandante, encendidos por el juego", async () => {
+    // Un lienzo de mentira por esfera, que apunta cada trazo: el juego los
+    // enciende por su material, así que lo que pinta en cada uno es lo que se ve.
+    const lienzos: { trazos: string[] }[] = [];
+    vi.stubGlobal("document", {
+      createElement: () => {
+        const trazos: string[] = [];
+        const estado: Record<string, unknown> = { fillStyle: "", strokeStyle: "", lineWidth: 1 };
+        const g = new Proxy(estado, {
+          get(obj, clave: string) {
+            if (clave in obj) return obj[clave];
+            return (...a: unknown[]) => {
+              trazos.push(`${clave}(${a.map((x) => (typeof x === "number" ? x.toFixed(3) : String(x))).join(",")})`);
+              return clave === "measureText" ? { width: 10 } : undefined;
+            };
+          },
+          set(obj, clave: string, valor) {
+            obj[clave] = valor;
+            trazos.push(`${clave}=${String(valor)}`);
+            return true;
+          },
+        });
+        const lienzo = { width: 0, height: 0, trazos, getContext: () => g };
+        lienzos.push(lienzo);
+        return lienzo;
+      },
+    });
+    try {
+      const { raiz } = await huey();
+      const relojes = encenderRelojes(raiz)!;
+      expect(relojes).toBeTruthy();
+      const trazosDe = (nombre: string) => {
+        const m = raiz.getObjectByName(nombre) as Mesh;
+        expect(m, nombre).toBeTruthy();
+        const lienzo = (m.material as unknown as { map: { image: { trazos: string[] } } }).map.image;
+        return [...lienzo.trazos];
+      };
+      const pintar = (d: DatosDeRelojes) => {
+        for (const l of lienzos) l.trazos.length = 0;
+        relojes.actualizar(d, 1);
+      };
+      const lectura = { ...datos(LECTURA), velocidad: 72, pies: 480, fpm: -350, rumbo: 245, cabeceo: 4, alabeo: -12 };
+      pintar(lectura);
+      const antes: Record<string, string[]> = {};
+      for (const q of ["asi", "ai", "alt", "dg", "vsi"]) {
+        antes[q] = trazosDe(`copiloto-reloj-${q}`);
+        expect(antes[q]!.length, q).toBeGreaterThan(10);
+        expect(antes[q], q).toEqual(trazosDe(`reloj-${q}`));
+      }
+      // Y se mueven: con otra lectura, otro dibujo.
+      pintar({ ...lectura, velocidad: 95, pies: 900, fpm: 500, rumbo: 10, cabeceo: -3, alabeo: 20 });
+      for (const q of ["asi", "ai", "alt", "dg", "vsi"]) {
+        expect(trazosDe(`copiloto-reloj-${q}`), q).not.toEqual(antes[q]);
+        expect(trazosDe(`copiloto-reloj-${q}`), q).toEqual(trazosDe(`reloj-${q}`));
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

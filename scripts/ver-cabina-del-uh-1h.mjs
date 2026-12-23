@@ -11,6 +11,11 @@
  * helipuerto en la pantalla, a cuántos grados por debajo de los ojos y con qué
  * cabeceo: la foto se mira, pero lo que se juzga es eso.
  *
+ * Y posado, **con la cabeza girada a la izquierda**, hacia el panel del
+ * copiloto (enmienda H338): 50° a la izquierda, que es donde cae su fila de
+ * relojes desde el asiento del comandante. Con su giro y su caída en el
+ * informe.
+ *
  * Saca las fotos con la tarjeta de verdad; `OGA_GPU=0` para el dibujo por
  * programa, que sirve para medir y no para mirar.
  *
@@ -120,13 +125,25 @@ try {
       }, m);
       await page.waitForTimeout(10000);
     }
-    for (const abajo of m.delante === null || m.delante > 40 ? [false] : [false, true]) {
-    const ruta = `${FOTOS}/${m.nombre}${abajo ? "-mirando-abajo" : ""}.png`;
+    const miradas = m.delante === null ? ["", "izquierda"] : m.delante > 40 ? [""] : ["", "abajo"];
+    for (const hacia of miradas) {
+    const abajo = hacia === "abajo";
+    const ruta = `${FOTOS}/${m.nombre}${hacia ? `-mirando-${hacia}` : ""}.png`;
     // **Mirando abajo**: el paisaje arrastrado hacia arriba, que es como se
     // gira la cabeza en la cabina (`cameras/mirada.ts`), hasta su tope y sin
     // soltar, que al soltar vuelve sola.
     if (abajo) {
       await page.evaluate(() => globalThis.__oga.arrastrarLaMirada(0, -900, false));
+      await page.waitForTimeout(1500);
+    }
+    // **Mirando a la izquierda**: el paisaje arrastrado hacia la derecha, que
+    // gira la cabeza a la izquierda, hasta los 50°. Los radianes por píxel
+    // dependen del ángulo de la cámara, así que se mide con un primer tirón.
+    if (hacia === "izquierda") {
+      await page.evaluate(() => globalThis.__oga.arrastrarLaMirada(100, 0, false));
+      const giro = await page.evaluate(() => globalThis.__oga.mirada()?.guinada ?? 0);
+      const falta = ((50 * Math.PI) / 180 - giro) / (giro / 100);
+      await page.evaluate((px) => globalThis.__oga.arrastrarLaMirada(px, 0, false), falta);
       await page.waitForTimeout(1500);
     }
     await page.screenshot({ path: ruta });
@@ -157,14 +174,15 @@ try {
         visera,
         fov: Math.round(ojo.fov * 10) / 10,
         cabezaAbajo: Math.round(((-(o.mirada()?.cabeceo ?? 0) * 180) / Math.PI) * 10) / 10,
+        cabezaALaIzquierda: Math.round((((o.mirada()?.guinada ?? 0) * 180) / Math.PI) * 10) / 10,
       };
     });
-    if (abajo) {
+    if (hacia) {
       await page.evaluate(() => globalThis.__oga.arrastrarLaMirada(0, 0, true));
       await page.waitForTimeout(2500);
     }
-    informe.momentos.push({ momento: m.nombre, abajo, ruta, ...medida });
-    console.log(`${m.nombre}${abajo ? " mirando abajo" : ""}: ${ruta} — ${JSON.stringify(medida)}`);
+    informe.momentos.push({ momento: m.nombre, hacia, ruta, ...medida });
+    console.log(`${m.nombre}${hacia ? ` mirando ${hacia}` : ""}: ${ruta} — ${JSON.stringify(medida)}`);
     }
   }
   await page.evaluate(() => globalThis.__oga.pilotar(null));
