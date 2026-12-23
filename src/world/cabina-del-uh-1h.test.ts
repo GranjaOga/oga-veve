@@ -128,25 +128,39 @@ describe("la cabina del UH-1H", () => {
     expect(esferasDelModelo()).toEqual(cuenta);
   });
 
-  it("los seis de vuelo, delante del comandante; la columna de motor, en el centro, a su izquierda", async () => {
+  it("cada reloj, en el sitio de la figura 2-5 del manual del operador", async () => {
+    // TM 55-1520-210-10, «Instrument panel - typical», p. 2-11: ver la
+    // enmienda H335 del ADR 0026.
     const { raiz, grupo } = await huey();
     const ojo = ojoDelModelo(raiz, grupo)!;
     const x = (n: string) => centroDe(grupo, n).x;
     const y = (n: string) => centroDe(grupo, n).y;
-    // El horizonte en medio de la fila de arriba, en su cara.
+    // Arriba, el anemómetro, el horizonte y el altímetro, con el horizonte en su cara.
     expect(Math.abs(x("reloj-ai") - ojo.x)).toBeLessThan(0.02);
     expect(x("reloj-asi")).toBeLessThan(x("reloj-ai"));
     expect(x("reloj-ai")).toBeLessThan(x("reloj-alt"));
-    expect(y("reloj-dg")).toBeLessThan(y("reloj-ai"));
-    // La columna, entre los dos asientos: el doble tacómetro arriba.
-    for (const n of ["reloj-rotor", "reloj-par", "reloj-egt", "reloj-n1", "reloj-combustible"]) {
+    expect(Math.abs(y("reloj-asi") - y("reloj-alt"))).toBeLessThan(0.01);
+    // Debajo del horizonte el rumbo y debajo del altímetro el variómetro.
+    expect(Math.abs(x("reloj-dg") - x("reloj-ai"))).toBeLessThan(0.01);
+    expect(y("reloj-dg")).toBeLessThan(y("reloj-ai") - 0.05);
+    expect(Math.abs(x("reloj-vsi") - x("reloj-alt"))).toBeLessThan(0.01);
+    expect(Math.abs(y("reloj-vsi") - y("reloj-dg"))).toBeLessThan(0.01);
+    // Y el bastón y bola en la tercera fila, debajo del anemómetro.
+    expect(Math.abs(x("reloj-tc") - x("reloj-asi"))).toBeLessThan(0.01);
+    expect(y("reloj-tc")).toBeLessThan(y("reloj-dg") - 0.05);
+    // La columna de motor, pegada a la izquierda de los seis y en columna:
+    // el doble tacómetro, el par, el N1 y la EGT, de arriba abajo.
+    const columna = ["reloj-rotor", "reloj-par", "reloj-n1", "reloj-egt"];
+    for (const n of columna) {
       expect(x(n), n).toBeGreaterThan(0);
       expect(x(n), n).toBeLessThan(x("reloj-asi"));
+      expect(Math.abs(x(n) - x("reloj-rotor")), n).toBeLessThan(0.01);
     }
-    // El doble tacómetro arriba y, debajo, en el orden de la columna plana.
-    expect(y("reloj-rotor")).toBeGreaterThan(y("reloj-par"));
-    const fila = ["reloj-par", "reloj-egt", "reloj-n1", "reloj-combustible"].map(x);
-    expect([...fila].sort((a, b) => a - b)).toEqual(fila);
+    const alturas = columna.map(y);
+    expect([...alturas].sort((a, b) => b - a)).toEqual(alturas);
+    // El depósito, arriba y a la izquierda de la columna: en el grupo del centro.
+    expect(x("reloj-combustible")).toBeLessThan(x("reloj-rotor"));
+    expect(Math.abs(y("reloj-combustible") - y("reloj-rotor"))).toBeLessThan(0.02);
     // Todo, por debajo de los ojos y delante de ellos.
     expect(centroDe(grupo, "visera").y).toBeLessThan(ojo.y);
     expect(centroDe(grupo, "reloj-rotor").z).toBeLessThan(ojo.z - 0.5);
@@ -199,6 +213,34 @@ describe("la cabina del UH-1H", () => {
     // Y detrás, el mamparo: la cabina de carga no tiene dentro.
     const atras = loQueTapa(raiz, grupo, ojo, ojo.clone().add(new Vector3(-0.4, 0, 2)));
     expect(atras.distancia).toBeLessThan(1.2);
+  });
+
+  it("desde el asiento se ve lo que se ve en el de verdad: el morro, el panel y la ventana del suelo del plano", async () => {
+    // Lo que se ve por cada dirección desde los ojos, con los cantos del
+    // parabrisas y de la ventana del suelo de la vista de frente del plano de
+    // Bell (CR-3144, fig. V-1) y el panel de la figura 2-5 del TM: ver la
+    // enmienda H335 del ADR 0026 (#199).
+    const { raiz, grupo } = await huey();
+    const o = ojoDelModelo(raiz, grupo)!;
+    const ojo = new Vector3(o.x, o.y, o.z);
+    /** Si a `bajo` grados por debajo de los ojos y `derecha` grados a su derecha no hay nada en seis metros. */
+    const libre = (derecha: number, bajo: number) => {
+      const a = (derecha * Math.PI) / 180;
+      const e = (bajo * Math.PI) / 180;
+      const hacia = new Vector3(Math.sin(a) * Math.cos(e), -Math.sin(e), -Math.cos(a) * Math.cos(e));
+      return loQueTapa(raiz, grupo, ojo, ojo.clone().add(hacia.multiplyScalar(6))).distancia > 5.9;
+    };
+    // Al frente, por encima del morro, el suelo hasta unos 17° bajo los ojos.
+    expect(libre(0, 15)).toBe(true);
+    expect(libre(0, 20)).toBe(false);
+    // El helipuerto del #199, a 31 m por delante y 15 m por debajo: 26°, detrás
+    // de la tapa del morro y del panel, como en un Huey.
+    expect(libre(0, 26)).toBe(false);
+    // Al frente y por debajo del panel, la ventana del suelo.
+    expect(libre(0, 50)).toBe(true);
+    // Y en diagonal a la derecha, más allá del panel, el parabrisas baja
+    // hasta su altura: antes, a 27°, era chapa.
+    expect(libre(30, 27)).toBe(true);
   });
 });
 
