@@ -146,6 +146,24 @@ describe("las medidas del HUD, en quien las lee", () => {
     }
   });
 
+  /*
+   * H336: una medida registrada sin herencia (`@property … { inherits: false }`)
+   * solo vale en la caja donde se escribe. Así que cada caja que la hoja lee
+   * tiene que recibirla del HUD: el selector de cada lector es su propia caja,
+   * sin condición de dónde está, y lo de arriba ya comprueba que la hoja no la
+   * lee en otra (ni dentro de ellas).
+   */
+  it("lo que se registra sin herencia es una medida, y el HUD la escribe en cada caja que la lee", () => {
+    const sinHerencia = [...sinComentarios.matchAll(/@property\s+(--[\w-]+)\s*\{([^{}]*)\}/g)]
+      .filter((m) => /inherits\s*:\s*false/.test(m[2] ?? ""))
+      .map((m) => m[1] ?? "");
+    expect(sinHerencia).toContain("--columna-ancho");
+    for (const v of sinHerencia) {
+      expect([v, v in LECTORES]).toEqual([v, true]);
+      for (const s of LECTORES[v as Medida]) expect([v, sujetos(s)]).toEqual([v, [s]]);
+    }
+  });
+
   it("el HUD no escribe ninguna medida a mano en la raíz", () => {
     for (const fuente of [hud, escala, senal])
       for (const m of Object.keys(LECTORES)) expect(fuente).not.toMatch(new RegExp(`(set|remove)Property\\(\\s*"${m}"`));

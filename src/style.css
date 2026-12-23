@@ -5065,6 +5065,21 @@ button.motor__tecla::after {
   }
 }
 /*
+ * **`--columna-ancho`, sin heredarse** (ADR 0028, H336). El HUD la escribe en
+ * las dos cajas que la leen, el rincón y el cuadro de instrumentos (H297), y
+ * cada una la usa en sí misma —su `right` y su `width`—, nunca en lo que
+ * lleva dentro. Pero una variable sin registrar se hereda, y al cambiar en el
+ * cuadro el navegador rehacía el estilo de sus 745 elementos por si alguno la
+ * leía: de 3,7 a 4,1 ms a ×4 cada vez que cambiaba el ancho de la columna de
+ * mandos. Registrada sin herencia, rehace el de las dos cajas. Que nadie la lea
+ * dentro de ellas lo comprueba `medidas-del-hud.test.ts`; un navegador sin
+ * `@property` la hereda como antes, y se ve igual.
+ */
+@property --columna-ancho {
+  syntax: "*";
+  inherits: false;
+}
+/*
  * La escala vale también **sin dedo**: una ventana de portátil a media altura
  * tiene el mismo problema que un teléfono, y la tarjeta del destino se le iba
  * igual por debajo. Lo que es solo del dedo es la reserva de los pulgares.
