@@ -721,6 +721,108 @@ def sol_de_la_aleta():
 
 # ── Los cristales y las puertas ───────────────────────────────────────────
 
+# **El canto de abajo del parabrisas**, como se ve de frente: `(BL, WL)` en
+# pulgadas, medidos en la vista de frente del plano de Bell (CR-3144, fig.
+# V-1, p. 215) con la escala de sus estaciones acotadas —la FS −7,6 del morro
+# y la FS 479,4 del rotor de cola, 4,97 puntos por pulgada a 600 ppp, la misma
+# a lo alto y a lo largo—, el suelo en la WL −15 y el eje entre los patines.
+# El cristal baja de la WL 50 junto al poste del medio a la 47,5 delante del
+# comandante (BL 18) y a la 39 en su esquina de fuera (BL 33): **el parabrisas
+# del Huey se mete por los lados hasta la altura del panel**. Por detrás de
+# la esquina, en el costado, va por la WL 41 hasta el poste de la puerta, que
+# es lo que da la vista de costado (la diagonal de la FS 15 y la WL 52 a la
+# FS 24 y la WL 41).
+#
+# **Antes iba recto por la WL 46**: delante del comandante casi igual, pero
+# por los lados cinco pulgadas más arriba que el de verdad, y desde el asiento,
+# en diagonal hacia delante y a la derecha, se veía chapa donde el Huey tiene
+# cristal (enmienda H335 del ADR 0026, #199). Va por la línea de costado y no
+# por la estación porque el morro del modelo, calcado de las vistas de costado
+# y planta, no es exactamente el del plano: así el canto cae a la altura que
+# dice la vista de frente sobre la piel que hay.
+CANTO_DEL_PARABRISAS = ((0.0, 50.0), (10.0, 49.0), (15.0, 48.3), (18.0, 47.5),
+                        (20.0, 46.5), (25.0, 44.0), (30.0, 41.0), (33.0, 39.5),
+                        (36.0, 41.0), (60.0, 41.0))
+# Las estaciones donde se parte el cristal, de la tapa del morro al poste de
+# la puerta; más juntas delante, donde el canto cambia más deprisa.
+ESTACIONES_DEL_PARABRISAS = (8.5, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 22.5,
+                             25.0, 28.0, 31.0, 34.5, 37.5)
+
+
+def _canto_de_frente(x):
+    """La WL del canto de abajo del parabrisas a `x` pulgadas del eje."""
+    puntos = CANTO_DEL_PARABRISAS
+    x = abs(x)
+    for (xa, wa), (xb, wb) in zip(puntos, puntos[1:]):
+        if x <= xb:
+            return wa + (wb - wa) * (x - xa) / (xb - xa)
+    return puntos[-1][1]
+
+
+def canto_del_parabrisas(f):
+    """
+    El ángulo desde el lomo, en grados, al que la piel de la estación `f`
+    cruza el canto de abajo del parabrisas: por encima es cristal.
+    """
+    z = fs(f)
+
+    def sobra(t):
+        p = FUSELAJE.punto(z, t)
+        return (p.y / PULGADA + CG_WL) - _canto_de_frente(p.x / PULGADA)
+
+    a, b = 0.0, math.radians(135.0)
+    if sobra(a) <= 0:
+        return 0.0
+    for _ in range(40):
+        m = (a + b) / 2
+        if sobra(m) > 0:
+            a = m
+        else:
+            b = m
+    return math.degrees((a + b) / 2)
+
+
+def wl_del_canto(f):
+    """La WL a la que va el canto de abajo del parabrisas en la estación `f`."""
+    p = FUSELAJE.punto(fs(f), math.radians(canto_del_parabrisas(f)))
+    return p.y / PULGADA + CG_WL
+
+
+# **Las ventanas del suelo**, la «chin bubble», también como se ven de frente:
+# en la vista de frente del plano son los dos ojos de abajo del Huey, de la
+# BL 11 a la 37 y de la WL 10 a la 29; en la de costado van de la punta del
+# morro a la FS 24. Antes se ponían por su contorno de costado, `(FS, WL)`, y
+# sobre la piel del modelo caían por fuera, de la BL 25 a la 31: delante del
+# comandante, justo por debajo del panel, quedaba chapa donde el de verdad
+# tiene cristal (enmienda H335).
+VENTANA_DEL_SUELO_BL = (11.0, 37.0)
+VENTANA_DEL_SUELO_WL = (10.0, 29.0)
+VENTANA_DEL_SUELO_FS = (-5.0, 24.0)
+ESTACIONES_DEL_SUELO = (-5.0, -3.0, -1.0, 1.0, 3.0, 5.5, 8.0, 11.0, 14.0, 17.0,
+                        20.5, 24.0)
+
+
+def ventana_del_suelo(f):
+    """
+    De qué ángulo a qué ángulo desde el lomo, en grados, la piel de la
+    estación `f` cae dentro de la ventana del suelo; `None` si no cae.
+    """
+    z = fs(f)
+    dentro = []
+    for k in range(int(70 * 4), int(180 * 4) + 1):
+        t = math.radians(k / 4)
+        p = FUSELAJE.punto(z, t)
+        x, w = p.x / PULGADA, p.y / PULGADA + CG_WL
+        if (VENTANA_DEL_SUELO_BL[0] <= x <= VENTANA_DEL_SUELO_BL[1]
+                and VENTANA_DEL_SUELO_WL[0] <= w <= VENTANA_DEL_SUELO_WL[1]):
+            dentro.append(k / 4)
+    return (min(dentro), max(dentro)) if len(dentro) > 1 else None
+
+
+def wl_en(f, t):
+    """La WL de la piel en la estación `f` y el ángulo `t` (grados)."""
+    return FUSELAJE.punto(fs(f), math.radians(t)).y / PULGADA + CG_WL
+
 
 def cristales(piezas):
     """
@@ -734,19 +836,25 @@ def cristales(piezas):
     def t(a, b):
         return math.degrees(FUSELAJE.t_de_y(fs(a), wl(b), 1))
 
-    # El parabrisas: dos paneles grandes, del lomo de la nariz al techo, con el
-    # montante en medio, que por los costados bajan hasta la WL 46 y acaban en
-    # el poste de la puerta de los pilotos. En la vista de costado del plano es
-    # todo lo que hay entre la nariz y la puerta por encima de esa línea.
+    # El parabrisas: dos paneles grandes, de la tapa del morro al techo, con
+    # el montante en medio, que por los costados bajan por su canto
+    # (`CANTO_DEL_PARABRISAS`) y acaban en el poste de la puerta de los
+    # pilotos. Va por tramos entre estaciones para que el canto siga la
+    # diagonal del plano y no una recta en ángulo.
+    e = ESTACIONES_DEL_PARABRISAS
     piezas.append(paneles("parabrisas", FUSELAJE, simetricos([
-        [(fs(6.0), 2.5), (fs(37.5), 2.5), (fs(37.5), t(37.5, 46.0)),
-         (fs(6.0), t(6.0, 46.0))],
-    ]), fuera=0.010, div=8))
-    # Las ventanas de los pies, en la barbilla, que en la vista de frente son
-    # los dos ojos de abajo del Huey.
-    piezas.append(paneles_zy("ventanas-del-suelo", FUSELAJE, [
-        zy([(-2.0, 30.0), (22.0, 30.0), (24.0, 14.0), (2.0, 19.0)]),
-    ], fuera=0.010, div=6))
+        [(fs(a), 2.5), (fs(b), 2.5), (fs(b), canto_del_parabrisas(b)),
+         (fs(a), max(2.5, canto_del_parabrisas(a)))]
+        for a, b in zip(e, e[1:])
+    ]), fuera=0.010, div=4))
+    # Las ventanas de los pies, en la barbilla: ver `ventana_del_suelo`.
+    e = [f for f in ESTACIONES_DEL_SUELO if ventana_del_suelo(f)]
+    v = {f: ventana_del_suelo(f) for f in e}
+    piezas.append(paneles("ventanas-del-suelo", FUSELAJE, simetricos([
+        [(fs(a), v[a][0]), (fs(b), v[b][0]), (fs(b), v[b][1]),
+         (fs(a), v[a][1])]
+        for a, b in zip(e, e[1:])
+    ]), fuera=0.010, div=4))
     piezas.append(paneles_zy("ventanillas", FUSELAJE, [
         # La de la puerta de los pilotos, grande, y la de su parte baja.
         zy([(42.0, 40.0), (65.0, 40.0), (65.0, 71.0), (42.0, 71.0)]),
@@ -864,30 +972,14 @@ DENTRO = 0.03                    # lo que se separa el forro de la piel
 
 # Las ventanas que se ven desde dentro, las mismas de `cristales`: lo que no
 # se forra es ventana.
-PARABRISAS_FS = (6.0, 37.5)
-PARABRISAS_WL = 46.0
+PARABRISAS_FS = (ESTACIONES_DEL_PARABRISAS[0], ESTACIONES_DEL_PARABRISAS[-1])
 POSTE_DEL_MEDIO = 2.5            # grados a cada lado del lomo
-VENTANA_DEL_SUELO = [(-2.0, 30.0), (22.0, 30.0), (24.0, 14.0), (2.0, 19.0)]
 VENTANAS_DE_LA_PUERTA = [(42.0, 65.0, 40.0, 71.0), (42.0, 65.0, 16.0, 34.0)]
 
 
 def hueco(z, y):
     """Medio ancho de la cabina por dentro a esa altura: la piel, menos el forro."""
     return FUSELAJE.en(z, y, 1).x - DENTRO
-
-
-def _en_cuadrilatero(p, cuadro):
-    """Si el punto `(FS, WL)` cae dentro del cuadrilátero, convexo."""
-    signo = 0
-    for (ax, ay), (bx, by) in zip(cuadro, cuadro[1:] + cuadro[:1]):
-        c = (bx - ax) * (p[1] - ay) - (by - ay) * (p[0] - ax)
-        if abs(c) < 1e-9:
-            continue
-        s = 1 if c > 0 else -1
-        if signo and s != signo:
-            return False
-        signo = s
-    return True
 
 
 def _es_ventana(f, w, t):
@@ -897,11 +989,13 @@ def _es_ventana(f, w, t):
     """
     a = abs(math.degrees(t))
     if PARABRISAS_FS[0] < f < PARABRISAS_FS[1]:
-        borde = math.degrees(abs(FUSELAJE.t_de_y(fs(f), wl(PARABRISAS_WL), 1)))
+        borde = canto_del_parabrisas(f)
         if POSTE_DEL_MEDIO < a < borde:
             return True
-    if a > 30 and _en_cuadrilatero((f, w), VENTANA_DEL_SUELO):
-        return True
+    if VENTANA_DEL_SUELO_FS[0] < f < VENTANA_DEL_SUELO_FS[1]:
+        v = ventana_del_suelo(f)
+        if v and v[0] < a < v[1]:
+            return True
     return any(f0 < f < f1 and w0 < w < w1 and 40 < a < 150
                for f0, f1, w0, w1 in VENTANAS_DE_LA_PUERTA)
 
@@ -915,8 +1009,7 @@ def forros():
     les añaden los de los cantos de las ventanas en cada estación, para que
     los huecos salgan con su borde y no a dientes de sierra.
     """
-    cortes = [PARABRISAS_FS[0], PARABRISAS_FS[1], -2.0, 2.0, 22.0, 24.0,
-              42.0, 65.0]
+    cortes = [*ESTACIONES_DEL_PARABRISAS, *ESTACIONES_DEL_SUELO, 42.0, 65.0]
     # Desde la punta del morro: con el forro empezando un poco más atrás, por
     # encima de la visera se veía el cielo por un agujero en la nariz.
     f0 = MORRO_FS + 0.05
@@ -931,8 +1024,14 @@ def forros():
             z = fs(f)
             ts = {math.pi * k / 40 for k in range(41)}
             ts.add(math.radians(POSTE_DEL_MEDIO))
-            for w in (PARABRISAS_WL, 71.0, 40.0, 34.0, 30.0, 19.0, 16.0, 14.0):
+            for w in (71.0, 40.0, 34.0, 30.0, 19.0, 16.0, 14.0):
                 ts.add(abs(FUSELAJE.t_de_y(z, wl(w), 1)))
+            if PARABRISAS_FS[0] <= f <= PARABRISAS_FS[1]:
+                ts.add(math.radians(canto_del_parabrisas(f)))
+            v = (ventana_del_suelo(f) if VENTANA_DEL_SUELO_FS[0] <= f
+                 <= VENTANA_DEL_SUELO_FS[1] else None)
+            if v:
+                ts.update(math.radians(a) for a in v)
             ts = sorted(ts)
             filas.append((f, [(t, FUSELAJE.punto(z, lado * t, -DENTRO))
                               for t in ts]))
@@ -1013,25 +1112,25 @@ def forros():
 
     tramos = []
     for lado in (-1, 1):
-        marcos = [recta((PARABRISAS_FS[0], PARABRISAS_WL),
-                        (PARABRISAS_FS[1], PARABRISAS_WL)),
-                  recta((PARABRISAS_FS[1], PARABRISAS_WL),
-                        (PARABRISAS_FS[1], 79.0))]
+        e = ESTACIONES_DEL_PARABRISAS
+        marcos = [[(f, wl_del_canto(f)) for f in e[1:]],
+                  recta((e[-1], wl_del_canto(e[-1])), (e[-1], 79.0))]
         for f0_, f1_, w0, w1 in VENTANAS_DE_LA_PUERTA:
             marcos.append(recta((f0_, w0), (f1_, w0), 4)
                           + recta((f1_, w0), (f1_, w1), 4)[1:]
                           + recta((f1_, w1), (f0_, w1), 4)[1:]
                           + recta((f0_, w1), (f0_, w0), 4)[1:])
-        v = VENTANA_DEL_SUELO
-        marcos.append(sum((recta(a, b, 4)[(1 if k else 0):]
-                           for k, (a, b) in enumerate(zip(v, v[1:] + v[:1]))),
-                          []))
+        e_s = [f for f in ESTACIONES_DEL_SUELO if ventana_del_suelo(f)]
+        marcos.append([(f, wl_en(f, ventana_del_suelo(f)[0])) for f in e_s]
+                      + [(f, wl_en(f, ventana_del_suelo(f)[1]))
+                         for f in reversed(e_s)]
+                      + [(e_s[0], wl_en(e_s[0], ventana_del_suelo(e_s[0])[0]))])
         for m in marcos:
             p = por_la_piel(m, lado)
             tramos += [(p[k], p[k + 1], 0.016) for k in range(len(p) - 1)]
     # El poste del medio del parabrisas, por el lomo.
     p = [tuple(FUSELAJE.punto(fs(f), 0.0, -DENTRO - 0.012))
-         for f in (PARABRISAS_FS[0] + 1, 14.0, 22.0, 30.0, PARABRISAS_FS[1])]
+         for f in (PARABRISAS_FS[0] + 0.5, 22.0, 30.0, PARABRISAS_FS[1])]
     tramos += [(p[k], p[k + 1], 0.022) for k in range(len(p) - 1)]
     piezas.append(varillas("pilares-de-cabina", tramos, material_="tablero",
                            lados=6))
@@ -1058,56 +1157,74 @@ def cabina_por_dentro():
     # El panel a un brazo, como en todas: ver `cabina` en `comun.py`.
     panel_z = OJOS_Z - 0.58
     hondo = 0.05
-    # Bajo: el canto de arriba en la WL 47, veintiséis grados por debajo de
-    # los ojos, y el de abajo en la WL 37,5, a 39°. **Por debajo se ven los
-    # pedales y las ventanas del suelo**, que es por donde se mira el
-    # helipuerto al posarse. Con el canto de abajo en la WL 35 —la columna de
-    # motor en dos filas—, en estacionario la ventana quedaba detrás del panel
-    # y de la ventana del suelo solo asomaba un hilo al pie de la pantalla.
+    # El canto de arriba en la WL 47, veintiséis grados por debajo de los
+    # ojos. **El sitio de cada reloj es el de la figura 2-5 del manual del
+    # operador** (TM 55-1520-210-10, «Instrument panel - typical», p. 2-11,
+    # en la edición de mayo de 1969): ver más abajo. Con sus tres filas el
+    # panel baja hasta la WL 34 —antes, en dos filas apretadas, hasta la
+    # 37,5—, que es lo que baja el de verdad; y como el de verdad no va de
+    # lado a lado (ver «El panel»), lo que se pierde de ventana del suelo
+    # justo delante se gana a su derecha.
     alto_panel = wl(47.0)
-    # Y dos centímetros y medio por debajo de los relojes, donde el juego
-    # atornilla la placa de la matrícula y la radio (`placa-de-cabina.ts`).
-    y_pb = wl(37.5)
 
     # ── Los seis de vuelo, delante del comandante ──
     #
-    # De 2,8 pulgadas de esfera y no de 3: con las de 3 la fila de abajo
-    # bajaba hasta el canto del panel.
+    # Como en la figura 2-5: arriba el anemómetro, el horizonte y el
+    # altímetro (10, 11 y 12); debajo del horizonte el indicador de rumbo
+    # (25, el «radio compass indicator», que lleva la rosa de la brújula
+    # giromagnética) y debajo del altímetro el variómetro (21); y **el
+    # bastón y bola (39) en la tercera fila, debajo del anemómetro**, con el
+    # hueco de la segunda vacío, como en el de verdad. A su lado en esa fila
+    # el Huey lleva el indicador del VOR (40) y el reloj (42), que aquí no
+    # van: el juego no calcula lo que marcan, y un reloj que no marca es una
+    # pegatina (`relojes-cabina.ts`).
+    #
+    # De 2,8 pulgadas de esfera y no de 3, como hasta ahora: con las de 3 el
+    # panel bajaba otra pulgada.
     r_s = 0.036
     paso_s = r_s * 2.45
     techo_inst = alto_panel - 0.03
     arriba_s = techo_inst - r_s * 1.2
-    for i, que in enumerate(("asi", "ai", "alt", "tc", "dg", "vsi")):
+    for que, columna, fila in (("asi", -1, 0), ("ai", 0, 0), ("alt", 1, 0),
+                               ("dg", 0, 1), ("vsi", 1, 1), ("tc", -1, 2)):
         piezas += reloj(f"reloj-{que}", que, r_s,
-                        (cx + (i % 3 - 1) * paso_s, arriba_s - (i // 3) * paso_s,
+                        (cx + columna * paso_s, arriba_s - fila * paso_s,
                          panel_z + 0.008), puntos)
     m = r_s * 1.2 + 0.014
     piezas.append(caja("subpanel", cx - paso_s - m, cx + paso_s + m,
-                       arriba_s - paso_s - m, min(arriba_s + m, alto_panel - 0.01),
+                       arriba_s - 2 * paso_s - m,
+                       min(arriba_s + m, alto_panel - 0.01),
                        panel_z - 0.004, panel_z + 0.004, "subpanel"))
 
-    # ── La columna de motor, entre los dos asientos ──
+    # ── La columna de motor, a la izquierda de los seis ──
     #
-    # El doble tacómetro arriba, más grande, y debajo los cuatro pequeños en
-    # fila, en el orden de la columna del cuadro plano
-    # (`ui/relojes-del-rotor.ts`): el par, la EGT, el N1 y el depósito. En una
-    # fila y no en dos para que el panel acabe por encima de las ventanas del
-    # suelo; y así la columna cae casi en el eje, entre los dos pilotos.
+    # **En columna, como en la figura 2-5**: el doble tacómetro arriba (19) y
+    # debajo el par (24), el N1 —«gas producer tachometer»— (31) y la EGT
+    # (38), pegada a la izquierda del anemómetro. Antes iban en fila y en
+    # otro orden (el par, la EGT, el N1 y el depósito), para que el panel
+    # acabara más arriba. **El depósito no es de esta columna**: en el Huey
+    # va arriba del grupo del centro (15), entre los dos pilotos, con los de
+    # aceite y presión debajo, que aquí no van por lo mismo que el VOR.
     r_p = 0.024
     paso_p = r_p * 2.5
-    xc = cx - paso_s - m - 0.03 - 1.5 * paso_p - r_p * 1.2
     r_t = 0.040
+    xc = cx - paso_s - (r_s + r_t) * 1.25
     y_t = techo_inst - r_t * 1.2
     piezas += reloj("reloj-rotor", "rotor", r_t, (xc, y_t, panel_z + 0.008),
                     puntos)
+    y_p = y_t - r_t * 1.2 - 0.010 - r_p * 1.2
     for k, (nombre, que) in enumerate((("reloj-par", "par"),
-                                       ("reloj-egt", "egt"),
                                        ("reloj-n1", "n1"),
-                                       ("reloj-combustible", "fuel"))):
+                                       ("reloj-egt", "egt"))):
         piezas += reloj(nombre, que, r_p,
-                        (xc + (k - 1.5) * paso_p,
-                         y_t - r_t * 1.2 - 0.010 - r_p * 1.2,
-                         panel_z + 0.008), puntos)
+                        (xc, y_p - k * paso_p, panel_z + 0.008), puntos)
+    piezas += reloj("reloj-combustible", "fuel", r_p,
+                    (xc - (r_t + r_p) * 1.2 - 0.02, y_t, panel_z + 0.008),
+                    puntos)
+    # El canto de abajo del panel, dos centímetros por debajo del reloj más
+    # bajo: ahí, debajo de los relojes, el juego atornilla la placa de la
+    # matrícula y la radio (`placa-de-cabina.ts`).
+    y_pb = min(arriba_s - 2 * paso_s - m, y_p - 2 * paso_p - r_p * 1.2) - 0.02
 
     # ── Los mandos que se pulsan, a la derecha de los seis ──
     #
@@ -1122,9 +1239,21 @@ def cabina_por_dentro():
                         (cx + paso_s + m + 0.045,
                          arriba_s - 0.01 - i * lado_b * 1.4, panel_z + 0.008))
 
-    # ── El panel, de lado a lado ──
+    # ── El panel ──
+    #
+    # **No va de lado a lado**: en la figura 2-5 del TM el panel acaba poco
+    # más allá del altímetro del comandante, con la brújula de reserva (26)
+    # ya fuera de él. Medido en la figura: del horizonte del comandante al
+    # canto de fuera hay 0,6 veces lo que hay del horizonte al eje, así que
+    # con el comandante en la BL 18 el panel llega a la 29 por cada lado. Lo
+    # de fuera es parabrisas y ventana del suelo: desde el asiento, en
+    # diagonal hacia delante y a la derecha, se ve el suelo por debajo de la
+    # altura del panel. Antes iba de pared a pared, hasta la BL 35, y tapaba
+    # esa esquina.
+    medio_panel = bl(29.0)
+
     def ancho_en(y):
-        return hueco(panel_z - hondo, y) - 0.015
+        return min(medio_panel, hueco(panel_z - hondo, y) - 0.015)
 
     wt, wb = ancho_en(alto_panel), ancho_en(y_pb)
     verts = []
