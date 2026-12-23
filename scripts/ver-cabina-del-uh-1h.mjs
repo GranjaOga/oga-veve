@@ -104,7 +104,13 @@ try {
           b.aprendido = Math.max(-20, Math.min(20, b.aprendido - 0.15 * falta * dt));
           const quiere = Math.max(-20, Math.min(15, b.aprendido - 0.8 * falta)) * GRADO;
           c.elevator = Math.max(-1, Math.min(1, (quiere - hh.actitud.cabeceo) * 3));
-          c.aileron = Math.max(-1, Math.min(1, -hh.actitud.alabeo * 3));
+          // Y de lado igual: el alabeo, positivo con el ala derecha abajo, lleva
+          // la velocidad de costado a lo que falta hasta el sitio.
+          const rx = Math.cos(rumbo);
+          const rz = Math.sin(rumbo);
+          const deLado = Math.max(-2, Math.min(2, 0.3 * (ex * rx + ez * rz))) - (s.velocity.x * rx + s.velocity.z * rz);
+          const alabeo = Math.max(-8, Math.min(8, 3 * deLado)) * GRADO;
+          c.aileron = Math.max(-1, Math.min(1, (alabeo - hh.actitud.alabeo) * 3));
           const giro = Math.atan2(Math.sin(rumbo - s.heading), Math.cos(rumbo - s.heading));
           c.rudder = Math.max(-0.6, Math.min(0.6, giro * 4));
           const sobra = -s.verticalSpeed;
@@ -114,7 +120,15 @@ try {
       }, m);
       await page.waitForTimeout(10000);
     }
-    const ruta = `${FOTOS}/${m.nombre}.png`;
+    for (const abajo of m.delante === null || m.delante > 40 ? [false] : [false, true]) {
+    const ruta = `${FOTOS}/${m.nombre}${abajo ? "-mirando-abajo" : ""}.png`;
+    // **Mirando abajo**: el paisaje arrastrado hacia arriba, que es como se
+    // gira la cabeza en la cabina (`cameras/mirada.ts`), hasta su tope y sin
+    // soltar, que al soltar vuelve sola.
+    if (abajo) {
+      await page.evaluate(() => globalThis.__oga.arrastrarLaMirada(0, -900, false));
+      await page.waitForTimeout(1500);
+    }
     await page.screenshot({ path: ruta });
     const medida = await page.evaluate(() => {
       const o = globalThis.__oga;
@@ -142,10 +156,16 @@ try {
         },
         visera,
         fov: Math.round(ojo.fov * 10) / 10,
+        cabezaAbajo: Math.round(((-(o.mirada()?.cabeceo ?? 0) * 180) / Math.PI) * 10) / 10,
       };
     });
-    informe.momentos.push({ momento: m.nombre, ruta, ...medida });
-    console.log(`${m.nombre}: ${ruta} — ${JSON.stringify(medida)}`);
+    if (abajo) {
+      await page.evaluate(() => globalThis.__oga.arrastrarLaMirada(0, 0, true));
+      await page.waitForTimeout(2500);
+    }
+    informe.momentos.push({ momento: m.nombre, abajo, ruta, ...medida });
+    console.log(`${m.nombre}${abajo ? " mirando abajo" : ""}: ${ruta} — ${JSON.stringify(medida)}`);
+    }
   }
   await page.evaluate(() => globalThis.__oga.pilotar(null));
   informe.errores = errores;

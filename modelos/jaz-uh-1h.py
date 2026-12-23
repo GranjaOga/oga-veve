@@ -734,19 +734,21 @@ def sol_de_la_aleta():
 # FS 24 y la WL 41).
 #
 # **Antes iba recto por la WL 46**: delante del comandante casi igual, pero
-# por los lados cinco pulgadas más arriba que el de verdad, y desde el asiento,
-# en diagonal hacia delante y a la derecha, se veía chapa donde el Huey tiene
-# cristal (enmienda H335 del ADR 0026, #199). Va por la línea de costado y no
-# por la estación porque el morro del modelo, calcado de las vistas de costado
-# y planta, no es exactamente el del plano: así el canto cae a la altura que
-# dice la vista de frente sobre la piel que hay.
+# por los lados hasta siete pulgadas más arriba que el de verdad, y desde el
+# asiento, en diagonal hacia delante y a la derecha, se veía chapa donde el
+# Huey tiene cristal (enmienda H335 del ADR 0026, #199). Va por la línea de
+# costado, que es lo que da la vista de frente, y no por la estación: en la
+# planta la pala del rotor tapa el morro y las cotas a lo largo del canto no
+# se leen bien.
 CANTO_DEL_PARABRISAS = ((0.0, 50.0), (10.0, 49.0), (15.0, 48.3), (18.0, 47.5),
                         (20.0, 46.5), (25.0, 44.0), (30.0, 41.0), (33.0, 39.5),
                         (36.0, 41.0), (60.0, 41.0))
 # Las estaciones donde se parte el cristal, de la tapa del morro al poste de
-# la puerta; más juntas delante, donde el canto cambia más deprisa.
-ESTACIONES_DEL_PARABRISAS = (8.5, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 22.5,
-                             25.0, 28.0, 31.0, 34.5, 37.5)
+# la puerta; más juntas delante, donde el canto cambia más deprisa. Cada
+# tramo va con ocho divisiones alrededor (`div` de `paneles`): con tres, la
+# cuerda de cada una se metía por debajo de la piel y desde fuera el
+# parabrisas salía a rayas, crema y negro.
+ESTACIONES_DEL_PARABRISAS = (8.5, 11.0, 14.0, 18.0, 22.5, 28.0, 37.5)
 
 
 def _canto_de_frente(x):
@@ -798,8 +800,7 @@ def wl_del_canto(f):
 VENTANA_DEL_SUELO_BL = (11.0, 37.0)
 VENTANA_DEL_SUELO_WL = (10.0, 29.0)
 VENTANA_DEL_SUELO_FS = (-5.0, 24.0)
-ESTACIONES_DEL_SUELO = (-5.0, -3.0, -1.0, 1.0, 3.0, 5.5, 8.0, 11.0, 14.0, 17.0,
-                        20.5, 24.0)
+ESTACIONES_DEL_SUELO = (-5.0, -2.0, 1.0, 5.0, 10.0, 16.0, 24.0)
 
 
 def ventana_del_suelo(f):
@@ -846,7 +847,7 @@ def cristales(piezas):
         [(fs(a), 2.5), (fs(b), 2.5), (fs(b), canto_del_parabrisas(b)),
          (fs(a), max(2.5, canto_del_parabrisas(a)))]
         for a, b in zip(e, e[1:])
-    ]), fuera=0.010, div=3))
+    ]), fuera=0.010, div=8))
     # Las ventanas de los pies, en la barbilla: ver `ventana_del_suelo`.
     e = [f for f in ESTACIONES_DEL_SUELO if ventana_del_suelo(f)]
     v = {f: ventana_del_suelo(f) for f in e}
@@ -854,7 +855,7 @@ def cristales(piezas):
         [(fs(a), v[a][0]), (fs(b), v[b][0]), (fs(b), v[b][1]),
          (fs(a), v[a][1])]
         for a, b in zip(e, e[1:])
-    ]), fuera=0.010, div=3))
+    ]), fuera=0.010, div=8))
     piezas.append(paneles_zy("ventanillas", FUSELAJE, [
         # La de la puerta de los pilotos, grande, y la de su parte baja.
         zy([(42.0, 40.0), (65.0, 40.0), (65.0, 71.0), (42.0, 71.0)]),
