@@ -1437,7 +1437,10 @@ import {
 import {
   ARCO_EN_ENVERGADURAS,
   arcosDelCabeceo,
+  arcosDelGiro,
+  arcosDelGiroEnReposo,
   colorDeLaCuna,
+  GIRO_EN_ENVERGADURAS,
   flechasDelAvion,
   aireQueBajaDelPaso,
   lecturaDeLasSemialas,
@@ -7394,6 +7397,8 @@ export class Game {
    */
   private readonly semialasDeLasGafas = new SemialasDeLasGafas();
   private readonly lecturaDeLasSemialas = lecturaEnReposo();
+  /** Los pares de alabeo y de guiñada de la imagen, sin dejar basura. Ver `arcosDelGiro`. */
+  private readonly arcosDelGiroAhora = arcosDelGiroEnReposo();
   /** La caja de las semialas que tiene el HUD, con su holgura, y el tamaño de la pantalla. Ver `dondeCaenLasSemialas`. */
   private semialasEnPantalla: CajaEnPantalla | null = null;
   private readonly tamanoDeLaPantalla = new Vector2();
@@ -26740,6 +26745,10 @@ export class Game {
       // Y los pares de cabeceo, en el peldaño de cabina. Ver `momentosALaVista`.
       momentosALaVista(this.tier.avisos)
         ? arcosDelCabeceo(fuerzas, envergadura * ARCO_EN_ENVERGADURAS, this.aircraft.chord)
+        : null,
+      // Y los de alabeo y guiñada, en el mismo peldaño y en el aire (H340).
+      momentosALaVista(this.tier.avisos)
+        ? arcosDelGiro(this.arcosDelGiroAhora, fuerzas, envergadura * GIRO_EN_ENVERGADURAS, s.onGround)
         : null,
     );
     /*

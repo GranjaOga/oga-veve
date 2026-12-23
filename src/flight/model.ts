@@ -437,6 +437,43 @@ export interface Fuerzas {
    */
   cabeceoDelTimon: number;
   /**
+   * **El par de alabeo que gira el avión en ese paso**, N·m, positivo el ala
+   * derecha abajo: el que integran las ecuaciones de Euler, sin sus términos
+   * cruzados, que son de la inercia y no un par. Lo suma el modelo con sus
+   * coeficientes —el diedro `clBeta·β`, el amortiguamiento `clP·p̂`, los
+   * alerones `clAileron·δa`—, más la pérdida por semiala y las ayudas del
+   * peldaño. Lo dibujan las gafas en el peldaño de cabina.
+   */
+  alabeo: number;
+  /** Y de él, **lo que ponen los alerones**: el término `clAileron·δa`, N·m. */
+  alabeoDeLosAlerones: number;
+  /** Y **lo que pone el diedro**, el término `clBeta·β`, N·m: el que endereza el ala que resbala. */
+  alabeoDelDiedro: number;
+  /**
+   * **Lo que darían los alerones a fondo** con el aire de ese paso, N·m, sin
+   * signo: la escala de los arcos de alabeo. Ver `arcosDelGiro`.
+   */
+  alabeoAFondo: number;
+  /**
+   * **El par de guiñada que gira el morro en ese paso**, N·m, positivo el morro
+   * a la derecha: el de Euler, sin los términos cruzados. La estabilidad de
+   * veleta `cnBeta·β`, el amortiguamiento `cnR·r̂`, la guiñada adversa de los
+   * alerones `cnAileron·δa`, el timón `cnRudder·δr`, los motores que no tiran
+   * igual, la pérdida por semiala y las ayudas.
+   */
+  guinada: number;
+  /** Y de él, **lo que pone el timón de dirección**: el término `cnRudder·δr`, N·m. */
+  guinadaDelTimon: number;
+  /** Y **lo que pone la deriva como veleta**, el término `cnBeta·β`, N·m. */
+  guinadaDeLaVeleta: number;
+  /**
+   * Y **lo que ponen los motores** que no empujan igual a los dos lados, N·m:
+   * uno parado o con un ave dentro. Con todos tirando igual, cero.
+   */
+  guinadaDeLosMotores: number;
+  /** **Lo que daría el timón de dirección a fondo** con el aire de ese paso, N·m, sin signo. */
+  guinadaAFondo: number;
+  /**
    * **El ángulo con el que el ala echa el aire hacia abajo en ese paso**, rad:
    * el inducido, `C_L/(π·A)` con el `C_L` del paso (`anguloInducido` en
    * `efecto-suelo.ts`), por lo que le deja el suelo (`1 − σ`), que con el

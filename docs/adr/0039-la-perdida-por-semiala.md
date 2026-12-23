@@ -578,3 +578,197 @@ que son el reparto que faltaba.
   punta; el ala, la flecha curva y las cifras quedan a la vista.
 - **Sin gafas**, el cartel sigue donde estaba: no hay nada pintado en el ala, y
   el avión que se tumba se ve igual que antes.
+
+## Enmienda (23-12-2026, H340): los pares de alabeo y de guiñada, a la vista (#40)
+
+El peldaño de cabina enseñaba con las gafas los pares de cabeceo (los dos arcos
+de `arcosDelCabeceo`), y el issue pedía también «los pares de alabeo y de
+guiñada en las flechas, que el modelo también suma». Van aquí porque el par que
+suma la pérdida por semiala es uno de los términos del alabeo.
+
+### Lo que se dibuja, y de dónde sale
+
+**Los mismos dos arcos del cabeceo, en los otros dos ejes**: en cada uno, lo
+que pone su mando y lo que pone el resto del avión. El paso guarda ahora el par
+entero de alabeo y el de guiñada que integran las ecuaciones de Euler, sin sus
+términos cruzados (`Fuerzas.alabeo`, `Fuerzas.guinada`), y de cada suma el
+término del mando (`alabeoDeLosAlerones`, `clAileron·δa`; `guinadaDelTimon`,
+`cnRudder·δr`). El resto es el par entero menos ese término: no es un reparto
+inventado, es el resto de la misma suma.
+
+- **En el resto del alabeo** van el diedro (`clBeta·β`), el amortiguamiento
+  (`clP·p̂`), lo que suma la pérdida por semiala y, en los peldaños de abajo, las
+  ayudas (que en el de cabina son cero).
+- **En el de la guiñada**, la veleta (`cnBeta·β`), el amortiguamiento
+  (`cnR·r̂`), la guiñada adversa de los alerones (`cnAileron·δa`), los motores que
+  no tiran igual (`parDeLosMotores`, y el ave en un motor) y la pérdida por
+  semiala.
+
+El paso guarda también, para el banco y las pruebas, el diedro, la veleta y los
+motores por separado (`alabeoDelDiedro`, `guinadaDeLaVeleta`,
+`guinadaDeLosMotores`). Dibujados son dos arcos por eje y no seis, por lo mismo
+que en el cabeceo: lo que manda quien vuela y lo que pone el avión, y que se
+anulen es por qué no gira.
+
+**A escala del mando, no del peso** (`MANDO_A_FONDO`): media vuelta es lo que
+darían los alerones, o el timón de dirección, a fondo con el aire de ese paso
+(`alabeoAFondo`, `guinadaAFondo`). Así el arco del mando dice cuánto mando se
+lleva, y el del resto, si el mando puede con él. Es la Vmc dibujada (H333): con
+un motor parado, al frenar, el par de los motores crece contra un timón que ya
+no da más, y en la Vmc el arco de los motores llega a la media vuelta del timón
+entero. Hasta `ARCO_HASTA` (300°, cinco tercios del mando a fondo): más no cabe,
+y ya ningún mando puede con él. La escala del cabeceo no se toca: sigue siendo
+la del peso a un cuarto de cuerda, y los arcos de un eje no se comparan con los
+de otro, que están en planos distintos.
+
+**Dónde van** (`world/flechas-de-fisica.ts`): blanco el del mando y celeste el
+del resto, como los de cabeceo; el de fuera a 0,26 envergaduras y el de dentro
+al 72 % de él.
+
+- **El de alabeo**, alrededor del eje del fuselaje, en el plano que se ve de
+  frente desde detrás: **sale del ala que empuja hacia abajo y baja con ella**.
+  Cada par es un ala empujada hacia abajo, y dos que se anulan son las dos alas
+  empujadas a la vez, una cada uno. La primera versión los sacaba de arriba,
+  como la flecha curva de las semialas, y en la captura del resbale los cuatro
+  arcos arrancaban del mismo palmo que la flecha de la sustentación: cuatro
+  puntas enredadas, sin que se leyera cuál era cuál. Van por dentro del círculo
+  de la flecha curva de las semialas, que mide 0,30.
+- **El de guiñada**, alrededor del eje vertical: sale del morro y va hacia el
+  lado al que lo lleva, a 0,20 envergaduras por encima del centro de gravedad,
+  por encima de la deriva y contra el cielo. En el plano de las alas pasaría por
+  encima de ellas, y desde detrás sería una raya sobre el ala. Desde la cámara
+  de detrás se ve aplastado, algo desde arriba: lo que se lee es hacia dónde
+  apunta.
+
+**Sin tapar las semialas**: se pintan antes que sus marcas (`ORDEN_DE_LOS_GIROS`,
+14 y 15, contra 16 y 17 de las marcas), así que en una pérdida lo que se pisan lo
+pisa la semiala. **Ni debajo del cartel de la pérdida**: el cartel se aparta de
+la caja de las semialas (H337), que encierra las dos alas y el círculo entero de
+la flecha curva, y los arcos nuevos van por dentro de ella —el de alabeo, por
+dentro de ese círculo; el de guiñada, entre las puntas—. No se dio por hecho: el
+banco de la pérdida cuenta ahora también las imágenes en que la caja del cartel
+pisa lo que se pinta de estos arcos, y falla si alguna (abajo).
+
+**En tierra no salen** (`arcosDelGiro` da `null`): ahí el modelo gira el avión
+también con las ruedas —la de morro, el freno de cada pata, el tren que no deja
+alabear—, y eso no lo suma como par sino aparte, después de Euler. Dibujar solo
+lo del aire sería dibujar media cuenta.
+
+**Por debajo de dos grados de arco no se dibuja nada**, como en el cabeceo:
+volando recto y coordinado, los cuatro están escondidos y no cuestan nada.
+
+### Lo que dicen, medido sin navegador
+
+`flight/pares-de-alabeo-y-guinada.test.ts`, el modelo de coeficientes sin
+ayudas, como en el peldaño de cabina, en los ocho aviones (los seis con más de un
+motor en lo de los motores):
+
+- **El par dibujado es el que gira el avión**: en un paso, lo que cambian el giro
+  de alabeo y el de guiñada es el par guardado entre su inercia, a la novena
+  cifra, con su signo. El del mando es lo que cambia el par al mover el mando, y
+  la guiñada adversa queda en el resto, en contra del alerón.
+- **Virando a 30° sin pie**, el avión va coordinado (derrape de 0,6 a 1,3°) y no
+  hay guiñada que dibujar: el timón, cero, y el resto, de −0,1 a 0,9° de arco. El
+  alabeo, dos arcos pequeños y contrarios, de 2 a 9°.
+- **Resbalando con las alas a nivel** y el pie a 0,4: el timón, 72° (el 40 % de
+  la media vuelta), contra un resto de −71 a −76°, que es la veleta casi entero
+  (−69 a −74°): la deriva, con el aire entrando de lado, le contesta igual y al
+  revés. Y el diedro levanta el ala de barlovento: los alerones la sostienen con
+  de −17° (JAZ 25) a −164° (JAZ 90, el ala en flecha, casi a fondo) y el resto
+  les contesta lo mismo.
+- **Con un motor parado**: el par de los motores tira del morro hacia el parado,
+  y **en la Vmc mide la media vuelta del timón, entre 0,97 y 1,03** en los seis;
+  al 90 % de la Vmc, más; al 130 %, menos. Volando a 1,3 veces la Vmc con el pie
+  sin derrape y las alas a nivel, el timón pone de 66 a 113° contra unos motores
+  de −63 a −113°, y lo que el timón sostiene son los motores (más del 80 % del
+  resto).
+- **En la pérdida por semiala**, con el resbale de este ADR: antes de pasar la
+  primera semiala, el resto —el diedro, con el aire por la izquierda— levanta el
+  ala izquierda y los alerones la sostienen baja. Pasada la izquierda, lo que
+  ella deja de sostener se suma al resto hacia su lado: en el segundo y medio de
+  después, de media, el resto pasa de 38 a 32° en el JAZ 20, de 181 a 103° en el
+  JAZ 90 y de 110 a −16° en el JAZ 110, que se da la vuelta; el par entero va
+  hacia la izquierda en los ocho (de −2° en el JAZ 25 a −124° en el JAZ 110), y
+  el avión cae hacia ese lado.
+
+### Volado en el navegador
+
+Con la Intel en todas las tiradas (`ANGLE (Intel, Mesa Intel(R) Iris(R) Xe
+Graphics (RPL-P), OpenGL 4.6)`), en Tenerife Norte, en Taguató Ruvichá, con las
+gafas y desde detrás, a 1280 × 800 (`scripts/verificar-pares-de-giro.mjs`, que
+lee el último paso y lo que las gafas tienen a la vista; de media en el último
+segundo, en grados de arco):
+
+| caso | avión | lo que dicen |
+|---|---|---|
+| viraje a 30° sin pie | JAZ 20 | derrape 0,7°: guiñada, el timón 0 y el resto 0, nada dibujado; alabeo, los alerones 2,8 y el resto −2,8 |
+| resbale, alas a nivel, pie a 0,4 | JAZ 20 | derrape −8,9°: el timón 72 contra el resto −72,5 (la veleta, −74,9); los alerones −33,6 contra el resto 33,6 (el diedro, 33,6) |
+| un motor parado, sin derrape | JAZ 40 | los motores −72 hacia el parado, el resto −72,1 y el timón 72,1 contra ellos |
+| un motor parado, sin derrape | JAZ 90 | los motores −48,1, el resto −48,7 y el timón 48,7 |
+| a todo gas, recién despegada, sin pie | JAZ 20 | los motores 0; el resto de la guiñada, −4,3, lo que sobra de colocarla |
+
+En la captura del resbale se lee sin una palabra: arriba, la flecha blanca del
+timón lleva el morro a la derecha y la celeste lo devuelve a la izquierda;
+abajo, la blanca de los alerones empuja el ala izquierda hacia abajo y la
+celeste, la derecha. Con un motor parado, lo mismo arriba, y nada abajo.
+
+**Y en la pérdida**, el banco de la pérdida por semiala en Taguató Ruvichá, el
+JAZ 20 y el JAZ 90, en el portátil de 1280 × 800 y en el teléfono de 915 × 412
+con el dedo: cae la izquierda en los cuatro (a 8,1 s la avioneta y a 5,6 s el
+reactor; −5,0°, −13,0° y −25,3° de alabeo a medio segundo, a uno y a uno y
+medio en la avioneta del portátil) y la recuperación la saca. El cartel no pisa
+ni las semialas, ni la flecha curva, ni lo que se pinta de los arcos de alabeo y
+guiñada en ninguna de las 141, 126, 141 y 125 imágenes en que salen; y la
+imagen, a 16,7 ms de mediana nivelado y con una semiala pasada. Medio segundo
+después de la primera semiala, en la avioneta, se ven a la vez la izquierda
+rayada, la flecha curva de la pérdida bajando hacia ella, los alerones empujando
+esa ala hacia abajo y el resto, que todavía empuja la otra pero ya menos.
+
+Con la primera versión, la de los arcos de alabeo saliendo de arriba, el mismo
+banco dio lo mismo: cero imágenes con el cartel encima de nada.
+
+**Carteles** (`npm run carteles` entero, sin tocar un umbral): 1823 de 1823.
+Carteles no se pone las gafas, y esto no toca el HUD.
+
+### Lo que cuesta
+
+Con `OGA_GPU=1 OGA_FISICA=1 OGA_TRAMO=taguato-ruvicha node
+scripts/verificar-rendimiento.mjs tenerife-norte` (la Intel, `ANGLE (Intel,
+Mesa Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL 4.6)` en las cuatro tiradas),
+la mediana por imagen a ×4, la tablet de gama media, con el p95 entre
+paréntesis; «antes» es 37f48b3f en una copia fija, dos vueltas de cada,
+alternadas:
+
+| ×4 | antes | antes, otra vez | después | después, otra vez |
+|---|---|---|---|---|
+| en el puesto | 17,4 ms (34,8) | 14,1 ms (31,5) | 14,0 ms (30,8) | 14,0 ms (31,6) |
+| en el aire | 16,6 ms (34,2) | 14,2 ms (30,8) | 13,6 ms (30,3) | 13,7 ms (30,5) |
+| en crucero | 13,1 ms (28,2) | 12,2 ms (24,6) | 12,6 ms (19,6) | 12,5 ms (16,8) |
+| en la nube | 12,2 ms (16,4) | 12,6 ms (16,8) | 12,9 ms (17,1) | 11,8 ms (16,4) |
+| con la bandada | 15,1 ms (31,9) | 15,8 ms (32,6) | 15,2 ms (32,0) | 15,1 ms (32,5) |
+
+Todo dentro, sin `✗` y sin ningún material que se recompile; lo que cambia es
+menos que lo que cambian dos vueltas del mismo código, y los dibujos se mueven
+dentro de lo que varían entre vueltas (en el aire, 147 y 153 antes, 154 y 153
+después). Lejos de lo que se mira no se ve nada: por debajo de dos grados de
+arco un arco no se dibuja. Pintado, cada arco son cuatro mallas planas que se
+cortan con `drawRange` sin rehacerse; lo que queda en cada imagen —la lectura
+y colocar los cuatro—, medido en node con los cuatro a la vista, 1,2 µs más.
+
+### Lo que no
+
+- **El pie para el par motor al despegar no sale, porque el modelo no lo tiene.**
+  Ni el par de reacción de la hélice, ni el factor P, ni la estela de la hélice
+  sobre la deriva: `motores.ts` lo dice del factor P y el paso no suma ninguno de
+  los tres. Así que en la carrera y la subida de una avioneta a todo gas no hay
+  par de guiñada que pida pie, y los arcos no lo dibujan: dibujarlo sería
+  inventarlo. Lo que haría falta es del modelo, con su ADR —un par de guiñada
+  que crece con la potencia y baja con la velocidad, del lado que gira la
+  hélice—, y las gafas lo enseñarían sin tocarlas, en el arco del resto.
+- **Ni el desglose en arcos**: el diedro, la veleta, el amortiguamiento, la
+  adversa y los motores van juntos en el arco del resto, como en el cabeceo.
+  Separados están en el paso, para el banco y las pruebas.
+- **Ni cifras ni frases habladas**: son del peldaño de cabina, que no lleva
+  glosa en los arcos de cabeceo, y salen porque quien vuela se ha puesto las
+  gafas.
+- **En tierra**, ninguno de los dos (arriba).

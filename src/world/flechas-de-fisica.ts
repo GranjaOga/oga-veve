@@ -24,13 +24,21 @@ import {
   ConeGeometry,
   CylinderGeometry,
   Group,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   Quaternion,
   Vector3,
   type Material,
 } from "three";
-import { ARCO_DE_DENTRO, ARCO_HASTA, type ArcosDelCabeceo, type Flecha } from "../flight/gafas-de-fisica";
+import {
+  ARCO_DE_DENTRO,
+  ARCO_HASTA,
+  type ArcosDelCabeceo,
+  type ArcosDelGiro,
+  type Flecha,
+  GIRO_EN_ENVERGADURAS,
+} from "../flight/gafas-de-fisica";
 
 export type NombreDeFuerza = "sustentacion" | "peso" | "empuje" | "resistencia";
 
@@ -188,6 +196,8 @@ export class UnArco {
     tuboBorde: BufferGeometry,
     puntaGeo: ConeGeometry,
     borde: Material,
+    /** El orden del contorno; el color va en el siguiente. Ver `ORDEN_DE_LOS_GIROS`. */
+    orden = 20,
   ) {
     const material = new MeshBasicMaterial({ color, depthTest: false, depthWrite: false, transparent: true });
     // Los tubos son de cada arco, que cada uno se corta por su sitio.
@@ -195,8 +205,8 @@ export class UnArco {
     this.tuboBorde = new Mesh(tuboBorde.clone(), borde);
     this.punta = new Mesh(puntaGeo, material);
     this.puntaBorde = new Mesh(puntaGeo, borde);
-    for (const m of [this.tuboBorde, this.puntaBorde]) m.renderOrder = 20;
-    for (const m of [this.tubo, this.punta]) m.renderOrder = 21;
+    for (const m of [this.tuboBorde, this.puntaBorde]) m.renderOrder = orden;
+    for (const m of [this.tubo, this.punta]) m.renderOrder = orden + 1;
     for (const m of [this.tuboBorde, this.tubo, this.puntaBorde, this.punta]) {
       m.frustumCulled = false;
       this.grupo.add(m);
@@ -268,6 +278,81 @@ export interface FuerzasAEscala {
 const COLOR_DEL_TIMON = COLORES.empuje;
 const COLOR_DEL_RESTO = COLORES.sustentacion;
 
+/*
+ * ── Los arcos de alabeo y de guiñada (#40; ADR 0039, enmienda H340) ──
+ *
+ * Los mismos arcos, girados a su plano. El de alabeo, alrededor del eje del
+ * fuselaje, en el plano que se ve de frente desde detrás: sale del ala que
+ * empuja hacia abajo y baja con ella. Así cada par es un ala empujada hacia
+ * abajo, y dos que se anulan son las dos alas empujadas a la vez, una cada
+ * uno. Salía de arriba, como la flecha curva de las semialas, y ahí se
+ * enredaba con la flecha de la sustentación y con el arranque de los de
+ * guiñada: en la captura del resbale eran cuatro puntas en un palmo.
+ *
+ * El de guiñada, alrededor del eje vertical y por encima del avión: sale del
+ * morro y va hacia el lado al que lo lleva. Desde la cámara de detrás se ve
+ * algo desde arriba, aplastado: lo que se lee es hacia dónde apunta.
+ */
+
+/**
+ * **El orden de los arcos de alabeo y de guiñada**: por debajo de las marcas de
+ * las semialas (16 y 17), para que en una pérdida ningún arco tape el ala que
+ * cae; lo que se pisan, lo pisa la semiala.
+ */
+export const ORDEN_DE_LOS_GIROS = 14;
+
+/**
+ * **A qué altura van los de guiñada**, en veces la envergadura, sobre el centro
+ * de gravedad: por encima de la deriva, contra el cielo. En el plano de las
+ * alas pasarían por encima de ellas, y desde detrás serían una raya sobre el ala.
+ */
+export const GUINADA_SOBRE_EL_ALA = 0.2;
+
+/**
+ * El giro que lleva el arco de `UnArco` —en el plano de simetría, del morro
+ * hacia arriba— a otro plano: que salga de `desde` y crezca hacia `hacia`.
+ */
+function giroDelArco(desde: Vector3, hacia: Vector3): Quaternion {
+  const z = desde.clone().negate();
+  const x = hacia.clone().cross(z);
+  return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(x, hacia, z));
+}
+const ABAJO = new Vector3(0, -1, 0);
+const DEL_MORRO = new Vector3(0, 0, -1);
+const A_LA_DERECHA = new Vector3(1, 0, 0);
+const A_LA_IZQUIERDA = new Vector3(-1, 0, 0);
+/**
+ * El alabeo positivo baja el ala derecha: sale de ella y baja; el negativo, de
+ * la izquierda. La guiñada positiva lleva el morro a la derecha.
+ */
+export const GIROS = {
+  alabeo: { positivo: giroDelArco(A_LA_DERECHA, ABAJO), negativo: giroDelArco(A_LA_IZQUIERDA, ABAJO) },
+  guinada: { positivo: giroDelArco(DEL_MORRO, A_LA_DERECHA), negativo: giroDelArco(DEL_MORRO, A_LA_IZQUIERDA) },
+} as const;
+
+/** Un arco de un eje, en su plano: el signo lo pone el giro del plano, y el arco mide lo que mide. */
+class ArcoDeUnGiro {
+  readonly plano = new Group();
+  readonly arco: UnArco;
+
+  constructor(
+    color: number,
+    tubo: BufferGeometry,
+    tuboBorde: BufferGeometry,
+    puntaGeo: ConeGeometry,
+    borde: Material,
+    private readonly giros: { readonly positivo: Quaternion; readonly negativo: Quaternion },
+  ) {
+    this.arco = new UnArco(color, tubo, tuboBorde, puntaGeo, borde, ORDEN_DE_LOS_GIROS);
+    this.plano.add(this.arco.grupo);
+  }
+
+  poner(grados: number, radio: number): void {
+    this.plano.quaternion.copy(grados < 0 ? this.giros.negativo : this.giros.positivo);
+    this.arco.poner(Math.abs(grados), radio);
+  }
+}
+
 export class FlechasDeFisica {
   readonly grupo = new Group();
   private readonly flechas: Readonly<Record<NombreDeFuerza, UnaFlecha>>;
@@ -275,6 +360,13 @@ export class FlechasDeFisica {
   private readonly arcos = new Group();
   private readonly arcoDelTimon: UnArco;
   private readonly arcoDelResto: UnArco;
+  /** Los de alabeo y guiñada, girados con el avión. Ver `poner`. */
+  private readonly giros = new Group();
+  private readonly alabeoDelMando: ArcoDeUnGiro;
+  private readonly alabeoDelResto: ArcoDeUnGiro;
+  private readonly guinadaDelMando: ArcoDeUnGiro;
+  private readonly guinadaDelResto: ArcoDeUnGiro;
+  private readonly guinadas = new Group();
   private readonly tuboGeo: BufferGeometry;
   private readonly tuboBordeGeo: BufferGeometry;
   private readonly paloGeo: CylinderGeometry;
@@ -313,6 +405,17 @@ export class FlechasDeFisica {
     this.arcos.add(this.arcoDelTimon.grupo, this.arcoDelResto.grupo);
     this.arcos.visible = false;
     this.grupo.add(this.arcos);
+    const giro = (color: number, giros: (typeof GIROS)[keyof typeof GIROS]): ArcoDeUnGiro =>
+      new ArcoDeUnGiro(color, this.tuboGeo, this.tuboBordeGeo, this.puntaGeo, this.borde, giros);
+    this.alabeoDelMando = giro(COLOR_DEL_TIMON, GIROS.alabeo);
+    this.alabeoDelResto = giro(COLOR_DEL_RESTO, GIROS.alabeo);
+    this.guinadaDelMando = giro(COLOR_DEL_TIMON, GIROS.guinada);
+    this.guinadaDelResto = giro(COLOR_DEL_RESTO, GIROS.guinada);
+    this.guinadas.add(this.guinadaDelMando.plano, this.guinadaDelResto.plano);
+    this.giros.add(this.alabeoDelMando.plano, this.alabeoDelResto.plano, this.guinadas);
+    this.giros.visible = false;
+    this.giros.name = "gafas-giros";
+    this.grupo.add(this.giros);
     this.grupo.visible = false;
     this.grupo.name = "gafas-de-fisica";
   }
@@ -329,6 +432,7 @@ export class FlechasDeFisica {
     grosor: number,
     cuantas: 2 | 4,
     arcos: ArcosDelCabeceo | null = null,
+    giros: Readonly<ArcosDelGiro> | null = null,
   ): void {
     this.grupo.visible = true;
     this.grupo.position.copy(desde);
@@ -338,6 +442,18 @@ export class FlechasDeFisica {
       this.arcos.quaternion.copy(orientacion);
       this.arcoDelTimon.poner(arcos.timon, arcos.radio);
       this.arcoDelResto.poner(arcos.resto, arcos.radio * ARCO_DE_DENTRO);
+    }
+    if (giros === null) this.giros.visible = false;
+    else {
+      this.giros.visible = true;
+      this.giros.quaternion.copy(orientacion);
+      const r = giros.radio;
+      this.alabeoDelMando.poner(giros.alabeo.mando, r);
+      this.alabeoDelResto.poner(giros.alabeo.resto, r * ARCO_DE_DENTRO);
+      // La altura sale del radio, que es una parte fija de la envergadura.
+      this.guinadas.position.set(0, (r * GUINADA_SOBRE_EL_ALA) / GIRO_EN_ENVERGADURAS, 0);
+      this.guinadaDelMando.poner(giros.guinada.mando, r);
+      this.guinadaDelResto.poner(giros.guinada.resto, r * ARCO_DE_DENTRO);
     }
     const enElMundo = (n: "sustentacion" | "empuje" | "resistencia", e: Flecha): void => {
       const v = this.v.set(e.x, e.y, e.z).applyQuaternion(orientacion);
@@ -360,9 +476,23 @@ export class FlechasDeFisica {
     this.grupo.visible = false;
   }
 
+  /** Para las pruebas: qué arcos de alabeo y guiñada se ven y hacia dónde. */
+  get vistaDeLosGiros() {
+    const uno = (a: ArcoDeUnGiro) => ({
+      visible: this.grupo.visible && this.giros.visible && a.arco.grupo.visible,
+      giro: a.plano.quaternion,
+    });
+    return {
+      alabeo: { mando: uno(this.alabeoDelMando), resto: uno(this.alabeoDelResto) },
+      guinada: { mando: uno(this.guinadaDelMando), resto: uno(this.guinadaDelResto) },
+    };
+  }
+
   dispose(): void {
     this.arcoDelTimon.dispose();
     this.arcoDelResto.dispose();
+    for (const a of [this.alabeoDelMando, this.alabeoDelResto, this.guinadaDelMando, this.guinadaDelResto])
+      a.arco.dispose();
     this.tuboGeo.dispose();
     this.tuboBordeGeo.dispose();
     this.paloGeo.dispose();
