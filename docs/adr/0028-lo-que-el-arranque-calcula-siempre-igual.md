@@ -1824,8 +1824,9 @@ La Gomera, más de la mitad del reparto es buscar en la página todo lo que se t
 propio navegador en el cuadro del salto —lo que va detrás de los `requestAnimationFrame`, sin los observadores— pasan
 de 5,3 a 11,1 ms a 19,6 a 26,8: lo que el repartidor forzaba. Lo que el cuadro se lleva además del paso del juego,
 que es lo que se puede comparar carga a carga (el paso baila de 75 a 147 ms), es de 35,6 a 50,2 ms con repartidor y de
-31,0 a 40,3 sin él: de media, 7,0 ms más a crucero y 5,7 encima de La Gomera. Eso es lo que cuesta de verdad el
-repartidor en el cuadro del salto: su reparto, unos 3 ms, y lo que el navegador vuelve a maquetar de lo que mueve. Los
+31,0 a 40,3 sin él: de media, 7,0 ms más a crucero y 5,7 encima de La Gomera, y algo menos de verdad, porque la
+sonda mira otra vez la firma para saber por qué reparte. Eso es lo que cuesta el repartidor en el cuadro del salto:
+su reparto, unos 3 ms, y lo que el navegador vuelve a maquetar de lo que mueve. Los
 15 a 26 ms que se le contaban en #198 eran la maqueta del cuadro, adelantada.
 
 **Reparte dos veces, y las dos por algo que reparte**, igual en las doce cargas con él, antes y después. En el cuadro
