@@ -34,6 +34,13 @@
  * comprueba: un instrumento que mide con la misma regla que lo medido no ve
  * su fallo. Las dos semialas, pintadas o no: es el ala, y lo que se mira es
  * cuál de las dos cae. Todas las imágenes, también la primera.
+ *
+ * **Y el orden que ponía la tarjeta de las teclas encima del cartel** (H339).
+ * Con `OGA_ORDEN_FORZADO=<n>`, mientras el cartel está puesto, cada n imágenes
+ * cambia la tecla de la tarjeta y reparte el HUD en esa misma imagen, después
+ * del paso del juego y antes de que la tarjeta se coloque: el reparto que la
+ * contaba a medio colocar, que sin forzar pasaba en una tirada de cuatro. Falla
+ * si no ha llegado a forzarlo ninguna vez.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
@@ -46,6 +53,7 @@ const TRAMO = process.argv[4] ?? "taguato";
 const PUERTO = Number(process.env.OGA_PUERTO ?? 5694);
 const SALIDA = process.env.OGA_SALIDA ?? null;
 const CAPTURAS = process.env.OGA_CAPTURAS ?? null;
+const ORDEN_FORZADO = Number(process.env.OGA_ORDEN_FORZADO ?? 0);
 const PANTALLAS = (process.env.OGA_PANTALLA ?? "1024x600").split(",").filter(Boolean).map((p) => {
   const m = /^(\d+)x(\d+)(-dedo)?$/.exec(p);
   if (!m) throw new Error(`OGA_PANTALLA no se entiende: ${p}`);
@@ -81,7 +89,7 @@ if (resumenes.length > 1) {
   console.log("\nEn resumen:");
   for (const r of resumenes)
     console.log(
-      `  ${r.bien ? "✓" : "✗"} ${r.avion} ${r.pantalla}: cae la ${r.primera ?? "—"}; el cartel, ${r.cartel.muestras} imágenes con las semialas, pisa ${r.cartel.pisaSemiala} una semiala y ${r.cartel.pisaFlecha} la flecha, tapado ${r.cartel.tapadoPorLaTarjeta}`,
+      `  ${r.bien ? "✓" : "✗"} ${r.avion} ${r.pantalla}: cae la ${r.primera ?? "—"}; el cartel, ${r.cartel.muestras} imágenes con las semialas, pisa ${r.cartel.pisaSemiala} una semiala y ${r.cartel.pisaFlecha} la flecha, tapado ${r.cartel.tapadoPorLaTarjeta}${r.ordenForzado ? `, forzado ${r.ordenForzado.veces} veces` : ""}${r.errores.length ? `, ${r.errores.length} errores` : ""}`,
     );
 }
 if (SALIDA) writeFileSync(SALIDA, JSON.stringify(resumenes, null, 1));
@@ -123,7 +131,7 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
    * `pilotar` en `dev/sondas.ts`. Apunta una muestra por fotograma con el reloj
    * del juego.
    */
-  await page.evaluate(() => {
+  await page.evaluate((forzado) => {
     const o = globalThis.__oga;
     const GRADO = Math.PI / 180;
     const acota = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -147,12 +155,16 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
         pisaFlecha: 0,
         pisaCifra: 0,
         tapadoPorLaTarjeta: 0,
+        // La primera imagen con la tarjeta encima, con las dos cajas: dónde y cuándo.
+        tapado: null,
         seguidas: 0,
         masSeguidas: 0,
         primera: null,
         peor: null,
         enLaPrimera: null,
       },
+      // El orden forzado (H339): cada cuántas imágenes y cuántas veces se ha forzado.
+      forzado: { cada: forzado, cuadros: 0, veces: 0, soltado: false },
     };
     globalThis.__semialasDelBanco = m;
 
@@ -275,7 +287,11 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
       const tarjeta = document.querySelector('[data-hud="teclas-que-tocan"]');
       if (tarjeta && !tarjeta.closest("[hidden]")) {
         const r = tarjeta.getBoundingClientRect();
-        if (pisa(cartel, { izq: r.left, arr: r.top, der: r.right, aba: r.bottom })) k.tapadoPorLaTarjeta++;
+        const caja = { izq: Math.round(r.left), arr: Math.round(r.top), der: Math.round(r.right), aba: Math.round(r.bottom) };
+        if (pisa(cartel, caja)) {
+          k.tapadoPorLaTarjeta++;
+          k.tapado ??= { t: +dt.toFixed(3), cartel, tarjeta: caja };
+        }
       }
       if (semiala) k.pisaSemiala++;
       if (flecha) k.pisaFlecha++;
@@ -289,6 +305,22 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
     };
 
     o.pilotar((c) => {
+      /*
+       * El orden forzado (H339): la tecla cambia en el paso de esta imagen, y
+       * el reparto corre en cuanto acaba el paso —la microtarea—, antes de que
+       * la tarjeta se coloque, que es después de maquetar.
+       */
+      const f = m.forzado;
+      const aviso = document.querySelector('[data-hud="warning"]')?.classList.contains("aviso-hud--visible");
+      if (forzado && !m.volando && aviso && ++f.cuadros % forzado === 0) {
+        f.veces++;
+        o.forzarTecla(f.veces % 2 ? "masGas" : "subir");
+        queueMicrotask(() => o.juegoParaTrazas()?.hud?.repartirAhora?.());
+      }
+      if (f.veces && m.volando && !f.soltado) {
+        f.soltado = true;
+        o.forzarTecla(null);
+      }
       const s = o.estado();
       const t = o.reloj();
       if (m.t0 === null) m.t0 = t;
@@ -360,7 +392,7 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
       });
     });
     o.colocar(x, o.suelo(x, z) + 1500, z, lenta * 1.3);
-  });
+  }, ORDEN_FORZADO);
 
   /*
    * Las capturas. Se piden desde aquí cuando la página dice que ha llegado el
@@ -441,6 +473,7 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
     alturaPerdida: m.tPrimera !== null ? +((primera?.y ?? 0) - Math.min(...ms.filter((x) => x.t >= m.tPrimera).map((x) => x.y))).toFixed(0) : null,
     // El cartel de la pérdida y lo que pintan las gafas (H337).
     cartel,
+    ordenForzado: ORDEN_FORZADO ? { cada: ORDEN_FORZADO, veces: m.forzado.veces } : null,
     capturas,
     imagen: {
       // La mediana de lo que tarda una imagen, ms: nivelado y lejos de la pérdida, y con una semiala pasada.
@@ -471,12 +504,15 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
    */
   const noTapa =
     cartel.muestras > 0 && cartel.pisaSemiala === 0 && cartel.pisaFlecha === 0 && cartel.tapadoPorLaTarjeta === 0;
+  // Forzado y sin forzar nada, no se ha probado el orden que se pedía.
+  const forzo = !ORDEN_FORZADO || m.forzado.veces > 0;
+  if (!forzo) console.log("✗ se pidió forzar el orden y no se forzó ninguna vez: el cartel no salió con el avión volando");
   console.log(
     noTapa
       ? `✓ el cartel no pisa las semialas ni la flecha en ${cartel.muestras} imágenes, y nada se le pone encima`
       : `✗ el cartel pisa una semiala en ${cartel.pisaSemiala} y la flecha en ${cartel.pisaFlecha} de ${cartel.muestras} imágenes (${cartel.masSeguidas} seguidas como mucho), y la tarjeta de las teclas se le pone encima en ${cartel.tapadoPorLaTarjeta}`,
   );
-  return { ...resumen, bien: cae && noTapa };
+  return { ...resumen, bien: cae && noTapa && forzo };
   } finally {
     await contexto.close();
   }
