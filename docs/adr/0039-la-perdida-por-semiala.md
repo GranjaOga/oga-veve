@@ -578,3 +578,125 @@ que son el reparto que faltaba.
   punta; el ala, la flecha curva y las cifras quedan a la vista.
 - **Sin gafas**, el cartel sigue donde estaba: no hay nada pintado en el ala, y
   el avión que se tumba se ve igual que antes.
+
+## Enmienda (23-12-2026, H340): los pares de alabeo y de guiñada, a la vista (#40)
+
+El peldaño de cabina enseñaba con las gafas los pares de cabeceo (los dos arcos
+de `arcosDelCabeceo`), y el issue pedía también «los pares de alabeo y de
+guiñada en las flechas, que el modelo también suma». Van aquí porque el par que
+suma la pérdida por semiala es uno de los términos del alabeo.
+
+### Lo que se dibuja, y de dónde sale
+
+**Los mismos dos arcos del cabeceo, en los otros dos ejes**: en cada uno, lo
+que pone su mando y lo que pone el resto del avión. El paso guarda ahora el par
+entero de alabeo y el de guiñada que integran las ecuaciones de Euler, sin sus
+términos cruzados (`Fuerzas.alabeo`, `Fuerzas.guinada`), y de cada suma el
+término del mando (`alabeoDeLosAlerones`, `clAileron·δa`; `guinadaDelTimon`,
+`cnRudder·δr`). El resto es el par entero menos ese término: no es un reparto
+inventado, es el resto de la misma suma.
+
+- **En el resto del alabeo** van el diedro (`clBeta·β`), el amortiguamiento
+  (`clP·p̂`), lo que suma la pérdida por semiala y, en los peldaños de abajo, las
+  ayudas (que en el de cabina son cero).
+- **En el de la guiñada**, la veleta (`cnBeta·β`), el amortiguamiento
+  (`cnR·r̂`), la guiñada adversa de los alerones (`cnAileron·δa`), los motores que
+  no tiran igual (`parDeLosMotores`, y el ave en un motor) y la pérdida por
+  semiala.
+
+El paso guarda también, para el banco y las pruebas, el diedro, la veleta y los
+motores por separado (`alabeoDelDiedro`, `guinadaDeLaVeleta`,
+`guinadaDeLosMotores`). Dibujados son dos arcos por eje y no seis, por lo mismo
+que en el cabeceo: lo que manda quien vuela y lo que pone el avión, y que se
+anulen es por qué no gira.
+
+**A escala del mando, no del peso** (`MANDO_A_FONDO`): media vuelta es lo que
+darían los alerones, o el timón de dirección, a fondo con el aire de ese paso
+(`alabeoAFondo`, `guinadaAFondo`). Así el arco del mando dice cuánto mando se
+lleva, y el del resto, si el mando puede con él. Es la Vmc dibujada (H333): con
+un motor parado, al frenar, el par de los motores crece contra un timón que ya
+no da más, y en la Vmc el arco de los motores llega a la media vuelta del timón
+entero. Hasta `ARCO_HASTA` (300°, cinco tercios del mando a fondo): más no cabe,
+y ya ningún mando puede con él. La escala del cabeceo no se toca: sigue siendo
+la del peso a un cuarto de cuerda, y los arcos de un eje no se comparan con los
+de otro, que están en planos distintos.
+
+**Dónde van** (`world/flechas-de-fisica.ts`): blanco el del mando y celeste el
+del resto, como los de cabeceo; el de fuera a 0,22 envergaduras y el de dentro
+al 72 % de él.
+
+- **El de alabeo**, alrededor del eje del fuselaje y en el plano de las alas
+  visto desde detrás: sale de arriba y baja hacia el ala que empuja hacia abajo,
+  como la flecha curva de las semialas. Por dentro de ella, que va a 0,30.
+- **El de guiñada**, alrededor del eje vertical y en el plano de las alas: sale
+  del morro y va hacia el lado al que lo lleva. A 0,12 envergaduras por encima
+  del centro de gravedad, a la altura de la deriva, que es la que los pone: en
+  el plano de las alas pasaría por encima de ellas, y desde detrás sería una
+  raya sobre el ala.
+
+**Sin tapar las semialas**: se pintan antes que sus marcas (`ORDEN_DE_LOS_GIROS`,
+14 y 15, contra 16 y 17 de las marcas), así que en una pérdida lo que se pisan lo
+pisa la semiala. **Ni el cartel de la pérdida**: el cartel se aparta de la caja
+de las semialas (H337), que encierra las dos alas y el círculo entero de la
+flecha curva, y los arcos nuevos caen dentro de ella —el de alabeo, por dentro de
+ese círculo; el de guiñada, entre las puntas y por debajo de su borde de arriba—.
+
+**En tierra no salen** (`arcosDelGiro` da `null`): ahí el modelo gira el avión
+también con las ruedas —la de morro, el freno de cada pata, el tren que no deja
+alabear—, y eso no lo suma como par sino aparte, después de Euler. Dibujar solo
+lo del aire sería dibujar media cuenta.
+
+**Por debajo de dos grados de arco no se dibuja nada**, como en el cabeceo:
+volando recto y coordinado, los cuatro están escondidos y no cuestan nada.
+
+### Lo que dicen, medido sin navegador
+
+`flight/pares-de-alabeo-y-guinada.test.ts`, el modelo de coeficientes sin
+ayudas, como en el peldaño de cabina, en los ocho aviones (los seis con más de un
+motor en lo de los motores):
+
+- **El par dibujado es el que gira el avión**: en un paso, lo que cambian el giro
+  de alabeo y el de guiñada es el par guardado entre su inercia, a la novena
+  cifra, con su signo. El del mando es lo que cambia el par al mover el mando, y
+  la guiñada adversa queda en el resto, en contra del alerón.
+- **Virando a 30° sin pie**, el avión va coordinado (derrape de 0,6 a 1,3°) y no
+  hay guiñada que dibujar: el timón, cero, y el resto, de −0,1 a 0,9° de arco. El
+  alabeo, dos arcos pequeños y contrarios, de 2 a 9°.
+- **Resbalando con las alas a nivel** y el pie a 0,4: el timón, 72° (el 40 % de
+  la media vuelta), contra un resto de −71 a −76°, que es la veleta casi entero
+  (−69 a −74°): la deriva, con el aire entrando de lado, le contesta igual y al
+  revés. Y el diedro levanta el ala de barlovento: los alerones la sostienen con
+  de −17° (JAZ 25) a −164° (JAZ 90, el ala en flecha, casi a fondo) y el resto
+  les contesta lo mismo.
+- **Con un motor parado**: el par de los motores tira del morro hacia el parado,
+  y **en la Vmc mide la media vuelta del timón, entre 0,97 y 1,03** en los seis;
+  al 90 % de la Vmc, más; al 130 %, menos. Volando a 1,3 veces la Vmc con el pie
+  sin derrape y las alas a nivel, el timón pone de 66 a 113° contra unos motores
+  de −63 a −113°, y lo que el timón sostiene son los motores (más del 80 % del
+  resto).
+- **En la pérdida por semiala**, con el resbale de este ADR: antes de pasar la
+  primera semiala, el resto —el diedro, con el aire por la izquierda— levanta el
+  ala izquierda y los alerones la sostienen baja. Pasada la izquierda, lo que
+  ella deja de sostener se suma al resto hacia su lado: en el segundo y medio de
+  después, de media, el resto pasa de 38 a 32° en el JAZ 20, de 181 a 103° en el
+  JAZ 90 y de 110 a −16° en el JAZ 110, que se da la vuelta; el par entero va
+  hacia la izquierda en los ocho (de −2° en el JAZ 25 a −124° en el JAZ 110), y
+  el avión cae hacia ese lado.
+
+### Lo que no
+
+- **El pie para el par motor al despegar no sale, porque el modelo no lo tiene.**
+  Ni el par de reacción de la hélice, ni el factor P, ni la estela de la hélice
+  sobre la deriva: `motores.ts` lo dice del factor P y el paso no suma ninguno de
+  los tres. Así que en la carrera y la subida de una avioneta a todo gas no hay
+  par de guiñada que pida pie, y los arcos no lo dibujan: dibujarlo sería
+  inventarlo. Lo que haría falta es del modelo, con su ADR —un par de guiñada
+  que crece con la potencia y baja con la velocidad, del lado que gira la
+  hélice—, y las gafas lo enseñarían sin tocarlas, en el arco del resto.
+- **Ni el desglose en arcos**: el diedro, la veleta, el amortiguamiento, la
+  adversa y los motores van juntos en el arco del resto, como en el cabeceo.
+  Separados están en el paso, para el banco y las pruebas.
+- **Ni cifras ni frases habladas**: son del peldaño de cabina, que no lleva
+  glosa en los arcos de cabeceo, y salen porque quien vuela se ha puesto las
+  gafas.
+- **En tierra**, ninguno de los dos (arriba).

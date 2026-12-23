@@ -299,7 +299,7 @@ export const ORDEN_DE_LOS_GIROS = 14;
 /**
  * **A qué altura van los de guiñada**, en veces la envergadura, sobre el centro
  * de gravedad: a la de la deriva, que es la que los pone. En el plano de las
- * alas pasaban por encima de ellas, y desde detrás eran una raya sobre el ala.
+ * alas pasarían por encima de ellas, y desde detrás serían una raya sobre el ala.
  */
 export const GUINADA_SOBRE_EL_ALA = 0.12;
 
