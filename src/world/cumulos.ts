@@ -448,8 +448,8 @@ export class Cumulos {
    * Cada casilla se arma la primera vez que alguien la mira, y armarla es
    * leer el suelo en cada uno de sus sitios. Volando se arman unas pocas cada
    * vez que el ojo cruza una, pero al saltar encima de una isla vecina eran
-   * las de catorce kilómetros alrededor de golpe, en los dos cuadros que
-   * siguen al salto. Armada antes o al mirarla, una casilla sale igual —su
+   * las de catorce kilómetros alrededor de golpe, en los cuadros en que el
+   * ojo llega. Armada antes o al mirarla, una casilla sale igual —su
    * sitio, su fuerza y su suelo salen de ella, la semilla y el suelo—, así
    * que el juego las pide para cada campo vecino en cuanto pone las térmicas
    * del día, y llegan armadas.
