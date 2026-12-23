@@ -77,6 +77,15 @@ export const HASTA = 14000;
 /** El lado del cuadro con el que se guardan las nubes que tocan un punto, m. Ver `Cumulos.cuantoDentro`. */
 const CUADRO = 250;
 
+/**
+ * **Las casillas de térmicas que se arman antes de tiempo en cada paso**, como
+ * mucho: las que no lo estaban. Ver `Cumulos.prepararEn`. Una casilla de
+ * tierra son dos térmicas y una lectura del mapa por sitio; una de mar, una
+ * lectura. Con sesenta y cuatro, un vecino de catorce kilómetros con el viento
+ * del parte son unos cien pasos, sin que se note en ninguno.
+ */
+const ARMAR_POR_PASO = 64;
+
 /** Un número de 0 a 1 que sale siempre igual de la nube y la bola. */
 function azar(x: number, z: number, k: number): number {
   const s = Math.sin(x * 12.9898 + z * 78.233 + k * 37.719) * 43758.5453;
@@ -369,6 +378,12 @@ export class Cumulos {
     { i: Number.NaN, j: Number.NaN, lista: [] as Termica[] },
   ];
   private turno = 0;
+  /**
+   * **Las casillas por armar antes de que hagan falta**, `[i, j, i, j, …]`, y
+   * por dónde se va. Ver `prepararEn`.
+   */
+  private readonly porArmar: number[] = [];
+  private armandoEn = 0;
 
   constructor() {
     const material = new MeshLambertMaterial({ color: new Color(0xffffff) });
@@ -420,6 +435,49 @@ export class Cumulos {
     this.enElOjoAhora = 0;
     this.horaPuesta = null;
     for (const g of this.guardadas) g.i = Number.NaN;
+    // Las de antes eran de otras térmicas: quien las pidió las vuelve a pedir.
+    this.porArmar.length = 0;
+    this.armandoEn = 0;
+  }
+
+  /**
+   * **Las térmicas de alrededor de un sitio, armadas antes de llegar** (#198,
+   * ADR 0028, enmienda H341): las casillas que `recolocar` miraría con el ojo
+   * ahí, unas pocas en cada paso (`ARMAR_POR_PASO`).
+   *
+   * Cada casilla se arma la primera vez que alguien la mira, y armarla es
+   * leer el suelo en cada uno de sus sitios. Volando se arman unas pocas cada
+   * vez que el ojo cruza una, pero al saltar encima de una isla vecina eran
+   * las de catorce kilómetros alrededor de golpe, en los dos cuadros que
+   * siguen al salto. Armada antes o al mirarla, una casilla sale igual —su
+   * sitio, su fuerza y su suelo salen de ella, la semilla y el suelo—, así
+   * que el juego las pide para cada campo vecino en cuanto pone las térmicas
+   * del día, y llegan armadas.
+   *
+   * Se arman en el paso y no en un rato libre del navegador: así se probó
+   * antes (enmienda H293), y al saltar no estaban.
+   */
+  prepararEn(x: number, z: number): void {
+    const t = this.termicas;
+    const base = this.baseM;
+    if (!t || base === null) return;
+    for (const n of t.casillasAlrededor(x, z, HASTA, (c) => base - c.suelo)) this.porArmar.push(n);
+  }
+
+  /** Cuántas casillas quedan por armar antes de tiempo. Para el banco y las pruebas. */
+  get porPreparar(): number {
+    return (this.porArmar.length - this.armandoEn) / 2;
+  }
+
+  /** Unas pocas de las casillas por armar. Ver `prepararEn`. */
+  private armarUnPoco(t: Termicas): void {
+    const cola = this.porArmar;
+    let hechas = 0;
+    while (this.armandoEn < cola.length && hechas < ARMAR_POR_PASO)
+      if (t.armar(cola[this.armandoEn++]!, cola[this.armandoEn++]!)) hechas++;
+    if (this.armandoEn < cola.length) return;
+    cola.length = 0;
+    this.armandoEn = 0;
   }
 
   /**
@@ -555,6 +613,7 @@ export class Cumulos {
       this.enElOjoAhora = 0;
       return;
     }
+    if (this.porArmar.length > 0) this.armarUnPoco(t);
     if (!(Math.hypot(ojo.x - this.ultimo.x, ojo.z - this.ultimo.z) < CELDA)) this.recolocar(ojo, t, base);
     else if (t.hora !== null && !(Math.abs(t.hora - (this.horaPuesta ?? Number.NaN)) < 1)) {
       /*

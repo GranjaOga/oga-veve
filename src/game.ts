@@ -3639,6 +3639,12 @@ export class Game {
       condensa === null ? null : this.terrain.runwayElevation + condensa,
       delParte !== undefined ? (delParte?.cobertura ?? 0) : this.tapaduraDeNubes,
     );
+    /*
+     * **Y las de alrededor de cada campo vecino, armadas antes de llegar**,
+     * unas pocas en cada paso: al saltar encima de uno se armaban de golpe las
+     * de catorce kilómetros. Ver `Cumulos.prepararEn`.
+     */
+    for (const v of this.vecinos) this.cumulos.prepararEn(v.campo.pista.x, v.campo.pista.z);
   }
 
   /**

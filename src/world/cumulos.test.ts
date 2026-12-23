@@ -352,3 +352,107 @@ describe("el campo de cúmulos tapa lo que dice el parte (H245)", () => {
     expect(cumulosDelParte(undefined)).toBeUndefined();
   });
 });
+
+describe("las térmicas de alrededor de un campo vecino, armadas antes de llegar (#198, H341)", () => {
+  /** Un suelo con islas y relieve que cuenta lo que se le pregunta: armar una casilla es preguntarle. */
+  function suelo(): {
+    tierra: { esAgua(x: number, z: number): boolean; suelo(x: number, z: number): number };
+    preguntas: number;
+  } {
+    const s = {
+      preguntas: 0,
+      tierra: {
+        esAgua: (x: number, z: number): boolean => {
+          s.preguntas++;
+          return Math.sin(x / 3100) + Math.cos(z / 2300) > 1.1;
+        },
+        suelo: (x: number, z: number): number => {
+          s.preguntas++;
+          return 120 + 80 * Math.sin(x / 900) * Math.cos(z / 1300);
+        },
+      },
+    };
+    return s;
+  }
+  /** El cielo de un día, con su viento: con viento las columnas se tumban y se buscan por una franja contra él. */
+  function cielo(tierra: ReturnType<typeof suelo>["tierra"], viento: readonly [number, number]): { nubes: Cumulos; termicas: Termicas } {
+    const termicas = new Termicas(0.9, tierra, 11);
+    termicas.ponerViento(viento[0], viento[1]);
+    termicas.ponerReloj(15 * 3600);
+    const nubes = new Cumulos();
+    nubes.poner(termicas, 1500, 0.4);
+    return { nubes, termicas };
+  }
+  const casa = new Vector3(0, 600, 0);
+  // Un vecino a unos sesenta kilómetros, como La Gomera desde El Hierro; y el ojo, un poco aparte de su pista.
+  const pista = { x: 48000, z: -27000 };
+  const alli = new Vector3(pista.x + 140, 3500, pista.z - 90);
+  const bytes = (m: Cumulos["malla"]): Uint8Array => new Uint8Array(m.instanceMatrix.array.buffer);
+
+  for (const viento of [[0, 0], [6, -4]] as const)
+    it(`llegan las mismas nubes y las mismas térmicas, y al llegar casi no se le pregunta al suelo (viento ${viento.join(", ")})`, () => {
+      const a = suelo();
+      const sin = cielo(a.tierra, viento);
+      sin.nubes.paso(casa);
+      a.preguntas = 0;
+      sin.nubes.paso(alli);
+      // Sin armar: al llegar se arman de golpe las de catorce kilómetros alrededor.
+      const deGolpe = a.preguntas;
+      expect(deGolpe).toBeGreaterThan(1000);
+
+      const b = suelo();
+      const con = cielo(b.tierra, viento);
+      con.nubes.paso(casa);
+      con.nubes.prepararEn(pista.x, pista.z);
+      expect(con.nubes.porPreparar).toBeGreaterThan(200);
+      // Poco a poco: en cada paso, como mucho las de `ARMAR_POR_PASO`.
+      let pasos = 0;
+      while (con.nubes.porPreparar > 0) {
+        const antes = con.termicas.armadas;
+        con.nubes.paso(casa);
+        expect(con.termicas.armadas - antes).toBeLessThanOrEqual(64);
+        pasos++;
+      }
+      expect(pasos).toBeGreaterThan(3);
+      b.preguntas = 0;
+      con.nubes.paso(alli);
+      // Lo que queda es el borde: el ojo no está en la pista, y su franja se corre lo que él.
+      expect(b.preguntas).toBeLessThan(deGolpe / 10);
+
+      expect(con.nubes.puestas).toBe(sin.nubes.puestas);
+      expect(con.nubes.puestas).toBeGreaterThan(0);
+      expect(con.nubes.malla.count).toBe(sin.nubes.malla.count);
+      expect(con.nubes.mallaCerca.count).toBe(sin.nubes.mallaCerca.count);
+      // Byte a byte: las mismas bolas en el mismo sitio y del mismo tamaño.
+      expect(bytes(con.nubes.malla)).toEqual(bytes(sin.nubes.malla));
+      expect(bytes(con.nubes.mallaCerca)).toEqual(bytes(sin.nubes.mallaCerca));
+
+      // Y las térmicas donde estaban y con la misma fuerza cuando el avión llega a ellas.
+      const ls: Termica[] = [];
+      const lc: Termica[] = [];
+      sin.termicas.alrededor(alli.x, alli.z, 14000, ls, (c) => 1500 - c.suelo);
+      con.termicas.alrededor(alli.x, alli.z, 14000, lc, (c) => 1500 - c.suelo);
+      expect(lc.length).toBeGreaterThan(100);
+      expect(lc).toEqual(ls);
+      for (let k = 0; k < 300; k++) {
+        const x = alli.x + ((k * 137) % 8000) - 4000;
+        const z = alli.z + ((k * 211) % 8000) - 4000;
+        for (const alto of [200, 700, 1300]) expect(con.termicas.vertical(x, z, alto)).toBe(sin.termicas.vertical(x, z, alto));
+      }
+    });
+
+  it("con otras térmicas, lo que quedaba por armar se olvida; y sin nubes no se arma nada", () => {
+    const a = suelo();
+    const { nubes, termicas } = cielo(a.tierra, [0, 0]);
+    nubes.prepararEn(pista.x, pista.z);
+    expect(nubes.porPreparar).toBeGreaterThan(0);
+    nubes.poner(termicas, 1500, 0.4);
+    expect(nubes.porPreparar).toBe(0);
+    nubes.poner(termicas, null, 0.4);
+    a.preguntas = 0;
+    nubes.prepararEn(pista.x, pista.z);
+    nubes.paso(casa);
+    expect(nubes.porPreparar).toBe(0);
+    expect(a.preguntas).toBe(0);
+  });
+});

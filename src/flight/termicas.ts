@@ -336,6 +336,11 @@ export function ordenEnCalles(viento: number, menosZiSobreL: number): number {
   return porViento * porCalor;
 }
 
+/** La llave de la casilla `(i, j)` en las guardadas. */
+function claveDeLaCasilla(i: number, j: number): number {
+  return (i + 32768) * 65536 + (j + 32768);
+}
+
 /** Un número de 0 a 1 que sale siempre igual de la casilla y la semilla. */
 function azar(semilla: number, i: number, j: number, k: number): number {
   let h = Math.imul(semilla | 0, 0x27d4eb2d) ^ Math.imul(i | 0, 0x165667b1);
@@ -514,10 +519,23 @@ export class Termicas {
     x: number,
     z: number,
     radio: number,
-    [desde, hasta]: readonly [number, number],
+    tiempos: readonly [number, number],
     salida: Termica[],
   ): void {
     salida.length = 0;
+    this.casillasDeLaFranja(x, z, radio, tiempos, (i, j) => {
+      for (const t of this.casilla(i, j)) salida.push(t);
+    });
+  }
+
+  /** Las casillas `(i, j)` de la franja de `enLaFranja`, una a una y por su orden, a `visita`. */
+  private casillasDeLaFranja(
+    x: number,
+    z: number,
+    radio: number,
+    [desde, hasta]: readonly [number, number],
+    visita: (i: number, j: number) => void,
+  ): void {
     const x0 = x - this.vientoX * desde;
     const z0 = z - this.vientoZ * desde;
     const dx = -this.vientoX * (hasta - desde);
@@ -542,7 +560,8 @@ export class Termicas {
       const j0 = Math.floor((Math.min(ba, bb) - radio) / CELDA);
       const j1 = Math.floor((Math.max(ba, bb) + radio) / CELDA);
       for (let j = j0; j <= j1; j++) {
-        for (const t of porX ? this.casilla(i, j) : this.casilla(j, i)) salida.push(t);
+        if (porX) visita(i, j);
+        else visita(j, i);
       }
     }
   }
@@ -580,7 +599,7 @@ export class Termicas {
    * hay calor; sin calles, una; con calles, de ninguna a dos.
    */
   casilla(i: number, j: number): readonly Termica[] {
-    const clave = (i + 32768) * 65536 + (j + 32768);
+    const clave = claveDeLaCasilla(i, j);
     const ya = this.casillas.get(clave);
     if (ya !== undefined) return ya;
     let estas: Termica[] | null = null;
@@ -629,6 +648,45 @@ export class Termicas {
     const lista = estas ?? NINGUNA;
     this.casillas.set(clave, lista);
     return lista;
+  }
+
+  /**
+   * **Las casillas que mira `alrededor`** con estos mismos datos, sin
+   * armarlas: `[i, j, i, j, …]`. Para armarlas antes de que hagan falta y poco
+   * a poco, con `armar`. Ver `Cumulos.prepararEn`.
+   */
+  casillasAlrededor(x: number, z: number, radio: number, alto?: number | ((t: Termica) => number)): number[] {
+    const salida: number[] = [];
+    if (!this.hay) return salida;
+    const poner = (i: number, j: number): void => {
+      salida.push(i, j);
+    };
+    if (alto !== undefined && this.tumbadas) {
+      this.casillasDeLaFranja(x, z, radio, this.tiemposDeLaFranja(typeof alto === "number" ? alto : null), poner);
+      return salida;
+    }
+    const i0 = Math.floor((x - radio) / CELDA);
+    const i1 = Math.floor((x + radio) / CELDA);
+    const j0 = Math.floor((z - radio) / CELDA);
+    const j1 = Math.floor((z + radio) / CELDA);
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) poner(i, j);
+    return salida;
+  }
+
+  /**
+   * **Arma la casilla `(i, j)` si no lo estaba**, y dice si ha tenido que
+   * hacerlo. Armada antes o al mirarla sale igual: su sitio, su fuerza y su
+   * suelo salen de la casilla, la semilla y el suelo. Ver `casillasAlrededor`.
+   */
+  armar(i: number, j: number): boolean {
+    if (this.casillas.has(claveDeLaCasilla(i, j))) return false;
+    this.casilla(i, j);
+    return true;
+  }
+
+  /** Cuántas casillas hay armadas. Para el banco y las pruebas. */
+  get armadas(): number {
+    return this.casillas.size;
   }
 
   /** La cota del suelo en un sitio, o `null` si es agua. Ver `SueloDeTermicas.enTierra`. */
