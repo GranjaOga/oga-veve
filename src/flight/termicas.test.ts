@@ -125,6 +125,58 @@ describe("dónde están", () => {
     expect(lt.map((t) => [t.x, t.z])).toEqual(la.map((t) => [t.x, t.z]));
   });
 
+  /*
+   * **Una lectura del suelo por sitio** (#198, ADR 0028, enmienda H341): con
+   * `enTierra`, las mismas térmicas en el mismo sitio y con la misma fuerza
+   * que con las dos preguntas de siempre, y el suelo leído la mitad de veces.
+   */
+  for (const viento of [[0, 0], [7, -3]] as const)
+    it(`con una lectura por sitio, las mismas térmicas con la misma fuerza (viento ${viento.join(", ")})`, () => {
+      /** Un mapa con islas y relieve que cuenta sus lecturas, como el del juego. */
+      const mapa = { lecturas: 0, enTierra: 0 };
+      const cota = (x: number, z: number): number => {
+        mapa.lecturas++;
+        return 900 * (Math.sin(x / 4100) + Math.cos(z / 3300)) - 300 + 40 * Math.sin(x / 270 + z / 390);
+      };
+      const nivel = 0;
+      const dos = { esAgua: (x: number, z: number) => cota(x, z) <= nivel, suelo: cota };
+      const una = {
+        ...dos,
+        enTierra: (x: number, z: number) => {
+          const h = cota(x, z);
+          if (h <= nivel) return null;
+          mapa.enTierra++;
+          return h;
+        },
+      };
+      const armar = (suelo: typeof dos): { t: Termicas; lista: Termica[]; lecturas: number; sitiosEnTierra: number } => {
+        const t = new Termicas(0.9, suelo, 17);
+        t.ponerViento(viento[0], viento[1]);
+        t.ponerReloj(14.5 * 3600);
+        const lista: Termica[] = [];
+        mapa.lecturas = 0;
+        mapa.enTierra = 0;
+        // Lo que arman los cúmulos al saltar encima de una isla: catorce kilómetros alrededor.
+        t.alrededor(31000, -18000, 14000, lista, (c) => 1500 - c.suelo);
+        return { t, lista, lecturas: mapa.lecturas, sitiosEnTierra: mapa.enTierra };
+      };
+      const antes = armar(dos);
+      const ahora = armar(una);
+      expect(antes.lista.length).toBeGreaterThan(200);
+      expect(ahora.lista).toEqual(antes.lista);
+      // Antes, dos lecturas por sitio de tierra y una por el de agua; ahora, una por sitio.
+      expect(ahora.sitiosEnTierra).toBeGreaterThanOrEqual(ahora.lista.length);
+      expect(antes.lecturas - ahora.lecturas).toBe(ahora.sitiosEnTierra);
+      // Y hay sitios en el agua, que es donde `enTierra` contesta `null`.
+      expect(ahora.lecturas).toBeGreaterThan(ahora.sitiosEnTierra);
+      // Y cuando el avión llega a ellas, suben lo mismo: punto a punto, a varias alturas.
+      for (let k = 0; k < 400; k++) {
+        const x = 31000 + ((k * 137) % 9000) - 4500;
+        const z = -18000 + ((k * 211) % 9000) - 4500;
+        for (const alto of [150, 600, 1200]) expect(ahora.t.vertical(x, z, alto)).toBe(antes.t.vertical(x, z, alto));
+      }
+    });
+
   it("una recta cruza las de Lenschow: N·zi/L = 1,2 (Allen, ec. 19)", () => {
     const t = new Termicas(1, LLANO, 9);
     const largo = 200000;

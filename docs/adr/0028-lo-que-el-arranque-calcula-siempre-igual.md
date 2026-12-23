@@ -1972,3 +1972,189 @@ mandos, que el banco no mide, y el repartidor no se ha tocado. Dice que no se ha
 - Lo de antes, como lo dejó H293: las térmicas de las casillas nuevas en el segundo cuadro, quién le tapa la salida a
   quién (`retenidos`), lo que se remonta en cada espera, el primer trozo de las ondas, la subida de las teselas y el
   montaje de Barajas.
+
+## Enmienda H341 (23-12-2026): las térmicas de las casillas nuevas, con una lectura por sitio y armadas antes de llegar; y `retenidos`, medido (#198)
+
+H293 dejó dos cosas del salto a encima de La Gomera: las térmicas de las casillas nuevas, de 6 a 11 ms a ×4 en el
+segundo cuadro, con un arreglo probado —armarlas antes para cada vecino en un rato libre— que no las quitaba, sin
+saber por qué; y quién le tapa la salida a quién (`retenidos`), de 15 a 18 ms en el cuadro del salto. Lo primero se ha
+instrumentado antes de tocar nada, como pedía H293, y ya se sabe por qué no estaban: **el ojo no está encima de La
+Gomera en los dos primeros cuadros**. Se juntan dos cambios que no mueven ni una térmica. Lo segundo se ha medido por
+dentro y no se toca: es trazar los caminos de un tipo del tráfico la primera vez, y eso depende de dónde estás tú en
+ese mismo cuadro.
+
+### Lo medido antes, y repartido
+
+Con la sonda de H336, a la que se le han añadido cinco cosas: los nombres de las térmicas y del tráfico en lo que se
+cuenta (`recolocar`, `casilla`, `sampleHeight`, `trazarAhora`, `quienDejaLaPistaPorSuRaya`…); las casillas de
+térmicas armadas antes y después del salto, y cuántas de las de catorce kilómetros alrededor de la pista de La Gomera
+estaban ya armadas; **dónde está el ojo cada vez que los cúmulos se recolocan** tras el salto, con lo que tarda y las
+casillas que arma; lo de las térmicas y `retenidos` cuadro a cuadro en los doce primeros y en los tres segundos
+enteros; y, al acabar, cada casilla armada comparada con la misma casilla armada en ese momento por unas térmicas
+nuevas con el mismo calor, el mismo suelo, la misma semilla y el mismo viento. Queda en la carpeta `persistente/` de las notas del proyecto (`h341-medir-saltos.mjs`, con
+`h341-resumen2.mjs`). Las compilaciones son las de desarrollo de siempre, pero sin minificar (`--minify false`), para
+leer los nombres de las funciones de fuera de las clases: las dos igual, así que se comparan entre sí; con las cifras
+de las enmiendas de antes, solo a grandes rasgos. Chrome sin cabeza con la Intel (`ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL 4.6)`), la CPU ×4,
+`37f48b3f` y esta rama alternadas en cada vuelta y en orden cambiado, tres vueltas de cada salto, dos tiradas: de
+10:00 a 10:05, con la carga de la máquina entre 3,6 y 4,5 y los cuadros de alrededor de 11,8 a 15,9 ms; y de 10:52 a
+10:57, con la carga en 2,1 y los cuadros de alrededor de 11,5 a 12,8.
+
+**Las térmicas, encima de La Gomera, en `37f48b3f`**: recolocar los cúmulos se lleva 3,4 · 4,4 · 3,7 ms en el cuadro
+del salto y 10,1 · 9,9 · 12,5 en el segundo; de ello, armar casillas, 2,1 · 4,2 · 2,7 y 6,0 · 5,2 · 8,6. Y armar es
+sobre todo leer el suelo: en el segundo cuadro, de los 5,4 ms de `casilla` de una carga, 1,9 son preguntar si es agua
+y 1,6 preguntar la cota, que son la misma lectura del mapa —encima del mar entre las islas, la del horizonte—. A
+crucero no sale: el ojo no cambia de casilla.
+
+**Por qué H293 no las encontraba armadas.** La cámara de fuera persigue al avión con un suavizado (`SUAVIZADO`, siete
+por segundo, en `cameras/fuera.ts`), y al saltar sesenta y cinco kilómetros **el ojo cruza el mar** detrás de él: cada
+cuadro recorre una parte de lo que le falta, y cada vez que se ha movido una casilla los cúmulos se recolocan donde
+está. Con las de alrededor de la pista de La Gomera ya armadas por este cambio, una carga:
+
+| Tras el salto | Ojo, de la pista | Recolocar | Casillas que arma |
+|---:|---:|---:|---:|
+| 75 ms | 64,9 km | 4,2 ms | 525 |
+| 237 ms (el segundo cuadro) | 17,8 km | 10,9 ms | 1.502 |
+| 363 ms | 6,5 km | 3,9 ms | 88 |
+| 403 ms | 4,6 km | 4,1 ms | 10 |
+| 428 ms | 3,6 km | 4,9 ms | 2 |
+| 510 ms | 2,2 km | 2,9 ms | 5 |
+| 550 ms | 1,5 km | 3,8 ms | 1 |
+| 667 ms | 0,7 km | 3,3 ms | 1 |
+
+El segundo cuadro es el ojo a dieciocho kilómetros, en medio del mar, armando las casillas de allí; las de La Gomera
+se armaban después, del tercero al octavo, que la sonda de H293 no contaba. El salto del vuelo largo (`saltar`, en
+`game.ts`) tampoco pone la cámara en su sitio de golpe, aunque allí no se ha medido. No se ha tocado: es lo que se ve.
+
+Y recolocar sin nada que armar cuesta también **de 3 a 5 ms a ×4**: recorrer la franja de casillas, el eje de cada
+térmica, ordenar y poner las ciento veinte nubes. En los setecientos milisegundos que tarda el ojo en llegar, ocho
+veces.
+
+**`retenidos`, en el cuadro del salto**: 17,5 · 21,2 · 15,9 ms, y de ellos 15,4 · 18,5 · 15,0 son trazar los caminos de
+un tipo del tráfico de allí la primera vez que se le pregunta (`trazarAhora`): la salida, de 9 a 11 —buscar por dónde
+sale de su puesto (`rutaConPuesto`, `porSuPuerta`, `recortarAlAsfalto`)—; la llegada, de 2 a 5 (`rodajesDesde`); y la
+forma del circuito, de 1 a 2. Lo demás de `retenidos` es de 1 a 3 ms, y a crucero, donde no se traza nada, `retenidos`
+entero se lleva de 0 a 1,7 en los dos primeros cuadros: no hay nada que ahorrar en no recorrerlo entero.
+
+### Lo hecho
+
+**Una lectura del suelo por sitio** (`SueloDeTermicas.enTierra`, en `flight/termicas.ts`). El suelo de las térmicas
+puede contestar las dos cosas de una vez, la cota o `null` si es agua, y el juego lo hace con una lectura del mapa. Sin
+él, las dos preguntas de siempre. Ahorra una lectura por sitio de tierra; en el mar ya era una.
+
+**Las de alrededor de cada campo vecino, armadas antes de llegar y poco a poco** (`Cumulos.prepararEn`). En cuanto
+pone las térmicas del día —al arrancar, y cuando cambian la hora o el parte—, el juego le pide a los cúmulos las
+casillas que `recolocar` miraría con el ojo en la pista de cada vecino (`Termicas.casillasAlrededor`, que recorre la
+misma franja que `alrededor`), y los cúmulos las arman en su paso, sesenta y cuatro como mucho cada vez
+(`ARMAR_POR_PASO`). En el paso, y no en un rato libre del navegador como lo probó H293: con el juego ocupado el
+navegador solo lo llama al vencer el plazo, y entonces se armaba un vecino entero de golpe, que es el tirón que se
+quería quitar. Puede que lo de H293 sí las armase: su sonda miraba el segundo cuadro, y en él el ojo está a dieciocho
+kilómetros, en medio del mar.
+
+Una casilla sale igual armada antes que al mirarla: su sitio, su fuerza y su suelo salen de la casilla, la semilla y
+el suelo, y el suelo no cambia después de montar el mundo. Si cambian las térmicas, lo que quedaba por armar se olvida
+y se vuelve a pedir.
+
+**`retenidos` no se toca.** Los caminos de un tipo se trazan con la tierra del primero que los pide —tu raya, tu puesto,
+por dónde no salir (H266)— y se guardan para toda la estancia; y la respuesta dice en ese mismo cuadro si la torre
+retiene a ése. Trazarlos en otro cuadro es trazarlos con otra tierra, o contestar sin ellos, y las dos cosas cambian
+lo que se vuela; H293 ya probó lo segundo. Lo que queda es abaratar las búsquedas de la salida y la llegada sin cambiar
+lo que dan, que no se ha intentado.
+
+### Lo medido después
+
+**Los tres segundos tras el salto**, en la segunda tirada, que es donde se arma lo de La Gomera:
+
+| ×4, alternadas (v1 · v2 · v3) | `37f48b3f` | Esta rama |
+|---|---:|---:|
+| Encima de La Gomera: recolocar los cúmulos | 44,0 · 38,5 · 38,4 ms | **33,8 · 35,7 · 33,9 ms** |
+| · de ello, armar casillas | 19,6 · 15,2 · 17,8 ms | **14,5 · 12,1 · 11,1 ms** |
+| · casillas que se arman en ese rato | 4.419 · 4.400 · 4.455 | **2.270 · 2.363 · 2.140** |
+| · el cuadro que más se lleva recolocar | 7,4 · 9,5 · 7,4 ms | 6,1 · 6,9 · 8,5 ms |
+| · casillas armadas, distintas de las de unas térmicas nuevas | 0 de 7.437 · 7.418 · 7.473 | **0 de 9.653 · 9.746 · 9.523** |
+| A crucero: recolocar los cúmulos | 0 · 0 · 0 ms | 0 · 0 · 0 ms |
+
+**Lo que se quita es lo de La Gomera, y lo de en medio se queda.** Se arman la mitad de casillas en esos tres segundos,
+y armar baja de 15 a 20 ms a 11 a 15; recolocar, de 38 a 44 a 34 a 36. Lo que queda en ellos es el mar de en medio y
+recolocar sin nada que armar, ocho veces. El cuadro que más se lleva recolocar, de 6 a 10 ms antes y después, suele ser
+el segundo —el ojo a dieciocho kilómetros, en medio del mar—: este cambio no lo baja, y no se cuenta como quitado. A
+crucero, el testigo, no se recoloca nada.
+
+**Los dos primeros cuadros**, en la primera tirada, para compararlos con H293:
+
+| ×4, alternadas (v1 · v2 · v3) | `37f48b3f` | Esta rama |
+|---|---:|---:|
+| Encima de La Gomera, cuadro del salto: recolocar los cúmulos | 3,4 · 4,4 · 3,7 ms | 4,0 · 4,0 · 4,8 ms |
+| · segundo cuadro | 10,1 · 9,9 · 12,5 ms | 9,2 · 9,6 · 7,1 ms |
+| · de ello, armar casillas, en los dos | 8,1 · 9,4 · 11,3 ms | 10,5 · 10,8 · 7,8 ms |
+| Casillas armadas al saltar (de ellas, a menos de 14 km de la pista) | 3.018 (292) | 7.383 (1.369) |
+| Cuadro del salto: `retenidos` | 17,5 · 21,2 · 15,9 ms | 17,1 · 16,1 · 19,5 ms |
+| · trazar los caminos de un tipo | 15,4 · 18,5 · 15,0 ms | 15,9 · 14,2 · 16,5 ms |
+| Encima de La Gomera: cuadro largo | 270,9 · 237,5 · 221,6 ms | 186,2 · 184,0 · 190,6 ms |
+| · segundo cuadro | 204,0 · 185,8 · 163,4 ms | 142,1 · 140,0 · 151,2 ms |
+| A crucero: cuadro largo | 155,4 · 135,8 · 156,6 ms | 156,1 · 137,5 · 155,9 ms |
+| Cuadros de alrededor | 11,8 a 14,6 ms | 11,9 a 15,9 ms |
+
+**En los dos primeros cuadros, las térmicas no se mueven**, y es lo que se esperaba después de ver dónde está el ojo:
+lo que se arma ahí es el mar de en medio, que no se puede armar antes. Lo armado antes está —todas las casillas de
+catorce kilómetros alrededor de la pista, 1.369, contra 292 sin el cambio— y se nota después, cuando el ojo llega.
+
+**El cuadro largo y el segundo bajan, y no es por esto.** Lo que este cambio toca no se mueve en ellos; lo que baja es
+lo demás del cuadro, que baila carga a carga (en una carga de antes, 69 ms de recogida de basura en el cuadro del
+salto). No se le cuenta a este cambio.
+
+### Que no cambia lo que se vuela ni lo que se ve
+
+**Las pruebas.** `termicas.test.ts`: catorce kilómetros con relieve y mar alrededor de un punto, con viento y sin él,
+armados con una lectura por sitio y con las dos preguntas de siempre: las mismas térmicas —sitio, suelo, fuerza,
+anchura, techo y fase—, lo que suben punto a punto en cuatrocientos sitios a tres alturas, y una lectura menos por
+cada sitio de tierra. `cumulos.test.ts`: un vecino a sesenta kilómetros, armado antes poco a poco y sin armar, con
+viento y sin él: ningún paso arma más de sesenta y cuatro; al llegar, las nubes byte a byte, las térmicas de catorce
+kilómetros alrededor y lo que suben en trescientos sitios a tres alturas, iguales; y al suelo se le pregunta menos de
+una décima parte que sin armar. Y que con otras térmicas lo que quedaba por armar se olvida, y sin nubes no se arma
+nada.
+
+**En la página, después de cada salto**: cada casilla armada —las de antes del salto, las armadas antes de llegar y
+las de por el camino— comparada con la misma casilla armada en ese momento por unas térmicas nuevas con el mismo calor,
+el mismo suelo, la misma semilla y el mismo viento. **Ninguna distinta**, en las doce cargas: de 3.018 a 9.746 casillas
+cada vez, con su sitio, su suelo, su fuerza, su anchura, su techo y su fase. Es lo que dice que una casilla armada antes
+de llegar es la que se habría armado al llegar, con el suelo del juego de verdad y no con el de la prueba.
+
+**El vuelo entero**, con la Intel, en el mismo turno y desde esta rama (`OGA_GPU=1 verificar-vuelo-entero.mjs
+tenerife-norte guyrami 3 jaz-20`, en el puerto 5695), de 10:45 a 10:52: **75 de 75**, y 3 sin medir porque en ese
+vuelo no pasó lo que miran —ninguna historia contada, nadie que te parase al arrancar y nadie que se fuera al aire por
+la toma larga—. Acabó en «apagar» a los 1.059 s, en su puesto. Vuela a las cuatro de la tarde, con las térmicas del
+día y sus cúmulos, y con las de los vecinos de Tenerife Norte armándose en los primeros pasos; el banco no cuenta qué
+térmicas cruza.
+
+### El banco de rendimiento
+
+Con la Intel (`OGA_GPU=1 verificar-rendimiento.mjs tenerife-norte`, en el puerto 5695), desde la copia fija de
+`37f48b3f` y desde esta rama, una detrás de otra en el mismo turno, de 10:41 a 10:43 y de 10:43 a 10:45: las dos todo
+dentro, sin un `✗` y sin un material recompilado. A ×4, antes y después: el puesto en 10,3 y 10,2 ms de mediana, en el
+aire 12,6 y 12,1, en crucero 11,1 y 11,0, en la nube 11,5 y 11,0, y mirando a la bandada 12,6 y 12,4; el arranque, en
+7,0 y 6,7 s. Lo de armar antes cae en los primeros segundos de cada vuelo, sesenta y cuatro casillas por paso como
+mucho, y no se ve en ninguna. En el puesto, después, 181 dibujos y 791.000 triángulos contra 162 y 774.000; en el aire,
+los mismos. Nada de lo cambiado dibuja nada —las nubes son las dos mallas de siempre—, y diecinueve dibujos y diecisiete
+mil triángulos son lo que pesa un avión del tráfico a la vista; no se ha comprobado cuál era.
+
+### Lo que no se ha comprobado
+
+- **El salto del vuelo largo**, que tampoco pone la cámara en su sitio de golpe: solo se ha medido el de la sonda.
+- **Abaratar recolocar sin nada que armar** y lo que se arma con el ojo en medio del mar: no se ha intentado. Lo de en
+  medio depende de desde dónde se salta, y no se puede armar antes sin saberlo.
+- **El vitest entero**, en el encargo: solo las pruebas que pasan por las térmicas y los cúmulos
+  (`termicas`, `termicas-tumbadas`, `calles-de-nubes`, `cumulos`, `bandadas`, `guion-de-turbulencia` y
+  `desierto-inventado`), 91 de 91. Lo juntado pasa por el vitest entero de la ronda de su tanda.
+- **Los diecinueve dibujos de más en el puesto** del banco de rendimiento: no se ha mirado qué eran.
+- **Qué térmicas cruza el vuelo entero**: el banco no lo cuenta.
+- **Una tableta de verdad, Safari y Firefox.**
+
+### Lo que queda de #198
+
+- **Las térmicas mientras el ojo cruza**: recolocar, de 3 a 5 ms a ×4 cada vez aunque no arme nada, unas ocho veces en
+  los setecientos milisegundos que tarda la cámara en llegar; y armar lo de en medio del mar en el segundo cuadro.
+- **Quién le tapa la salida a quién** (`retenidos`), de 16 a 21 ms en el cuadro del salto: abaratar las búsquedas de la
+  salida y la llegada del primer tipo que se pregunta sin cambiar lo que dan.
+- Lo de H336: la maqueta del propio cuadro del salto y el reparto.
+- Lo de antes: lo que se remonta en cada espera, el primer trozo de las ondas (`prepararElEspectro`, de 6 a 10 ms en el
+  segundo cuadro encima de La Gomera en esta tirada), la subida de las teselas y el montaje de Barajas.
