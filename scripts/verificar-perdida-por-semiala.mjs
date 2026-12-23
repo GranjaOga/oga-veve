@@ -35,6 +35,9 @@
  * su fallo. Las dos semialas, pintadas o no: es el ala, y lo que se mira es
  * cuál de las dos cae. Todas las imágenes, también la primera.
  *
+ * Y en el peldaño de cabina, tampoco los arcos de alabeo y de guiñada (H340):
+ * lo que se pinta de cada uno, en una caja.
+ *
  * **Y el orden que ponía la tarjeta de las teclas encima del cartel** (H339).
  * Con `OGA_ORDEN_FORZADO=<n>`, mientras el cartel está puesto, cada n imágenes
  * cambia la tecla de la tarjeta y reparte el HUD en esa misma imagen, después
@@ -89,7 +92,7 @@ if (resumenes.length > 1) {
   console.log("\nEn resumen:");
   for (const r of resumenes)
     console.log(
-      `  ${r.bien ? "✓" : "✗"} ${r.avion} ${r.pantalla}: cae la ${r.primera ?? "—"}; el cartel, ${r.cartel.muestras} imágenes con las semialas, pisa ${r.cartel.pisaSemiala} una semiala y ${r.cartel.pisaFlecha} la flecha, tapado ${r.cartel.tapadoPorLaTarjeta}${r.ordenForzado ? `, forzado ${r.ordenForzado.veces} veces` : ""}${r.errores.length ? `, ${r.errores.length} errores` : ""}`,
+      `  ${r.bien ? "✓" : "✗"} ${r.avion} ${r.pantalla}: cae la ${r.primera ?? "—"}; el cartel, ${r.cartel.muestras} imágenes con las semialas, pisa ${r.cartel.pisaSemiala} una semiala, ${r.cartel.pisaFlecha} la flecha y ${r.cartel.pisaGiros} de ${r.cartel.conGiros} los arcos de alabeo y guiñada, tapado ${r.cartel.tapadoPorLaTarjeta}${r.ordenForzado ? `, forzado ${r.ordenForzado.veces} veces` : ""}${r.errores.length ? `, ${r.errores.length} errores` : ""}`,
     );
 }
 if (SALIDA) writeFileSync(SALIDA, JSON.stringify(resumenes, null, 1));
@@ -154,6 +157,9 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
         pisaSemiala: 0,
         pisaFlecha: 0,
         pisaCifra: 0,
+        // Los arcos de alabeo y guiñada, en el peldaño de cabina (H340): en cuántas se ven y en cuántas los pisa.
+        conGiros: 0,
+        pisaGiros: 0,
         tapadoPorLaTarjeta: 0,
         // La primera imagen con la tarjeta encima, con las dos cajas: dónde y cuándo.
         tapado: null,
@@ -244,10 +250,30 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
         }
         flecha = redondea(c);
       }
+      /*
+       * Y los arcos de alabeo y de guiñada del peldaño de cabina (H340): lo que
+       * se pinta de cada tubo y su punta, todos en una caja.
+       */
+      let giros = null;
+      const grupoDeLosGiros = o.escena().getObjectByName("gafas-giros");
+      if (grupoDeLosGiros && visibleEnLaEscena(grupoDeLosGiros)) {
+        const c = caja();
+        grupoDeLosGiros.traverse((malla) => {
+          if (!malla.isMesh || !visibleEnLaEscena(malla)) return;
+          const geo = malla.geometry;
+          if (geo.index) {
+            const desde = geo.drawRange.start;
+            const hasta = Math.min(geo.index.count, desde + geo.drawRange.count);
+            for (let k = desde; k < hasta; k++) meter(c, malla, geo.index.getX(k));
+          } else for (let i = 0; i < geo.attributes.position.count; i++) meter(c, malla, i);
+        });
+        giros = redondea(c);
+      }
       return {
         izquierda: semiala("izquierda"),
         derecha: semiala("derecha"),
         flecha,
+        giros,
         cifraIzquierda: cifra("izquierda"),
         cifraDerecha: cifra("derecha"),
       };
@@ -293,6 +319,8 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
           k.tapado ??= { t: +dt.toFixed(3), cartel, tarjeta: caja };
         }
       }
+      if (gafas.giros) k.conGiros++;
+      if (pisa(cartel, gafas.giros)) k.pisaGiros++;
       if (semiala) k.pisaSemiala++;
       if (flecha) k.pisaFlecha++;
       if (cifra) k.pisaCifra++;
@@ -503,14 +531,18 @@ async function volar(AVION, ANCHO, ALTO, DEDO) {
    * prueba nada.
    */
   const noTapa =
-    cartel.muestras > 0 && cartel.pisaSemiala === 0 && cartel.pisaFlecha === 0 && cartel.tapadoPorLaTarjeta === 0;
+    cartel.muestras > 0 &&
+    cartel.pisaSemiala === 0 &&
+    cartel.pisaFlecha === 0 &&
+    cartel.pisaGiros === 0 &&
+    cartel.tapadoPorLaTarjeta === 0;
   // Forzado y sin forzar nada, no se ha probado el orden que se pedía.
   const forzo = !ORDEN_FORZADO || m.forzado.veces > 0;
   if (!forzo) console.log("✗ se pidió forzar el orden y no se forzó ninguna vez: el cartel no salió con el avión volando");
   console.log(
     noTapa
-      ? `✓ el cartel no pisa las semialas ni la flecha en ${cartel.muestras} imágenes, y nada se le pone encima`
-      : `✗ el cartel pisa una semiala en ${cartel.pisaSemiala} y la flecha en ${cartel.pisaFlecha} de ${cartel.muestras} imágenes (${cartel.masSeguidas} seguidas como mucho), y la tarjeta de las teclas se le pone encima en ${cartel.tapadoPorLaTarjeta}`,
+      ? `✓ el cartel no pisa las semialas ni la flecha en ${cartel.muestras} imágenes, ni los arcos de alabeo y guiñada en ${cartel.conGiros}, y nada se le pone encima`
+      : `✗ el cartel pisa una semiala en ${cartel.pisaSemiala}, la flecha en ${cartel.pisaFlecha} y los arcos de alabeo y guiñada en ${cartel.pisaGiros} de ${cartel.muestras} imágenes (${cartel.masSeguidas} seguidas como mucho), y la tarjeta de las teclas se le pone encima en ${cartel.tapadoPorLaTarjeta}`,
   );
   return { ...resumen, bien: cae && noTapa && forzo };
   } finally {
