@@ -1001,7 +1001,17 @@ export class Repartidor {
     this.pedir(true);
   }
 
-  /** Que se reparta en el fotograma que viene; `forzar` aunque no cambie la firma. */
+  /**
+   * Que se reparta en el fotograma que viene; `forzar` aunque no cambie la firma.
+   *
+   * La primera caja que mide el reparto obliga a maquetar lo que el paso del
+   * juego acaba de cambiar, y por eso en el perfil del cuadro de un salto el
+   * reparto sale con 14 a 30 ms forzados a ×4. No son suyos (ADR 0028, H336):
+   * contados aparte (`separar`), su reparto son unos 3 ms, y sin repartidor esa
+   * maqueta la hace el navegador igual antes de pintar. Repartir antes del paso,
+   * con la página ya maquetada, sería repartir con lo del fotograma anterior y
+   * dejar un fotograma lo nuevo sin colocar.
+   */
   pedir(forzar: boolean): void {
     this.forzar ||= forzar;
     if (this.pedido || typeof requestAnimationFrame === "undefined") return;
